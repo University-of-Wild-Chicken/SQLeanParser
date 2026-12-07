@@ -162,7 +162,7 @@ def arrayConstructorRenderingTests : IO Nat := do
       s!"array shorthand normalization changed structure: {source}"
     count := count + 1
   for source in ["ARRAY[", "ARRAY[1,]", "ARRAY[,1]", "ARRAY[[1], 2]",
-      "ARRAY[1, [2]]", "[1]", "ARRAY(SELECT 1)"] do
+      "ARRAY[1, [2]]", "[1]", "ARRAY(SELECT 1"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1
   let malformed := queryOf (.array [.array [.decimal "not-a-number"]])

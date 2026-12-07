@@ -47,6 +47,7 @@ private def numericResult (left right : SqlType) : Option SqlType :=
 def relBinaryResult (op : BinOp) (left right : SqlType) : Option SqlType :=
   let result : Option SqlType := match op with
     | .add | .sub | .mul | .div => numericResult left right
+    | .mod => if left.base == .int && right.base == .int then some .int else none
     | .and | .or => if left.base == SqlType.bool && right.base == SqlType.bool then some .bool else none
     | .eq | .ne =>
         if (left.base == right.base && left.equalityComparable) || (left.numeric && right.numeric)

@@ -13,29 +13,33 @@ def arrayOrigin : Advanced.Expr → Bool
   | .cast arg _ => arrayOrigin arg
   | _ => false
 
-/-- Built-in names used by PostgreSQL's raw TypeName after grammar aliases
-are normalized. Array suffixes and modifiers do not change the label. -/
-def typeNameLabel : Advanced.TypeName → Name
-  | .smallInt => "int2" | .int => "int4" | .bigInt => "int8"
-  | .name => "name" | .text => "text" | .varchar => "varchar" | .char => "bpchar"
-  | .bool => "bool" | .real => "float4" | .doublePrecision => "float8"
-  | .numeric => "numeric" | .date => "date" | .time => "time"
-  | .timeTZ => "timetz" | .timestamp => "timestamp" | .timestampTZ => "timestamptz"
-  | .interval | .intervalRange _ => "interval" | .uuid => "uuid" | .json => "json"
-  | .jsonb => "jsonb" | .bytea => "bytea"
-  | .array element => typeNameLabel element
-
 /-- PostgreSQL FigureColnameInternal's strength distinction for the covered
 expression forms: 0 is absent, 1 is a weak cast/CASE name, and 2 is inherited.
 A cast replaces a weak name but retains a column/function/constructor name. -/
 def outputLabel : Advanced.Expr → Nat × Name
   | .column _ name _ => (2, name)
   | .call name _ | .namedCall name _ => (2, name.getLastD "?column?")
+  | .fieldSelect _ name => (2, name)
+  | .rowNumber _ => (2, "row_number")
   | .contextValue value => (2, contextValueLabel value)
-  | .array _ => (2, "array")
+  | .array _ | .arrayQuery _ => (2, "array")
   | .row _ => (2, "row")
   | .exists .. => (2, "exists")
   | .extract .. => (2, "extract")
+  | .pgScalar (.treat target) _ => (2, typeNameLabel target.base.name)
+  | .pgScalar (.modifiedTypeLiteral target ..) _ => (1, typeNameLabel target)
+  | .pgScalar (.groupingValue _) _ => (2, "grouping")
+  | .pgScalar (.jsonArrayQuery ..) _ => (2, "json_array")
+  | .pgScalar .position _ => (2, "position")
+  | .pgScalar (.overlay _) _ => (2, "overlay")
+  | .pgScalar (.normalize _) _ => (2, "normalize")
+  | .pgScalar .collationFor _ => (2, "pg_collation_for")
+  | .pgScalar (.normalized _ false) _ => (2, "is_normalized")
+  | .pgScalar (.windowed w) _ => (2,w.function.label)
+  | .pgScalar (.jsonConstruct j) _ => (2, j.label)
+  | .pgScalar (.xml f) _ => (2, f.label)
+  | .pgScalar .atTimeZone _ => (2, "timezone")
+  | .pgScalar .periodOverlaps _ => (2, "overlaps")
   | .substring .. => (2, "substring")
   | .cast arg target =>
       let inherited := outputLabel arg
@@ -70,7 +74,7 @@ inductive ExprLabelValidCore (subqueries : SubqueryJudgment) :
     CTEEnv → Advanced.Expr → (Nat × Name) → Prop where
   | ordinary (closed : labelNeedsSubquery expr = false) :
       ExprLabelValidCore subqueries env expr (outputLabel expr)
-  | scalarQuery (query : subqueries env child [column] uses) :
+  | scalarQuery (query : subqueries (CTEEnv.nested env) child [column] uses) :
       ExprLabelValidCore subqueries env (.scalarQuery child) (2, column.name)
   | cast (child : ExprLabelValidCore subqueries env arg label) :
       ExprLabelValidCore subqueries env (.cast arg target)
@@ -83,6 +87,13 @@ inductive ExprLabelValidCore (subqueries : SubqueryJudgment) :
       ExprLabelValidCore subqueries env (.caseExpr operand branches (some arg))
         (if label.1 ≤ 1 then (1, "case") else label)
 
+/-- A relation can have zero visible columns. Unqualified star still needs a
+FROM item, and a qualified star must resolve its relation unambiguously. -/
+def wildcardBound (scope : Scope) (qualifier schema : Option Name) : Bool :=
+  match qualifier with
+  | none => schema.isNone && !scope.relations.isEmpty
+  | some n => (scope.matchingRelations n schema).length == 1
+
 inductive ItemsValidCore (subqueries : SubqueryJudgment) (profile : Profile) (params : ParameterEnv) :
     CTEEnv → Scope →
     List Advanced.SelectItem → List OutputColumn → List Parameter → Prop where
@@ -94,8 +105,8 @@ inductive ItemsValidCore (subqueries : SubqueryJudgment) (profile : Profile) (pa
       (tail : ItemsValidCore subqueries profile params env scope items output remaining) :
       ItemsValidCore subqueries profile params env scope (.expression expr alias :: items)
         (⟨alias.getD label.2, projectedType type, projectedCollation expr type derivation⟩ :: output) (uses ++ remaining)
-  | all (bindings : scope.columns qualifier schema = selected)
-      (nonempty : selected ≠ [])
+  | all (bindings : scope.starColumns qualifier schema = selected)
+      (bound : wildcardBound scope qualifier schema = true)
       (tail : ItemsValidCore subqueries profile params env scope items output uses) :
       ItemsValidCore subqueries profile params env scope (.all qualifier schema :: items) (selected ++ output) uses
 
@@ -123,8 +134,8 @@ inductive ItemsInputValidCore (subqueries : SubqueryJudgment) (profile : Profile
       (tail : ItemsInputValidCore subqueries profile params env scope items output remaining) :
       ItemsInputValidCore subqueries profile params env scope (.expression expr alias :: items)
         (⟨alias.getD label.2, scalarInput expr type, derivation, pendingOrigin expr type, unknownCollationSortKey profile expr⟩ :: output) (uses ++ remaining)
-  | all (bindings : scope.columns qualifier schema = selected)
-      (nonempty : selected ≠ [])
+  | all (bindings : scope.starColumns qualifier schema = selected)
+      (bound : wildcardBound scope qualifier schema = true)
       (tail : ItemsInputValidCore subqueries profile params env scope items output uses) :
       ItemsInputValidCore subqueries profile params env scope (.all qualifier schema :: items)
         (knownColumns selected ++ output) uses
@@ -144,7 +155,7 @@ def nullableColumn (column : OutputColumn) : OutputColumn :=
 def nullableScope (scope : Scope) : Scope :=
   ⟨scope.relations.map (fun relation =>
       {relation with columns := relation.columns.map nullableColumn, nullable := true}),
-    scope.output.map nullableColumn⟩
+    scope.output.map nullableColumn, scope.starOutput.map (·.map nullableColumn)⟩
 
 def joinScope (kind : JoinKind) (left right : Scope) : Scope :=
   (if kind == .right || kind == .full then nullableScope left else left) ++
@@ -152,8 +163,31 @@ def joinScope (kind : JoinKind) (left right : Scope) : Scope :=
 
 /-- Visible leaf relation names with the possibility of a NULL-extended row.
 This is structural metadata, independent of column resolution or a checker. -/
+def isRangeScalar (expr : Advanced.Expr) : Bool :=
+  match expr with
+  | .contextValue .. | .cast .. | .coalesce .. | .nullIf .. | .greatest .. | .least ..
+  | .extract .. | .substring .. | .pgScalar .position _ | .pgScalar (.overlay _) _
+  | .pgScalar (.normalize _) _ | .pgScalar .collationFor _ => true
+  | _ => false
+
+def rangeScalarName? (expr : Advanced.Expr) : Option Name :=
+  if isRangeScalar expr then some (outputLabel expr).2 else none
+
+def namedFunctionLabel? : Advanced.Expr → Option Name
+  | .call names _ | .namedCall names _ => names.getLast?
+  | _ => none
+
+def rangeFunctionName (expr : Advanced.Expr) := namedFunctionLabel? expr <|> rangeScalarName? expr
+
+def rangeFunctionAlias (call : Advanced.Expr) (alias : Option Name) := alias.orElse fun _ => rangeFunctionName call
+
 def fromRelations : Advanced.From → List (Name × Bool)
+  | .decorated _ (.alias n _) _ => [(n,false)]
+  | .decorated base _ _ => fromRelations base
   | .table name alias _ _ => [(alias.getD name, false)]
+  | .xmlTable _ _ alias .. => [(alias.getD "xmltable",false)]
+  | .functionTable s calls => ((s.alias <|> calls.head?.bind rangeFunctionName).map (·, false)).toList
+  | .rangeFunction call alias .. => ((rangeFunctionAlias call alias).map (·, false)).toList
   | .derivedAnonymous _ _ => []
   | .derived _ alias _ _ => [(alias, false)]
   | .join kind left right _ =>
@@ -165,7 +199,23 @@ def fromRelations : Advanced.From → List (Name × Bool)
 def sourceRelations (source : Option Advanced.From) : List (Name × Bool) :=
   source.toList.flatMap fromRelations
 
+/-- XMLTABLE is implicitly lateral. A nested right-hand join can see
+    additional columns from earlier FROM items beyond its immediate left child. -/
+def containsXmlTable : Advanced.From → Bool
+  | .decorated base _ _ => containsXmlTable base
+  | .xmlTable .. => true
+  | .join _ l r _ => containsXmlTable l || containsXmlTable r
+  | _ => false
+
+def independentJoinRight : Advanced.From → Bool
+  | .join _ l r _ => !containsXmlTable l && !containsXmlTable r
+  | _ => true
+
 def fromDerivedNames : Advanced.From → List Name
+  | .decorated _ (.alias n _) _ => [n]
+  | .decorated base _ _ => fromDerivedNames base
+  | .xmlTable .. => []
+  | .functionTable .. | .rangeFunction .. => []
   | .table .. => []
   | .derivedAnonymous _ _ => []
   | .derived _ alias _ _ => [alias]
@@ -191,6 +241,9 @@ def JoinAliasesDistinct (left right : Scope) : Prop :=
 instance (left right : Scope) : Decidable (JoinAliasesDistinct left right) := by
   unfold JoinAliasesDistinct
   infer_instance
+
+abbrev JoinNamespacesValid (left right : Scope) (rightSource : Advanced.From) :=
+  JoinAliasesDistinct left right ∧ independentJoinRight rightSource = true
 
 /-- NATURAL discovers common names in the left exposed row's order. It does
 not deduplicate names: ambiguous exposed keys must be rejected. -/
@@ -230,7 +283,16 @@ Only the exposed row is merged: keys first, then left and right nonkeys. -/
 def mergedJoinScope (kind : JoinKind) (left right : Scope)
     (keys : List Name) (merged : List OutputColumn) : Scope :=
   let joined := joinScope kind left right
-  ⟨joined.relations, merged ++ joined.output.filter (fun col => !keys.contains col.name)⟩
+  let expandKey := fun (col : OutputColumn) =>
+    let same (s : Scope) := (s.output.find? (·.name == col.name)).any (fun c => c.type.base == col.type.base)
+    let exposed (s : Scope) := (s.starOutput.getD s.output).any (·.name == col.name)
+    match kind with
+    | .inner => if same left then exposed left else !same right || exposed right
+    | .left => !same left || exposed left
+    | .right => !same right || exposed right
+    | _ => true
+  let rest := fun (cs : List OutputColumn) => cs.filter (fun col => !keys.contains col.name)
+  ⟨joined.relations, merged ++ rest joined.output, joined.starOutput.map (fun cs => merged.filter expandKey ++ rest cs)⟩
 
 /-- An alias list renames a positional prefix; unnamed remaining columns keep
 their certified labels. Repeated labels are legal and remain ambiguous when
@@ -239,6 +301,14 @@ def renameOutput : List Name → List OutputColumn → List OutputColumn
   | [], output => output
   | name :: names, column :: output => { column with name } :: renameOutput names output
   | _ :: _, [] => []
+
+def CTEBinding.scope (binding : CTEBinding) (name : Name) (alias : Option Name) (aliases : List Name) : Scope :=
+  let cols := renameOutput aliases binding.output
+  match binding.traversal with
+  | .generated width true =>
+    let ordinary := cols.length - width
+    ⟨[⟨alias.getD name,.traversalCTE ordinary,alias.isSome,cols,false,true⟩],cols,some (cols.take ordinary)⟩
+  | _ => Scope.ofCTE name alias cols
 
 def ColumnAliasesValid (names : List Name) (output : List OutputColumn) : Prop :=
   names.length ≤ output.length ∧ ∀ name ∈ names, name ≠ ""
@@ -266,6 +336,59 @@ def sortSyntax : Advanced.Expr → SortSyntax
       | .numericConstant => .numericConstant
       | _ => .expression
   | _ => .expression
+
+/-- SQL92 target references in the DISTINCT ON profile. Bare labels must
+identify one output column. Positions are one-based PostgreSQL int4 constants. -/
+def distinctOnTarget (pending : List PendingColumn) (expr : Advanced.Expr) : Option Nat :=
+  match sortSyntax expr with
+  | .integer n =>
+    if 0 < n && n.toNat ≤ pending.length then some (n.toNat - 1) else none
+  | _ => match expr with
+    | .column none name none => match pending.zipIdx.filter (fun row => row.1.name == name) with
+      | [row] => some row.2
+      | _ => none
+    | _ => none
+
+def distinctOnTargets (pending : List PendingColumn) (exprs : List Advanced.Expr) :
+    Option (List Nat) := exprs.mapM (distinctOnTarget pending)
+
+/-- A key refers to an already typed target with an equality/sort operator and
+a determinate collation. Unknown literals still awaiting set coercion are excluded. -/
+def distinctOnKeyReady (pending : List PendingColumn) (index : Nat) : Bool :=
+  pending[index]?.any fun column =>
+    column.input.base.any ScalarType.orderable && column.derivation.determinate
+
+/-- PostgreSQL can add unmentioned keys when ORDER BY ends inside the key
+prefix. A tie-breaker requires every key to have occurred first. Repeated sort
+references denote the same target entry and can be ignored. -/
+def distinctOnPrefix (keys orders : List Nat) : Prop :=
+  let distinctOrders := orders.eraseDups
+  let leading := distinctOrders.takeWhile keys.contains
+  leading = distinctOrders ∨ ∀ key ∈ keys, key ∈ leading
+
+instance (keys orders : List Nat) : Decidable (distinctOnPrefix keys orders) := by
+  unfold distinctOnPrefix
+  infer_instance
+
+/-- Independent DISTINCT ON premises for query and set-operand leaves. The
+bounded profile uses output references, so the keys introduce no parameters. -/
+def DistinctOnValid (distinct : Bool) (locking : List Advanced.LockingClause)
+    (pending : List PendingColumn) (orders : List Advanced.OrderBy) (keys : List Advanced.Expr) : Prop :=
+  match keys with
+  | [] => keys = []
+  | _ :: _ => distinct = false ∧ locking = [] ∧
+    match distinctOnTargets pending keys, distinctOnTargets pending (orders.map Advanced.OrderBy.expr) with
+    | some keyTargets, some orderTargets =>
+      (∀ key ∈ keyTargets, distinctOnKeyReady pending key = true) ∧ distinctOnPrefix keyTargets orderTargets
+    | _, _ => False
+
+instance (distinct : Bool) (locking : List Advanced.LockingClause)
+    (pending : List PendingColumn) (orders : List Advanced.OrderBy) (keys : List Advanced.Expr) :
+    Decidable (DistinctOnValid distinct locking pending orders keys) := by
+  unfold DistinctOnValid
+  split
+  · infer_instance
+  · split <;> infer_instance
 
 /-- Constants use the SQL92 rules above. Bare output names use name resolution;
 all other admitted expressions use ordinary scalar typing. -/
@@ -406,7 +529,7 @@ inductive SortListValidCore (subqueries : SubqueryJudgment) (profile : Profile) 
     CTEEnv → Scope → List Advanced.SelectItem → List OutputColumn → Bool →
     List Advanced.OrderBy → List Parameter → Prop where
   | nil : SortListValidCore subqueries profile params env scope projection output distinct [] []
-  | cons (head : SortValidCore subqueries profile params env scope projection output distinct item.expr uses)
+  | cons (direction : item.direction.stock = true) (head : SortValidCore subqueries profile params env scope projection output distinct item.expr uses)
       (tail : SortListValidCore subqueries profile params env scope projection output distinct items remaining) :
       SortListValidCore subqueries profile params env scope projection output distinct (item :: items) (uses ++ remaining)
 
@@ -503,7 +626,7 @@ inductive SetSortValid (output : List OutputColumn) : Advanced.Expr → Prop whe
 
 inductive SetOrdersValid (output : List OutputColumn) : List Advanced.OrderBy → Prop where
   | nil : SetOrdersValid output []
-  | cons (head : SetSortValid output item.expr) (tail : SetOrdersValid output items) :
+  | cons (direction : item.direction.stock = true) (head : SetSortValid output item.expr) (tail : SetOrdersValid output items) :
       SetOrdersValid output (item :: items)
 
 /-- The pagination context supplies PostgreSQL's INT8 row-count target.
@@ -585,7 +708,7 @@ instance (scope : Scope) (target : Name) : Decidable (LockTarget scope target) :
 
 def LockTargets (scope : Scope) (targets : List Name) : Prop :=
   if targets = [] then ∀ relation ∈ scope.relations,
-    relation.origin = .cte ∨ (relation.origin.isBase = true ∧ relation.nullable = false)
+    relation.origin = .cte ∨ relation.origin = .tableFunction ∨ (relation.origin.isBase = true ∧ relation.nullable = false)
   else ∀ target ∈ targets, LockTarget scope target
 
 instance (scope : Scope) (targets : List Name) : Decidable (LockTargets scope targets) := by
@@ -678,6 +801,258 @@ namespace PaginationValid
 export PaginationValidCore (absent present)
 end PaginationValid
 
+/-- The nine stock set-returning signatures in the PostgreSQL 16 pg_proc catalog.
+Use concrete input OIDs and keep the result typmod unconstrained. In particular, an
+all-int2 argument list does not select a unique numeric overload. -/
+def seriesElement? (types : List ExprType) : Option ScalarType := do
+  let bases : List ScalarType ← types.mapM (fun t => t.map (·.base.unmodified))
+  match bases with
+  | [.timestamp [], .timestamp [], .interval []] => return .timestamp []
+  | [.timestampTZ [], .timestampTZ [], .interval []] => return .timestampTZ []
+  | [.timestampTZ [], .timestampTZ [], .interval [], zone] =>
+    guard zone.isString
+    return .timestampTZ []
+  | _ =>
+    guard (bases.length == 2 || bases.length == 3)
+    guard (bases.all (fun t => [.smallInt,.int32,.int64,.numeric []].contains t))
+    if bases.contains (.numeric []) then return .numeric []
+    if bases.contains .int64 then return .int64
+    guard (bases.contains .int32)
+    return .int32
+
+def seriesScope? (base : ScalarType) (alias : Option Name) (names : List Name) (ordinality : Bool) : Option Scope := do
+  let relation := alias.getD "generate_series"
+  guard (!relation.isEmpty && (names.isEmpty || alias.isSome))
+  let values : List OutputColumn := [⟨relation, ⟨base,false⟩, .none⟩] ++
+    (if ordinality then [⟨"ordinality", ⟨.int64,false⟩, .none⟩] else [])
+  guard (decide (ColumnAliasesValid names values))
+  return Scope.ofFunction relation alias.isSome (renameOutput names values)
+
+inductive TableCallInput where
+  | positional (path : List Name) (types : List ExprType) (collations : List CollationDerivation)
+  | scalar (column : OutputColumn)
+  deriving Repr, BEq, DecidableEq
+
+def TableCallInput.name? : TableCallInput → Option Name
+  | .positional path .. => path.getLast?
+  | .scalar column => some column.name
+
+/-- Every actual positional expression has a type and collation derivation
+before the returned tuple descriptor is installed in the FROM namespace. -/
+inductive TableCallsValid (profile : Profile) (params : ParameterEnv) (outerScope : Scope) :
+    List Advanced.Expr → List TableCallInput → List Parameter → Prop where
+  | nil : TableCallsValid profile params outerScope [] [] []
+  | cons (typed : ExprListValid params outerScope args types uses)
+      (collations : ExprCollationListValid profile params outerScope args collationTypes states)
+      (tail : TableCallsValid profile params outerScope es inputs rest) :
+      TableCallsValid profile params outerScope (.call path args :: es)
+        (.positional path types states :: inputs) (uses ++ rest)
+  | scalar (name : rangeScalarName? expr = some label)
+      (typed : ExprValid params outerScope expr type uses)
+      (collation : ExprCollationValid profile params outerScope expr type derivation)
+      (tail : TableCallsValid profile params outerScope es inputs rest) :
+      TableCallsValid profile params outerScope (expr :: es)
+        (.scalar ⟨label, projectedType type, projectedCollation expr type derivation⟩ :: inputs) (uses ++ rest)
+
+inductive FunctionTableError where
+  | unsupported | descriptor | setOf | duplicate | tooMany | aliasCount | collationType
+  deriving Repr, BEq, DecidableEq
+
+def FunctionTableError.sqlstate : FunctionTableError → Option String
+  | .unsupported => none | .descriptor => some "42601" | .setOf => some "42P16"
+  | .duplicate => some "42701" | .tooMany => some "54011" | .aliasCount => some "42P10"
+  | .collationType => some "42804"
+
+private def resultColumns (profile : Profile) (defs : List FunctionResultColumn) :
+    Except FunctionTableError (List OutputColumn) := do
+  if defs.length > 1600 then throw .tooMany
+  let cols ← defs.mapM fun d => do
+    if d.type.setOf then throw .setOf
+    unless decide (DataTypeWellFormed d.type.lookupType) do throw .unsupported
+    let some t := concreteType d.type.lookupType | throw .unsupported
+    let coll ← match d.collation with
+      | none => pure t.defaultCollation
+      | some path => do
+        let some coll := profile.collations.lookup path | throw .unsupported
+        unless t.collatable do throw .collationType
+        pure (some coll.id)
+    return (⟨d.name,⟨t,true⟩,coll⟩ : OutputColumn)
+  unless (cols.map (·.name)).Nodup do throw .duplicate
+  return cols
+
+/-- Resolve exact positional signatures. Additional visible overloads and
+unknown, variadic, defaulted or coercion-dependent arguments require catalog
+resolution outside this rule. Builtin JSON record signatures take json/jsonb. -/
+private def resolvePositionalTableCall (profile : Profile) (path : List Name) (types : List ExprType) :
+    Except FunctionTableError (Name × TableFunctionResult × Option ScalarType) := do
+  let (schema, name) ← match path with
+    | [name] => pure (none, name) | [schema,name] => pure (some schema,name)
+    | _ => throw .unsupported
+  let candidates := profile.tableFunctions.filter fun f => f.name == name &&
+    (schema == some f.schema || (schema.isNone && f.exposeUnqualified))
+  let exact := candidates.filter fun f => f.inputs.length == types.length &&
+    (f.inputs.zip types).all fun (expected, actual) =>
+      (concreteType expected).any fun wanted => actual.any (fun t => t.base.unmodified == wanted.unmodified)
+  if !candidates.isEmpty then
+    let [f] := exact | throw .unsupported
+    return (name, f.result, none)
+  unless schema.isNone || schema == some "pg_catalog" do throw .unsupported
+  if name == "generate_series" then
+    let some base := seriesElement? types | throw .unsupported
+    return (name,.scalar base.dataType none,some base)
+  let kind : Option ScalarType := match name with
+    | "json_to_record" | "json_to_recordset" => some .json
+    | "jsonb_to_record" | "jsonb_to_recordset" => some .jsonb
+    | _ => none
+  let some base := kind | throw .unsupported
+  let [input] := types | throw .unsupported
+  unless input.any (·.base == base) do throw .unsupported
+  return (name,.record,none)
+
+private inductive TableCallBinding where
+  | positional (resolved : Name × TableFunctionResult × Option ScalarType) (collations : List CollationDerivation)
+  | scalar (column : OutputColumn)
+
+private def resolveTableCall (profile : Profile) : TableCallInput → Except FunctionTableError TableCallBinding
+  | .positional path types collations => do return .positional (← resolvePositionalTableCall profile path types) collations
+  | .scalar column => .ok (.scalar column)
+
+private def tableMemberColumns (profile : Profile) (singleAlias : Option Name)
+    (binding : TableCallBinding)
+    (defs : List FunctionResultColumn) : Except FunctionTableError (List OutputColumn) := do
+  match binding with
+  | .scalar column =>
+    if defs.isEmpty then return [{column with name := singleAlias.getD column.name}]
+    else throw .descriptor
+  | .positional (name, result, series) collations =>
+    match result with
+    | .record =>
+      if defs.isEmpty then throw .descriptor
+      resultColumns profile defs
+    | .composite fields =>
+      unless defs.isEmpty do throw .descriptor
+      if fields.isEmpty then throw .unsupported
+      resultColumns profile fields
+    | .scalar dt out =>
+      unless defs.isEmpty do throw .descriptor
+      let some t := concreteType dt | throw .unsupported
+      let some inputColl := CollationDerivation.mergeList collations | throw .unsupported
+      return [⟨out.getD (singleAlias.getD name),⟨t,series.isNone⟩,(t.collationResult inputColl).identity⟩]
+
+def functionTableScope (profile : Profile) (spec : FunctionTable) (inputs : List TableCallInput) :
+    Except FunctionTableError Scope := do
+  let first :: _ := inputs | throw .unsupported
+  unless inputs.length == spec.descriptors.length && (spec.rowsFrom || inputs.length == 1) do throw .unsupported
+  let resolved ← inputs.mapM (resolveTableCall profile)
+  let descriptors ← if spec.outerDescriptor.isEmpty then pure spec.descriptors else do
+    unless inputs.length == 1 && !spec.ordinality && spec.descriptors.all List.isEmpty do throw .descriptor
+    pure [spec.outerDescriptor]
+  let singleAlias := if inputs.length == 1 then spec.alias else none
+  let members ← (resolved.zip descriptors).mapM fun (binding, defs) =>
+    tableMemberColumns profile singleAlias binding defs
+  let cols := if inputs.length == 1 then members.flatten else
+    members.flatten.map fun c => { c with type := { c.type with nullable := true } }
+  let output := if spec.ordinality then cols ++ [⟨"ordinality",⟨.int64,false⟩,none⟩] else cols
+  if output.length > 1664 then throw .tooMany
+  unless decide (ColumnAliasesValid spec.aliases output) do throw .aliasCount
+  let some name := spec.alias <|> first.name? | throw .unsupported
+  return Scope.ofFunction name spec.alias.isSome (renameOutput spec.aliases output)
+
+def plainFunctionTable (alias : Option Name) (columns : List Name) (lateral ord : Bool) : FunctionTable :=
+  ⟨false,lateral,ord,alias,columns,[[]],[]⟩
+
+/-- XMLTABLE analyzes its XPath, document and per-column DEFAULT expressions
+    before executing XPath against any rows. Each operand remains in source order. -/
+inductive XmlTableError where
+  | unsupported | syntax | wrongType | aliasCount
+  deriving Repr, BEq, DecidableEq
+
+def XmlTableError.sqlstate : XmlTableError → Option String
+  | .unsupported => none | .syntax => some "42601" | .wrongType => some "42804" | .aliasCount => some "42P10"
+
+private def xmlTableName (n : Name) := !n.isEmpty && !n.toList.contains '\x00' && n.utf8ByteSize ≤ 63
+
+private def xmlTextInput (v : ScalarInput) : Bool := match v.base with
+  | none => true
+  | some t => t.isString || t.numericRank.isSome || t == ScalarType.bool || t == ScalarType.catalogAtom .xml
+
+private def xmlDefaultInput (target : ScalarType) (v : ScalarInput) (raw : Option String) :
+    Except XmlTableError Unit := do
+  match v with
+  | .unknown true => return
+  | .unknown false =>
+    if target.isString && raw.isSome then return
+    if [.smallInt,.int32,.int64].contains target && raw.any (fun s => s.toInt?.any (fun n => n.natAbs ≤ 32767)) then return
+    throw .unsupported
+  | .known source =>
+    if source.base == target || implicitCast source.base target then return
+    if [.smallInt,.int32,.int64].contains target && (source.base.isString || source.base == .bool) then throw .wrongType
+    throw .unsupported
+
+private def xmlColumnInputs (target : ScalarType) : List XmlColumnOption → List (ScalarInput × Option String) →
+    Except XmlTableError (List (ScalarInput × Option String))
+  | [], args => .ok args
+  | opt :: opts,args => do
+    if !opt.hasOperand then return ← xmlColumnInputs target opts args
+    let ((a,literal) :: rest) := args | throw .unsupported
+    if opt == .path then unless xmlTextInput a do throw .unsupported
+    else xmlDefaultInput target a literal
+    xmlColumnInputs target opts rest
+
+private def xmlColumns : List XmlTableColumn → List (ScalarInput × Option String) →
+    Except XmlTableError (List OutputColumn)
+  | [], [] => .ok []
+  | [],_ => .error .unsupported
+  | .modified .. :: _, _ => .error .unsupported
+  | .ordinality name :: cols,args => do
+    return ⟨name,⟨.int32,false⟩,none⟩ :: (← xmlColumns cols args)
+  | .value name target options :: cols,args => do
+    unless decide (DataTypeWellFormed target) do throw .unsupported
+    let some typ := concreteType target | throw .unsupported
+    unless options.Nodup && !(options.contains .notNull && options.contains .nullAllowed) do throw .syntax
+    let remaining ← xmlColumnInputs typ options args
+    return ⟨name,⟨typ,!options.contains .notNull⟩,typ.defaultCollation⟩ :: (← xmlColumns cols remaining)
+
+def xmlTableScope (spec : XmlTableSpec) (args : List ScalarInput) (literals : List (Option String))
+    (alias : Option Name) (names : List Name) : Except XmlTableError Scope := do
+  unless args.length == spec.arity && literals.length == args.length && !spec.columns.isEmpty do throw .unsupported
+  unless (spec.namespaces.filterMap id ++ spec.columns.map XmlTableColumn.name ++ alias.toList ++ names).all xmlTableName do throw .unsupported
+  let withLiterals := args.zip literals
+  let count := spec.namespaces.length
+  let (xpath :: (doc,literal) :: values) := withLiterals.drop count | throw .unsupported
+  unless (args.take count).all xmlTextInput && xmlTextInput xpath.1 do throw .unsupported
+  match doc with
+  | .unknown true => pure ()
+  | .unknown false => unless literal.any simpleXmlDocument do throw .unsupported
+  | .known t => unless t.base == .catalogAtom .xml do throw .wrongType
+  unless spec.namespaces.Nodup && (spec.columns.map XmlTableColumn.name).Nodup &&
+      (spec.columns.filter (fun | .ordinality _ => true | _ => false)).length ≤ 1 do throw .syntax
+  let output ← xmlColumns spec.columns values
+  unless names.length ≤ output.length do throw .aliasCount
+  if !names.isEmpty && alias.isNone then throw .unsupported
+  return Scope.ofFunction (alias.getD "xmltable") alias.isSome (renameOutput names output)
+
+structure XmlTableRefuted (params : ParameterEnv) (outerScope : Scope)
+    (spec : XmlTableSpec) (args : List Advanced.Expr) (alias : Option Name) (names : List Name)
+    (code : String) : Prop where
+  cause : ∃ types uses reason, ExprListValid params outerScope args types uses ∧
+    xmlTableScope spec (scalarInputs args types) (args.map pgStringLiteral) alias names = .error reason ∧ reason.sqlstate = some code
+
+structure XmlTableValid (profile : Profile) (params : ParameterEnv) (outerScope : Scope)
+    (spec : XmlTableSpec) (args : List Advanced.Expr) (alias : Option Name) (names : List Name)
+    (scope : Scope) (uses : List Parameter) : Prop where
+  derivation : ∃ types collationTypes states, ExprListValid params outerScope args types uses ∧
+    ExprCollationListValid profile params outerScope args collationTypes states ∧
+    xmlTableScope spec (scalarInputs args types) (args.map pgStringLiteral) alias names = .ok scope
+
+/-- PostgreSQL adds a USING alias alongside both operand namespaces. Its star
+and qualified lookup expose only the merged keys. -/
+def usingAliasScope (scope : Scope) (keys : List Name) (name : Name) : Scope :=
+  {scope with relations := scope.relations ++ (Scope.ofOutput name (scope.output.take keys.length)).relations}
+
+def usingAliasFree (scope : Scope) (name : Name) : Bool :=
+  !name.isEmpty && !scope.relations.any (fun r => r.visible && r.name == name)
+
 mutual
   /-- Every ON predicate sees exactly its two child scopes, before this join's
   own NULL extension. Parameters are visited left source, right source, then ON.
@@ -686,6 +1061,12 @@ mutual
   inductive SourceValid (profile : Profile) (catalog : Catalog) (params : ParameterEnv) :
       CTEEnv → Option Advanced.From → Scope → List Parameter → Prop where
     | empty : SourceValid profile catalog params env none .empty []
+    | usingAlias (bound : SourceValid profile catalog params env (some (.join kind left right (.using keys))) scope uses)
+        (fresh : usingAliasFree scope name = true) :
+        SourceValid profile catalog params env (some (.decorated (.join kind left right (.using keys)) (.usingAlias name) []))
+          (usingAliasScope scope keys name) uses
+    | inheritance (bound : SourceValid profile catalog params env (some (.table n a cols ns)) scope uses) :
+        SourceValid profile catalog params env (some (.decorated (.table n a cols ns) (.inheritance only) [])) scope uses
     | table (unshadowed : schema.isSome = true ∨ env.lookup name = none)
         (present : table ∈ catalog) (resolved : table.matchesReference name schema = true)
         (aliasValid : ∀ aliasName ∈ alias, aliasName ≠ "")
@@ -700,32 +1081,32 @@ mutual
           (Scope.ofTable table.identity (some alias) (renameOutput aliases bindings)) []
     | cte (resolved : env.lookup name = some binding)
         (aliasValid : ∀ aliasName ∈ alias, aliasName ≠ "")
-        (columnsValid : ColumnAliasesValid columns binding.output)
+        (columnsValid : ColumnAliasesValid columns (binding.output.take binding.ordinaryWidth))
         (aliasRequired : columns = [] ∨ alias.isSome = true) :
         SourceValid profile catalog params env (some (.table name alias columns none))
-          (Scope.ofCTE name alias (renameOutput columns binding.output)) []
+          (binding.scope name alias columns) []
     | cross (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
         (rightValid : SourceValid profile catalog params env (some right) rightScope rightUses)
-        (aliases : JoinAliasesDistinct leftScope rightScope) :
+        (namespaces : JoinNamespacesValid leftScope rightScope right) :
         SourceValid profile catalog params env (some (.join .cross left right .none))
           (leftScope ++ rightScope) (leftUses ++ rightUses)
     | on (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
         (rightValid : SourceValid profile catalog params env (some right) rightScope rightUses)
-        (aliases : JoinAliasesDistinct leftScope rightScope)
+        (namespaces : JoinNamespacesValid leftScope rightScope right)
         (kindValid : kind ≠ .cross)
         (condition : PredicateValidCore (QueryValid profile catalog params) profile params env (leftScope ++ rightScope) (some expr) onUses) :
         SourceValid profile catalog params env (some (.join kind left right (.on expr)))
           (joinScope kind leftScope rightScope) (leftUses ++ rightUses ++ onUses)
     | using (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
         (rightValid : SourceValid profile catalog params env (some right) rightScope rightUses)
-        (aliases : JoinAliasesDistinct leftScope rightScope)
+        (namespaces : JoinNamespacesValid leftScope rightScope right)
         (kindValid : kind ≠ .cross) (nonempty : keys ≠ []) (unique : keys.Nodup)
         (keysValid : JoinKeysValid kind leftScope.output rightScope.output keys merged) :
         SourceValid profile catalog params env (some (.join kind left right (.using keys)))
           (mergedJoinScope kind leftScope rightScope keys merged) (leftUses ++ rightUses)
     | natural (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
         (rightValid : SourceValid profile catalog params env (some right) rightScope rightUses)
-        (aliases : JoinAliasesDistinct leftScope rightScope)
+        (namespaces : JoinNamespacesValid leftScope rightScope right)
         (kindValid : kind ≠ .cross)
         (unique : (naturalJoinKeys leftScope.output rightScope.output).Nodup)
         (keysValid : JoinKeysValid kind leftScope.output rightScope.output
@@ -733,11 +1114,41 @@ mutual
         SourceValid profile catalog params env (some (.join kind left right .natural))
           (mergedJoinScope kind leftScope rightScope
             (naturalJoinKeys leftScope.output rightScope.output) merged) (leftUses ++ rightUses)
-    | derivedAnonymous (queryValid : QueryValid profile catalog params env query output uses)
+    | xmlTable (derived : XmlTableValid profile params .empty spec args alias names scope uses) :
+        SourceValid profile catalog params env (some (.xmlTable spec args alias names lateral)) scope uses
+    | xmlTableCross (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
+        (derived : XmlTableValid profile params leftScope spec args alias names rightScope rightUses)
+        (aliases : JoinAliasesDistinct leftScope rightScope) :
+        SourceValid profile catalog params env (some (.join .cross left (.xmlTable spec args alias names lateral) .none))
+          (leftScope ++ rightScope) (leftUses ++ rightUses)
+    | functionTableCross (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
+        (calls : TableCallsValid profile params leftScope es inputs uses)
+        (shape : functionTableScope profile spec inputs = .ok scope)
+        (aliases : JoinAliasesDistinct leftScope scope) :
+        SourceValid profile catalog params env (some (.join .cross left (.functionTable spec es) .none))
+          (leftScope ++ scope) (leftUses ++ uses)
+    | functionSingleCross (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
+        (call : TableCallsValid profile params leftScope [e] inputs uses)
+        (shape : functionTableScope profile (plainFunctionTable alias cols lat ord) inputs = .ok scope)
+        (aliases : JoinAliasesDistinct leftScope scope) :
+        SourceValid profile catalog params env (some (.join .cross left (.rangeFunction e alias cols lat ord) .none))
+          (leftScope ++ scope) (leftUses ++ uses)
+    | functionTable (calls : TableCallsValid profile params .empty es inputs uses)
+        (shape : functionTableScope profile spec inputs = .ok scope) :
+        SourceValid profile catalog params env (some (.functionTable spec es)) scope uses
+    | functionSingle (call : TableCallsValid profile params .empty [e] inputs uses)
+        (shape : functionTableScope profile (plainFunctionTable alias cols lat ord) inputs = .ok scope) :
+        SourceValid profile catalog params env (some (.rangeFunction e alias cols lat ord)) scope uses
+    | series (builtin : path = ["generate_series"] ∨ path = ["pg_catalog","generate_series"])
+        (arguments : ExprListValid params .empty args types uses)
+        (collations : ExprCollationListValid profile params .empty args collationTypes states)
+        (overload : seriesElement? types = some base) (output : seriesScope? base alias columns ord = some scope) :
+        SourceValid profile catalog params env (some (.rangeFunction (.call path args) alias columns lateral ord)) scope uses
+    | derivedAnonymous (queryValid : QueryValid profile catalog params (CTEEnv.nested env) query output uses)
         (nonLateral : lateral = false) :
         SourceValid profile catalog params env (some (.derivedAnonymous query lateral))
           (Scope.ofAnonymousOutput output) uses
-    | derived (queryValid : QueryValid profile catalog params env query output uses)
+    | derived (queryValid : QueryValid profile catalog params (CTEEnv.nested env) query output uses)
         (aliasValid : alias ≠ "") (columnsValid : ColumnAliasesValid columns output)
         (nonLateral : lateral = false) :
         SourceValid profile catalog params env (some (.derived query alias columns lateral))
@@ -747,13 +1158,22 @@ mutual
   queries do not restart anonymous ordinals or assert global notation validity. -/
   inductive QueryValid (profile : Profile) (catalog : Catalog) (params : ParameterEnv) :
       CTEEnv → Advanced.Query → List OutputColumn → List Parameter → Prop where
+    | inertWindows (inert : NamedWindow.inert ds = true)
+        (child : QueryValid profile catalog params env
+          ⟨.select s,ctes,recFlag,orders,limit,offset,locks,offsetFirst⟩ columns uses) :
+        QueryValid profile catalog params env
+          ⟨.namedWindows s ds [],ctes,recFlag,orders,limit,offset,locks,offsetFirst⟩ columns uses
+    | fetchTies (sorted : q.orderBy ≠ []) (count : q.limit.isSome = true)
+        (locks : q.locking.all (fun l => l.waitPolicy != .skipLocked) = true)
+        (child : QueryValid profile catalog params env q columns uses) :
+        QueryValid profile catalog params env {body := .fetchWithTies q} columns uses
     | basic {select : Advanced.Select}
         (names : CTENamesValid ctes)
         (definitions : CTEsValid profile catalog params env ctes visible cteUses)
         (source : SourceValid profile catalog params visible select.source scope sourceUses)
         (items : ItemsValidCore (QueryValid profile catalog params) profile params visible scope select.items output selectUses)
         (inputs : ItemsInputValidCore (QueryValid profile catalog params) profile params visible scope select.items pending selectUses)
-        (nonempty : output ≠ [])
+        (targets : output ≠ [] ∨ (select.distinct = false ∧ (select.distinctOn = [] ∨ select.items ≠ [])))
         (distinctComparable : DistinctAllowed select.distinct output)
         (distinctCollations : DistinctCollations select.distinct pending)
         (predicate : PredicateValidCore (QueryValid profile catalog params) profile params visible scope select.whereClause whereUses)
@@ -763,7 +1183,7 @@ mutual
         (offsetValid : PaginationValidCore (QueryValid profile catalog params) profile params visible offset offsetUses)
         (lockingValid : LockingValid scope select.distinct locking)
         (noGrouping : select.groupBy = []) (noHaving : select.having = none)
-        (noDistinctOn : select.distinctOn = []) :
+        (distinctOn : DistinctOnValid select.distinct locking pending orderBy select.distinctOn) :
         QueryValid profile catalog params env
           ⟨.select select, ctes, false, orderBy, limit, offset, locking, offsetFirst⟩ output
           (cteUses ++ if offsetFirst then selectUses ++ sourceUses ++ whereUses ++ orderUses ++ offsetUses ++ limitUses
@@ -783,11 +1203,10 @@ mutual
             if offsetFirst then offsetUses ++ limitUses else limitUses ++ offsetUses)
     | set (names : CTENamesValid ctes)
         (definitions : CTEsValid profile catalog params env ctes visible cteUses)
-        (leftValid : SetOperandValid profile catalog params visible left leftInputs leftUses)
-        (rightValid : SetOperandValid profile catalog params visible right rightInputs rightUses)
+        (leftValid : SetOperandValid profile catalog params (CTEEnv.nested visible) left leftInputs leftUses)
+        (rightValid : SetOperandValid profile catalog params (CTEEnv.nested visible) right rightInputs rightUses)
         (leftUnlocked : left.locking = []) (rightUnlocked : right.locking = [])
         (columns : SetColumnsValid op all leftInputs rightInputs output)
-        (nonempty : output ≠ [])
         (orders : SetOrdersValid output orderBy)
         (limitValid : PaginationValidCore (QueryValid profile catalog params) profile params visible limit limitUses)
         (offsetValid : PaginationValidCore (QueryValid profile catalog params) profile params visible offset offsetUses) :
@@ -809,13 +1228,22 @@ mutual
   output treatment differs. A nested set has already selected concrete types. -/
   inductive SetOperandValid (profile : Profile) (catalog : Catalog) (params : ParameterEnv) :
       CTEEnv → Advanced.Query → List PendingColumn → List Parameter → Prop where
+    | inertWindows (inert : NamedWindow.inert ds = true)
+        (child : SetOperandValid profile catalog params env
+          ⟨.select s,ctes,recFlag,orders,limit,offset,locks,offsetFirst⟩ columns uses) :
+        SetOperandValid profile catalog params env
+          ⟨.namedWindows s ds [],ctes,recFlag,orders,limit,offset,locks,offsetFirst⟩ columns uses
+    | fetchTies (sorted : q.orderBy ≠ []) (count : q.limit.isSome = true)
+        (locks : q.locking.all (fun l => l.waitPolicy != .skipLocked) = true)
+        (child : SetOperandValid profile catalog params env q columns uses) :
+        SetOperandValid profile catalog params env {body := .fetchWithTies q} columns uses
     | basic {select : Advanced.Select}
         (names : CTENamesValid ctes)
         (definitions : CTEsValid profile catalog params env ctes visible cteUses)
         (source : SourceValid profile catalog params visible select.source scope sourceUses)
         (items : ItemsValidCore (QueryValid profile catalog params) profile params visible scope select.items output selectUses)
         (inputs : ItemsInputValidCore (QueryValid profile catalog params) profile params visible scope select.items pending selectUses)
-        (nonempty : output ≠ [])
+        (targets : output ≠ [] ∨ (select.distinct = false ∧ (select.distinctOn = [] ∨ select.items ≠ [])))
         (distinctComparable : DistinctAllowed select.distinct output)
         (distinctCollations : DistinctCollations select.distinct pending)
         (predicate : PredicateValidCore (QueryValid profile catalog params) profile params visible scope select.whereClause whereUses)
@@ -825,7 +1253,7 @@ mutual
         (offsetValid : PaginationValidCore (QueryValid profile catalog params) profile params visible offset offsetUses)
         (lockingValid : LockingValid scope select.distinct locking)
         (noGrouping : select.groupBy = []) (noHaving : select.having = none)
-        (noDistinctOn : select.distinctOn = []) :
+        (distinctOn : DistinctOnValid select.distinct locking pending orderBy select.distinctOn) :
         SetOperandValid profile catalog params env
           ⟨.select select, ctes, false, orderBy, limit, offset, locking, offsetFirst⟩
           (resolveLeafInputs profile select.distinct orderBy pending)
@@ -855,10 +1283,11 @@ mutual
   inductive CTEsValid (profile : Profile) (catalog : Catalog) (params : ParameterEnv) :
       CTEEnv → List Advanced.CTE → CTEEnv → List Parameter → Prop where
     | nil : CTEsValid profile catalog params env [] env []
-    | cons (body : QueryValid profile catalog params env head.query output uses)
+    | cons (ordinary : head.options.traversal = false)
+        (body : QueryValid profile catalog params (CTEEnv.nested env) head.query output uses)
         (aliases : ColumnAliasesValid head.columns output)
         (tail : CTEsValid profile catalog params
-          (⟨head.name, renameOutput head.columns output⟩ :: env) remaining visible restUses) :
+          (⟨head.name, renameOutput head.columns output, .ordinary⟩ :: env) remaining visible restUses) :
         CTEsValid profile catalog params env (head :: remaining) visible (uses ++ restUses)
 
   /-- The recursive binding is established from the complete anchor row, while
@@ -873,18 +1302,20 @@ mutual
         (definitions : CTEsValid profile catalog params env ctes visible prefixUses)
         (anchorFree : (recursiveReferences name false false left).count = 0)
         (stepReference : recursiveReferences name false true right = ⟨1, true⟩)
-        (anchor : QueryValid profile catalog params visible left anchorOutput leftUses)
-        (anchorInputs : SetOperandValid profile catalog params visible left leftInputs leftUses)
+        (anchor : QueryValid profile catalog params (CTEEnv.nested visible) left anchorOutput leftUses)
+        (anchorInputs : SetOperandValid profile catalog params (CTEEnv.nested visible) left leftInputs leftUses)
         (aliases : ColumnAliasesValid columns anchorOutput)
         (step : SetOperandValid profile catalog params
-          (⟨name, recursiveOutput (renameOutput columns anchorOutput)⟩ :: visible) right rightInputs rightUses)
+          (recursiveStepBinding name (recursiveOutput (renameOutput columns anchorOutput)) opts :: (CTEEnv.nested visible)) right rightInputs rightUses)
         (leftUnlocked : left.locking = []) (rightUnlocked : right.locking = [])
         (merged : SetColumnsValid .union all leftInputs rightInputs mergedOutput)
         (sameTypes : mergedOutput.map (fun column => column.type.base) = anchorOutput.map (fun column => column.type.base))
-        (collation : mergedOutput.map OutputColumn.collation = anchorOutput.map OutputColumn.collation) :
+        (collation : mergedOutput.map OutputColumn.collation = anchorOutput.map OutputColumn.collation)
+        (operands : traversalOperands opts name left right = true)
+        (generated : traversalColumns opts (recursiveOutput (renameOutput columns anchorOutput)) = .ok output) :
         RecursiveCTEValid profile catalog params env
-          ⟨name, ⟨.set .union all left right, ctes, false, [], none, none, [], offsetFirst⟩, columns⟩
-          (recursiveOutput (renameOutput columns anchorOutput)) (prefixUses ++ leftUses ++ rightUses)
+          ⟨name, ⟨.set .union all left right, ctes, false, [], none, none, [], offsetFirst⟩, columns, opts⟩
+          output (prefixUses ++ leftUses ++ rightUses)
 
   /-- This increment accepts dependency order already present in the source.
   A forward or mutual dependency is explicit missing coverage, never a lookup
@@ -892,17 +1323,18 @@ mutual
   inductive RecursiveCTEsValid (profile : Profile) (catalog : Catalog) (params : ParameterEnv) :
       CTEEnv → List Advanced.CTE → CTEEnv → List Parameter → Prop where
     | nil : RecursiveCTEsValid profile catalog params env [] env []
-    | ordinary (forwardFree : NoForwardCTEReferences remaining head.query)
+    | ordinary (ordinary : head.options.traversal = false)
+        (forwardFree : NoForwardCTEReferences remaining head.query)
         (noSelf : (recursiveReferences head.name false true head.query).count = 0)
-        (body : QueryValid profile catalog params env head.query output uses)
+        (body : QueryValid profile catalog params (CTEEnv.nested env) head.query output uses)
         (aliases : ColumnAliasesValid head.columns output)
         (tail : RecursiveCTEsValid profile catalog params
-          (⟨head.name, renameOutput head.columns output⟩ :: env) remaining visible restUses) :
+          (⟨head.name, renameOutput head.columns output, .ordinary⟩ :: env) remaining visible restUses) :
         RecursiveCTEsValid profile catalog params env (head :: remaining) visible (uses ++ restUses)
     | recursive (forwardFree : NoForwardCTEReferences remaining head.query)
         (body : RecursiveCTEValid profile catalog params env head output uses)
         (tail : RecursiveCTEsValid profile catalog params
-          (⟨head.name, output⟩ :: env) remaining visible restUses) :
+          (⟨head.name, output, traversalScope head.options false⟩ :: env) remaining visible restUses) :
         RecursiveCTEsValid profile catalog params env (head :: remaining) visible (uses ++ restUses)
 end
 

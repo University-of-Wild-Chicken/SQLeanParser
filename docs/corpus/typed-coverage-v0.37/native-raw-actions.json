@@ -1,0 +1,3458 @@
+{
+  "distinct_inputs": 12844,
+  "outcomes": {
+    "native-accepted/typed-ast": 12404,
+    "native-accepted/typed-rejected": 143,
+    "native-rejected/typed-ast": 185,
+    "native-rejected/typed-rejected": 246
+  },
+  "per_fixture": {
+    "fixtures/array_concatenation/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/array_constructors/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/array_containment/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/array_overlap/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/array_quantified/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/array_subscripts/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/array_types/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/collations/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/concatenation/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/conditional/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/context_values/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/cte_contract/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/derived_contract/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/distinct_from/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/extended_types/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/external_postgresql/benchbase.jsonl": {
+      "native-accepted/typed-ast": 104
+    },
+    "fixtures/external_postgresql/river.jsonl": {
+      "native-accepted/typed-ast": 56
+    },
+    "fixtures/external_postgresql/temporal.jsonl": {
+      "native-accepted/typed-ast": 116
+    },
+    "fixtures/extract/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/functions/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/ilike/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/interval_fields/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/join_contract/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/json_containment/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/json_existence/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/json_extraction/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/keyword_functions/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/locking/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/named_arguments/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/natural_contract/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/null_predicates/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/pagination/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/postgresql_grammar/synthetic.json": {
+      "native-accepted/typed-ast": 5690,
+      "native-accepted/typed-rejected": 38,
+      "native-rejected/typed-ast": 185,
+      "native-rejected/typed-rejected": 243
+    },
+    "fixtures/qualified_names/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/quantified_subqueries/concrete.jsonl": {
+      "native-accepted/typed-ast": 101
+    },
+    "fixtures/quantified_subqueries/operator_direction.json": {
+      "native-accepted/typed-ast": 18
+    },
+    "fixtures/quantified_subqueries/row_synthetic.json": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/quantified_subqueries/synthetic.json": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/recursive_contract/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/regex/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/row_comparisons/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/row_in_subqueries/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/row_in_subqueries/synthetic.json": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/set_operations/concrete.jsonl": {
+      "native-accepted/typed-ast": 150
+    },
+    "fixtures/statement_families/concrete.jsonl": {
+      "native-accepted/typed-ast": 3819,
+      "native-accepted/typed-rejected": 105
+    },
+    "fixtures/statement_families/negative.jsonl": {
+      "native-rejected/typed-rejected": 3
+    },
+    "fixtures/subqueries/exists_concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/subqueries/in_concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/subqueries/scalar_concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/subqueries/synthetic.json": {
+      "native-accepted/typed-ast": 150
+    },
+    "fixtures/substring/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/using_contract/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/values_queries/concrete.jsonl": {
+      "native-accepted/typed-ast": 50
+    },
+    "fixtures/values_queries/synthetic.json": {
+      "native-accepted/typed-ast": 50
+    }
+  },
+  "per_named_family": {
+    "AlterCollationStmt": {
+      "native-accepted/typed-ast": 52
+    },
+    "AlterCompositeTypeStmt": {
+      "native-accepted/typed-ast": 70,
+      "native-accepted/typed-rejected": 5
+    },
+    "AlterDatabaseSetStmt": {
+      "native-accepted/typed-ast": 51,
+      "native-rejected/typed-ast": 1
+    },
+    "AlterDatabaseStmt": {
+      "native-accepted/typed-ast": 53
+    },
+    "AlterDefaultPrivilegesStmt": {
+      "native-accepted/typed-ast": 77
+    },
+    "AlterDomainStmt": {
+      "native-accepted/typed-ast": 82
+    },
+    "AlterEnumStmt": {
+      "native-accepted/typed-ast": 99
+    },
+    "AlterEventTrigStmt": {
+      "native-accepted/typed-ast": 54
+    },
+    "AlterExtensionContentsStmt": {
+      "native-accepted/typed-ast": 94,
+      "native-rejected/typed-ast": 1,
+      "native-rejected/typed-rejected": 1
+    },
+    "AlterExtensionStmt": {
+      "native-accepted/typed-ast": 59
+    },
+    "AlterFdwStmt": {
+      "native-accepted/typed-ast": 69
+    },
+    "AlterForeignServerStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "AlterFunctionStmt": {
+      "native-accepted/typed-ast": 73,
+      "native-rejected/typed-rejected": 2
+    },
+    "AlterGroupStmt": {
+      "native-accepted/typed-ast": 54
+    },
+    "AlterObjectDependsStmt": {
+      "native-accepted/typed-ast": 52,
+      "native-rejected/typed-rejected": 2
+    },
+    "AlterObjectSchemaStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-ast": 1,
+      "native-rejected/typed-rejected": 1
+    },
+    "AlterOpFamilyStmt": {
+      "native-accepted/typed-ast": 91,
+      "native-rejected/typed-rejected": 1
+    },
+    "AlterOperatorStmt": {
+      "native-accepted/typed-ast": 19,
+      "native-rejected/typed-rejected": 44
+    },
+    "AlterOwnerStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-rejected": 2
+    },
+    "AlterPolicyStmt": {
+      "native-accepted/typed-ast": 63,
+      "native-rejected/typed-rejected": 1
+    },
+    "AlterPublicationStmt": {
+      "native-accepted/typed-ast": 78,
+      "native-accepted/typed-rejected": 1,
+      "native-rejected/typed-ast": 18,
+      "native-rejected/typed-rejected": 3
+    },
+    "AlterRoleSetStmt": {
+      "native-accepted/typed-ast": 87,
+      "native-rejected/typed-ast": 3
+    },
+    "AlterRoleStmt": {
+      "native-accepted/typed-ast": 96,
+      "native-rejected/typed-ast": 4
+    },
+    "AlterSeqStmt": {
+      "native-accepted/typed-ast": 66,
+      "native-rejected/typed-rejected": 11
+    },
+    "AlterStatsStmt": {
+      "native-accepted/typed-ast": 53
+    },
+    "AlterSubscriptionStmt": {
+      "native-accepted/typed-ast": 76
+    },
+    "AlterSystemStmt": {
+      "native-accepted/typed-ast": 83
+    },
+    "AlterTSConfigurationStmt": {
+      "native-accepted/typed-ast": 67
+    },
+    "AlterTSDictionaryStmt": {
+      "native-accepted/typed-ast": 64
+    },
+    "AlterTableStmt": {
+      "native-accepted/typed-ast": 99,
+      "native-rejected/typed-rejected": 1
+    },
+    "AlterTblSpcStmt": {
+      "native-accepted/typed-ast": 54
+    },
+    "AlterTypeStmt": {
+      "native-accepted/typed-ast": 54
+    },
+    "AlterUserMappingStmt": {
+      "native-accepted/typed-ast": 81
+    },
+    "AnalyzeStmt": {
+      "native-accepted/typed-ast": 99,
+      "native-rejected/typed-rejected": 1
+    },
+    "CallStmt": {
+      "native-accepted/typed-ast": 93,
+      "native-rejected/typed-rejected": 2
+    },
+    "CheckPointStmt": {
+      "native-accepted/typed-ast": 2
+    },
+    "ClosePortalStmt": {
+      "native-accepted/typed-ast": 81
+    },
+    "ClusterStmt": {
+      "native-accepted/typed-ast": 66,
+      "native-rejected/typed-rejected": 10
+    },
+    "CommentStmt": {
+      "native-accepted/typed-ast": 99,
+      "native-rejected/typed-ast": 1
+    },
+    "ConstraintsSetStmt": {
+      "native-accepted/typed-ast": 48,
+      "native-rejected/typed-rejected": 9
+    },
+    "CopyStmt": {
+      "native-accepted/typed-ast": 96,
+      "native-rejected/typed-rejected": 4
+    },
+    "CreateAmStmt": {
+      "native-accepted/typed-ast": 57
+    },
+    "CreateAsStmt": {
+      "native-accepted/typed-ast": 95,
+      "native-accepted/typed-rejected": 4,
+      "native-rejected/typed-rejected": 1
+    },
+    "CreateAssertionStmt": {
+      "native-rejected/typed-ast": 49,
+      "native-rejected/typed-rejected": 1
+    },
+    "CreateCastStmt": {
+      "native-accepted/typed-ast": 73
+    },
+    "CreateConversionStmt": {
+      "native-accepted/typed-ast": 57
+    },
+    "CreateDomainStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "CreateEventTrigStmt": {
+      "native-accepted/typed-ast": 76,
+      "native-rejected/typed-rejected": 2
+    },
+    "CreateExtensionStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "CreateFdwStmt": {
+      "native-accepted/typed-ast": 72
+    },
+    "CreateForeignServerStmt": {
+      "native-accepted/typed-ast": 93
+    },
+    "CreateForeignTableStmt": {
+      "native-accepted/typed-ast": 89,
+      "native-rejected/typed-ast": 11
+    },
+    "CreateFunctionStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-rejected": 2
+    },
+    "CreateGroupStmt": {
+      "native-accepted/typed-ast": 30,
+      "native-rejected/typed-ast": 24
+    },
+    "CreateMatViewStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-rejected": 2
+    },
+    "CreateOpClassStmt": {
+      "native-accepted/typed-ast": 66,
+      "native-rejected/typed-rejected": 1
+    },
+    "CreateOpFamilyStmt": {
+      "native-accepted/typed-ast": 69
+    },
+    "CreatePLangStmt": {
+      "native-accepted/typed-ast": 52
+    },
+    "CreatePolicyStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-rejected": 2
+    },
+    "CreatePublicationStmt": {
+      "native-accepted/typed-ast": 91,
+      "native-accepted/typed-rejected": 1,
+      "native-rejected/typed-ast": 7,
+      "native-rejected/typed-rejected": 1
+    },
+    "CreateRoleStmt": {
+      "native-accepted/typed-ast": 76,
+      "native-rejected/typed-ast": 24
+    },
+    "CreateSchemaStmt": {
+      "native-accepted/typed-ast": 97,
+      "native-rejected/typed-ast": 2,
+      "native-rejected/typed-rejected": 1
+    },
+    "CreateSeqStmt": {
+      "native-accepted/typed-ast": 91,
+      "native-rejected/typed-rejected": 9
+    },
+    "CreateStatsStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-rejected": 2
+    },
+    "CreateStmt": {
+      "native-accepted/typed-ast": 96,
+      "native-rejected/typed-ast": 2,
+      "native-rejected/typed-rejected": 2
+    },
+    "CreateSubscriptionStmt": {
+      "native-accepted/typed-ast": 82
+    },
+    "CreateTableSpaceStmt": {
+      "native-accepted/typed-ast": 58
+    },
+    "CreateTransformStmt": {
+      "native-accepted/typed-ast": 58,
+      "native-rejected/typed-ast": 1
+    },
+    "CreateTrigStmt": {
+      "native-accepted/typed-ast": 88,
+      "native-accepted/typed-rejected": 4,
+      "native-rejected/typed-ast": 4,
+      "native-rejected/typed-rejected": 4
+    },
+    "CreateUserMappingStmt": {
+      "native-accepted/typed-ast": 97
+    },
+    "CreateUserStmt": {
+      "native-accepted/typed-ast": 76,
+      "native-rejected/typed-ast": 24
+    },
+    "CreatedbStmt": {
+      "native-accepted/typed-ast": 54
+    },
+    "DeallocateStmt": {
+      "native-accepted/typed-ast": 83
+    },
+    "DeclareCursorStmt": {
+      "native-accepted/typed-ast": 96,
+      "native-accepted/typed-rejected": 4
+    },
+    "DefineStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-rejected": 2
+    },
+    "DeleteStmt": {
+      "native-accepted/typed-ast": 88,
+      "native-accepted/typed-rejected": 11,
+      "native-rejected/typed-rejected": 1
+    },
+    "DiscardStmt": {
+      "native-accepted/typed-ast": 8
+    },
+    "DoStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "DropCastStmt": {
+      "native-accepted/typed-ast": 59
+    },
+    "DropOpClassStmt": {
+      "native-accepted/typed-ast": 60
+    },
+    "DropOpFamilyStmt": {
+      "native-accepted/typed-ast": 71
+    },
+    "DropOwnedStmt": {
+      "native-accepted/typed-ast": 76
+    },
+    "DropRoleStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "DropStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "DropSubscriptionStmt": {
+      "native-accepted/typed-ast": 55
+    },
+    "DropTableSpaceStmt": {
+      "native-accepted/typed-ast": 55
+    },
+    "DropTransformStmt": {
+      "native-accepted/typed-ast": 57
+    },
+    "DropUserMappingStmt": {
+      "native-accepted/typed-ast": 85
+    },
+    "DropdbStmt": {
+      "native-accepted/typed-ast": 58
+    },
+    "ExecuteStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-rejected": 2
+    },
+    "ExplainStmt": {
+      "native-accepted/typed-ast": 84,
+      "native-accepted/typed-rejected": 16
+    },
+    "FetchStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "GrantRoleStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "GrantStmt": {
+      "native-accepted/typed-ast": 99,
+      "native-rejected/typed-rejected": 1
+    },
+    "ImportForeignSchemaStmt": {
+      "native-accepted/typed-ast": 62
+    },
+    "IndexStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-rejected": 2
+    },
+    "InsertStmt": {
+      "native-accepted/typed-ast": 86,
+      "native-accepted/typed-rejected": 13,
+      "native-rejected/typed-rejected": 1
+    },
+    "ListenStmt": {
+      "native-accepted/typed-ast": 53
+    },
+    "LoadStmt": {
+      "native-accepted/typed-ast": 56
+    },
+    "LockStmt": {
+      "native-accepted/typed-ast": 78,
+      "native-rejected/typed-rejected": 12
+    },
+    "MergeStmt": {
+      "native-accepted/typed-ast": 83,
+      "native-accepted/typed-rejected": 15,
+      "native-rejected/typed-rejected": 2
+    },
+    "NotifyStmt": {
+      "native-accepted/typed-ast": 53
+    },
+    "PrepareStmt": {
+      "native-accepted/typed-ast": 88,
+      "native-accepted/typed-rejected": 12
+    },
+    "ReassignOwnedStmt": {
+      "native-accepted/typed-ast": 58
+    },
+    "RefreshMatViewStmt": {
+      "native-accepted/typed-ast": 74,
+      "native-rejected/typed-rejected": 9
+    },
+    "ReindexStmt": {
+      "native-accepted/typed-ast": 91,
+      "native-rejected/typed-rejected": 9
+    },
+    "RemoveAggrStmt": {
+      "native-accepted/typed-ast": 50,
+      "native-accepted/typed-rejected": 1,
+      "native-rejected/typed-rejected": 14
+    },
+    "RemoveFuncStmt": {
+      "native-accepted/typed-ast": 98,
+      "native-rejected/typed-ast": 2
+    },
+    "RemoveOperStmt": {
+      "native-accepted/typed-ast": 33,
+      "native-rejected/typed-rejected": 44
+    },
+    "RenameStmt": {
+      "native-accepted/typed-ast": 97,
+      "native-rejected/typed-ast": 3
+    },
+    "RevokeRoleStmt": {
+      "native-accepted/typed-ast": 78
+    },
+    "RevokeStmt": {
+      "native-accepted/typed-ast": 99,
+      "native-rejected/typed-rejected": 1
+    },
+    "RuleStmt": {
+      "native-accepted/typed-ast": 85,
+      "native-accepted/typed-rejected": 13,
+      "native-rejected/typed-rejected": 2
+    },
+    "SecLabelStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "SelectStmt": {
+      "native-accepted/typed-ast": 86,
+      "native-accepted/typed-rejected": 14
+    },
+    "TransactionStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "TransactionStmtLegacy": {
+      "native-accepted/typed-ast": 62
+    },
+    "TruncateStmt": {
+      "native-accepted/typed-ast": 88,
+      "native-rejected/typed-rejected": 12
+    },
+    "UnlistenStmt": {
+      "native-accepted/typed-ast": 52
+    },
+    "UpdateStmt": {
+      "native-accepted/typed-ast": 84,
+      "native-accepted/typed-rejected": 15,
+      "native-rejected/typed-rejected": 1
+    },
+    "VacuumStmt": {
+      "native-accepted/typed-ast": 99,
+      "native-rejected/typed-rejected": 1
+    },
+    "VariableResetStmt": {
+      "native-accepted/typed-ast": 100
+    },
+    "VariableSetStmt": {
+      "native-accepted/typed-ast": 97,
+      "native-rejected/typed-ast": 3
+    },
+    "VariableShowStmt": {
+      "native-accepted/typed-ast": 72
+    },
+    "ViewStmt": {
+      "native-accepted/typed-ast": 84,
+      "native-accepted/typed-rejected": 14,
+      "native-rejected/typed-rejected": 2
+    }
+  },
+  "positive_contract_disagreements": [],
+  "scope": "PostgreSQL default raw_parser with C reduction actions. Outer SQL only. Each witness ID identifies its exact SQL in the input fixtures.",
+  "server_version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "sha256": {
+    "bridge": "9d7a68889e0975deb43d69da17b567d950c8c5fec798d8b7b34bdcd9d2ef5d94",
+    "corpus_loader": "b0e7f0f0a8af4ea6fe296ee6d96dfa91fc7cb45343566d318d79df5f94ce50f9",
+    "driver": "5430bd3e6ad8ac8600590236ee45e09f27af037dfaa060c45b61cc898acd4560",
+    "fixtures": {
+      "fixtures/array_concatenation/concrete.jsonl": "dc166b5f61a08935e21a4226f6b8bbbc351fc019720c5588a67111d6b3c238a5",
+      "fixtures/array_constructors/concrete.jsonl": "ece9e72852bcbf00f95219ab01988f5584ee56dbe45283850ff3b96c8c7c95af",
+      "fixtures/array_containment/concrete.jsonl": "8aa5fa2766f240850a5a9b5884bd169dd2166dc3d6ba7ce9271aab1a32216904",
+      "fixtures/array_overlap/concrete.jsonl": "b53ccc5da0483a69ee65478ecc9c3db80d452a86f3a84bd93b49dda3bda5275d",
+      "fixtures/array_quantified/concrete.jsonl": "fedaa0bddf4e781ee8c5915ae118a37fbf1f1077f0d350ec6bb7493ad6c21f8c",
+      "fixtures/array_subscripts/concrete.jsonl": "129fd22b4165232465b712aaf5ed23cdec1fc6b007781892aef6c9d19da4d5ad",
+      "fixtures/array_types/concrete.jsonl": "4a9722d63574ee953bb597039afeb8d3350067870d83634a1096bd433d602d36",
+      "fixtures/collations/concrete.jsonl": "d412a9203f72654d08bcfa6e00935a171ebe3bfcc47006997fe47abef64ca8a6",
+      "fixtures/concatenation/concrete.jsonl": "caecd4af6ffc26926f10fe8bfd36dd54b3d80eb79c7295ec2da4618ecff68cba",
+      "fixtures/conditional/concrete.jsonl": "baaf1647f5d1581c71ec72dca2fe1a74a0c682b0f7b7ddfb47d3d4814982df62",
+      "fixtures/context_values/concrete.jsonl": "169f2b99f81bd6a4015382710edf65b41aa8f3d1e65bce4dda2ec7cc366d6bbe",
+      "fixtures/cte_contract/concrete.jsonl": "b57a5f3c5179614116d707be790cecbaf0c40cde43fe4ea01f02719b76bff109",
+      "fixtures/derived_contract/concrete.jsonl": "5614cf940f0fe1e7954c4f951cdc104d7def1de9dd79be79f39990a7f92c6a02",
+      "fixtures/distinct_from/concrete.jsonl": "99dc7813b0ed852d8ed6a31710a11da2e0440908ca1207c720263bf1ca3f192e",
+      "fixtures/extended_types/concrete.jsonl": "c89c4c40870d11a437228b66a76f4cd68409d03d1254f64d06b6327a360ac5ba",
+      "fixtures/external_postgresql/benchbase.jsonl": "2d096ede54dac15d6db0088a1f7db48a977f322887a9d9ad865951a58f643986",
+      "fixtures/external_postgresql/river.jsonl": "438c403a35442f136996ed93bd3e188f9def9dbb6a79c6f509f2a64f8a9fe50a",
+      "fixtures/external_postgresql/temporal.jsonl": "4ac828ce17e3a59fbf398f27e065676a594b33367a6c6ef3b85a05b0d5ca654a",
+      "fixtures/extract/concrete.jsonl": "af20e166bc093f0bbd3ed89622ce463db6e5fb8b76fae86698b457a57e7aef81",
+      "fixtures/functions/concrete.jsonl": "362e618feeb3e4975a1c193c0b967f9b590b08ff68e7cc66d5d8128cacd7e901",
+      "fixtures/ilike/concrete.jsonl": "ec696ec741ea0782b45d4457d37631c668428d6970040c0eeb0fb90596dd3077",
+      "fixtures/interval_fields/concrete.jsonl": "0cf95d93b4aa1ddfd9bd8950e5456215d5da236046bb6e46e3f2ce4d6cd4faeb",
+      "fixtures/join_contract/concrete.jsonl": "d47eeeb7fe13e4e43cd5309f7cff3764eb8762ec6357a4919492d8e848a55f0e",
+      "fixtures/json_containment/concrete.jsonl": "ee2c7b59c5f58f0e11152387cf94ae3ba14f858a689f9f1f95ac9cea3756a68e",
+      "fixtures/json_existence/concrete.jsonl": "ea5317bb2ac763501c45be44488d88376f00ee06f6c869bae38ad0faa5ca726f",
+      "fixtures/json_extraction/concrete.jsonl": "fb41e0aa5496bfb337212a8e947adaa729f1cad3e04c143659e9baadb0e66223",
+      "fixtures/keyword_functions/concrete.jsonl": "d101883fa6d01f3ecc3f9ce266b871995781b586aac5d401cde7f3bea5129fd9",
+      "fixtures/locking/concrete.jsonl": "73c9268b1f7d761508da4f73bad412793ee4d42b314289129da43338253a8436",
+      "fixtures/named_arguments/concrete.jsonl": "4aef2307b895a0136d32bde857a9016ea012a0fab74fcbcaae74a99cb106ee3f",
+      "fixtures/natural_contract/concrete.jsonl": "ea1724a02e4095246bb7daf03acc41c90641f8133bf496bf3b341e2b0458c119",
+      "fixtures/null_predicates/concrete.jsonl": "9476ce30c2372f2c61ba2208adcf7ece58c279cb522786592bc736f9850bc13d",
+      "fixtures/pagination/concrete.jsonl": "2b3968ddd1a69cd8102d2f0afa3a8e28273f50dc4a8c17ef5e4ffadbafcb57d5",
+      "fixtures/postgresql_grammar/synthetic.json": "3154927680dfe3b8c637267421ca8a2e016a03d2defa51d21af7ad692c799edd",
+      "fixtures/qualified_names/concrete.jsonl": "694509f898f966ae92e464f132c0ebc55c62052882946b5b27283754b795f575",
+      "fixtures/quantified_subqueries/concrete.jsonl": "1f2ca7428df52ee9e4d1af327eb9f9e10465b867407da337992028bd1a379a52",
+      "fixtures/quantified_subqueries/operator_direction.json": "b12d330761282658b9a7c0e257675a19e51d85454039091aeb81286edd9a682f",
+      "fixtures/quantified_subqueries/row_synthetic.json": "9ef943e99ed064ac43f9d4332de5e1b6ef8ec844277bd9145bec966470549716",
+      "fixtures/quantified_subqueries/synthetic.json": "ff9c960f3e62f36ac7ab1d6d404838d03d709f86ef311394ab6b35a57a876691",
+      "fixtures/recursive_contract/concrete.jsonl": "7d1f86076b52257d19b1273cab758390f1a293f8f6001beaff2396858639d114",
+      "fixtures/regex/concrete.jsonl": "63ea92da2a7cd77b25afbdb6bfcad922bdf7086040b734daf9b5c3cb9f32bf09",
+      "fixtures/row_comparisons/concrete.jsonl": "383d23e6d58cb25960f14efd9a1066facbcb26a8edb4a8999736bdd0731f8b3a",
+      "fixtures/row_in_subqueries/concrete.jsonl": "65346f7b1c369e2c83515b03ab2959e07af5d52b9a179a0c3d3586e20e0da2e8",
+      "fixtures/row_in_subqueries/synthetic.json": "8551dd2c16c0aa6dc7897d5cf82b136d5dcfbf0610a03556eacaef3919b20d11",
+      "fixtures/set_operations/concrete.jsonl": "751cf31b48c782290b0d5767b24302925c8eec619650478f0d8f1fb036b590db",
+      "fixtures/statement_families/concrete.jsonl": "cf22a6fe3f7c39bb820e62d65e57504f9acd37f5336fcc9a6789657f48581083",
+      "fixtures/statement_families/negative.jsonl": "3f84391ebb6c1f501421ef1c3a75a0d6b1510b4e47e73426941c2ea4a7c8f95c",
+      "fixtures/subqueries/exists_concrete.jsonl": "fca5841d598e3f656fe4466ad2c79f7fefe663cd7b4baffdf7c4304558ee04f5",
+      "fixtures/subqueries/in_concrete.jsonl": "c5d6753ed58654864b10845cd20092295309aa74c3d6ecbf2539188db10820d8",
+      "fixtures/subqueries/scalar_concrete.jsonl": "a49ae58b6d8feffa97f7935d5dbfde64be52dece27b8096c324d10d96928a710",
+      "fixtures/subqueries/synthetic.json": "ae55d3eb448d0ffdec0df2891bdfdaacb27555a6ab97d29791a98c16250e5967",
+      "fixtures/substring/concrete.jsonl": "b35d1f7ea8075086242636176c257ad8ebfd90ab9ab3774cfb24888d4c7aa92e",
+      "fixtures/using_contract/concrete.jsonl": "59c3ccc15ddd06be9392365e13138eb496e926be6664c9772866d6a5740bab93",
+      "fixtures/values_queries/concrete.jsonl": "bcef64ccae9bf7aeaa1b2b0dcb8ff1283458448ed59c22ff54181e95c24b0a73",
+      "fixtures/values_queries/synthetic.json": "79b200da5971846816b6c0da82de1d8a61d6a02494b8577cefb40e226088af3a"
+    },
+    "pin": "a7f60a84f5d7a49e4e6fc7373b9dd73511d32a19bfbdb4dbef0427a743e89680",
+    "postgres": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "sqlean": "df8049c6bf19f87ce19e0ad966ac586761759051e4ea262e73dd02ce9351cd1a"
+  },
+  "source_canonical_sqlstate_differences": {},
+  "source_commit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "statement_inputs": 12978,
+  "witnesses": [
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "database.inventory",
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterDatabaseSetStmt-010",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-extension-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterExtensionContentsStmt-007",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "schema_move.catalog",
+        "profile": "sqlean-pg16-catalog-schema-moves-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterObjectSchemaStmt-007",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterCompositeTypeStmt-005",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterCompositeTypeStmt-015",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterCompositeTypeStmt-020",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-002",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-003",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-004",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-013",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-014",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-015",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-019",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-021",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-022",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-023",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-024",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-028",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-030",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-031",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-032",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-033",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-037",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterPublicationStmt-039",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "role.catalog",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterRoleSetStmt-015",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "role.catalog",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterRoleSetStmt-031",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "role.catalog",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterRoleSetStmt-050",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterRoleStmt-027",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterRoleStmt-031",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterRoleStmt-046",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-AlterRoleStmt-050",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-object-comment-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CommentStmt-008",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-001",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-002",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-003",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-004",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-005",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-006",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-007",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-008",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-009",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-010",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-011",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-012",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-013",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-014",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-015",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-016",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-017",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-018",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-019",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-020",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-021",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-022",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-023",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-024",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-025",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-026",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-027",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-028",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-029",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-030",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-031",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-032",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-033",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-034",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-035",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-036",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-037",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-038",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-039",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-040",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-041",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-042",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-043",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-045",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-046",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-047",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-048",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-049",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-create-assertion-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateAssertionStmt-050",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-005",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-013",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-021",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-024",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-028",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-034",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-037",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-041",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-047",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-048",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "foreign_table.catalog",
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateForeignTableStmt-049",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-001",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-003",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-004",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-005",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-006",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-012",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-013",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-014",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-015",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-016",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-017",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-018",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-019",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-020",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-021",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-022",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-023",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-024",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-025",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-026",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-027",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-028",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-029",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateGroupStmt-030",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreatePublicationStmt-003",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreatePublicationStmt-010",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreatePublicationStmt-011",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreatePublicationStmt-012",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreatePublicationStmt-016",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreatePublicationStmt-018",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-logical-replication-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreatePublicationStmt-019",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-schema-elements-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateSchemaStmt-017",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-schema-elements-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateSchemaStmt-020",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "22023",
+      "contract": {
+        "code": "ddl_shape",
+        "profile": "sqlean-pg16-table-ddl-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateStmt-019",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "22023"
+    },
+    {
+      "canonical_sqlstate": "22023",
+      "contract": {
+        "code": "ddl_shape",
+        "profile": "sqlean-pg16-table-ddl-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateStmt-039",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "22023"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-conversion-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTransformStmt-033",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "trigger.catalog",
+        "profile": "sqlean-pg16-create-trigger-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTrigStmt-008",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTrigStmt-022",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTrigStmt-024",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "trigger.catalog",
+        "profile": "sqlean-pg16-create-trigger-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTrigStmt-025",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "trigger.catalog",
+        "profile": "sqlean-pg16-create-trigger-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTrigStmt-028",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTrigStmt-042",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTrigStmt-044",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "trigger.catalog",
+        "profile": "sqlean-pg16-create-trigger-v0.1",
+        "status": "unsupported"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateTrigStmt-049",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-001",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-003",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-004",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-005",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-006",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-012",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-013",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-014",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-015",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-016",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-017",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-018",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-019",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-020",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-021",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-022",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-023",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-024",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-025",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-026",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-027",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-028",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-029",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateRoleStmt-030",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-001",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-003",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-004",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-005",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-006",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-012",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-013",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-014",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-015",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-016",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-017",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-018",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-019",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-020",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-021",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-022",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-023",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-024",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-025",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-026",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-027",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-028",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-029",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-role-ddl-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-CreateUserStmt-030",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeclareCursorStmt-027",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeleteStmt-005",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeleteStmt-011",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeleteStmt-023",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeleteStmt-040",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeleteStmt-046",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeleteStmt-047",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeleteStmt-048",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-DeleteStmt-049",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-InsertStmt-027",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-InsertStmt-033",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-InsertStmt-034",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-InsertStmt-046",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-002",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-005",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-009",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-010",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-011",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-016",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-017",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-018",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-MergeStmt-021",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-PrepareStmt-005",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-PrepareStmt-006",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-PrepareStmt-007",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-PrepareStmt-008",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-PrepareStmt-025",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-routine-drop-catalog-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-RemoveFuncStmt-010",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42601",
+      "contract": {
+        "code": "postgresql.42601",
+        "profile": "sqlean-pg16-routine-drop-catalog-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-RemoveFuncStmt-038",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42601"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-rename-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-RenameStmt-009",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-rename-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-RenameStmt-046",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "canonical_sqlstate": "42939",
+      "contract": {
+        "code": "postgresql.42939",
+        "profile": "sqlean-pg16-rename-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-RenameStmt-047",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "42939"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-UpdateStmt-005",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-UpdateStmt-010",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-UpdateStmt-012",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-UpdateStmt-013",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-guc-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-VariableSetStmt-009",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-guc-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-VariableSetStmt-023",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "canonical_sqlstate": "0A000",
+      "contract": {
+        "code": "postgresql.0A000",
+        "profile": "sqlean-pg16-guc-v0.1",
+        "status": "invalid"
+      },
+      "id": "fixtures/postgresql_grammar/synthetic.json:grammar-VariableSetStmt-037",
+      "outcome": "native-rejected/typed-ast",
+      "source_sqlstate": "0A000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/alter_table.sql:statement-1121",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/alter_table.sql:statement-1087",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/publication.sql:statement-142",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/type_sanity.sql:statement-59",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/dblink/sql/dblink.sql:statement-126",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/box.sql:statement-89",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/create_index_spgist.sql:statement-94",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/publication.sql:statement-121",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rangefuncs.sql:statement-39",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/tablesample.sql:statement-13",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/select_into.sql:statement-49",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/updatable_views.sql:statement-528",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/portals.sql:statement-266",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-592",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/with.sql:statement-234",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/sqljson.sql:statement-157",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/insert_conflict.sql:statement-18",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/subselect.sql:statement-250",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-352",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/groupingsets.sql:statement-100",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/tablesample.sql:statement-40",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/merge.sql:statement-310",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rangefuncs.sql:statement-313",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/updatable_views.sql:statement-850",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-379",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/aggregates.sql:statement-220",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-1785",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/with.sql:statement-50",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/domain.sql:statement-135",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rowsecurity.sql:statement-325",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/brin.sql:statement-9",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-1786",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/insert_conflict.sql:statement-247",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/dblink/sql/dblink.sql:statement-191",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/select_into.sql:statement-53",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/test_setup.sql:statement-53",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/insert_conflict.sql:statement-113",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/arrays.sql:statement-415",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/bit.sql:statement-1",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/with.sql:statement-232",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/merge.sql:statement-448",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/triggers.sql:statement-898",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/merge.sql:statement-477",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/test_decoding/sql/ddl.sql:statement-52",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/with.sql:statement-228",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-469",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/merge.sql:statement-256",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rowsecurity.sql:statement-432",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/transactions.sql:statement-72",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-1723",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/updatable_views.sql:statement-598",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/prepare.sql:statement-29",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-370",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rules.sql:statement-482",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rules.sql:statement-485",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rules.sql:statement-529",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/insert.sql:statement-44",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rules.sql:statement-519",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/domain.sql:statement-89",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rules.sql:statement-475",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/with.sql:statement-146",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/domain.sql:statement-136",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/alter_table.sql:statement-925",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/returning.sql:statement-30",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rules.sql:statement-473",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rangefuncs.sql:statement-297",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/sqljson.sql:statement-158",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rangefuncs.sql:statement-145",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/with.sql:statement-52",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/char.sql:statement-0",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/tablesample.sql:statement-41",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/sqljson.sql:statement-90",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/tuplesort.sql:statement-92",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/merge.sql:statement-28",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/groupingsets.sql:statement-20",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/select_distinct.sql:statement-4",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-390",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/bit.sql:statement-52",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/xml.sql:statement-166",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/tablesample.sql:statement-3",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/arrays.sql:statement-97",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/update.sql:statement-28",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:hatchet:pkg/repository/sqlcv1/workers.sql.go:refreshWorkerActionHash",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/updatable_views.sql:statement-524",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:sqlc:internal/endtoend/testdata/update_array_index/postgresql/pgx/query.sql:statement-0",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-1032",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/update.sql:statement-34",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/postgres_fdw/sql/postgres_fdw.sql:statement-590",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rowtypes.sql:statement-41",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/arrays.sql:statement-60",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/domain.sql:statement-120",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/create_view.sql:statement-281",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/create_view.sql:statement-290",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/create_view.sql:statement-296",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rangefuncs.sql:statement-147",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/with.sql:statement-93",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/aggregates.sql:statement-258",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/sqljson.sql:statement-118",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:contrib/tsm_system_rows/sql/tsm_system_rows.sql:statement-13",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/rowtypes.sql:statement-221",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/aggregates.sql:statement-356",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/create_view.sql:statement-131",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/create_view.sql:statement-279",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/updatable_views.sql:statement-517",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    },
+    {
+      "id": "fixtures/statement_families/concrete.jsonl:statement-family:postgres:src/test/regress/sql/tablesample.sql:statement-10",
+      "outcome": "native-accepted/typed-rejected",
+      "source_sqlstate": "00000"
+    }
+  ]
+}

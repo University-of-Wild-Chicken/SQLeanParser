@@ -176,8 +176,11 @@ def arrayPredicateRenderingTests : IO Nat := do
     let parsed ← expectOk source (Advanced.parseExpression source)
     SQLean.Tests.assert (decide (parsed = expected)) s!"overlap precedence/grouping: {source}"
     count := count + 1
-  for source in ["a&&", "&&a", "a&&&b", "a&&-1", "a&&+1", "a&&~b", "a||-1"] do
-    expectError source (Advanced.parseExpression source)
+  expectError "a&&" (Advanced.parseExpression "a&&")
+  for (source,symbol) in [("&&a","&&"),("a&&&b","&&&"),("a&&-1","&&-"),("a&&+1","&&+"),("a&&~b","&&~"),("a||-1","||-")] do
+    let expr ← expectOk source (Advanced.parseExpression source)
+    let .pgScalar (.operatorCall op _) _ := expr | throw (IO.userError source)
+    SQLean.Tests.assert (op.symbol == symbol) "maximal native overlap-like token"
     count := count + 1
   for expr in [
       Advanced.Expr.overlap (.decimal "bad") (anon 1),

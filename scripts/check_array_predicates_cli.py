@@ -169,8 +169,11 @@ def boundaries():
     for sql in scalar_arrays:
         assert_report(["--assurance", "contract", sql], "valid", "contract",
                       (("?column?", "bool", True),))
-    syntax = ["SELECT ARRAY[1]&&-1", "SELECT ARRAY[1] &&", "SELECT && ARRAY[1]",
-              "SELECT ARRAY[1] &&& ARRAY[1]"]
+    operator_forms = ["SELECT ARRAY[1]&&-1", "SELECT && ARRAY[1]", "SELECT ARRAY[1] &&& ARRAY[1]"]
+    for sql in operator_forms:
+        result = invoke(["--render-assurance", "identity", sql])
+        assert result.returncode == 0 and json.loads(result.stdout)["status"] == "rendered", (sql, result.stdout)
+    syntax = ["SELECT ARRAY[1] &&"]
     for sql in syntax:
         result = invoke(["--render-assurance", "identity", sql])
         report = json.loads(result.stdout)
@@ -179,7 +182,7 @@ def boundaries():
     for operator in ("@>", "<@", "&&"):
         assert_report(["--assurance", "checked", f"SELECT ARRAY[1] {operator} ARRAY[1]"],
                       "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(valid) + len(scalar_arrays) + len(syntax) + 3
+    return len(invalid) + len(unsupported) + len(valid) + len(scalar_arrays) + len(syntax) + len(operator_forms) + 3
 
 
 def main():

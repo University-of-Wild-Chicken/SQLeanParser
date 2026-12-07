@@ -1,4 +1,4 @@
-import SQLean.SelectContract.ScalarSignatures
+import SQLean.SelectContract.PgScalarSignatures
 
 /-! Normative PostgreSQL collation coercions. These local rules do not infer
 expression types, consult executable query checkers, or evaluate locale rules. -/
@@ -92,6 +92,23 @@ def resultCollation (type : ExprType) (input : CollationDerivation) : CollationD
   match type with
   | none => .none
   | some type => type.base.collationResult input
+
+/-- XMLSERIALIZE produces TEXT before coercing to its declared output. The
+    intermediate TEXT supplies the database default even for a final NAME. -/
+def textIntermediate : Advanced.Expr → Bool
+  | .pgScalar form _ => match form with | .xml (.serialize ..) => true | _ => false
+  | _ => false
+
+def jsonConstructorApplication : Advanced.Expr → Bool
+  | .pgScalar form _ => match form with | .jsonConstruct _ => true | _ => false
+  | _ => false
+
+def applicationResultCollation (e : Advanced.Expr) (type : ExprType) (input : CollationDerivation) :=
+  if textIntermediate e && input == .none && type.any (fun t => t.base == .name) then
+    CollationDerivation.implicit .databaseDefault
+  else if jsonConstructorApplication e && input == .implicit .databaseDefault && type.any (fun t => t.base == .name) then
+    .implicit .c
+  else resultCollation type input
 
 def projectedCollation (expr : Advanced.Expr) (type : ExprType)
     (derivation : CollationDerivation) : Option CollationId :=
@@ -190,7 +207,7 @@ still visited for scalar IN. -/
 mutual
   def collationNoVarExpr (expr : Advanced.Expr) : Bool :=
     match expr with
-    | .literal _ | .null | .decimal _ | .parameter _ => true
+    | .literal _ | .null | .setToDefault | .decimal _ | .parameter _ => true
     | .column .. => false
     | .contextValue _ => true
     | .collate arg _ => collationNoVarExpr arg
@@ -200,8 +217,8 @@ mutual
     | .jsonExistence _ left right | .containment left right _ | .overlap left right
     | .quantifiedComparison _ _ left right | .nullIf left right
     | .filteredAggregate left right => collationNoVarExpr left && collationNoVarExpr right
-    | .unary _ arg | .aggregate _ arg _ | .isNull arg _ | .extract _ arg => collationNoVarExpr arg
-    | .array args | .row args | .substring _ args | .coalesce args | .greatest args | .least args =>
+    | .unary _ arg | .aggregate _ arg _ | .fieldSelect arg _ | .isNull arg _ | .extract _ arg => collationNoVarExpr arg
+    | .array args | .row args | .pgScalar _ args | .substring _ args | .coalesce args | .greatest args | .least args =>
       collationNoVarExprs args
     | .call _ args => collationNoVarExprs args
     | .namedCall _ args => collationNoVarArguments args
@@ -212,8 +229,9 @@ mutual
       (match otherwise with | none => true | some value => collationNoVarExpr value)
     | .inList arg values => collationNoVarExpr arg && collationNoVarExprs values
     | .between arg lower upper _ => collationNoVarExpr arg && collationNoVarExpr lower && collationNoVarExpr upper
+    | .rowNumber _ => false
     | .countAll => true
-    | .exists _ | .scalarQuery _ => true
+    | .exists _ | .scalarQuery _ | .arrayQuery _ => true
     | .inQuery arg _ | .quantifiedQuery _ _ arg _ => collationNoVarExpr arg
   termination_by sizeOf expr
   decreasing_by all_goals (simp_all <;> omega)

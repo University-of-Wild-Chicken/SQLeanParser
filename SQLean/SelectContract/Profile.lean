@@ -10,11 +10,32 @@ src/backend/parser/parse_coerce.c. This finite signature inventory is not a
 formalization of PostgreSQL's general overload-resolution algorithm. -/
 namespace SQLean.SelectContract
 
-structure Profile where
-  collations : CollationEnv := .builtin
+/-- Result metadata of a positional function as visible to the caller.
+Anonymous RECORD needs a descriptor at its call site. Named composite and
+multiple-OUT functions supply their own column names, types, and collations. -/
+inductive TableFunctionResult where
+  | record
+  | scalar (type : Advanced.DataType) (outName : Option Name)
+  | composite (columns : List Advanced.FunctionResultColumn)
   deriving Repr, BEq, DecidableEq, Inhabited
 
-def Profile.basicV36 : Profile := {}
+structure EffectiveTableFunction where
+  schema : Name
+  name : Name
+  exposeUnqualified : Bool
+  inputs : List Advanced.DataType
+  result : TableFunctionResult
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+structure Profile where
+  collations : CollationEnv := .builtin
+  tableFunctions : List EffectiveTableFunction := []
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+def Profile.basicV37 : Profile := {}
+
+/-- Compatibility spelling for the preceding VALUES query profile. -/
+abbrev Profile.basicV36 : Profile := .basicV37
 
 /-- Compatibility spelling for the preceding quantified-query profile. -/
 abbrev Profile.basicV35 : Profile := .basicV36
@@ -31,13 +52,82 @@ abbrev Profile.basicV32 : Profile := .basicV33
 def Profile.withCollations (profile : Profile) (collations : CollationEnv) : Profile :=
   {profile with collations}
 
-def Profile.name (_profile : Profile) : String := "sqlean-basic-select-v0.36"
+def Profile.name (_profile : Profile) : String := "sqlean-basic-select-v0.37"
+
+/-- Well-formed metadata is distinct from support by the chosen scalar profile. -/
+def DataTypeWellFormed (type : Advanced.DataType) : Prop :=
+  match type.name.inStockCatalog.scalarBase, type.modifiers with
+  | .bit, [] | .varbit, [] => True
+  | .bit, [n] | .varbit, [n] => 0 < n ∧ n ≤ 83886080
+  | .bit, _ | .varbit, _ => False
+  | .varchar, [] | .char, [] | .numeric, [] => True
+  | .varchar, [n] | .char, [n] => 0 < n ∧ n ≤ 10485760
+  | .numeric, [p] => 0 < p ∧ p ≤ 1000
+  | .negativeScaleNumeric p m, [] => 0 < p ∧ p ≤ 1000 ∧ 0 < m ∧ m ≤ 1000
+  | .numeric, [p, s] => 0 < p ∧ p ≤ 1000 ∧ s ≤ 1000
+  | .time, [] | .timeTZ, [] | .timestamp, [] | .timestampTZ, [] | .interval, [] => True
+  | .time, [p] | .timeTZ, [p] | .timestamp, [p] | .timestampTZ, [p] | .interval, [p] => p ≤ 6
+  | .intervalRange _, [] => True
+  | .intervalRange fields, [p] => fields.allowsPrecision = true ∧ p ≤ 6
+  | .intervalRange _, _ => False
+  | .varchar, _ | .char, _ | .numeric, _
+  | .time, _ | .timeTZ, _ | .timestamp, _ | .timestampTZ, _ | .interval, _ => False
+  | .named .., _ => True
+  | _, modifiers => modifiers = []
+
+instance (type : Advanced.DataType) : Decidable (DataTypeWellFormed type) := by
+  unfold DataTypeWellFormed
+  split <;> infer_instance
+
+/-- Additional native identities carried by PostgreSQL's system relation rows.
+The internal one-byte "char" has OID 18, distinct from SQL CHAR / bpchar. -/
+inductive CatalogAtom where
+  | tid | oid | internalChar | xid | aclitem | nodeTree | inet | regclass | refcursor | xml
+  | int4range | int8range | numrange | tsrange | tstzrange | daterange | anonymousRecord
+  | point | line | lseg | box | path | polygon | circle
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+def CatalogAtom.geometry : CatalogAtom → Bool
+  | .point | .line | .lseg | .box | .path | .polygon | .circle => true
+  | _ => false
+
+def CatalogAtom.name : CatalogAtom → Name
+  | .anonymousRecord => "record"
+  | .int4range => "int4range" | .int8range => "int8range" | .numrange => "numrange"
+  | .tsrange => "tsrange" | .tstzrange => "tstzrange" | .daterange => "daterange"
+  | .point => "point"
+  | .line => "line"
+  | .lseg => "lseg"
+  | .box => "box"
+  | .path => "path"
+  | .polygon => "polygon"
+  | .circle => "circle"
+  | .tid => "tid" | .xml => "xml" | .refcursor => "refcursor"
+  | .oid => "oid" | .internalChar => "char" | .xid => "xid"
+  | .aclitem => "aclitem" | .nodeTree => "pg_node_tree" | .inet => "inet" | .regclass => "regclass"
+
+/-- Regclass input casts use the nominal catalog judgment; to_regclass supplies its result OID. -/
+def CatalogAtom.fromName : Name → Option CatalogAtom
+  | "int4range" => some .int4range | "int8range" => some .int8range | "numrange" => some .numrange
+  | "tsrange" => some .tsrange | "tstzrange" => some .tstzrange | "daterange" => some .daterange
+  | "point" => some .point
+  | "line" => some .line
+  | "lseg" => some .lseg
+  | "box" => some .box
+  | "path" => some .path
+  | "polygon" => some .polygon
+  | "circle" => some .circle
+  | "tid" => some .tid | "xml" => some .xml | "refcursor" => some .refcursor
+  | "oid" => some .oid | "char" => some .internalChar | "xid" => some .xid
+  | "aclitem" => some .aclitem | "pg_node_tree" => some .nodeTree | "inet" => some .inet
+  | _ => none
 
 /-- Concrete PostgreSQL built-ins. Modifiers are retained on declarations and
 casts; operator-result types deliberately discard modifiers. Bare CHAR denotes
 CHAR(1). The exact source spelling remains in the indexed catalog/query. -/
 inductive ScalarType where
   | smallInt | int32 | int64 | text | name | bool | real | doublePrecision
+  | negativeScaleNumeric (precision magnitude : Nat)
   | numeric (modifiers : List Nat := [])
   | varchar (modifiers : List Nat := [])
   | char (modifiers : List Nat := [])
@@ -50,8 +140,20 @@ inductive ScalarType where
   /-- Explicit interval field masks are exact typmods, not distinct base OIDs. -/
   | intervalRange (fields : Advanced.IntervalFields) (modifiers : List Nat := [])
   | uuid | json | jsonb | bytea
+  | catalogAtom (atom : CatalogAtom)
+  | bit (modifiers : List Nat := []) | varbit (modifiers : List Nat := [])
   | array (element : ScalarType)
   deriving Repr, BEq, DecidableEq, Inhabited
+
+/-- The built-in pg_range rows in PostgreSQL 16. -/
+def ScalarType.rangeSubtype? : ScalarType → Option ScalarType
+  | .catalogAtom .int4range => some .int32
+  | .catalogAtom .int8range => some .int64
+  | .catalogAtom .numrange => some (.numeric [])
+  | .catalogAtom .tsrange => some (.timestamp [])
+  | .catalogAtom .tstzrange => some (.timestampTZ [])
+  | .catalogAtom .daterange => some .date
+  | _ => none
 
 /-- Array rank is syntax/value information, not a PostgreSQL type identity.
 Certified array types contain precisely one wrapper around a scalar leaf. -/
@@ -84,16 +186,20 @@ def ScalarType.dataType : ScalarType → Advanced.DataType
   | .smallInt => ⟨.smallInt, []⟩ | .int32 => ⟨.int, []⟩ | .int64 => ⟨.bigInt, []⟩
   | .name => ⟨.name, []⟩ | .text => ⟨.text, []⟩ | .bool => ⟨.bool, []⟩ | .real => ⟨.real, []⟩
   | .doublePrecision => ⟨.doublePrecision, []⟩
+  | .bit m => ⟨.bit, m⟩ | .varbit m => ⟨.varbit, m⟩
+  | .negativeScaleNumeric p m => ⟨.negativeScaleNumeric p m,[]⟩
   | .numeric m => ⟨.numeric, m⟩ | .varchar m => ⟨.varchar, m⟩ | .char m => ⟨.char, m⟩
   | .date => ⟨.date, []⟩ | .time m => ⟨.time, m⟩ | .timeTZ m => ⟨.timeTZ, m⟩
   | .timestamp m => ⟨.timestamp, m⟩ | .timestampTZ m => ⟨.timestampTZ, m⟩
   | .interval m => ⟨.interval, m⟩
   | .intervalRange fields m => ⟨.intervalRange fields, m⟩
   | .uuid => ⟨.uuid, []⟩ | .json => ⟨.json, []⟩ | .jsonb => ⟨.jsonb, []⟩ | .bytea => ⟨.bytea, []⟩
+  | .catalogAtom atom => ⟨.named (some "pg_catalog") atom.name, []⟩
   | .array element => let type := element.dataType; ⟨.array type.name, type.modifiers⟩
 
 def ScalarType.unmodified : ScalarType → ScalarType
-  | .numeric _ => .numeric [] | .varchar _ => .varchar [] | .char _ => .char []
+  | .bit _ => .bit [] | .varbit _ => .varbit []
+  | .negativeScaleNumeric .. | .numeric _ => .numeric [] | .varchar _ => .varchar [] | .char _ => .char []
   | .time _ => .time [] | .timeTZ _ => .timeTZ []
   | .timestamp _ => .timestamp [] | .timestampTZ _ => .timestampTZ []
   | .interval _ | .intervalRange .. => .interval []
@@ -102,13 +208,18 @@ def ScalarType.unmodified : ScalarType → ScalarType
 
 def ScalarType.numericRank : ScalarType → Option Nat
   | .smallInt => some 0 | .int32 => some 1 | .int64 => some 2
-  | .numeric _ => some 3 | .real => some 4 | .doublePrecision => some 5 | _ => none
+  | .negativeScaleNumeric .. | .numeric _ => some 3 | .real => some 4 | .doublePrecision => some 5 | _ => none
+
+def ScalarType.isBitString : ScalarType → Bool
+  | .bit _ | .varbit _ => true | _ => false
 
 def ScalarType.isString : ScalarType → Bool
   | .name | .text | .varchar _ | .char _ => true | _ => false
 
 def ScalarType.orderable : ScalarType → Bool
   | .json => false
+  | .catalogAtom .tid | .catalogAtom .oid | .catalogAtom .internalChar | .catalogAtom .anonymousRecord => true
+  | .catalogAtom _ => false
   | .array element => element.orderable
   | _ => true
 
@@ -121,6 +232,7 @@ def ScalarType.arrayOperatorGap (type : ScalarType) : Bool :=
 expression's collation: coercions and operators can retain another identity. -/
 def ScalarType.defaultCollation : ScalarType → Option CollationId
   | .name => some .c
+  | .catalogAtom .nodeTree => some .databaseDefault
   | .text | .varchar _ | .char _ => some .databaseDefault
   | .array element => element.defaultCollation
   | _ => none
@@ -158,13 +270,27 @@ structure OutputColumn where
   collation : Option CollationId := type.base.defaultCollation
   deriving Repr, BEq, DecidableEq, Inhabited
 
+inductive TraversalScope where
+  | ordinary
+  | generated (width : Nat) (nested : Bool)
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 /-- CTEs carry certified row metadata, never invented physical catalog entries. -/
 structure CTEBinding where
   name : Name
   output : List OutputColumn
+  traversal : TraversalScope := .ordinary
   deriving Repr, BEq, DecidableEq, Inhabited
 
 abbrev CTEEnv := List CTEBinding
+
+def CTEBinding.ordinaryWidth (b : CTEBinding) := match b.traversal with
+  | .ordinary => b.output.length
+  | .generated width _ => b.output.length - width
+
+def CTEEnv.nested (env : CTEEnv) : CTEEnv := env.map fun b => match b.traversal with
+  | .ordinary => b
+  | .generated width _ => {b with traversal := .generated width true}
 
 /-- Nearest completed definition wins; shadowed outer definitions remain behind it. -/
 def CTEEnv.lookup (env : CTEEnv) (name : Name) : Option CTEBinding :=
@@ -173,7 +299,9 @@ def CTEEnv.lookup (env : CTEEnv) (name : Name) : Option CTEBinding :=
 inductive RelationOrigin where
   | base (identity : Advanced.RelationIdentity)
   | derived
+  | tableFunction
   | cte
+  | traversalCTE (starWidth : Nat)
   deriving Repr, BEq, DecidableEq, Inhabited
 
 def RelationOrigin.base? : RelationOrigin → Option Advanced.RelationIdentity
@@ -197,28 +325,36 @@ structure RelationNamespace where
 structure Scope where
   relations : List RelationNamespace := []
   output : List OutputColumn := []
+  /-- A separate expansion list is needed for generated SEARCH/CYCLE columns in nested scopes. -/
+  starOutput : Option (List OutputColumn) := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
-def Scope.empty : Scope := ⟨[], []⟩
+def Scope.empty : Scope := ⟨[], [], none⟩
 
 def Scope.ofTable (identity : Advanced.RelationIdentity) (alias : Option Name)
     (output : List OutputColumn) : Scope :=
-  ⟨[⟨alias.getD identity.name, .base identity, alias.isSome, output, false, true⟩], output⟩
+  ⟨[⟨alias.getD identity.name, .base identity, alias.isSome, output, false, true⟩], output, none⟩
 
 /-- PostgreSQL 16 anonymous derived sources expose their columns to unqualified
 lookup and star expansion. A non-visible derived marker retains the row-lock
 propagation boundary without creating a qualified namespace or alias. -/
 def Scope.ofAnonymousOutput (output : List OutputColumn) : Scope :=
-  ⟨[⟨"", .derived, true, output, false, false⟩], output⟩
+  ⟨[⟨"", .derived, true, output, false, false⟩], output, none⟩
 
 def Scope.ofOutput (qualifier : Name) (output : List OutputColumn) : Scope :=
-  ⟨[⟨qualifier, .derived, true, output, false, true⟩], output⟩
+  ⟨[⟨qualifier, .derived, true, output, false, true⟩], output, none⟩
+
+def Scope.ofFunction (name : Name) (aliased : Bool) (output : List OutputColumn) : Scope :=
+  ⟨[⟨name, .tableFunction, aliased, output, false, true⟩], output, none⟩
 
 def Scope.ofCTE (name : Name) (alias : Option Name) (output : List OutputColumn) : Scope :=
-  ⟨[⟨alias.getD name, .cte, alias.isSome, output, false, true⟩], output⟩
+  ⟨[⟨alias.getD name, .cte, alias.isSome, output, false, true⟩], output, none⟩
 
 def Scope.append (left right : Scope) : Scope :=
-  ⟨left.relations ++ right.relations, left.output ++ right.output⟩
+  let expansion := if left.starOutput.isSome || right.starOutput.isSome then
+    some (left.starOutput.getD left.output ++ right.starOutput.getD right.output)
+    else none
+  ⟨left.relations ++ right.relations, left.output ++ right.output, expansion⟩
 
 instance : Append Scope := ⟨Scope.append⟩
 
@@ -244,15 +380,53 @@ def Scope.columns (scope : Scope) (qualifier : Option Name) (schema : Option Nam
     | _ => []
   | none, some _ => []
 
+def Scope.starColumns (scope : Scope) (qualifier : Option Name) (schema : Option Name := none) : List OutputColumn :=
+  match qualifier, schema with
+  | none, none => scope.starOutput.getD scope.output
+  | some q, ns => match scope.matchingRelations q ns with
+    | [r] => match r.origin with
+      | .traversalCTE width => r.columns.take width
+      | _ => r.columns
+    | _ => []
+  | none, some _ => []
+
+/-- Built-in names used by PostgreSQL's raw TypeName after grammar aliases
+are normalized. Array suffixes and modifiers do not change the label. -/
+def typeNameLabel : Advanced.TypeName → Name
+  | .bit => "bit" | .varbit => "varbit"
+  | .named _ id => id
+  | .smallInt => "int2" | .int => "int4" | .bigInt => "int8"
+  | .name => "name" | .text => "text" | .varchar => "varchar" | .char => "bpchar"
+  | .bool => "bool" | .real => "float4" | .doublePrecision => "float8"
+  | .negativeScaleNumeric .. | .numeric => "numeric" | .date => "date" | .time => "time"
+  | .timeTZ => "timetz" | .timestamp => "timestamp" | .timestampTZ => "timestamptz"
+  | .interval | .intervalRange _ => "interval" | .uuid => "uuid" | .json => "json"
+  | .jsonb => "jsonb" | .bytea => "bytea"
+  | .array element | .declaredArray element .. => typeNameLabel element
+
 /-- Concrete conversion preserves declaration modifiers. Well-formedness is a
 separate prerequisite, not a family-level erasure through DataType.sqlType. -/
 def concreteTypeName : Advanced.TypeName → List Nat → Option ScalarType
-  | .array element, modifiers => (concreteTypeName element modifiers).map ScalarType.asArray
+  | .array element, modifiers | .declaredArray element .., modifiers => (concreteTypeName element modifiers).map ScalarType.asArray
+  | .bit, [] => some (.bit [1]) | .bit, m => some (.bit m) | .varbit, m => some (.varbit m)
+  | .named (some "pg_catalog") "bpchar", [] => some (.char [])
+  | .named (some "pg_catalog") "bit", [] => some (.bit [])
+  | .named none "tid", [] => some (.catalogAtom .tid)
+  | .named none "point", [] => some (.catalogAtom .point)
+  | .named none "line", [] => some (.catalogAtom .line)
+  | .named none "lseg", [] => some (.catalogAtom .lseg)
+  | .named none "box", [] => some (.catalogAtom .box)
+  | .named none "path", [] => some (.catalogAtom .path)
+  | .named none "polygon", [] => some (.catalogAtom .polygon)
+  | .named none "circle", [] => some (.catalogAtom .circle)
+
+  | .named (some "pg_catalog") id, [] => (CatalogAtom.fromName id).map .catalogAtom
   | .smallInt, [] => some .smallInt
   | .int, [] => some .int32 | .bigInt, [] => some .int64
   | .name, [] => some .name
   | .text, [] => some .text | .bool, [] => some .bool
   | .real, [] => some .real | .doublePrecision, [] => some .doublePrecision
+  | .negativeScaleNumeric p m, [] => some (.negativeScaleNumeric p m)
   | .numeric, m => some (.numeric m) | .varchar, m => some (.varchar m)
   | .char, [] => some (.char [1]) | .char, m => some (.char m)
   | .date, [] => some .date | .time, m => some (.time m)
@@ -264,14 +438,14 @@ def concreteTypeName : Advanced.TypeName → List Nat → Option ScalarType
   | _, _ => none
 
 def concreteType (type : Advanced.DataType) : Option ScalarType :=
-  concreteTypeName type.name type.modifiers
+  concreteTypeName type.name.inStockCatalog type.modifiers
 
 /-- Repeated declared dimensions do not create a different concrete type. -/
 theorem concreteType_array_rank (element : Advanced.TypeName) (modifiers : List Nat) :
     concreteType ⟨.array (.array element), modifiers⟩ =
       concreteType ⟨.array element, modifiers⟩ := by
-  simp only [concreteType, concreteTypeName]
-  cases concreteTypeName element modifiers <;> simp
+  simp only [concreteType, Advanced.TypeName.inStockCatalog, concreteTypeName]
+  cases concreteTypeName element.inStockCatalog modifiers <;> simp
 
 def ExprType.nullable : ExprType → Bool
   | none => true | some type => type.nullable
@@ -301,6 +475,8 @@ TEXT and DATE are not interchangeable, and JSON has no equality/ordering. -/
 def comparisonBase (a b : ScalarType) : Option ScalarType :=
   if !a.orderable || !b.orderable then none
   else if a.unmodified = b.unmodified then some a.unmodified
+  else if (a == .catalogAtom .internalChar && b == .text) ||
+      (a == .text && b == .catalogAtom .internalChar) then some .text
   else if a.isString && b.isString then some .text
   else match numericResult a b with
     | some type => some type
@@ -356,6 +532,12 @@ def binarySignature (op : BinOp) (a b : ExprType) : Option ExprType :=
   match op with
   | .and | .or =>
       if acceptsBase .bool a && acceptsBase .bool b then some (some ⟨.bool, nullable⟩) else none
+  | .mod => do
+      -- pg_operator supplies integer and NUMERIC remainder, with no
+      -- floating-point implementation or implicit float-to-NUMERIC cast.
+      let base ← arithmeticBase op a b
+      guard ([ScalarType.smallInt, .int32, .int64, .numeric []].contains base)
+      return some ⟨base, nullable⟩
   | .add | .sub | .mul | .div =>
       (arithmeticBase op a b).map (fun base => some ⟨base, nullable⟩)
   | .eq | .ne | .lt | .le | .gt | .ge =>
@@ -414,11 +596,17 @@ rule for string-category sources or targets. This is not a common-type rule. -/
 def explicitCastAllowed (source target : ScalarType) : Bool :=
   match source, target with
   | .array sourceElement, .array targetElement => explicitCastAllowed sourceElement targetElement
+  | .catalogAtom a, .catalogAtom b => a == b
+  | .catalogAtom _, out => out.isString
+  | source, .catalogAtom .xml | source, .catalogAtom .tid => source.isString
+  | source, .catalogAtom other => other.geometry && source.isString
   | _, _ =>
     source.unmodified == target.unmodified ||
     (source.numericRank.isSome && target.numericRank.isSome) ||
     source.isString || target.isString ||
     match source.unmodified, target.unmodified with
+    | .int32, .bit _ | .int64, .bit _ | .bit _, .int32 | .bit _, .int64
+    | .varbit _, .bit _ | .bit _, .varbit _ => true
     | .int32, .bool | .bool, .int32 => true
     | .date, .timestamp _ | .date, .timestampTZ _
     | .time _, .interval _ | .time _, .timeTZ _

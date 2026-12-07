@@ -1,0 +1,13 @@
+{
+  "tables": [],
+  "typeDefinitionState": {
+    "actor": "owner", "superuser": false, "ownedRoles": ["owner"],
+    "schemas": ["pg_catalog", "app"], "usableSchemas": ["pg_catalog", "app"], "createSchemas": ["app"],
+    "creationSchema": "app", "searchPath": ["pg_catalog", "app"],
+    "closedNames": ["positive", "pair", "payload"], "builtinUsage": ["int2","int4","int8","text","varchar","bool"],
+    "otherTypes": [{"schema":"app","name":"_pair"},{"schema":"app","name":"_payload"}],
+    "otherRelations": [], "domains": [],
+    "composites": [{"id":{"schema":"app","name":"pair"},"owner":"owner","slots":[],"independent":true}],
+    "bases": [{"id":{"schema":"app","name":"payload"},"owner":"owner","length":-1,"storage":"extended","noDomains":true}]
+  }
+}

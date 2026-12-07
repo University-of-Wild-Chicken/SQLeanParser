@@ -106,10 +106,11 @@ def contextValuesRenderingTests : IO Nat := do
     count := count + 1 + (← roundTrip (.call names args) [])
   for source in ["CURRENT_CATALOG()", "CURRENT_USER()", "USER()", "CURRENT_ROLE()",
       "SESSION_USER()", "SYSTEM_USER()", "CURRENT_SCHEMA(,)", "CURRENT_SCHEMA.x",
-      "CURRENT_SCHEMA[1]", "CURRENT_SCHEMA(*)"] do
+      "CURRENT_SCHEMA[1]"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1
-  expectError "FROM context value is a separate native table-function form"
+  let _ ← expectOk "star-decorated function syntax" (Advanced.parseExpression "CURRENT_SCHEMA(*)")
+  let _ ← expectOk "FROM context value is a native table-function form"
     (Advanced.parseQuery "SELECT 1 FROM CURRENT_SCHEMA")
   count := count + 1
   for (source, type) in [("NAME", DataType.mk .name []),

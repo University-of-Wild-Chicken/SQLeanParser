@@ -18,6 +18,7 @@ mutual
   def translateExpr (expr : Advanced.Expr) : Advanced.Expr :=
     match expr with
     | .literal value => .literal value
+    | .setToDefault => .setToDefault
     | .null => .null
     | .contextValue value => .contextValue value
     | .decimal raw => .decimal raw
@@ -28,8 +29,10 @@ mutual
     | .quantifiedComparison op quantifier left right =>
         .quantifiedComparison op quantifier (translateExpr left) (translateExpr right)
     | .unary op arg => .unary op (translateExpr arg)
+    | .rowNumber window => .rowNumber window
     | .countAll => .countAll
     | .aggregate fn arg distinct => .aggregate fn (translateExpr arg) distinct
+    | .fieldSelect arg name => .fieldSelect (translateExpr arg) name
     | .isNull arg negated => .isNull (translateExpr arg) negated
     | .pattern arg pattern insensitive => .pattern (translateExpr arg) (translateExpr pattern) insensitive
     | .regex arg pattern insensitive negated =>
@@ -57,6 +60,10 @@ mutual
           have : sizeOf element.val < sizeOf elements := List.sizeOf_lt_of_mem element.property
           translateExpr element.val)
     | .substring form args => .substring form
+        (args.attach.map fun (arg : {v : Advanced.Expr // v ∈ args}) =>
+          have : sizeOf arg.val < sizeOf args := List.sizeOf_lt_of_mem arg.property
+          translateExpr arg.val)
+    | .pgScalar form args => .pgScalar form
         (args.attach.map fun (arg : {v : Advanced.Expr // v ∈ args}) =>
           have : sizeOf arg.val < sizeOf args := List.sizeOf_lt_of_mem arg.property
           translateExpr arg.val)
@@ -100,6 +107,7 @@ mutual
     | .inQuery arg query => .inQuery (translateExpr arg) (translateParameters query)
     | .exists query => .exists (translateParameters query)
     | .scalarQuery query => .scalarQuery (translateParameters query)
+    | .arrayQuery query => .arrayQuery (translateParameters query)
   termination_by sizeOf expr
   decreasing_by all_goals (simp_all <;> omega)
 
@@ -142,7 +150,19 @@ mutual
 
   def translateSource (source : Advanced.From) : Advanced.From :=
     match source with
+    | .decorated base modif args => .decorated (translateSource base) modif
+        (args.attach.map fun (arg : {v : Advanced.Expr // v ∈ args}) =>
+          have : sizeOf arg.val < sizeOf args := List.sizeOf_lt_of_mem arg.property
+          translateExpr arg.val)
     | .table name alias columns schema => .table name alias columns schema
+    | .xmlTable spec args alias cols lateral => .xmlTable spec
+        (args.attach.map fun (arg : {v : Advanced.Expr // v ∈ args}) =>
+          have : sizeOf arg.val < sizeOf args := List.sizeOf_lt_of_mem arg.property
+          translateExpr arg.val) alias cols lateral
+    | .functionTable spec calls => .functionTable spec (calls.attach.map fun e =>
+        have := List.sizeOf_lt_of_mem e.property
+        translateExpr e.val)
+    | .rangeFunction call alias cols lateral ord => .rangeFunction (translateExpr call) alias cols lateral ord
     | .derivedAnonymous query lateral => .derivedAnonymous (translateParameters query) lateral
     | .derived query alias columns lateral => .derived (translateParameters query) alias columns lateral
     | .join kind left right condition =>
@@ -169,6 +189,10 @@ mutual
 
   def translateQueryBody (body : Advanced.QueryBody) : Advanced.QueryBody :=
     match body with
+    | .namedWindows s defs args => .namedWindows (translateSelect s) defs (args.attach.map fun e =>
+        have := List.sizeOf_lt_of_mem e.property
+        translateExpr e.val)
+    | .fetchWithTies q => .fetchWithTies (translateParameters q)
     | .values rows => .values (rows.attach.map fun (row : {r : List Advanced.Expr // r ∈ rows}) =>
         have : sizeOf row.val < sizeOf rows := List.sizeOf_lt_of_mem row.property
         row.val.attach.map fun (expr : {e : Advanced.Expr // e ∈ row.val}) =>
@@ -214,6 +238,23 @@ theorem map_attached_rows (rows : List (List α)) (f : α → β) (g : List β �
       intro row _
       rw [List.attach_map_val]
     _ = _ := List.attach_map_val (l := rows) (f := fun (row : List α) => g (row.map f))
+
+@[simp] theorem translate_function_table (s : FunctionTable) (calls : List Advanced.Expr) :
+    translateSource (.functionTable s calls) = .functionTable s (calls.map translateExpr) := by
+  simp only [translateSource,List.attach_map_val]
+
+@[simp] theorem translate_window_body (s : Advanced.Select) (defs : List NamedWindow) (args : List Advanced.Expr) :
+    translateQueryBody (.namedWindows s defs args) = .namedWindows (translateSelect s) defs (args.map translateExpr) := by
+  simp only [translateQueryBody,List.attach_map_val]
+
+@[simp] theorem translate_fetch_body (q : Advanced.Query) :
+    translateQueryBody (.fetchWithTies q) = .fetchWithTies (translateParameters q) := by rw [translateQueryBody]
+
+@[simp] theorem translate_fetch_query (q : Advanced.Query) :
+    translateParameters {body := .fetchWithTies q} = {body := .fetchWithTies (translateParameters q)} := by
+  rw [translateParameters]
+  change ({body := translateQueryBody (.fetchWithTies q)} : Advanced.Query) = _
+  rw [translate_fetch_body]
 
 @[simp] theorem translate_values_body (rows : List (List Advanced.Expr)) :
     translateQueryBody (.values rows) = .values (rows.map (List.map translateExpr)) := by

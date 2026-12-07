@@ -28,6 +28,10 @@ private def lexicalCases : List (String × List String) := [
   ("U&'d!0061t' UESCAPE $$!$$", ["SCONST"]),
   ("U&'\\D83D\\DE00 \\+01F600'", ["SCONST"]),
   ("E'\\uD83D\\uDE00 \\U0001F600 \\xC3\\xA9'", ["SCONST"]),
+  ("U&'\\00'\n'41'", ["SCONST"]),
+  ("U&'\\D83D' -- join\n'\\DE00'", ["SCONST"]),
+  ("U&'!'\n'!' UESCAPE '!'", ["SCONST"]),
+  ("U&'!+01'\n'F600' UESCAPE '!'", ["SCONST"]),
   ("0 2147483647 2147483648", ["ICONST", "ICONST", "FCONST"]),
   ("0xFF 0X_7fff_ffff 0x80000000", ["ICONST", "ICONST", "FCONST"]),
   ("0o77 0b_1010 1_000", ["ICONST", "ICONST", "ICONST"]),
@@ -59,10 +63,15 @@ private def badLexicalCases : List String := [
   "E'\\u0'", "E'\\u0000'", "E'\\U00110000'", "E'\\uD800'", "E'\\uDC00'",
   "E'\\xFF'", "E'\\000'", "U&'\\0000'", "U&'\\+110000'", "U&'\\D800x'",
   "U&'\\DC00'", "U&'\\qqqq'", "U&'x' UESCAPE 'λ'", "\u0000", "{",
+  "U&'\\D83D'\n'\\0041'", "U&'\\00'\n'Q1'", "E'\\uD83D'\n'\\uDE00'",
   String.ofList (List.replicate 64 '@')
 ]
 
 def postgresLexerTests : IO Nat := do
+  for (raw, value) in [("E'\\xC3\\xA9'", "é"), ("$雪$'$1$雪$", "'$1"),
+      ("'a' -- line\n'b'", "ab"), ("U&'a!0062' /*gap*/ UESCAPE '!'", "ab")] do
+    let (decoded, used) ← expectOk raw (scanTextLiteral (raw ++ "::text").toList)
+    SQLean.Tests.assert (used == raw.length && decoded == value) raw
   for (source, expected) in lexicalCases do
     let result ← expectOk s!"PostgreSQL lexical {source}" ((lex source).mapError reprStr)
     have _source : reconstruct result.pieces result.trailing = source := result.preserved
@@ -85,6 +94,6 @@ def postgresLexerTests : IO Nat := do
   for keyword in Generated.keywords do
     let result ← expectOk s!"keyword {keyword.spelling}" ((lex keyword.spelling).mapError reprStr)
     SQLean.Tests.assert (result.tokens.map (·.kind) == [keyword.symbol]) "keyword table disagreement"
-  pure (lexicalCases.length + badLexicalCases.length + Generated.keywords.size)
+  pure (4 + lexicalCases.length + badLexicalCases.length + Generated.keywords.size)
 
 end SQLean.Tests

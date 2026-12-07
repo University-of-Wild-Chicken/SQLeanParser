@@ -74,6 +74,7 @@ def arrayTypeContractTests : IO Nat := do
         s!"array cast loses element modifiers: {reprStr declaration}"
       count := count + 3
   let exact : List (String × SelectContract.ExactType) := [
+    ("SELECT array_length('{1}'::INTEGER[], 1) AS v", ⟨.int32, true⟩),
     ("SELECT '{1,NULL}'::INTEGER[] AS v", ⟨.array .int32, false⟩),
     ("SELECT CAST(NULL AS INTEGER[][]) AS v", ⟨.array .int32, true⟩),
     ("SELECT CAST('{null,1}'::JSONB[] AS INTEGER[]) AS v", ⟨.array .int32, false⟩),
@@ -139,8 +140,7 @@ def arrayTypeContractTests : IO Nat := do
     "SELECT '{null}'::JSON[] BETWEEN '{null}'::JSON[] AND '{null}'::JSON[]",
     "SELECT CASE '{null}'::JSON[] WHEN '{null}'::JSON[] THEN 1 END",
     "SELECT * FROM (SELECT '{null}'::JSON[] AS id) l JOIN (SELECT '{null}'::JSON[] AS id) r USING (id)",
-    "SELECT '{1}'::INTEGER[] = '{1}'",
-    "SELECT array_length('{1}'::INTEGER[], 1)"]
+    "SELECT '{1}'::INTEGER[] = '{1}'"]
   for sql in unsupported do
     let query ← expectOk sql (Advanced.parseQuery sql)
     match SelectContract.checkQuery .basicV32 [] [] query with

@@ -49,7 +49,7 @@ private def quantifiedOneExpr (quantifier : Advanced.ArrayQuantifier) : Advanced
 private theorem quantifiedOne_typed (quantifier : Advanced.ArrayQuantifier) :
     ExprValidCore (QueryValid .basicV35 [] []) [] [] .empty
       (quantifiedOneExpr quantifier) (some ⟨.bool, false⟩) [] :=
-  .quantifiedQuery (selected := ⟨[.int32, .int32], .bool⟩)
+  .quantifiedQuery (a := .literal (.int 1)) (column := quantifiedOneColumn) (env := []) (selected := ⟨[.int32, .int32], .bool⟩)
     (.int (by decide)) quantifiedOne_valid rfl
 
 private theorem quantifiedOne_collation (quantifier : Advanced.ArrayQuantifier) :
@@ -108,7 +108,7 @@ example : SelectValid .basicV35 [] []
 example (quantifier : Advanced.ArrayQuantifier) :
     ExprValidCore (QueryValid .basicV35 [] []) [] [] .empty
       (.quantifiedQuery .le quantifier .null quantifiedOne) (some ⟨.bool, true⟩) [] :=
-  .quantifiedQuery (selected := ⟨[.int32, .int32], .bool⟩) .null quantifiedOne_valid rfl
+  .quantifiedQuery (a := .null) (column := quantifiedOneColumn) (env := []) (selected := ⟨[.int32, .int32], .bool⟩) .null quantifiedOne_valid rfl
 
 /-- Child TEXT is finalized, whereas an array-expression quantifier selects
 against the array element type. The two overload obligations differ. -/

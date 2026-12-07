@@ -383,10 +383,16 @@ class ArrayPredicatesCliTests(unittest.TestCase):
             checker.parse_results(good + good)
 
     def test_boundaries_keep_incompatible_element_types_separate_from_unsupported_json(self):
+        rendered = subprocess.CompletedProcess([], 0, json.dumps({"status": "rendered"}), "")
         good = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
+        malformed = {'SELECT ARRAY[1] &&'}
+
+        def render(args, *, stdin=None):
+            return good if (stdin or args[-1]) in malformed else rendered
+
         with patch.object(checker, "assert_report") as reports, \
-                patch.object(checker, "invoke", return_value=good) as invoke:
+                patch.object(checker, "invoke", side_effect=render) as invoke:
             self.assertEqual(checker.boundaries(), 41)
         self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 18)
         self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 9)

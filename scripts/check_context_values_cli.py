@@ -24,6 +24,13 @@ def source_registry():
         pg + "expressions.sql:statement-12": (("?column?", "bool", False),),
         pg + "expressions.sql:statement-13": (("current_schema", "name", True),),
         pg + "guc.sql:statement-156": (("?column?", "bool", False),),
+        pg + "privileges.sql:statement-100": (("session_user", "name", False), ("current_role", "name", False),
+                                              ("current_user", "name", False), ("role", "text", True)),
+        pg + "privileges.sql:statement-116": (("c_r_ok", "bool", False), ("c_u_ok", "bool", False),
+                                              ("role", "text", True)),
+        "context_values:pgweb:pkg/statements/sql/info_simple.sql:whole-file": (
+            ("session_user", "name", False), ("current_user", "name", False), ("current_database", "name", False),
+            ("current_schemas", "name[]", False), ("version", "text", True)),
         pg + "privileges.sql:statement-150": (("session_user", "name", False), ("current_user", "name", False)),
         pg + "temp.sql:statement-160": (("is_temp_schema", "bool", True),),
         "context_values:materialize:test/sqllogictest/current_database.slt:sqllogic-query-12":
@@ -38,16 +45,14 @@ def source_registry():
     result.update({duck + str(index): ((label, "name", False),)
                    for index, label in ((6, "current_user"), (11, "current_catalog"),
                                         (26, "user"), (31, "session_user"))})
-    assert len(result) == 13 and sum(map(len, result.values())) == 15
+    for index in (696, 709, 710, 721, 722):
+        result[pg + f"privileges.sql:statement-{index}"] = (("has_table_privilege", "bool", True),)
+    assert len(result) == 21 and sum(map(len, result.values())) == 32
     return result
 
 
 def unsupported_source_free():
-    prefix = "context_values:postgres:src/test/regress/sql/privileges.sql:statement-"
-    return {prefix + str(index) for index in (100, 116, 696, 709, 710, 721, 722)} | {
-        "context_values:pgweb:pkg/statements/sql/info.sql:whole-file",
-        "context_values:pgweb:pkg/statements/sql/info_simple.sql:whole-file",
-    }
+    return {"context_values:pgweb:pkg/statements/sql/info.sql:whole-file"}
 
 
 def load_cases():
@@ -257,7 +262,7 @@ def analysis_boundaries():
         ("SELECT current_schemas()", "42883"), ("SELECT current_schemas(1)", "42883"),
         ("SELECT current_schemas(TRUE,FALSE)", "42883"), ("SELECT CURRENT_SCHEMA = 1", "42883"),
         ("SELECT CURRENT_SCHEMA LIKE 1", "42883"), ("SELECT CURRENT_SCHEMA ~ TRUE", "42883"),
-    )] + [(sql, "parse", "42601") for sql in (
+    )] + [(sql, "invalid", "42601") for sql in (
         "SELECT 'a'::NAME(2)", "SELECT CAST(NULL AS NAME(2)[])",
     )] + [(sql, "valid", "00000") for sql in (
         "SELECT NAME 'x' = NAME 'x'", "SELECT CURRENT_SCHEMA = 'pg_catalog'::CHAR(12)",
@@ -276,8 +281,12 @@ def analysis_script():
 
 
 def boundaries():
-    for sql, status, _ in analysis_boundaries():
-        if status != "parse":
+    for sql, status, state in analysis_boundaries():
+        if state == "42601":
+            result = assert_report(["--assurance", "contract", sql], status, "contract",
+                                   profile="sqlean-pg16-type-modifiers-v0.1")
+            assert result["diagnostic"]["code"] == "postgresql." + state, result
+        else:
             assert_report(["--assurance", "contract", sql], status, "contract")
     unsupported = [
         'SELECT "CURRENT_USER"()',
@@ -292,7 +301,6 @@ def boundaries():
         assert_report(["--assurance", "contract", sql], "unsupported", "contract")
     malformed = ["SELECT " + word + "()" for word in (
         "CURRENT_CATALOG", "CURRENT_USER", "USER", "CURRENT_ROLE", "SESSION_USER", "SYSTEM_USER")]
-    malformed += [sql for sql, status, _ in analysis_boundaries() if status == "parse"]
     for sql in malformed:
         result = invoke(["--render-assurance", "identity"], stdin=sql)
         report = json.loads(result.stdout)
@@ -301,7 +309,7 @@ def boundaries():
     # The expanded tier retains NAME as its own opaque family for direct
     # context results; it does not erase the value to TEXT.
     assert_report(["--assurance", "checked", "SELECT CURRENT_SCHEMA"], "checked", "checked")
-    return sum(status != "parse" for _, status, _ in analysis_boundaries()) + len(unsupported) + len(malformed) + 1 + len(promoted)
+    return len(analysis_boundaries()) + len(unsupported) + len(malformed) + 1 + len(promoted)
 
 
 def main():
@@ -351,7 +359,7 @@ def main():
         from context_values_native_states import check_states
         state_count = check_states(psql)
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
-    print("PASS: 50 authored full-query certificates; 50 source renderings and 13 fixed source certificates")
+    print("PASS: 50 authored full-query certificates; 50 source renderings and 21 fixed source certificates")
     print(f"PASS: {boundary_count} static/parser boundaries; 50 exact SQLite exclusions/input boundaries")
     print(f"PASS: PostgreSQL {version}: {len(values)} value/OID, {len(nulls)} SQL NULL, "
           f"{len(metadata)} descriptor, {len(error_states)} expected-error observations")

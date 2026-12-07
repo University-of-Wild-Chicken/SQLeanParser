@@ -21,7 +21,7 @@ PostgreSQL temporal, identifier, JSON and binary types are excluded instead of
 being silently interpreted as SQLite NUMERIC affinity. -/
 def checkSQLiteDataType (type : DataType) : Except Failure Unit :=
   match type.name with
-  | .array _ => unsupported "array-type"
+  | .array _ | .declaredArray .. => unsupported "array-type"
   | .date | .time | .timeTZ | .timestamp | .timestampTZ | .interval | .intervalRange _
   | .uuid | .json | .jsonb | .bytea | .name => unsupported "PostgreSQL-type"
   | _ => pure ()
@@ -33,6 +33,9 @@ private def sqliteRowOperand : Advanced.Expr → Bool
 mutual
   def checkSQLiteExpr (expr : Advanced.Expr) : Except Failure Unit := do
     match expr with
+    | .setToDefault => unsupported "default-expression"
+    | .fieldSelect .. => unsupported "composite-field"
+    | .rowNumber _ => unsupported "window-function"
     | .contextValue _ => unsupported "context-value"
     | .column _ _ schema =>
         if schema.isSome then unsupported "schema-qualification" else pure ()
@@ -44,6 +47,7 @@ mutual
     | .containment .. => unsupported "containment"
     | .overlap .. => unsupported "overlap"
     | .extract .. => unsupported "extract"
+    | .pgScalar .. => unsupported "postgresql-scalar"
     | .substring .. => unsupported "substring"
     | .collate .. => unsupported "collation"
     | .binary _ left right | .concat left right | .filteredAggregate left right =>
@@ -60,7 +64,7 @@ mutual
     | .unary _ arg | .aggregate _ arg _ =>
         checkSQLiteExpr arg
     | .cast arg type => checkSQLiteDataType type; checkSQLiteExpr arg
-    | .array _ => unsupported "array-constructor"
+    | .array _ | .arrayQuery _ => unsupported "array-constructor"
     | .row elements =>
         if elements.length < 2 then unsupported "row-arity"
         else elements.attach.forM fun (element : {v : Advanced.Expr // v ∈ elements}) =>
@@ -99,9 +103,12 @@ mutual
 
   def checkSQLiteSource (source : From) : Except Failure Unit := do
     match source with
+    | .decorated .. => unsupported "explicit-range-modifier"
     | .table _ _ columns schema =>
         if schema.isSome then unsupported "schema-qualification"
         else if columns.isEmpty then pure () else unsupported "relation-column-aliases"
+    | .xmlTable .. => unsupported "xmltable"
+    | .functionTable .. | .rangeFunction .. => unsupported "table-functions"
     | .derivedAnonymous _ _ => unsupported "anonymous-derived-source"
     | .derived query _ columns lateral =>
         if lateral then unsupported "LATERAL"
@@ -115,7 +122,8 @@ mutual
   decreasing_by all_goals (simp_all <;> omega)
 
   def checkSQLiteSelect (select : Select) : Except Failure Unit := do
-    if !select.distinctOn.isEmpty then unsupported "DISTINCT-ON"
+    if select.items.isEmpty then unsupported "empty-select-list"
+    else if !select.distinctOn.isEmpty then unsupported "DISTINCT-ON"
     else
       select.items.attach.forM fun (item : {i : Advanced.SelectItem // i ∈ select.items}) =>
         have : sizeOf item.val < sizeOf select.items := List.sizeOf_lt_of_mem item.property
@@ -143,8 +151,10 @@ mutual
       query.ctes.attach.forM fun (cte : {c : Advanced.CTE // c ∈ query.ctes}) =>
         have : sizeOf cte.val < sizeOf query.ctes := List.sizeOf_lt_of_mem cte.property
         have : sizeOf cte.val.query < sizeOf cte.val := by cases cte.val; simp; omega
-        checkSQLiteQuery cte.val.query
+        if cte.val.options.traversal then unsupported "SEARCH/CYCLE" else checkSQLiteQuery cte.val.query
       match _h : query.body with
+      | .namedWindows .. => unsupported "named-WINDOW"
+      | .fetchWithTies _ => unsupported "FETCH-WITH-TIES"
       | .values _ => unsupported "VALUES-query"
       | .select select => checkSQLiteSelect select
       | .set op all left right =>
@@ -153,6 +163,8 @@ mutual
             unsupported "operand-local-clauses"
           else
             match right.body with
+            | .namedWindows .. => unsupported "named-WINDOW"
+            | .fetchWithTies _ => unsupported "FETCH-WITH-TIES"
             | .values _ => unsupported "VALUES-query"
             | .set .. => unsupported "right-nested-compound"
             | .select _ =>
@@ -161,7 +173,8 @@ mutual
       query.orderBy.attach.forM fun (order : {o : Advanced.OrderBy // o ∈ query.orderBy}) =>
         have : sizeOf order.val < sizeOf query.orderBy := List.sizeOf_lt_of_mem order.property
         have : sizeOf order.val.expr < sizeOf order.val := by cases order.val; simp; omega
-        checkSQLiteExpr order.val.expr
+        if order.val.direction matches .usingOperator _ then unsupported "sort-operator"
+        else checkSQLiteExpr order.val.expr
       match _h : query.limit with
       | none => pure () | some expr => checkSQLiteExpr expr
       match _h : query.offset with

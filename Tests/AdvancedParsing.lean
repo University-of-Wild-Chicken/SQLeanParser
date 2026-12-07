@@ -6,6 +6,19 @@ namespace SQLean.Tests
 open Advanced
 
 private def accepted : List String := [
+  "SELECT 1::VARCHAR(0)", "SELECT 1::NUMERIC(0)", "SELECT 1::NUMERIC(1001)",
+  "SELECT 1::NUMERIC(2,1001)", "SELECT 1::NUMERIC(2,1,1)",
+  "SELECT 1 IN (1) IN (2)",
+  "INSERT INTO t VALUES (1) ON CONFLICT DO UPDATE SET id = 1",
+  "INSERT INTO t SELECT", "SELECT", "SELECT FROM t", "SELECT 1 IN (SELECT)",
+  "CREATE TABLE t ()", "CREATE TABLE t (id INT REFERENCES other(id))", "CREATE TABLE t (id UNKNOWN)", "SELECT $1::app.river_job_state[], NULL::pg_catalog.regclass",
+  "TABLE sales.users ORDER BY id LIMIT 2",
+  "SELECT * FROM (TABLE users) u",
+  "SELECT (TABLE users LIMIT 1), EXISTS (TABLE users)",
+  "SELECT 1 IN (TABLE users), 2 = ANY (TABLE users)",
+  "WITH q AS (TABLE users), r AS (TABLE q) TABLE r",
+  "TABLE a UNION ALL (TABLE b INTERSECT TABLE c)",
+  "INSERT INTO users TABLE archived_users",
   "SELECT id IN (SELECT user_id FROM orders) FROM users",
   "SELECT id NOT IN (SELECT user_id FROM orders WHERE amount > 1.25) FROM users",
   "SELECT id IN ((SELECT user_id FROM orders) INTERSECT (SELECT id FROM users)) FROM users",
@@ -45,6 +58,7 @@ private def accepted : List String := [
   "UPDATE users AS u SET name = $1, age = age + 1.0 WHERE EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id) RETURNING id",
   "DELETE FROM users u WHERE id IN (SELECT user_id FROM orders) RETURNING id",
   "CREATE TABLE t (id BIGINT PRIMARY KEY, label VARCHAR(30) NOT NULL DEFAULT 'a', price NUMERIC(12,2), score DOUBLE PRECISION, valid BOOLEAN DEFAULT TRUE, UNIQUE(label))",
+  "CREATE TABLE t (PRIMARY KEY(id)) INHERITS (parent_table)",
   "CREATE TABLE IF NOT EXISTS t (id INT NULL, value TEXT UNIQUE, PRIMARY KEY(id))",
   "CREATE TABLE t (id INTEGER, x REAL DEFAULT 1.25, y TEXT DEFAULT NULL, PRIMARY KEY (id), UNIQUE (x, y))",
   "ALTER TABLE t ADD COLUMN IF NOT EXISTS x INTEGER NOT NULL DEFAULT 0, ADD y TEXT",
@@ -59,9 +73,12 @@ private def accepted : List String := [
 ]
 
 private def rejected : List String := [
-  "", "SELECT", "SELECT FROM t", "SELECT 1; SELECT 2", "SELECT 1;;",
-  "SELECT 1 IN ()", "SELECT 1 IN (1,)", "SELECT 1 IN (SELECT)", "SELECT 1 IN SELECT 1",
+  "", "SELECT 1; SELECT 2", "SELECT 1;;",
+  "SELECT 1 IN ()", "SELECT 1 IN (1,)", "SELECT 1 IN SELECT 1",
   "SELECT EXISTS ()", "SELECT EXISTS SELECT 1", "SELECT EXISTS (1)", "SELECT NOT EXISTS",
+  "TABLE", "TABLE ONLY t", "TABLE ONLY (s.t)", "TABLE t AS x", "TABLE t WHERE true",
+  "TABLE t JOIN s ON true", "TABLE catalog.schema.t", "TABLE t.*", "TABLE t **",
+  "TABLE SELECT", "TABLE LEFT", "TABLE deferrable", "TABLE t()",
   "SELECT * FROM LATERAL t",
   "SELECT * FROM a LEFT JOIN b", "SELECT * FROM a JOIN b USING ()",
   "SELECT * FROM a JOIN b USING (id,)", "SELECT * FROM a JOIN b USING id",
@@ -74,23 +91,20 @@ private def rejected : List String := [
   "SELECT .", "SELECT 1e", "SELECT 1e+", "SELECT 1e-", "SELECT 1.2.3",
   "SELECT 1abc", "SELECT 1e2x", "SELECT .e2", "SELECT 1..2", "SELECT 1e2.0",
   "SELECT $0", "SELECT $", "SELECT $-1", "SELECT $1name", "SELECT ?, $1", "SELECT $1, ?",
-  "SELECT 1 IN (1) IN (2)", "SELECT 1 BETWEEN 0 AND", "SELECT 1 BETWEEN AND 2",
+  "SELECT 1 BETWEEN 0 AND", "SELECT 1 BETWEEN AND 2",
   "SELECT 1 NOT = 2", "SELECT 1 = 2 = 3", "SELECT 1 FILTER (WHERE TRUE)",
   "SELECT (COUNT(*)) FILTER (WHERE TRUE)", "SELECT COUNT(DISTINCT *)",
-  "SELECT CAST(1 AS INTEGER(2))", "SELECT 1::DOUBLE", "SELECT 1::VARCHAR(0)",
-  "SELECT 1::NUMERIC(0)", "SELECT 1::NUMERIC(1001)", "SELECT 1::NUMERIC(2,1001)",
-  "SELECT 1::NUMERIC(2,1,1)", "SELECT 1::VARCHAR(2,1)",
+  "SELECT CAST(1 AS INTEGER(2))", "SELECT 1::DOUBLE", "SELECT 1::VARCHAR(2,1)",
   "INSERT INTO t VALUES ()", "INSERT INTO t VALUES (1) ON CONFLICT",
   "INSERT INTO t VALUES (1) ON CONFLICT () DO NOTHING",
-  "INSERT INTO t VALUES (1) ON CONFLICT DO UPDATE SET id = 1",
   "INSERT INTO t VALUES (1) ON CONFLICT (id) DO UPDATE",
   "INSERT INTO t VALUES (1) ON CONFLICT (id) DO UPDATE SET",
-  "INSERT INTO t SELECT", "INSERT INTO t VALUES (1) RETURNING",
-  "CREATE TABLE t ()", "CREATE TABLE t (id)", "CREATE TABLE t (id UNKNOWN)",
+  "INSERT INTO t VALUES (1) RETURNING",
+  "CREATE TABLE t (id)",
   "CREATE TABLE t (id INT,)", "CREATE TABLE t (id INT NULL NOT NULL)",
   "CREATE TABLE t (id INT DEFAULT 1 DEFAULT 2)", "CREATE TABLE t (id INT UNIQUE UNIQUE)",
-  "CREATE TABLE t (id INT PRIMARY KEY PRIMARY KEY)", "CREATE TABLE t (PRIMARY KEY(id))",
-  "CREATE TABLE t (id INT, UNIQUE())", "CREATE TABLE t (id INT REFERENCES other(id))",
+  "CREATE TABLE t (id INT PRIMARY KEY PRIMARY KEY)",
+  "CREATE TABLE t (id INT, UNIQUE())", "CREATE TABLE t (id INT REFERENCES)",
   "ALTER TABLE t", "ALTER TABLE t ADD", "ALTER TABLE t DROP COLUMN",
   "ALTER TABLE t ALTER COLUMN x SET", "ALTER TABLE t ALTER COLUMN x DROP",
   "ALTER TABLE t RENAME COLUMN x", "ALTER TABLE t RENAME TO x, ADD y INT",
@@ -120,6 +134,16 @@ def advancedParsingTests : IO Nat := do
     let ast ← expectOk sql (Advanced.parse sql)
     let again ← expectOk "advanced canonical SQL" (Advanced.parse (Advanced.render ast))
     SQLean.Tests.assert (ast == again) s!"canonical SQL changed AST: {sql}\n{Advanced.render ast}"
+  for (sql, canonical) in [
+      ("TABLE t", "SELECT * FROM t"), ("TABLE t *", "SELECT * FROM t"),
+      ("TABLE \"Odd.Schema\".select *", "SELECT * FROM \"Odd.Schema\".select"),
+      ("WITH q AS (VALUES (1)) TABLE q", "WITH q AS (VALUES (1)) SELECT * FROM q")] do
+    let parsed ← expectOk sql (Advanced.parseQuery sql)
+    let target ← expectOk canonical (Advanced.parseQuery canonical)
+    SQLean.Tests.assert (parsed == target) s!"TABLE and SELECT * disagree: {sql}"
+  for sql in ["TABLE t", "WITH q AS (SELECT 1) TABLE q", "SELECT * FROM (TABLE t) q",
+      "SELECT 1 UNION TABLE t", "SELECT 1 IN (TABLE t)"] do
+    expectError sql (Advanced.parseSQLiteQuery sql)
   for sql in rejected do
     expectError sql (Advanced.parse sql)
   for (sql, limit, offset) in paginationAccepted do
@@ -158,6 +182,6 @@ def advancedParsingTests : IO Nat := do
   match Advanced.parse "SELECT 1;\n  1e+" with
   | .error e => SQLean.Tests.assert (e.position.line == 2 && e.position.column == 3) "numeric diagnostic lost source position"
   | .ok _ => throw (IO.userError "malformed numeric exponent accepted")
-  pure (accepted.length * 2 + rejected.length + paginationAccepted.length * 2 + 19)
+  pure (accepted.length * 2 + rejected.length + paginationAccepted.length * 2 + 28)
 
 end SQLean.Tests

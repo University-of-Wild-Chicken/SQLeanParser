@@ -144,7 +144,11 @@ def boundaries():
     unsupported = [
         "SELECT ROW(1,2) || 'x'::TEXT",
     ]
-    syntax = ["SELECT 'x' | 'y'", "SELECT 'x' ||| 'y'", "SELECT 'x' ||"]
+    operator_forms = ["SELECT 'x' | 'y'", "SELECT 'x' ||| 'y'"]
+    for sql in operator_forms:
+        result = invoke(["--render-assurance", "identity", sql])
+        assert result.returncode == 0 and json.loads(result.stdout)["status"] == "rendered", (sql, result.stdout)
+    syntax = ["SELECT 'x' ||"]
     for status, queries in (("invalid", invalid), ("unsupported", unsupported), ("valid", valid)):
         for sql in queries:
             assert_report(["--assurance", "contract", sql], status, "contract")
@@ -156,7 +160,7 @@ def boundaries():
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (1, "invalid", "input.parse"), report
     assert_report(["--assurance", "checked", "SELECT 'x' || 'y'"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(valid) + len(syntax) + 2
+    return len(invalid) + len(unsupported) + len(valid) + len(syntax) + len(operator_forms) + 2
 
 
 def main():

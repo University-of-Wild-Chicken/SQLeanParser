@@ -1,0 +1,2227 @@
+{
+  "focusedControls": {
+    "equalNativeTrees": 15,
+    "nativeGrammarRejections": 3,
+    "shadowedTypeExecutions": 4
+  },
+  "sourceCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "nativeVersion": "160015|16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "sha256": {
+    "binary": "7e2ab544851cd526244d0c196d965dbca52fa755b50c1417597488bb01dc0a4e",
+    "postgres": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "driver": "06a2ae1b9548b88ab57a8a0f3dad605aee50dcbd486e838dda41e4c6b77a52c3",
+    "native_bridge": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+    "source_manifest": "55f4a07fb9318e46ff34f722e53e147145418e3d4eb528dfd1fcc09b7dfbb399",
+    "tree_classifier": "2d18f667e43447971021850d63691b79abde19d38e1f5ae6908ed2c69dafc22a"
+  },
+  "files": {
+    "contrib/adminpack/sql/adminpack.sql": {
+      "sha256": "00da5a88826a0f2a6619c00948ffbd1194915b52c30aeb55a577986814054cb7",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/adminpack/sql/adminpack.sql"
+    },
+    "contrib/amcheck/sql/check.sql": {
+      "sha256": "164afd65380e071f6998a9430cccbf3979fc1973502de04f67bfea56de6b6d27",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/amcheck/sql/check.sql"
+    },
+    "contrib/amcheck/sql/check_btree.sql": {
+      "sha256": "a1f2cb4cef200b9d84512ebe61697476f145a0a23111062ceecd5d4b36f28c8d",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/amcheck/sql/check_btree.sql"
+    },
+    "contrib/amcheck/sql/check_heap.sql": {
+      "sha256": "5fe894f2417ffec8778ca37e4ace32c2c91c0c34adecdb4f816d13a1fa423fd2",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/amcheck/sql/check_heap.sql"
+    },
+    "contrib/auto_explain/sql/alter_reset.sql": {
+      "sha256": "7f29c51cbc48b8033e23f0813854b9523d6d0b551b6ab25109c25ab62c6d57e2",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/auto_explain/sql/alter_reset.sql"
+    },
+    "contrib/bloom/sql/bloom.sql": {
+      "sha256": "2868726790ae581352510254fb66ba14479f94134a1e46c88cb2e4275d782937",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/bloom/sql/bloom.sql"
+    },
+    "contrib/bool_plperl/sql/bool_plperl.sql": {
+      "sha256": "793ec65659011e1b8bd4082e17e2567dd68c10f143778327e27455079d8f018c",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/bool_plperl/sql/bool_plperl.sql"
+    },
+    "contrib/btree_gin/sql/bytea.sql": {
+      "sha256": "8f80ed7cf1148b1c37dcf34afd4fefe26b1b1ff5623f196b58698012e5002cf2",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/btree_gin/sql/bytea.sql"
+    },
+    "contrib/btree_gin/sql/enum.sql": {
+      "sha256": "ed751e2c43238947503fb6467e07b4679085117be23e5a4b939d2e6950bf481c",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/btree_gin/sql/enum.sql"
+    },
+    "contrib/btree_gin/sql/install_btree_gin.sql": {
+      "sha256": "df920a15778d63841ef8ba3c3c42aae4f8b6ef4edd527cad664356f03cc3f58a",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/btree_gin/sql/install_btree_gin.sql"
+    },
+    "contrib/btree_gist/sql/init.sql": {
+      "sha256": "df86d65438210a112d3d21b456ebbf188131a34c3c99a70213e23672c7601f5b",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/btree_gist/sql/init.sql"
+    },
+    "contrib/btree_gist/sql/timetz.sql": {
+      "sha256": "94af64d44fbdf6e318553c89c23b723675b1e8ceba0b33a98fd4b9d164dbf6e8",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/btree_gist/sql/timetz.sql"
+    },
+    "contrib/citext/sql/citext.sql": {
+      "sha256": "3629a65c5636fcf9d41398595ad471b23df408fb94b304371abd0932e9461488",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/citext/sql/citext.sql"
+    },
+    "contrib/citext/sql/create_index_acl.sql": {
+      "sha256": "1d607b6871dffbf5cc290a3245f16d0b86bf4b28cbf721e4f1ef0916ef82ed99",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/citext/sql/create_index_acl.sql"
+    },
+    "contrib/cube/sql/cube.sql": {
+      "sha256": "18fc0b976c96765a71b66522433ebff031173f8917a2f7d904cd893370abb365",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/cube/sql/cube.sql"
+    },
+    "contrib/dblink/sql/dblink.sql": {
+      "sha256": "25b0b2b5083906fe7d0c2f65bbc79ffe9c0059f1fbd95f86b74fe1fcbb4625be",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/dblink/sql/dblink.sql"
+    },
+    "contrib/dict_int/sql/dict_int.sql": {
+      "sha256": "4e1f81c4f7b0d724ffd5487d867a68bb3e0a547943ddd07608fb3b2bf734cfb8",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/dict_int/sql/dict_int.sql"
+    },
+    "contrib/dict_xsyn/sql/dict_xsyn.sql": {
+      "sha256": "537cee20272d15fa1749bc3481959a400a1f1c2dbff8ce61d7d311dc0c4a7151",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/dict_xsyn/sql/dict_xsyn.sql"
+    },
+    "contrib/earthdistance/sql/earthdistance.sql": {
+      "sha256": "75f3456ff97cd721fc40026745c36e1ff56ea1eac3e4e0f7dc9b67d335f912a4",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/earthdistance/sql/earthdistance.sql"
+    },
+    "contrib/file_fdw/sql/file_fdw.sql": {
+      "sha256": "173039aaa8c4956f3c0a2182737106e04e72c0b2a6baa678d1a6b000d7f0578e",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/file_fdw/sql/file_fdw.sql"
+    },
+    "contrib/fuzzystrmatch/sql/fuzzystrmatch.sql": {
+      "sha256": "edc76af122102d809ed2154870f421c24a5b73153ed53a3f3c35bd729cae5694",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/fuzzystrmatch/sql/fuzzystrmatch.sql"
+    },
+    "contrib/hstore/sql/hstore.sql": {
+      "sha256": "285dc77d28116fe57a690bb4418128b3723b4004e72ccb3bcbdd7f3d8325aaf8",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/hstore/sql/hstore.sql"
+    },
+    "contrib/hstore_plperl/sql/create_transform.sql": {
+      "sha256": "b538c6f8824824f88cdb5b6bad1eeba4ccbb228eaacc5ab1a41768cac81890b3",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/hstore_plperl/sql/create_transform.sql"
+    },
+    "contrib/hstore_plperl/sql/hstore_plperl.sql": {
+      "sha256": "4c07b13a8f92f27038f0b3a85af70dac7d980054bf41cad620da22e78521af31",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/hstore_plperl/sql/hstore_plperl.sql"
+    },
+    "contrib/hstore_plperl/sql/hstore_plperlu.sql": {
+      "sha256": "195ee35ca0a2632ae82cc69a2895a7e762a0769f1b2f4657d1058ea4814a90ae",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/hstore_plperl/sql/hstore_plperlu.sql"
+    },
+    "contrib/hstore_plpython/sql/hstore_plpython.sql": {
+      "sha256": "e213a9c139ab7461683f0dd5e0b19eb243fd5f6ded738b743106bcc277ddcca6",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/hstore_plpython/sql/hstore_plpython.sql"
+    },
+    "contrib/intarray/sql/_int.sql": {
+      "sha256": "61e775ebed6b672ee32589b3708aa3d9f630a26d4d2e172fa2207b3e830e6d0b",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/intarray/sql/_int.sql"
+    },
+    "contrib/isn/sql/isn.sql": {
+      "sha256": "682054f36b464d4293e6219bc2b9709c3898c0e113ca78602903bee7497c943f",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/isn/sql/isn.sql"
+    },
+    "contrib/jsonb_plperl/sql/jsonb_plperl.sql": {
+      "sha256": "dbcd045127aac04aa09add8b343c2032738599e691e6c7a0be4c415ff7faf935",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/jsonb_plperl/sql/jsonb_plperl.sql"
+    },
+    "contrib/lo/sql/lo.sql": {
+      "sha256": "cdfd1b6f3dae565e604b63219001abc0c044b2d533403f35652a37102c615c0e",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/lo/sql/lo.sql"
+    },
+    "contrib/ltree/sql/ltree.sql": {
+      "sha256": "58c38ef7aecd7e4ddecc4ade142e6bf4d062e78b978071c2162c700df84b9a77",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/ltree/sql/ltree.sql"
+    },
+    "contrib/pageinspect/sql/checksum.sql": {
+      "sha256": "5a585c0ed5cda13e0a2b2471075d0e321719cbd7b7a149dc07c49a1e70496979",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pageinspect/sql/checksum.sql"
+    },
+    "contrib/pageinspect/sql/gin.sql": {
+      "sha256": "725f7b5b23f060de8b78607169b3990ea8e2ddc283efc2b3c4b49a1a175ba365",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pageinspect/sql/gin.sql"
+    },
+    "contrib/pageinspect/sql/oldextversions.sql": {
+      "sha256": "b7734698c4c038d0b8d08b707b3b05819d025c522e8b3c46f34ff56a2150875f",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pageinspect/sql/oldextversions.sql"
+    },
+    "contrib/pageinspect/sql/page.sql": {
+      "sha256": "993312ca490b8eaa6101e1d9e4ebe03d800f05246000bf13f88cded70e9e2183",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pageinspect/sql/page.sql"
+    },
+    "contrib/passwordcheck/sql/passwordcheck.sql": {
+      "sha256": "c523f18693b51e4664b271b8d35fa69f49bbd1b208b97459a7d6a664764e01d8",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/passwordcheck/sql/passwordcheck.sql"
+    },
+    "contrib/pg_buffercache/sql/pg_buffercache.sql": {
+      "sha256": "56228bd4ed6a6db4ba3681c5d393b9091b7f3e3c3b3478d9d71a8efa5627c26d",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_buffercache/sql/pg_buffercache.sql"
+    },
+    "contrib/pg_freespacemap/sql/pg_freespacemap.sql": {
+      "sha256": "513f2b149cc14654ddccad16203ae65a2bb4313295d4c52615b70af2cd6a2412",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_freespacemap/sql/pg_freespacemap.sql"
+    },
+    "contrib/pg_stat_statements/sql/cursors.sql": {
+      "sha256": "dbcf0f548ecce2b4105fadaa37ccb00db4ee3c2c5495e6ddc061fb893a8a7d0c",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_stat_statements/sql/cursors.sql"
+    },
+    "contrib/pg_stat_statements/sql/dml.sql": {
+      "sha256": "129a7857afc7e872423a9d75c4b569d0410fae848c0a75032ce35a8eceb047f8",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_stat_statements/sql/dml.sql"
+    },
+    "contrib/pg_stat_statements/sql/level_tracking.sql": {
+      "sha256": "ac9959cd527408348a1cba7032be9e0267e4da16a71ada7e81c4e2586906fafe",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_stat_statements/sql/level_tracking.sql"
+    },
+    "contrib/pg_stat_statements/sql/oldextversions.sql": {
+      "sha256": "746c0795ab1ea4a5d2232cd3c691ce24147201769de4982ff6144b196452c852",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_stat_statements/sql/oldextversions.sql"
+    },
+    "contrib/pg_stat_statements/sql/planning.sql": {
+      "sha256": "cb55bd10314ac6850e1f025f7fa40c4ea9521d78bdbd41c3e91cfca4f2ee7b67",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_stat_statements/sql/planning.sql"
+    },
+    "contrib/pg_stat_statements/sql/select.sql": {
+      "sha256": "bdb5f4eb1315fca6609df3eaa883f68db20287b644c7eca91bb3649ca7cbfe1e",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_stat_statements/sql/select.sql"
+    },
+    "contrib/pg_stat_statements/sql/utility.sql": {
+      "sha256": "fa8d3b60e6906fe64dbede75c0b75d0b9dad0ae0606ea3678d01599fe158fba6",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_stat_statements/sql/utility.sql"
+    },
+    "contrib/pg_surgery/sql/heap_surgery.sql": {
+      "sha256": "b8bcaef771d4a9b6f6497b4bd713709e8b3e051d0c2c551e38983e2af7c41c67",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_surgery/sql/heap_surgery.sql"
+    },
+    "contrib/pg_trgm/sql/pg_trgm.sql": {
+      "sha256": "b123655b258093a3935b7e1edf5de3526df6eccf25affa1d44cf25c174dacfb6",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_trgm/sql/pg_trgm.sql"
+    },
+    "contrib/pg_visibility/sql/pg_visibility.sql": {
+      "sha256": "fc6aefb6e964d5b2ce7e74d94650a0076018082893699ad5b88f31c5ed97efd1",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_visibility/sql/pg_visibility.sql"
+    },
+    "contrib/pg_walinspect/sql/oldextversions.sql": {
+      "sha256": "3e361af51fa794b773275ad10ab3adce8b3641076962494f56c34cae8f600a8d",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_walinspect/sql/oldextversions.sql"
+    },
+    "contrib/pg_walinspect/sql/pg_walinspect.sql": {
+      "sha256": "8f086eca5c23de6e7d1ec9e42dc29ec888a9475a69a320542727a711922f4721",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pg_walinspect/sql/pg_walinspect.sql"
+    },
+    "contrib/pgcrypto/sql/init.sql": {
+      "sha256": "b7af5771dca6e3451529e0e2d7ecd3ed02f6efefa39dbffcf3b2d5f50cc9c3b5",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pgcrypto/sql/init.sql"
+    },
+    "contrib/pgstattuple/sql/pgstattuple.sql": {
+      "sha256": "11af4ac522972335a760cb67e4bcc6ac2bdc5524201ba0b43e7510507173e4cd",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/pgstattuple/sql/pgstattuple.sql"
+    },
+    "contrib/postgres_fdw/sql/postgres_fdw.sql": {
+      "sha256": "7fe202a74edec6ed9ab7a225ae3ccf09bd55ce15c0bd69441d9606a70ee5f873",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/postgres_fdw/sql/postgres_fdw.sql"
+    },
+    "contrib/seg/sql/security.sql": {
+      "sha256": "0348413212a573a33b7fd3b262ad6457a9dfa6429f36837e51a7256e13437865",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/seg/sql/security.sql"
+    },
+    "contrib/seg/sql/seg.sql": {
+      "sha256": "f9a7374a53b3b8f21bd261b7f5bbfa0bf2d1f276e7d7ccb1c3ab0af3cc15ae16",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/seg/sql/seg.sql"
+    },
+    "contrib/sepgsql/sql/alter.sql": {
+      "sha256": "27156d46e5c9ca1483b0f142b3bb1599b58f58b9906d8f7fb937350da7fe3253",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/sepgsql/sql/alter.sql"
+    },
+    "contrib/sepgsql/sql/ddl.sql": {
+      "sha256": "92a5c6e3962f6e031a5f7557892b529e6f9de37e2266ba997b1e3c02a568a6e7",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/sepgsql/sql/ddl.sql"
+    },
+    "contrib/sepgsql/sql/dml.sql": {
+      "sha256": "c972d6fb76361842aa051a43931e1ac89835096ee3ab0e4c1e60a364cbddd036",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/sepgsql/sql/dml.sql"
+    },
+    "contrib/sepgsql/sql/label.sql": {
+      "sha256": "faa7ae006bcf69566eaf5a3e638b2ed8a0b7c9e50b3c0940885ca1987d5ed2f6",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/sepgsql/sql/label.sql"
+    },
+    "contrib/sepgsql/sql/misc.sql": {
+      "sha256": "310284365d54ab78d552a2619268c6d462f82c92e819db73baf9b766bb71b116",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/sepgsql/sql/misc.sql"
+    },
+    "contrib/sepgsql/sql/truncate.sql": {
+      "sha256": "d6b2839e6eca58fd81d7683b2d3dbcb5c5020aa0336e5d90fe3f6bc02d87e238",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/sepgsql/sql/truncate.sql"
+    },
+    "contrib/tablefunc/sql/tablefunc.sql": {
+      "sha256": "18569481df417af1ace6939186e3d72ae5062f3944492cb70e598a160d61249f",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/tablefunc/sql/tablefunc.sql"
+    },
+    "contrib/test_decoding/sql/ddl.sql": {
+      "sha256": "e27b6414e04cbd3ba4207908e48bbd5398e76278f1bd16b1aaaf377d41951087",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/ddl.sql"
+    },
+    "contrib/test_decoding/sql/decoding_in_xact.sql": {
+      "sha256": "8dc73aee00941b39c20a4dfb00212d9a6ba39c0212c9cca3fa4a86d2524a6dc2",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/decoding_in_xact.sql"
+    },
+    "contrib/test_decoding/sql/decoding_into_rel.sql": {
+      "sha256": "6a84ffc4b1ddcd6cfe5ea51347a0e6e87ee3bae69076b97cc5cb775340e8431d",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/decoding_into_rel.sql"
+    },
+    "contrib/test_decoding/sql/permissions.sql": {
+      "sha256": "7148b27566292fc8ac821edb8232838b13db9dec1c05111372091c70d5452805",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/permissions.sql"
+    },
+    "contrib/test_decoding/sql/replorigin.sql": {
+      "sha256": "2ffac137746d8846f7d73aff227244b8f42688530f0b970106084c4f686e3d6c",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/replorigin.sql"
+    },
+    "contrib/test_decoding/sql/rewrite.sql": {
+      "sha256": "72e0acf9a9b2075aa3335b2e35c774b001704e8d1f48a4f99027630841021223",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/rewrite.sql"
+    },
+    "contrib/test_decoding/sql/stream.sql": {
+      "sha256": "2c4b03bf611d82074d5beb7b47fe8302af7e40ae5b28a9e907158781ccb97988",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/stream.sql"
+    },
+    "contrib/test_decoding/sql/truncate.sql": {
+      "sha256": "a15c956edb95d8eeb6c86d0fa5e291aed416fa964fa9be4c2f47edc15fb8724c",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/truncate.sql"
+    },
+    "contrib/test_decoding/sql/twophase.sql": {
+      "sha256": "9e30b271d8bbd10f6765f3a7b7f91ac73380f0acdecd5b408d231a202267a7db",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/twophase.sql"
+    },
+    "contrib/test_decoding/sql/xact.sql": {
+      "sha256": "5b2a594e4eda38a46531a21513eb0434439ae5c0a8b61ba54148f7c1e39c0cd6",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/test_decoding/sql/xact.sql"
+    },
+    "contrib/tsm_system_rows/sql/tsm_system_rows.sql": {
+      "sha256": "ebff729c231fe9078cbf8c5c18fa6e08498a89cacb5935311906e21de3dbd51c",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/tsm_system_rows/sql/tsm_system_rows.sql"
+    },
+    "contrib/unaccent/sql/unaccent.sql": {
+      "sha256": "de587c9aea3d1b9d8466ca275a4072c80b06f2ff435c588baa8a5466dfbd7f1f",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/unaccent/sql/unaccent.sql"
+    },
+    "contrib/uuid-ossp/sql/uuid_ossp.sql": {
+      "sha256": "9da3ab1967e21a777bd459f4ab1aa07de95832f061195dcbe39b0f0629b9d6de",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/uuid-ossp/sql/uuid_ossp.sql"
+    },
+    "contrib/xml2/sql/xml2.sql": {
+      "sha256": "4e4dd1083ec32f271296c86e9fd213f20fe56a1516efb2ba26b484bd5866bc69",
+      "local_path": "fixtures/statement_families/sources/postgres/contrib/xml2/sql/xml2.sql"
+    },
+    "src/test/modules/commit_ts/sql/commit_timestamp.sql": {
+      "sha256": "5fc01bba48cabf5a4ee0912fbf0371fa193fff7e68ce03501c23bf851df93222",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/commit_ts/sql/commit_timestamp.sql"
+    },
+    "src/test/modules/dummy_index_am/sql/reloptions.sql": {
+      "sha256": "09527aeceac00fb88068c80b9921bf5bd08f106171fec7fe16b28c6284d68b40",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/dummy_index_am/sql/reloptions.sql"
+    },
+    "src/test/modules/dummy_seclabel/sql/dummy_seclabel.sql": {
+      "sha256": "5b9161e6c6241652149ab95a6c4b4082e74554f02c5ac3d7f61613d9e2bd24b0",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/dummy_seclabel/sql/dummy_seclabel.sql"
+    },
+    "src/test/modules/plsample/sql/plsample.sql": {
+      "sha256": "5f29bb02a9c1b21b90fb738dcac00db2fdf120935bafadf0fcf94dd7e70f28b6",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/plsample/sql/plsample.sql"
+    },
+    "src/test/modules/spgist_name_ops/sql/spgist_name_ops.sql": {
+      "sha256": "1f21fa43c3bfdc71323eb56083c07ce34efb6307adb7e596616e2f052e709bc4",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/spgist_name_ops/sql/spgist_name_ops.sql"
+    },
+    "src/test/modules/test_custom_types/sql/test_custom_types.sql": {
+      "sha256": "abe0d79653baa2e9effb4d20b7b464b2c31ee83434c17b4086cdb6083983c2e1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_custom_types/sql/test_custom_types.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/alter_function.sql": {
+      "sha256": "0221bf921b0b6b0e38c220f36da5c0f0d5a28b4d16dca439ec37a23800143216",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/alter_function.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/alter_sequence.sql": {
+      "sha256": "65e7fa5b9e5bdab8881c88e194f85d716b167d8536cf45ce72f3dda89e7b08ee",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/alter_sequence.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/alter_table.sql": {
+      "sha256": "34813a9b56130bc5dfc6a25cbe99b3341fb4f5e3341896e194fc2caa9a310742",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/alter_table.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/alter_ts_config.sql": {
+      "sha256": "b4089dfaec80edc5936af9d34fb54505e05a1f7b53f6047675b60ae9c3457fd5",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/alter_ts_config.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/alter_type_enum.sql": {
+      "sha256": "145f6738a14b6f61b6486f236b9d702a98c21518ed5b4e3b80a7c46be18c233e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/alter_type_enum.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/comment_on.sql": {
+      "sha256": "acbd41c746dc920ccb9d6958caf4affaeb1202636f8a039dc67334d38366a7d1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/comment_on.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/create_conversion.sql": {
+      "sha256": "c81114601d6b531addaa260ec9a3ae67baedcfce2c5aa2c8bab49441fdcb1f83",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/create_conversion.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/create_domain.sql": {
+      "sha256": "35e3bd33a9031be24e429e4f21d4dd5dc266408c6dc62fdc3b56f8060bd30530",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/create_domain.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/create_rule.sql": {
+      "sha256": "ebde1aed2cba79291bda3b597bc1af200052162e86a45cc91b9a110d04a6fd9a",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/create_rule.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/create_schema.sql": {
+      "sha256": "5bb7489fa8fab100988554c968fefa8cc00e5a52ac5d9b051778ef47641deb6b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/create_schema.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/create_sequence_1.sql": {
+      "sha256": "642979b7d4684f0e73d9edee043d273266146c431b0c35c4b83eb44af5bb7400",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/create_sequence_1.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/create_table.sql": {
+      "sha256": "66b338981f457dd734df9f789a7a15b61187dda1eef37ce2c5e8cb9888aa28b5",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/create_table.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/create_transform.sql": {
+      "sha256": "4aed63089f3826f1f150f206ac49b43c9d181f8f333b074bfb9bea2a001894ba",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/create_transform.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/defprivs.sql": {
+      "sha256": "cd0a5eb953c22f95155ec79139ca68d47b0b48734a978eee733cd66a64dc29ac",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/defprivs.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/matviews.sql": {
+      "sha256": "51e34ec021e01b9faadbbbbce43bc11af27b97df5e443b7cd60a441db2454a0e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/matviews.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/opfamily.sql": {
+      "sha256": "59c0682dcb102149de6325af4907407b9179a616e8aacf40d0ef800b3174d8a6",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/opfamily.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/test_ddl_deparse.sql": {
+      "sha256": "e036275d2b89b7ce83481d5cb3b6b0f567961e8084ad7898c19194df3aaeb9c1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/test_ddl_deparse.sql"
+    },
+    "src/test/modules/test_ddl_deparse/sql/textsearch.sql": {
+      "sha256": "2c95163ef8a51f47229ba2447e333ce235d4144ec30717974e816be7c1efbe87",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_ddl_deparse/sql/textsearch.sql"
+    },
+    "src/test/modules/test_extensions/sql/test_extdepend.sql": {
+      "sha256": "438bef52931a90e51966c4503b28288f3d1d8db2d3f1fdbcec601fd7c8686eb7",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_extensions/sql/test_extdepend.sql"
+    },
+    "src/test/modules/test_extensions/sql/test_extensions.sql": {
+      "sha256": "aa61a7bc730695243a147e8ffc510733430ff863cf2a658c95b6c12d48916681",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_extensions/sql/test_extensions.sql"
+    },
+    "src/test/modules/test_lfind/sql/test_lfind.sql": {
+      "sha256": "f232e09821560ce9b8234b51c1b86aebf957de70aef145fe8a8f97368aeb4711",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_lfind/sql/test_lfind.sql"
+    },
+    "src/test/modules/test_oat_hooks/sql/test_oat_hooks.sql": {
+      "sha256": "9c1468acf0990a63e38ff0bce1326567d86165e7a0c72dc79fff4927dde33282",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_oat_hooks/sql/test_oat_hooks.sql"
+    },
+    "src/test/modules/test_parser/sql/test_parser.sql": {
+      "sha256": "997036ffbd3280a76eb7b2dcc54ceaf85f56319091785b2aedcd6064e6336ecf",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_parser/sql/test_parser.sql"
+    },
+    "src/test/modules/test_pg_dump/sql/test_pg_dump.sql": {
+      "sha256": "b076e6615d64d735908f0ba2f37b46702789144f9e5c3e96e32d541b3cca6d38",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_pg_dump/sql/test_pg_dump.sql"
+    },
+    "src/test/modules/test_predtest/sql/test_predtest.sql": {
+      "sha256": "5ee08b2684b6705fff451cbf2dd86c862dc9eb147983f36e43f6b348c433f171",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_predtest/sql/test_predtest.sql"
+    },
+    "src/test/modules/test_rbtree/sql/test_rbtree.sql": {
+      "sha256": "d2d3e50308c6a230f08da99c09583fae9d8e1765f9c95e37c6b43a3800591821",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_rbtree/sql/test_rbtree.sql"
+    },
+    "src/test/modules/test_regex/sql/test_regex.sql": {
+      "sha256": "543e452afca8770f4fa36be6b1c2387ee50899d91f4ea295693e5d722a2f55cb",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_regex/sql/test_regex.sql"
+    },
+    "src/test/modules/test_rls_hooks/sql/test_rls_hooks.sql": {
+      "sha256": "3fdc09c66a0914d74a100f4304f306f6a69aa3a65edcb103001d8918079cf44d",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_rls_hooks/sql/test_rls_hooks.sql"
+    },
+    "src/test/modules/test_shm_mq/sql/test_shm_mq.sql": {
+      "sha256": "cb1d112a3ccf5076fb01fade04fa97e0b8d48cd3eb6d2f971f95e07cd1fa3059",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_shm_mq/sql/test_shm_mq.sql"
+    },
+    "src/test/modules/test_slru/sql/test_slru.sql": {
+      "sha256": "23dab5cb748a47483d6acdef726b602f481ea9b3184f420d5a8146e4f347d40e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/test_slru/sql/test_slru.sql"
+    },
+    "src/test/modules/unsafe_tests/sql/alter_system_table.sql": {
+      "sha256": "0285cf69a2106bac6c38a9f1c8b805e5de4978b90660a35a8310a75b47b8941a",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/unsafe_tests/sql/alter_system_table.sql"
+    },
+    "src/test/modules/unsafe_tests/sql/guc_privs.sql": {
+      "sha256": "30446509edd5441bfb59d73f5f3cd8b3e1f6d349efb6757fab304310a397f20e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/unsafe_tests/sql/guc_privs.sql"
+    },
+    "src/test/modules/unsafe_tests/sql/rolenames.sql": {
+      "sha256": "76a343a5ad83c996c4647ee253f8c6b2f54e6b0f30e7ad7e7062f7c874013d7a",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/unsafe_tests/sql/rolenames.sql"
+    },
+    "src/test/modules/unsafe_tests/sql/setconfig.sql": {
+      "sha256": "bb590e4155e07cae2b120dd64cb31de9cd0ba9ed65ef1c963d10bc52512a66a8",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/unsafe_tests/sql/setconfig.sql"
+    },
+    "src/test/modules/worker_spi/sql/worker_spi.sql": {
+      "sha256": "6062e496cdf2a68fe16a055ad1e56b958a3c3e98d6e2247679370f9c9c11f458",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/modules/worker_spi/sql/worker_spi.sql"
+    },
+    "src/test/regress/sql/aggregates.sql": {
+      "sha256": "f762ebe588a81404b826b45b1db59018ee3fe2d087612b4fc6561b00be6c4d0b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/aggregates.sql"
+    },
+    "src/test/regress/sql/alter_generic.sql": {
+      "sha256": "00564daea2e39ce6665608cf295b6d2dc3b255fc505743d30dc92f943ffc331d",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/alter_generic.sql"
+    },
+    "src/test/regress/sql/alter_operator.sql": {
+      "sha256": "562d9da1cc9c5a0f45c23863eac807fed9676f3fc786e5020dd21039c7bb2b38",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/alter_operator.sql"
+    },
+    "src/test/regress/sql/alter_table.sql": {
+      "sha256": "533636646b7c25c191355309187da5edc8f9e7c17101ea70ba96317ffaa24774",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/alter_table.sql"
+    },
+    "src/test/regress/sql/amutils.sql": {
+      "sha256": "5d9c026b1be5877a5f1917972b205f89da51ad43160846ebf2ff25ad44773870",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/amutils.sql"
+    },
+    "src/test/regress/sql/arrays.sql": {
+      "sha256": "9d4ce22f3dfe91ccc0426d2599149d66f8e1d09f5b2d42034d19136971cd9279",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/arrays.sql"
+    },
+    "src/test/regress/sql/async.sql": {
+      "sha256": "3ad75081622af835e0449eba961270be47ff881e9ed43e811286ebd510ee98de",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/async.sql"
+    },
+    "src/test/regress/sql/bit.sql": {
+      "sha256": "01618cd355b1e7c130b95f34427119746a933abe478e1aa7e80ee262f2284f46",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/bit.sql"
+    },
+    "src/test/regress/sql/bitmapops.sql": {
+      "sha256": "47c48b84fd301194731ed1910cb8ad9d6844c03462375a6a6b0f62560b7ae908",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/bitmapops.sql"
+    },
+    "src/test/regress/sql/boolean.sql": {
+      "sha256": "96ae3ed621c0a12a2b971a8119ae8c56bb65073844db546b1fa9f2b16dc7f2ac",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/boolean.sql"
+    },
+    "src/test/regress/sql/box.sql": {
+      "sha256": "ffe8ef432cae0536c2ba1c1027574df41b257a2a66959df5ac33d36a4ba2183e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/box.sql"
+    },
+    "src/test/regress/sql/brin.sql": {
+      "sha256": "876e4288e628d5f4c9f4f6d94acf62843dec1143cc3e7acf03d14cf271454ab7",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/brin.sql"
+    },
+    "src/test/regress/sql/brin_bloom.sql": {
+      "sha256": "4f98e71bb802fb2a16a9b65fa96d7b95c5ebc523f287cf17ac8b9b6f0780f1cd",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/brin_bloom.sql"
+    },
+    "src/test/regress/sql/brin_multi.sql": {
+      "sha256": "729df91c9b9db6b6140430be7d34def76fcc59d01444e39612828a1241049dc1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/brin_multi.sql"
+    },
+    "src/test/regress/sql/btree_index.sql": {
+      "sha256": "21238402012e9ae1332f7e8d5f509ed209750183f348e658d21a9a2ee977d1ab",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/btree_index.sql"
+    },
+    "src/test/regress/sql/case.sql": {
+      "sha256": "1979a7667d5632a0c7d5a164533f604688d9eecac98521749e0d332e6f82482b",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/case.sql"
+    },
+    "src/test/regress/sql/char.sql": {
+      "sha256": "ae674e60be46e95abf051c4e0961622f4c0ff5afff2bce641cf14f95fa2236fb",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/char.sql"
+    },
+    "src/test/regress/sql/cluster.sql": {
+      "sha256": "68a1053f83d9c97b6a57090bb7f0afc0d335a3412a996d5f1616c93e7089c292",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/cluster.sql"
+    },
+    "src/test/regress/sql/collate.icu.utf8.sql": {
+      "sha256": "8f673ffd31191f10db96cfc2cc540079c1566c956326813d2de15221de122c9d",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/collate.icu.utf8.sql"
+    },
+    "src/test/regress/sql/collate.linux.utf8.sql": {
+      "sha256": "27306ba18136ad08bd45266e1d99501487733f5c892d811a88b80fc595d88e01",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/collate.linux.utf8.sql"
+    },
+    "src/test/regress/sql/collate.sql": {
+      "sha256": "c20c9868d2e539295294150de52f0008b454ac8358924df80f4227e4ab2095d0",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/collate.sql"
+    },
+    "src/test/regress/sql/combocid.sql": {
+      "sha256": "9868c945e344c5e38cd1b8422e6acaff7572485ae6dfe7542d3b7ff514652f8b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/combocid.sql"
+    },
+    "src/test/regress/sql/compression.sql": {
+      "sha256": "3c2c81f2cae27cbebb95125b3d14d1ee0149a11cbe9499275164fdb3ecac2ea4",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/compression.sql"
+    },
+    "src/test/regress/sql/constraints.sql": {
+      "sha256": "ff2a59bad62d4d1a190f2c5b6fdf39fb6cd38d8f8f89e3679209046d120fd526",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/constraints.sql"
+    },
+    "src/test/regress/sql/conversion.sql": {
+      "sha256": "d4a8987d0dd779912d653de08d0836c5f18e10aeb00210ae901fc0a97481583e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/conversion.sql"
+    },
+    "src/test/regress/sql/copy.sql": {
+      "sha256": "d4556c8b53a29c93b25f3fb97f95b584c5b5d3ead2e6e1ba91b97c632586c9d1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/copy.sql"
+    },
+    "src/test/regress/sql/copy2.sql": {
+      "sha256": "e291a3f904ce74f7b96eb468bcda2d1cdc1358fc3efae5e65f5088e70c92e78c",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/copy2.sql"
+    },
+    "src/test/regress/sql/copydml.sql": {
+      "sha256": "9a5426dacdc0017543815bb5284b7e5420f189ccff95d468647181a9320bacb1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/copydml.sql"
+    },
+    "src/test/regress/sql/copyselect.sql": {
+      "sha256": "5d3b85ef563bd42ecb5f6d8a0d29d84a8d928ce382e2dfd29b19a1873ce2d2c3",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/copyselect.sql"
+    },
+    "src/test/regress/sql/create_aggregate.sql": {
+      "sha256": "38aa55fff26a3bf624cd4e49d0c8ea36927ba2cc038d2dc7d8b61742f0a33244",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_aggregate.sql"
+    },
+    "src/test/regress/sql/create_am.sql": {
+      "sha256": "b6f2a501baa5b0c2f5b9995d07be20c63c22839108bbfdb8204f8b7ee66165ae",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_am.sql"
+    },
+    "src/test/regress/sql/create_cast.sql": {
+      "sha256": "414d57f423e57b93358f7fb91a114b291f597a9c24aa99e1f7412cc3e6df282b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_cast.sql"
+    },
+    "src/test/regress/sql/create_function_sql.sql": {
+      "sha256": "f4208caa58b82a29768fa759f8959eb2bca000810e18a4886eabb80c79813683",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_function_sql.sql"
+    },
+    "src/test/regress/sql/create_index.sql": {
+      "sha256": "1046a460acafdcbc06d5dec1583333948068501a93ece7605e9287abd2927cb5",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_index.sql"
+    },
+    "src/test/regress/sql/create_index_spgist.sql": {
+      "sha256": "6ffef4ecc7cd0924cebf4db8f62e4d1fec3008bd2847c22cca8799735c085cdd",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_index_spgist.sql"
+    },
+    "src/test/regress/sql/create_misc.sql": {
+      "sha256": "c80d56c083aafad268a8c896d9a8f086dc59f875e4ab7fd5ab5e1ec112731f01",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_misc.sql"
+    },
+    "src/test/regress/sql/create_operator.sql": {
+      "sha256": "90715ca53deddb358db4bfee662a09e539f707bd7a294b72adde06d83872b393",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_operator.sql"
+    },
+    "src/test/regress/sql/create_procedure.sql": {
+      "sha256": "6f8063b85fec115d3626d4d2157e1aa8521b901ff8c486c144fa3c02c5bd0b59",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_procedure.sql"
+    },
+    "src/test/regress/sql/create_role.sql": {
+      "sha256": "1d5e738a2a0898c963240a46812d8a11fe059bf54437872474d2b68fbe5d3c69",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_role.sql"
+    },
+    "src/test/regress/sql/create_schema.sql": {
+      "sha256": "a33cdfc52a49c5bf3cf168e6cb927aae3557507ddd8a4077dff7c481c4254492",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_schema.sql"
+    },
+    "src/test/regress/sql/create_table.sql": {
+      "sha256": "960224adde05a081aa56da0b8d1a2e0d2d113ad4a10b358f66328da7d800a1dc",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/create_table.sql"
+    },
+    "src/test/regress/sql/create_table_like.sql": {
+      "sha256": "bd9a70f896784b5e6548620a0160d0c2571a1710380abd76783e1cc8c981eed2",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_table_like.sql"
+    },
+    "src/test/regress/sql/create_type.sql": {
+      "sha256": "49d3c05b8a5f703f4dcc35c36cf2dc09cb96cf0fb98b0f5c70a3761cdda5f990",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_type.sql"
+    },
+    "src/test/regress/sql/create_view.sql": {
+      "sha256": "91ec903766d666d8263b3921aa69c6b646e6993d2eeccac17d74690cc89ca0a9",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_view.sql"
+    },
+    "src/test/regress/sql/database.sql": {
+      "sha256": "5ad0cd54f30f99b8ca1418d875971cb80957a9a7990ce65c73dbc9bdb7669012",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/database.sql"
+    },
+    "src/test/regress/sql/date.sql": {
+      "sha256": "616424ff98227d02b301013b618711b85ad1ff9e1619c7ec9f7bc362c265a1b0",
+      "local_path": "fixtures/extended_types/sources/postgres/src/test/regress/sql/date.sql"
+    },
+    "src/test/regress/sql/dependency.sql": {
+      "sha256": "ddddad2c0236cc644fdf08b9bbf6d5150cdeb6f5dbe3741f666fffbfd8662fd9",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/dependency.sql"
+    },
+    "src/test/regress/sql/domain.sql": {
+      "sha256": "b836f10d12ef9addb43ab5e86b5ebed14c2614137fefd112efd34631f6e4bf9c",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/domain.sql"
+    },
+    "src/test/regress/sql/drop_if_exists.sql": {
+      "sha256": "3054253deee26b99992f3d8513d3937a8e5f38141768efb7859b005b8fef73f3",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/drop_if_exists.sql"
+    },
+    "src/test/regress/sql/drop_operator.sql": {
+      "sha256": "95fdf3006ec22036067625e31c20ada538e93251f83905f6614a87c1fc1cdcaa",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/drop_operator.sql"
+    },
+    "src/test/regress/sql/encoding.sql": {
+      "sha256": "e20ee4dbef6060bbc779def1305248d931513b94e928f80416f3d82cac1a4b12",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/encoding.sql"
+    },
+    "src/test/regress/sql/enum.sql": {
+      "sha256": "c5b5d2e66977a1dfe84fe92614cfaf75d67137bccfc83eee0359d2f3a7fff346",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/enum.sql"
+    },
+    "src/test/regress/sql/equivclass.sql": {
+      "sha256": "0658a60a2f2314b73c989460cf793474dce3f0bf10614b487f9247e9a7dd02e1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/equivclass.sql"
+    },
+    "src/test/regress/sql/errors.sql": {
+      "sha256": "4d61cf3db4c3c570c4e12170d7a63c2592eaa545fbb57e93ac13de0902e8b4d8",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/errors.sql"
+    },
+    "src/test/regress/sql/event_trigger.sql": {
+      "sha256": "5269de6448d3ebe590ba0b84d45c1d30c403009e10113a9a375bcfd21f67d3b8",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/event_trigger.sql"
+    },
+    "src/test/regress/sql/explain.sql": {
+      "sha256": "9224290a1bb9ea655a0e8720f9d7713bda4f44a0d9c4ded8c8ebb7157859f179",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/explain.sql"
+    },
+    "src/test/regress/sql/expressions.sql": {
+      "sha256": "74fe833c16e9f6faf297962bb8af947d00341c9d5a91b7c50dc3ad87ee8cd573",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/expressions.sql"
+    },
+    "src/test/regress/sql/fast_default.sql": {
+      "sha256": "62d375dcc77ed9fe8d3078be9bc1b43b76ef70c78697a98791f0ad9fe5cabe70",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/fast_default.sql"
+    },
+    "src/test/regress/sql/float4.sql": {
+      "sha256": "6a12f5516303990cf33621d44a516cf7d0771c487f15cf82d824087ed14db63f",
+      "local_path": "fixtures/extended_types/sources/postgres/src/test/regress/sql/float4.sql"
+    },
+    "src/test/regress/sql/float8.sql": {
+      "sha256": "561b5d429ec23fccbeb6a393f98280d5afde3c92c6dd16956a5df1211888dcc4",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/float8.sql"
+    },
+    "src/test/regress/sql/foreign_data.sql": {
+      "sha256": "89f0835d9e079c94c2d5e1edf5f7e4bcf58088d52fddbe46bfa2a91ee95d481f",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/foreign_data.sql"
+    },
+    "src/test/regress/sql/foreign_key.sql": {
+      "sha256": "53e6eb5fa26f43e7b78a88de30f1cae13757a14fd5dd7b501dbaf3212e89e898",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/foreign_key.sql"
+    },
+    "src/test/regress/sql/functional_deps.sql": {
+      "sha256": "343b5a7f02d4beb3748c57a85ad2875e07c73e039def8d60bf423797f046ff97",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/functional_deps.sql"
+    },
+    "src/test/regress/sql/generated.sql": {
+      "sha256": "f704b63cad068fb44a9d466f7e738bfd7208c3870eab3639b477aa81c612e19b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/generated.sql"
+    },
+    "src/test/regress/sql/gin.sql": {
+      "sha256": "ddb6511e484ef76988ab71c9c9cb40bf3ba80bc9f2318442e0d9c54b94b21ab3",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/gin.sql"
+    },
+    "src/test/regress/sql/gist.sql": {
+      "sha256": "e9e91ce43ffa7fac44fd429720cf0d633bb91d37846513c8d6e6a21958eaa486",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/gist.sql"
+    },
+    "src/test/regress/sql/groupingsets.sql": {
+      "sha256": "f83ef60b59f5feaf95dfa1d72e7034758520b2420d3e3a4cd76a22677a9d1f72",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/groupingsets.sql"
+    },
+    "src/test/regress/sql/guc.sql": {
+      "sha256": "2ff006eae20697fa80ee69ee0b9a8610ba52bd59220e4f4d40ad0c61d1dcbfce",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/guc.sql"
+    },
+    "src/test/regress/sql/hash_func.sql": {
+      "sha256": "5b74ef3e4a67852b086561f0ee631b8051281403893e837fdfc3d681b050b73d",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/hash_func.sql"
+    },
+    "src/test/regress/sql/hash_index.sql": {
+      "sha256": "af637a50bf387e3c82ae660e2ee30d8f63bc7e9bf79cd07be0634b03e63b2198",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/hash_index.sql"
+    },
+    "src/test/regress/sql/horology.sql": {
+      "sha256": "e14a76e946f9740e06c29b653ab398e3b22f7728e32577e8ced537587e9abb68",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/horology.sql"
+    },
+    "src/test/regress/sql/identity.sql": {
+      "sha256": "999f9cccc40ffcf09022d96e701daac9bffe672dba47093aa70fbb94e80738be",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/identity.sql"
+    },
+    "src/test/regress/sql/incremental_sort.sql": {
+      "sha256": "866b444a2df58b04190b0ddad3e68083d8435dd2d4cd51f9182ab40bc6311b23",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/incremental_sort.sql"
+    },
+    "src/test/regress/sql/index_including.sql": {
+      "sha256": "028f94bb7b2ed7850fbafc5ffa790402a1464dd1aa6646e980a088babd11869b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/index_including.sql"
+    },
+    "src/test/regress/sql/index_including_gist.sql": {
+      "sha256": "34361d47d7b8285764e0e8f9960733ad49a5421e99e0f087af92083cfe866d87",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/index_including_gist.sql"
+    },
+    "src/test/regress/sql/indexing.sql": {
+      "sha256": "2c1d2a425617fc1e5f5e97d7b763364a62acb4d3986f89755115e690c40ee29c",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/indexing.sql"
+    },
+    "src/test/regress/sql/indirect_toast.sql": {
+      "sha256": "6a9555cb0e8474f0c26be9ce5c0e9d780e76c90a2113ecf81d1383cdf1b855e1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/indirect_toast.sql"
+    },
+    "src/test/regress/sql/inherit.sql": {
+      "sha256": "e1ba3a62ce6f9ae762f624e75a93474102bb1dc458b80c202dbd3e662f22f021",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/inherit.sql"
+    },
+    "src/test/regress/sql/init_privs.sql": {
+      "sha256": "74620e61670d18c10874c641ae663ed30984f7847cccd9b612c046bbd194a4f6",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/init_privs.sql"
+    },
+    "src/test/regress/sql/insert.sql": {
+      "sha256": "198df2d14c3d1810a9071eb6ed8c3aff6cde97b0c1ee120d63f2b39d88c9740b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/insert.sql"
+    },
+    "src/test/regress/sql/insert_conflict.sql": {
+      "sha256": "3246214bf2acdd690567dcc38af4ead154488f09b3b14ecfa571d97708c11bfd",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/insert_conflict.sql"
+    },
+    "src/test/regress/sql/interval.sql": {
+      "sha256": "d0250948638904fcb7f039d85ca99337c3041d805ff8475a7258faa576eab6b8",
+      "local_path": "fixtures/extended_types/sources/postgres/src/test/regress/sql/interval.sql"
+    },
+    "src/test/regress/sql/join.sql": {
+      "sha256": "426e69145b95ab27c49ede14006891a5558022023ed55c89b6ff8faa1d443fb3",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/join.sql"
+    },
+    "src/test/regress/sql/join_hash.sql": {
+      "sha256": "5bd0f5f2e74d282c77fa49cd628dfc120627bd546ecaca0adaec1b5c642a73bf",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/join_hash.sql"
+    },
+    "src/test/regress/sql/json.sql": {
+      "sha256": "021fa336d00f94afbc026e2d7d6eb6e526cc1af139452e7eb726a638fafe29a3",
+      "local_path": "fixtures/extended_types/sources/postgres/src/test/regress/sql/json.sql"
+    },
+    "src/test/regress/sql/jsonb_jsonpath.sql": {
+      "sha256": "0a6748067f170eeb81d94e49fc36bbbfaa7c1f48c9c75cf3967cbcd759895bd3",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/jsonb_jsonpath.sql"
+    },
+    "src/test/regress/sql/largeobject.sql": {
+      "sha256": "31587d0c4006c12df38f6c2717ae1f021ae794de51bc9471467242ade3f0be14",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/largeobject.sql"
+    },
+    "src/test/regress/sql/limit.sql": {
+      "sha256": "c025bb8b7eb9c2806c0cad66b0511d3bbf3791b4a3c0cae85c36d2f69ce40e51",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/limit.sql"
+    },
+    "src/test/regress/sql/lock.sql": {
+      "sha256": "e705dfdce8bd53d2cc4aaf71d94ef7aea7e864f21f9b684c962a9383fedc5e8c",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/lock.sql"
+    },
+    "src/test/regress/sql/maintain_every.sql": {
+      "sha256": "0ae537d101e96ae0ca52b4b39da250beb5c3604c7c8481ed4e33dfb41ca49652",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/maintain_every.sql"
+    },
+    "src/test/regress/sql/matview.sql": {
+      "sha256": "85efd5fdf44676d0305b29dde8f86d420238cada21321050caa07b2c1d0c7ae1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/matview.sql"
+    },
+    "src/test/regress/sql/memoize.sql": {
+      "sha256": "bf2228a341a9397a619814485f25ffa61f3759d91528c07a4be64ef7b76af118",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/memoize.sql"
+    },
+    "src/test/regress/sql/merge.sql": {
+      "sha256": "cb1d3db96ef32b1b5f330cd196bf953c556ddd2d83d1bb464c04e6f1c3e82ceb",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/merge.sql"
+    },
+    "src/test/regress/sql/misc.sql": {
+      "sha256": "247113748384a6cd4dcdb15cb6a7a8ac2f039c60345a4a396eaac9156ab35e5e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/misc.sql"
+    },
+    "src/test/regress/sql/misc_functions.sql": {
+      "sha256": "e13ee8571da87a51d629f00372694e9d4272c39e1639f15da56de2f473fb184c",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/misc_functions.sql"
+    },
+    "src/test/regress/sql/multirangetypes.sql": {
+      "sha256": "e258d6d94b6b2eb792264d6433f82c8c10956e6f1d5155dd6d477c2218c296c1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/multirangetypes.sql"
+    },
+    "src/test/regress/sql/mvcc.sql": {
+      "sha256": "54c43f7ff36236c6dbb583dfc1aed628bdba130826f91e7f113b6d8707803e6e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/mvcc.sql"
+    },
+    "src/test/regress/sql/name.sql": {
+      "sha256": "9ab007760ea0c3f43987118225f6589347273e9ffc7f4da426e1880b0c29aaab",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/name.sql"
+    },
+    "src/test/regress/sql/namespace.sql": {
+      "sha256": "383cb756845dbab359156482d44c190d7eaca0dab6535ed462806df8ca387fa5",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/namespace.sql"
+    },
+    "src/test/regress/sql/numeric.sql": {
+      "sha256": "8dfb0dd51f3d987938900bd12f193888873c11348c85147a88e250ea23531801",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/numeric.sql"
+    },
+    "src/test/regress/sql/numerology.sql": {
+      "sha256": "691966a70dc759b9a7f908c0f22824f667e1a636120c301a8c986aa6ba4b6e5b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/numerology.sql"
+    },
+    "src/test/regress/sql/object_address.sql": {
+      "sha256": "0773642e358a5d235cbc998a6b0283e8efe7b0d3efb2adbcde75893609f53138",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/object_address.sql"
+    },
+    "src/test/regress/sql/partition_info.sql": {
+      "sha256": "863f8d0082a5f743568cededf46b5a5770714e3fb19dc89ed3599e4d354097dc",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/partition_info.sql"
+    },
+    "src/test/regress/sql/partition_join.sql": {
+      "sha256": "a1b80d95d2ce6bad8ab878cd393ce1d2c0931a74008c90acfcfdd8763a320570",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/partition_join.sql"
+    },
+    "src/test/regress/sql/partition_prune.sql": {
+      "sha256": "122e7ba516efd0f68c3e797a7b397f55d2aafd80968fef2a5b5ec7026e983510",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/partition_prune.sql"
+    },
+    "src/test/regress/sql/password.sql": {
+      "sha256": "e0d3a5673a78ca9e9e5a7f8c1162ac024721f2062b06a67e9b0f84a715f20878",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/password.sql"
+    },
+    "src/test/regress/sql/plancache.sql": {
+      "sha256": "2f882d62bcbaa714136b67aa7c6abb43213394222198d6a0632bee15fd2bc191",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/plancache.sql"
+    },
+    "src/test/regress/sql/plpgsql.sql": {
+      "sha256": "6a581a1cd323dc61ed52799313e3723b9ed6a5eeed458436f5b4a97568d5f4f5",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/plpgsql.sql"
+    },
+    "src/test/regress/sql/polymorphism.sql": {
+      "sha256": "e98fabd96f51dbabb30e9f6f5772da977433a074ae1aaa57c2c54b1d44ab3b9c",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/polymorphism.sql"
+    },
+    "src/test/regress/sql/portals.sql": {
+      "sha256": "2c2a8f1483002e89a94da1bffd20e32f9665d4cd10a22763768ca6fd2686b121",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/portals.sql"
+    },
+    "src/test/regress/sql/portals_p2.sql": {
+      "sha256": "9ac60b0a36db7b87c70287f63477dcd64eaa06867f2829f9f761adeb829708f9",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/portals_p2.sql"
+    },
+    "src/test/regress/sql/prepare.sql": {
+      "sha256": "d4d29051b02ecaaa4aac19bab54590495f4ac686bafa0cf9a87aeea10223765a",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/prepare.sql"
+    },
+    "src/test/regress/sql/prepared_xacts.sql": {
+      "sha256": "4776b538f887952ef6f93e6fa09b59c91595668432c24cdc3169595d3440ec70",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/prepared_xacts.sql"
+    },
+    "src/test/regress/sql/privileges.sql": {
+      "sha256": "19bda1b46a8331a71f3f764a5caac58708584075af882c4eef27ed403f3da07c",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/privileges.sql"
+    },
+    "src/test/regress/sql/psql.sql": {
+      "sha256": "09c7f4d9835e28c0097441ba11102f2842ef5e8243e5f8311105cf9db414ec0f",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/psql.sql"
+    },
+    "src/test/regress/sql/psql_crosstab.sql": {
+      "sha256": "7159d1605cad80cf2f810174cc47b9d71b4d2386b0a533a0daa9e48eeaf3052d",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/psql_crosstab.sql"
+    },
+    "src/test/regress/sql/publication.sql": {
+      "sha256": "505a28d15275f2807a1e6827eb43ae336c6abe3a12f6d9fbb6396310311410d7",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/publication.sql"
+    },
+    "src/test/regress/sql/rangefuncs.sql": {
+      "sha256": "34feb69ff7be2b322569695ed0a8207dd1ab790cfe5e37b002fdd3f9c0b0d4e4",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/rangefuncs.sql"
+    },
+    "src/test/regress/sql/rangetypes.sql": {
+      "sha256": "f22c4fde03c19b79f81f9914bec73fd2304997fd87eb0fd7dd9ef7a4db623e57",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/rangetypes.sql"
+    },
+    "src/test/regress/sql/reindex_catalog.sql": {
+      "sha256": "0437549a8244b482f8ab3f594bedc13c8d34bca18057f7bbb4cd60ffd9b640b2",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/reindex_catalog.sql"
+    },
+    "src/test/regress/sql/reloptions.sql": {
+      "sha256": "aa77e71cd0d19a5c7dd4c3c8a3c580dabd55754d1ece029eaf1ae8309a19be02",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/reloptions.sql"
+    },
+    "src/test/regress/sql/returning.sql": {
+      "sha256": "a0715a5158496c9d91a6447632907204fb48825e72f7a3803b0d849b91b283ec",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/returning.sql"
+    },
+    "src/test/regress/sql/roleattributes.sql": {
+      "sha256": "ece2f91d227aef0cbea55aba43746108af29d44d88917f7119715d334e0d1ead",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/roleattributes.sql"
+    },
+    "src/test/regress/sql/rowsecurity.sql": {
+      "sha256": "d4a620e69d6bea5fa3acaace20138b513fd9e2149bc8d120608fb696721e285f",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/rowsecurity.sql"
+    },
+    "src/test/regress/sql/rowtypes.sql": {
+      "sha256": "b2ab6529278b567f30c06a9a73672a1749249ada2d624b920c8768b7198161ea",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/rowtypes.sql"
+    },
+    "src/test/regress/sql/rules.sql": {
+      "sha256": "22ac67103455ff1771c832ec9de649fa9ecaed1987d0087135e05dc454d543f8",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/rules.sql"
+    },
+    "src/test/regress/sql/sanity_check.sql": {
+      "sha256": "02c1f4946997eb45ed99ff1c0bdc28962ad468e940867813d385c983c67e4cc2",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/sanity_check.sql"
+    },
+    "src/test/regress/sql/security_label.sql": {
+      "sha256": "b5d23a148d1995369e383b75217c7db7fee38b4c34f36546b57143e39b926caa",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/security_label.sql"
+    },
+    "src/test/regress/sql/select.sql": {
+      "sha256": "76a06a847e20ca5ad6e53b29c6825784b0b992aff0ac691fcb9c9ff12d0db6a5",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/select.sql"
+    },
+    "src/test/regress/sql/select_distinct.sql": {
+      "sha256": "36a1663b5c569b37da3882c29daa6de2d0369f572cd9b44bfdd7da1490bf772d",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/select_distinct.sql"
+    },
+    "src/test/regress/sql/select_into.sql": {
+      "sha256": "0ad34ec11997d7073a92be96fcdc43ed05afe591681edaa143a42662f8575944",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/select_into.sql"
+    },
+    "src/test/regress/sql/select_parallel.sql": {
+      "sha256": "c9ea32b7d352ef0e154076419e64ab73a0360f08908a01218c7d03dd068d8511",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/select_parallel.sql"
+    },
+    "src/test/regress/sql/select_views.sql": {
+      "sha256": "a32bfb3bd60c21b8a9c08ae8e6730514084fa475595261b863abef395b449610",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/select_views.sql"
+    },
+    "src/test/regress/sql/sequence.sql": {
+      "sha256": "0a0acc85ddcde98cd886de42a6b39b5f29938e50e560d52b324e464c63f24a02",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/sequence.sql"
+    },
+    "src/test/regress/sql/spgist.sql": {
+      "sha256": "7112b7f2ad6cd968cfa3761d22de892a4cdba8e60c8926173b091f2fb2d8ef5e",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/spgist.sql"
+    },
+    "src/test/regress/sql/sqljson.sql": {
+      "sha256": "9f469e8d1dbba76f91f3fe0c40047fb29dd4b17954af69edde173e5ee4900e48",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/sqljson.sql"
+    },
+    "src/test/regress/sql/stats.sql": {
+      "sha256": "e7e6f3bab4401bdba9a5db45061577dae1095e94510f46622b0793d1cc0a18e6",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/stats.sql"
+    },
+    "src/test/regress/sql/stats_ext.sql": {
+      "sha256": "3687ebb8d0251be5954c3c7b7b516ff2bb93f1524e49977efb830047b3bb2f94",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/stats_ext.sql"
+    },
+    "src/test/regress/sql/strings.sql": {
+      "sha256": "a7828ef7fed9179d3de172fba7a81b75268606b7d43acda8943bce17c72480db",
+      "local_path": "fixtures/extended_types/sources/postgres/src/test/regress/sql/strings.sql"
+    },
+    "src/test/regress/sql/subscription.sql": {
+      "sha256": "80205a714c0d96820ba5c7bde908798db8afd229c2103a30d9683b45089d5a9f",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/subscription.sql"
+    },
+    "src/test/regress/sql/subselect.sql": {
+      "sha256": "233a9f22e38ae691505d7fdfff51e8559e87c96b2b864490ac9e630442c2dc91",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/subselect.sql"
+    },
+    "src/test/regress/sql/tablesample.sql": {
+      "sha256": "a7179f7cf276bef55d74fd8fac50e610731672f3a2dda1a911fe40cf64949a10",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/tablesample.sql"
+    },
+    "src/test/regress/sql/tablespace.sql": {
+      "sha256": "6936926d7b6fb34c90bad133d68a8ef5c4c4ba52fc42813effa4603c4e4c2832",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/tablespace.sql"
+    },
+    "src/test/regress/sql/temp.sql": {
+      "sha256": "b0fdd182c4a135d96a8559f364a99006cf8d67f69ffa03778e4a14777b786daa",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/temp.sql"
+    },
+    "src/test/regress/sql/test_setup.sql": {
+      "sha256": "b9c66919ed242b71b47119ec95896a81e13daa50cb8b827259070bbdf5c45866",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/test_setup.sql"
+    },
+    "src/test/regress/sql/text.sql": {
+      "sha256": "da10a5e9762b359b32362d77c984d72d583beaea0d9da56590ec72d7b72aa2ba",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/text.sql"
+    },
+    "src/test/regress/sql/tid.sql": {
+      "sha256": "b08ed9e818bac4d43212539c87cf0b3684a4048b21c6e9b6426b83c567550af9",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/tid.sql"
+    },
+    "src/test/regress/sql/tidrangescan.sql": {
+      "sha256": "bb77eb30af37209146999678ff674c837cc5920c7584fcbdec8ae2be42361266",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/tidrangescan.sql"
+    },
+    "src/test/regress/sql/tidscan.sql": {
+      "sha256": "c972517fa7d7b2b8d71591cf8fbb4a9088099b24f25d62ff7669793a11a54930",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/tidscan.sql"
+    },
+    "src/test/regress/sql/transactions.sql": {
+      "sha256": "6e3006caae2589d652ceb2959b78fdad51eca6a76323cb552a0e461d57017192",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/transactions.sql"
+    },
+    "src/test/regress/sql/triggers.sql": {
+      "sha256": "7dfd5ff9c1bd24024dc4bdee8d8bce7e6e140d2fa4332ac18e2156922e8b14c1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/triggers.sql"
+    },
+    "src/test/regress/sql/truncate.sql": {
+      "sha256": "c88149372e509d04c91a05df18415514720389532fd9b5a67866953ba11c0d5a",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/truncate.sql"
+    },
+    "src/test/regress/sql/tsdicts.sql": {
+      "sha256": "ecca18ddef16a8b4c558b8fac82e61c232b1b6707cf74b34969f7b5a2bd92ce9",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/tsdicts.sql"
+    },
+    "src/test/regress/sql/tsearch.sql": {
+      "sha256": "6a1070f0c817a67590f17ccf4005f909cf382b70935b66793e4429a8d5138e1b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/tsearch.sql"
+    },
+    "src/test/regress/sql/tuplesort.sql": {
+      "sha256": "81f8abe92d05910d17d68330017dc855401821f85d33f21814c3b32acccdf0a5",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/tuplesort.sql"
+    },
+    "src/test/regress/sql/type_sanity.sql": {
+      "sha256": "6934e13ba8540bc2b97f846c3170ed5a090c363f014cf03375a111508f85d8e2",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/type_sanity.sql"
+    },
+    "src/test/regress/sql/typed_table.sql": {
+      "sha256": "e21948d8c96e13d40ea069e618f42658e2eaab67085f3b85a84b3532f6a4772b",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/typed_table.sql"
+    },
+    "src/test/regress/sql/unicode.sql": {
+      "sha256": "93be8b516fc58c02d92abd0f4438e7353f461681b6a67bc40a61215c11e89a9d",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/unicode.sql"
+    },
+    "src/test/regress/sql/union.sql": {
+      "sha256": "f251eff1e17f131c2e6de785fe4f1cfb69084157e544bbcaf1289650d22ba4e3",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/union.sql"
+    },
+    "src/test/regress/sql/updatable_views.sql": {
+      "sha256": "e88d712d76f92e0d1e09a3eb6b9f1165fad59aeabf1aed86f71995e47a744015",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/updatable_views.sql"
+    },
+    "src/test/regress/sql/update.sql": {
+      "sha256": "b85044971c67fd88563090ad8b0c9f0abc14cc9ade0d487f28de5406eb9c6a6a",
+      "local_path": "fixtures/factor_sources/sources/postgres/src/test/regress/sql/update.sql"
+    },
+    "src/test/regress/sql/uuid.sql": {
+      "sha256": "ef1782b84ffd28304fa59bb9e278036f1dddb0de8b8d84c414ec2726b45328da",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/uuid.sql"
+    },
+    "src/test/regress/sql/vacuum.sql": {
+      "sha256": "76ac60cdbc7c3a42b9005b3c8fb3542bb3b396cc0beb8057d6ff56f2b1aa56e7",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/vacuum.sql"
+    },
+    "src/test/regress/sql/vacuum_parallel.sql": {
+      "sha256": "232aae372722a292c674bcb1f2232aba3f57be7f67807462157cd02c17b1440c",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/vacuum_parallel.sql"
+    },
+    "src/test/regress/sql/window.sql": {
+      "sha256": "3162a5b338f09f991625ea800fd1998eed25b038ef1a8fb7e1a0ba980d356b95",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/window.sql"
+    },
+    "src/test/regress/sql/with.sql": {
+      "sha256": "e76fa662f0679f7220b78799c948244d62982f7c65ebbfa0c8e40f8aeeceb921",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/with.sql"
+    },
+    "src/test/regress/sql/write_parallel.sql": {
+      "sha256": "80ea16d9dc41b8f82c072f4fcf95542ea8436aa377eb7203aa4b79164bd856cf",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/write_parallel.sql"
+    },
+    "src/test/regress/sql/xml.sql": {
+      "sha256": "7fae76b29f7e3b296885a4e9b713e1d0172ab620c4a65b2726c17feec74848f1",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/xml.sql"
+    },
+    "src/test/regress/sql/xmlmap.sql": {
+      "sha256": "5bc525cf520884576eb770a3dca47cc9cca15977691a8ff09f60f5978754d971",
+      "local_path": "fixtures/statement_families/sources/postgres/src/test/regress/sql/xmlmap.sql"
+    }
+  },
+  "distinctSql": 37807,
+  "sqlOccurrences": 48845,
+  "nativeAcceptedEmptyCatalogContracts": {
+    "invalid": 12836,
+    "unsupported": 20939,
+    "valid": 3610
+  },
+  "unsupportedDiagnostics": {
+    "function_signature": 3067,
+    "ddl_shape": 2921,
+    "table_function_descriptor": 1450,
+    "cast_type": 1168,
+    "relation_alter.catalog": 1151,
+    "object_drop.catalog": 853,
+    "role.catalog": 740,
+    "guc_catalog": 659,
+    "type_catalog_missing": 544,
+    "index_environment": 489,
+    "trigger.catalog": 399,
+    "maintenance.catalog": 325,
+    "acl.state": 318,
+    "call_environment": 314,
+    "cursor_environment": 283,
+    "replication.catalog": 273,
+    "foreign.catalog": 268,
+    "pg_scalar_operands": 240,
+    "copy.catalog": 225,
+    "index_definition.context": 212,
+    "type_definition.catalog": 196,
+    "materialization.catalog": 195,
+    "callable_definition.coverage": 189,
+    "relation_settings.catalog": 177,
+    "system_catalog_snapshot": 172,
+    "schema.environment": 158,
+    "group_by": 158,
+    "window.declarations": 150,
+    "rename.catalog": 148,
+    "rule.catalog": 142,
+    "foreign_table.catalog": 135,
+    "index_maintenance.state": 128,
+    "extended_privilege.catalog": 125,
+    "policy.catalog": 124,
+    "guc_name": 118,
+    "opfamily.catalog": 109,
+    "environment_type": 108,
+    "object_address.catalog": 106,
+    "routine_polymorphic_invocation": 104,
+    "extension.catalog": 101,
+    "statistics.catalog": 101,
+    "sequence.catalog": 97,
+    "routine_signature": 92,
+    "language_routine.catalog": 88,
+    "routine_drop.catalog": 83,
+    "object_owner.catalog": 82,
+    "named_function_signature": 80,
+    "security_label.catalog": 74,
+    "relation_source": 72,
+    "record_value": 70,
+    "operator_object.catalog": 56,
+    "domain.catalog": 55,
+    "comment.catalog": 53,
+    "query_materialization.coverage": 50,
+    "conversion.catalog": 48,
+    "create_collation.catalog": 47,
+    "transaction_control_environment": 47,
+    "lateral_source": 44,
+    "create_text_search.catalog": 42,
+    "table_function_call": 40,
+    "collation_environment": 39,
+    "plpgsql_expression": 36,
+    "ownership.state": 34,
+    "schema_move.catalog": 34,
+    "alter_object.state": 33,
+    "alter_system.catalog": 33,
+    "event_trigger.catalog": 32,
+    "base_type.coverage": 32,
+    "plpgsql_dynamic_sql": 31,
+    "textsearch.catalog": 31,
+    "routine_plpgsql_arguments": 31,
+    "window_query": 28,
+    "default_privileges.catalog": 27,
+    "unknown_string_context": 25,
+    "routine_property.state": 25,
+    "aggregate": 25,
+    "structured_type.coverage": 24,
+    "plpgsql_field_assignment": 21,
+    "database.inventory": 21,
+    "aggregate_representation": 21,
+    "tablespace.catalog": 19,
+    "two_phase.inventory": 17,
+    "handler.catalog": 16,
+    "routine_property": 16,
+    "whole_row_reference": 14,
+    "plpgsql_local_type": 13,
+    "set_returning_select": 13,
+    "aggregate_query": 13,
+    "execute_into.coverage": 13,
+    "system_view_snapshot": 13,
+    "composite_field": 10,
+    "operator_signature": 8,
+    "xmltable_input": 8,
+    "plpgsql_query_slots": 7,
+    "load.session": 6,
+    "subquery_correlation": 6,
+    "plpgsql_assignment_cast": 6,
+    "routine_plpgsql_fallthrough": 6,
+    "routine_utility_execution": 5,
+    "geometric_input": 5,
+    "aggregate_signature": 5,
+    "explain.creation_namespace": 5,
+    "with_recursive_dependency": 5,
+    "subquery": 4,
+    "prepare_type": 4,
+    "plpgsql_query_shape": 4,
+    "maintenance.option_argument": 4,
+    "plpgsql_query_expression": 3,
+    "plpgsql_setting": 3,
+    "aggregate_item": 2,
+    "collation_version.state": 2,
+    "routine_return": 2,
+    "nonvolatile_function_body": 2,
+    "group_key_binding": 2,
+    "table_function_outer_scope": 2,
+    "plpgsql_record_assignment": 2,
+    "plpgsql_row_type": 2,
+    "routine.default_operand": 2,
+    "plpgsql_trigger_site": 2,
+    "cycle_mark": 2,
+    "recursive_dependency": 2,
+    "plpgsql_install_inventory": 1,
+    "subscript_dimensions": 1,
+    "cte_row_sources": 1,
+    "plpgsql_cursor_value": 1,
+    "plpgsql_merge_binding": 1,
+    "plpgsql_query_type": 1,
+    "plpgsql_type_reference": 1,
+    "plpgsql_cursor_binding": 1,
+    "plpgsql_rethrow": 1,
+    "plpgsql_diagnostic_handler": 1,
+    "plpgsql_nullable_value": 1,
+    "guc.catalog": 1,
+    "plpgsql_return_record": 1,
+    "plpgsql_analyze_relation": 1,
+    "having": 1,
+    "generate_series_overload": 1,
+    "mutation_target.coverage": 1,
+    "recursive_body_with": 1
+  },
+  "outcomes": {
+    "accepted/typed": 37385,
+    "rejected/grammar-rejected": 393,
+    "rejected/typed": 29
+  },
+  "clientOrExtractionCounts": {
+    "copy-data": 190,
+    "psql-command": 2214,
+    "psql-variable": 300,
+    "psql-interrupted": 17
+  },
+  "acceptedGaps": 0,
+  "canonicalDifferences": 0,
+  "canonicalTreeEdits": {
+    "categories": {
+      "explicit ascending order": 1700,
+      "EXPLAIN option argument": 1656,
+      "embedded routine body text": 945,
+      "declaration option order": 652,
+      "comma list and CROSS JOIN representation": 615,
+      "field value": 128,
+      "declaration option presence": 70,
+      "negated predicate representation": 49,
+      "option edit action": 44,
+      "explicit ROW constructor": 20,
+      "routine parameter mode": 17,
+      "expression or statement constructor": 14,
+      "list length": 14
+    },
+    "fields": {
+      "SORTBY.sortby_dir": 1700,
+      "DEFELEM.arg.costs": 1656,
+      "DEFELEM.arg": 1017,
+      "CREATEFUNCTIONSTMT.options": 659,
+      "SELECTSTMT.fromClause": 611,
+      "DEFELEM.arg.verbose": 472,
+      "DEFELEM.arg.analyze": 77,
+      "DEFELEM.arg.summary": 77,
+      "DEFELEM.arg.timing": 77,
+      "DOSTMT.args": 69,
+      "DEFELEM.defaction": 44,
+      "A_CONST.val": 34,
+      "RESTARGET.val: A_EXPR -> BOOLEXPR": 26,
+      "ROWEXPR.row_format": 20,
+      "FUNCTIONPARAMETER.mode": 17,
+      "A_INDIRECTION.arg: COLUMNREF -> A_INDIRECTION": 13,
+      "A_INDIRECTION.indirection": 13,
+      "BOOLEXPR.args: A_EXPR -> BOOLEXPR": 11,
+      "SELECTSTMT.whereClause: A_EXPR -> BOOLEXPR": 10,
+      "INDEXELEM.expr": 9,
+      "INDEXELEM.name": 9,
+      "CONSTRAINT.contype": 5,
+      "CONSTRAINT.including": 3,
+      "CONSTRAINT.indexname": 3,
+      "CONSTRAINT.indexspace": 3,
+      "CONSTRAINT.keys": 3,
+      "CONSTRAINT.nulls_not_distinct": 3,
+      "CONSTRAINT.options": 3,
+      "CONSTRAINT.reset_default_tblspc": 3,
+      "UPDATESTMT.fromClause": 2,
+      "CREATESTATSSTMT.relations": 2,
+      "CONSTRAINT.cooked_expr": 2,
+      "CONSTRAINT.raw_expr": 2,
+      "CREATEPOLICYSTMT.qual: A_EXPR -> BOOLEXPR": 1,
+      "DELETESTMT.whereClause: A_EXPR -> BOOLEXPR": 1,
+      "CREATESTMT.tableElts: COLUMNDEF -> CONSTRAINT": 1,
+      "CREATESTMT.tableElts: CONSTRAINT -> COLUMNDEF": 1,
+      "DEFELEM.defname": 1,
+      "VARIABLESETSTMT.args": 1,
+      "VARIABLESETSTMT.name": 1,
+      "FUNCTIONPARAMETER.name": 1,
+      "FUNCCALL.funcformat": 1
+    }
+  },
+  "equalCanonicalRawTrees": 32870,
+  "comparedCanonicalRawTrees": 37385,
+  "checkedRawRejectionContracts": 29,
+  "unclassifiedRawRejections": 0,
+  "unmatchedRawRejectionContracts": 0,
+  "fullReportSha256": "73b04ccef41cd1405836b46ff2aedb9ccb12712eb04dfb2da18be08e84d5b009",
+  "unsupportedExamples": {
+    "extension.catalog": [
+      "contrib/adminpack/sql/adminpack.sql",
+      1,
+      0,
+      27
+    ],
+    "function_signature": [
+      "contrib/adminpack/sql/adminpack.sql",
+      4,
+      48,
+      99
+    ],
+    "role.catalog": [
+      "contrib/adminpack/sql/adminpack.sql",
+      17,
+      448,
+      484
+    ],
+    "extended_privilege.catalog": [
+      "contrib/adminpack/sql/adminpack.sql",
+      20,
+      541,
+      624
+    ],
+    "guc_catalog": [
+      "contrib/adminpack/sql/adminpack.sql",
+      22,
+      626,
+      659
+    ],
+    "guc_name": [
+      "contrib/adminpack/sql/adminpack.sql",
+      27,
+      955,
+      966
+    ],
+    "relation_alter.catalog": [
+      "contrib/amcheck/sql/check_btree.sql",
+      7,
+      204,
+      258
+    ],
+    "index_definition.context": [
+      "contrib/amcheck/sql/check_btree.sql",
+      16,
+      647,
+      732
+    ],
+    "index_environment": [
+      "contrib/amcheck/sql/check_btree.sql",
+      17,
+      733,
+      788
+    ],
+    "cast_type": [
+      "contrib/amcheck/sql/check_btree.sql",
+      25,
+      1011,
+      1059
+    ],
+    "maintenance.catalog": [
+      "contrib/amcheck/sql/check_btree.sql",
+      94,
+      3648,
+      3673
+    ],
+    "relation_settings.catalog": [
+      "contrib/amcheck/sql/check_btree.sql",
+      102,
+      3935,
+      3997
+    ],
+    "schema.environment": [
+      "contrib/amcheck/sql/check_btree.sql",
+      141,
+      5457,
+      5479
+    ],
+    "acl.state": [
+      "contrib/amcheck/sql/check_btree.sql",
+      142,
+      5480,
+      5533
+    ],
+    "copy.catalog": [
+      "contrib/amcheck/sql/check_btree.sql",
+      154,
+      5955,
+      5983
+    ],
+    "call_environment": [
+      "contrib/amcheck/sql/check_btree.sql",
+      172,
+      6482,
+      6507
+    ],
+    "ownership.state": [
+      "contrib/amcheck/sql/check_btree.sql",
+      173,
+      6508,
+      6542
+    ],
+    "table_function_call": [
+      "contrib/amcheck/sql/check_heap.sql",
+      5,
+      126,
+      194
+    ],
+    "tablespace.catalog": [
+      "contrib/amcheck/sql/check_heap.sql",
+      44,
+      2335,
+      2391
+    ],
+    "ddl_shape": [
+      "contrib/amcheck/sql/check_heap.sql",
+      95,
+      4673,
+      4771
+    ],
+    "sequence.catalog": [
+      "contrib/amcheck/sql/check_heap.sql",
+      128,
+      5843,
+      5873
+    ],
+    "foreign.catalog": [
+      "contrib/amcheck/sql/check_heap.sql",
+      134,
+      6015,
+      6049
+    ],
+    "foreign_table.catalog": [
+      "contrib/amcheck/sql/check_heap.sql",
+      136,
+      6105,
+      6168
+    ],
+    "load.session": [
+      "contrib/auto_explain/sql/alter_reset.sql",
+      14,
+      435,
+      455
+    ],
+    "object_drop.catalog": [
+      "contrib/bloom/sql/bloom.sql",
+      89,
+      2437,
+      2457
+    ],
+    "system_catalog_snapshot": [
+      "contrib/bloom/sql/bloom.sql",
+      91,
+      2531,
+      2596
+    ],
+    "language_routine.catalog": [
+      "contrib/bool_plperl/sql/bool_plperl.sql",
+      5,
+      72,
+      178
+    ],
+    "type_catalog_missing": [
+      "contrib/btree_gin/sql/enum.sql",
+      3,
+      25,
+      83
+    ],
+    "environment_type": [
+      "contrib/btree_gin/sql/enum.sql",
+      5,
+      85,
+      125
+    ],
+    "materialization.catalog": [
+      "contrib/btree_gin/sql/enum.sql",
+      25,
+      762,
+      841
+    ],
+    "unknown_string_context": [
+      "contrib/citext/sql/citext.sql",
+      184,
+      6468,
+      6501
+    ],
+    "routine_utility_execution": [
+      "contrib/citext/sql/create_index_acl.sql",
+      29,
+      1410,
+      1519
+    ],
+    "routine_signature": [
+      "contrib/citext/sql/create_index_acl.sql",
+      33,
+      1615,
+      1724
+    ],
+    "create_collation.catalog": [
+      "contrib/citext/sql/create_index_acl.sql",
+      48,
+      2434,
+      2471
+    ],
+    "table_function_descriptor": [
+      "contrib/cube/sql/cube.sql",
+      86,
+      2557,
+      2610
+    ],
+    "group_by": [
+      "contrib/cube/sql/cube.sql",
+      392,
+      16643,
+      16720
+    ],
+    "query_materialization.coverage": [
+      "contrib/dblink/sql/dblink.sql",
+      424,
+      14579,
+      14870
+    ],
+    "routine_polymorphic_invocation": [
+      "contrib/dblink/sql/dblink.sql",
+      434,
+      15028,
+      15202
+    ],
+    "plpgsql_dynamic_sql": [
+      "contrib/dblink/sql/dblink.sql",
+      459,
+      15763,
+      15999
+    ],
+    "textsearch.catalog": [
+      "contrib/dict_int/sql/dict_int.sql",
+      55,
+      2072,
+      2131
+    ],
+    "geometric_input": [
+      "contrib/earthdistance/sql/earthdistance.sql",
+      178,
+      7827,
+      7906
+    ],
+    "pg_scalar_operands": [
+      "contrib/earthdistance/sql/earthdistance.sql",
+      185,
+      8089,
+      8147
+    ],
+    "whole_row_reference": [
+      "contrib/hstore/sql/hstore.sql",
+      222,
+      8608,
+      8677
+    ],
+    "type_definition.catalog": [
+      "contrib/hstore/sql/hstore.sql",
+      223,
+      8678,
+      8733
+    ],
+    "plpgsql_local_type": [
+      "contrib/hstore/sql/hstore.sql",
+      387,
+      16763,
+      16858
+    ],
+    "conversion.catalog": [
+      "contrib/hstore_plperl/sql/create_transform.sql",
+      18,
+      465,
+      607
+    ],
+    "object_address.catalog": [
+      "contrib/hstore_plperl/sql/create_transform.sql",
+      29,
+      1767,
+      1825
+    ],
+    "routine_drop.catalog": [
+      "contrib/hstore_plperl/sql/create_transform.sql",
+      38,
+      2116,
+      2161
+    ],
+    "trigger.catalog": [
+      "contrib/hstore_plperl/sql/hstore_plperlu.sql",
+      107,
+      2442,
+      2525
+    ],
+    "domain.catalog": [
+      "contrib/hstore_plpython/sql/hstore_plpython.sql",
+      146,
+      2683,
+      2739
+    ],
+    "set_returning_select": [
+      "contrib/pageinspect/sql/page.sql",
+      55,
+      2193,
+      2290
+    ],
+    "cursor_environment": [
+      "contrib/pg_stat_statements/sql/cursors.sql",
+      11,
+      187,
+      240
+    ],
+    "subquery_correlation": [
+      "contrib/pg_stat_statements/sql/level_tracking.sql",
+      74,
+      2000,
+      2108
+    ],
+    "record_value": [
+      "contrib/pg_stat_statements/sql/select.sql",
+      65,
+      1401,
+      1441
+    ],
+    "rule.catalog": [
+      "contrib/pg_stat_statements/sql/utility.sql",
+      56,
+      2164,
+      2281
+    ],
+    "policy.catalog": [
+      "contrib/pg_stat_statements/sql/utility.sql",
+      77,
+      2892,
+      2972
+    ],
+    "statistics.catalog": [
+      "contrib/pg_stat_statements/sql/utility.sql",
+      82,
+      3061,
+      3141
+    ],
+    "subquery": [
+      "contrib/pg_visibility/sql/pg_visibility.sql",
+      76,
+      2895,
+      3004
+    ],
+    "replication.catalog": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      254,
+      7797,
+      7843
+    ],
+    "callable_definition.coverage": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      373,
+      14792,
+      14900
+    ],
+    "create_text_search.catalog": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      455,
+      18145,
+      18229
+    ],
+    "operator_object.catalog": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      961,
+      51711,
+      51761
+    ],
+    "opfamily.catalog": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      988,
+      52385,
+      52433
+    ],
+    "aggregate_query": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      1134,
+      59499,
+      59604
+    ],
+    "window.declarations": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      1139,
+      59696,
+      59826
+    ],
+    "prepare_type": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      1178,
+      62001,
+      62078
+    ],
+    "rename.catalog": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      1192,
+      62667,
+      62707
+    ],
+    "index_maintenance.state": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      1252,
+      64735,
+      64765
+    ],
+    "plpgsql_field_assignment": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      1462,
+      74330,
+      74482
+    ],
+    "lateral_source": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      3771,
+      155552,
+      155709
+    ],
+    "plpgsql_expression": [
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      4212,
+      172007,
+      172242
+    ],
+    "plpgsql_install_inventory": [
+      "contrib/seg/sql/security.sql",
+      11,
+      267,
+      735
+    ],
+    "database.inventory": [
+      "contrib/sepgsql/sql/alter.sql",
+      7,
+      132,
+      182
+    ],
+    "object_owner.catalog": [
+      "contrib/sepgsql/sql/alter.sql",
+      63,
+      1862,
+      1927
+    ],
+    "alter_object.state": [
+      "contrib/sepgsql/sql/alter.sql",
+      79,
+      2686,
+      2742
+    ],
+    "security_label.catalog": [
+      "contrib/sepgsql/sql/dml.sql",
+      9,
+      104,
+      173
+    ],
+    "two_phase.inventory": [
+      "contrib/test_decoding/sql/replorigin.sql",
+      113,
+      5118,
+      5156
+    ],
+    "aggregate_representation": [
+      "contrib/tsm_system_rows/sql/tsm_system_rows.sql",
+      8,
+      210,
+      276
+    ],
+    "relation_source": [
+      "contrib/tsm_system_rows/sql/tsm_system_rows.sql",
+      14,
+      548,
+      629
+    ],
+    "event_trigger.catalog": [
+      "src/test/modules/dummy_seclabel/sql/dummy_seclabel.sql",
+      94,
+      3916,
+      4010
+    ],
+    "base_type.coverage": [
+      "src/test/modules/test_custom_types/sql/test_custom_types.sql",
+      33,
+      1088,
+      1154
+    ],
+    "routine_property.state": [
+      "src/test/modules/test_ddl_deparse/sql/alter_function.sql",
+      8,
+      90,
+      148
+    ],
+    "comment.catalog": [
+      "src/test/modules/test_ddl_deparse/sql/comment_on.sql",
+      5,
+      21,
+      67
+    ],
+    "handler.catalog": [
+      "src/test/modules/test_ddl_deparse/sql/create_conversion.sql",
+      6,
+      70,
+      141
+    ],
+    "default_privileges.catalog": [
+      "src/test/modules/test_ddl_deparse/sql/defprivs.sql",
+      5,
+      35,
+      123
+    ],
+    "schema_move.catalog": [
+      "src/test/modules/test_extensions/sql/test_extensions.sql",
+      238,
+      6637,
+      6700
+    ],
+    "alter_system.catalog": [
+      "src/test/modules/test_oat_hooks/sql/test_oat_hooks.sql",
+      58,
+      2590,
+      2623
+    ],
+    "aggregate": [
+      "src/test/regress/sql/aggregates.sql",
+      94,
+      3357,
+      3454
+    ],
+    "aggregate_item": [
+      "src/test/regress/sql/aggregates.sql",
+      864,
+      28753,
+      28831
+    ],
+    "aggregate_signature": [
+      "src/test/regress/sql/aggregates.sql",
+      913,
+      30861,
+      31051
+    ],
+    "plpgsql_assignment_cast": [
+      "src/test/regress/sql/aggregates.sql",
+      1280,
+      41266,
+      41406
+    ],
+    "structured_type.coverage": [
+      "src/test/regress/sql/alter_table.sql",
+      1975,
+      70068,
+      70131
+    ],
+    "subscript_dimensions": [
+      "src/test/regress/sql/arrays.sql",
+      132,
+      3072,
+      3114
+    ],
+    "plpgsql_query_expression": [
+      "src/test/regress/sql/brin.sql",
+      292,
+      9973,
+      12349
+    ],
+    "routine_plpgsql_arguments": [
+      "src/test/regress/sql/case.sql",
+      206,
+      4631,
+      4743
+    ],
+    "collation_environment": [
+      "src/test/regress/sql/collate.icu.utf8.sql",
+      101,
+      2437,
+      2506
+    ],
+    "collation_version.state": [
+      "src/test/regress/sql/collate.icu.utf8.sql",
+      420,
+      14223,
+      14266
+    ],
+    "window_query": [
+      "src/test/regress/sql/collate.icu.utf8.sql",
+      567,
+      20221,
+      20312
+    ],
+    "transaction_control_environment": [
+      "src/test/regress/sql/constraints.sql",
+      365,
+      9956,
+      9998
+    ],
+    "cte_row_sources": [
+      "src/test/regress/sql/copy.sql",
+      153,
+      3931,
+      4712
+    ],
+    "routine_property": [
+      "src/test/regress/sql/create_function_sql.sql",
+      90,
+      3073,
+      3173
+    ],
+    "routine_return": [
+      "src/test/regress/sql/create_function_sql.sql",
+      403,
+      12921,
+      13010
+    ],
+    "nonvolatile_function_body": [
+      "src/test/regress/sql/create_index.sql",
+      511,
+      18204,
+      18349
+    ],
+    "execute_into.coverage": [
+      "src/test/regress/sql/create_table.sql",
+      39,
+      1456,
+      1499
+    ],
+    "system_view_snapshot": [
+      "src/test/regress/sql/generated.sql",
+      8,
+      294,
+      468
+    ],
+    "plpgsql_setting": [
+      "src/test/regress/sql/gin.sql",
+      80,
+      2583,
+      2834
+    ],
+    "group_key_binding": [
+      "src/test/regress/sql/groupingsets.sql",
+      146,
+      5007,
+      5122
+    ],
+    "operator_signature": [
+      "src/test/regress/sql/horology.sql",
+      138,
+      5901,
+      5963
+    ],
+    "plpgsql_cursor_value": [
+      "src/test/regress/sql/indirect_toast.sql",
+      47,
+      2034,
+      2194
+    ],
+    "table_function_outer_scope": [
+      "src/test/regress/sql/join.sql",
+      1695,
+      46500,
+      46707
+    ],
+    "named_function_signature": [
+      "src/test/regress/sql/jsonb_jsonpath.sql",
+      22,
+      825,
+      887
+    ],
+    "explain.creation_namespace": [
+      "src/test/regress/sql/matview.sql",
+      15,
+      577,
+      710
+    ],
+    "plpgsql_merge_binding": [
+      "src/test/regress/sql/merge.sql",
+      752,
+      18308,
+      18646
+    ],
+    "composite_field": [
+      "src/test/regress/sql/misc_functions.sql",
+      161,
+      5661,
+      5740
+    ],
+    "routine_plpgsql_fallthrough": [
+      "src/test/regress/sql/object_address.sql",
+      36,
+      1424,
+      1509
+    ],
+    "plpgsql_query_shape": [
+      "src/test/regress/sql/object_address.sql",
+      67,
+      3114,
+      3551
+    ],
+    "plpgsql_query_type": [
+      "src/test/regress/sql/plpgsql.sql",
+      307,
+      8286,
+      8864
+    ],
+    "plpgsql_type_reference": [
+      "src/test/regress/sql/plpgsql.sql",
+      337,
+      9395,
+      10309
+    ],
+    "plpgsql_query_slots": [
+      "src/test/regress/sql/plpgsql.sql",
+      699,
+      19952,
+      21430
+    ],
+    "plpgsql_record_assignment": [
+      "src/test/regress/sql/plpgsql.sql",
+      1526,
+      47938,
+      48272
+    ],
+    "plpgsql_row_type": [
+      "src/test/regress/sql/plpgsql.sql",
+      2192,
+      63745,
+      64342
+    ],
+    "plpgsql_cursor_binding": [
+      "src/test/regress/sql/plpgsql.sql",
+      3025,
+      82579,
+      82747
+    ],
+    "plpgsql_rethrow": [
+      "src/test/regress/sql/plpgsql.sql",
+      3343,
+      89358,
+      89457
+    ],
+    "plpgsql_diagnostic_handler": [
+      "src/test/regress/sql/plpgsql.sql",
+      3403,
+      90914,
+      91291
+    ],
+    "plpgsql_nullable_value": [
+      "src/test/regress/sql/plpgsql.sql",
+      3640,
+      96666,
+      96941
+    ],
+    "routine.default_operand": [
+      "src/test/regress/sql/privileges.sql",
+      946,
+      36022,
+      36141
+    ],
+    "guc.catalog": [
+      "src/test/regress/sql/select_parallel.sql",
+      200,
+      6948,
+      7047
+    ],
+    "plpgsql_return_record": [
+      "src/test/regress/sql/select_parallel.sql",
+      353,
+      11401,
+      11707
+    ],
+    "plpgsql_analyze_relation": [
+      "src/test/regress/sql/transactions.sql",
+      358,
+      9108,
+      9294
+    ],
+    "plpgsql_trigger_site": [
+      "src/test/regress/sql/triggers.sql",
+      1315,
+      40856,
+      41012
+    ],
+    "having": [
+      "src/test/regress/sql/updatable_views.sql",
+      16,
+      545,
+      610
+    ],
+    "maintenance.option_argument": [
+      "src/test/regress/sql/vacuum.sql",
+      305,
+      11554,
+      11606
+    ],
+    "generate_series_overload": [
+      "src/test/regress/sql/window.sql",
+      327,
+      12442,
+      12642
+    ],
+    "cycle_mark": [
+      "src/test/regress/sql/with.sql",
+      695,
+      16784,
+      17008
+    ],
+    "recursive_dependency": [
+      "src/test/regress/sql/with.sql",
+      805,
+      19552,
+      19684
+    ],
+    "with_recursive_dependency": [
+      "src/test/regress/sql/with.sql",
+      864,
+      20962,
+      21095
+    ],
+    "mutation_target.coverage": [
+      "src/test/regress/sql/with.sql",
+      934,
+      22356,
+      22467
+    ],
+    "recursive_body_with": [
+      "src/test/regress/sql/with.sql",
+      1094,
+      26832,
+      27055
+    ],
+    "xmltable_input": [
+      "src/test/regress/sql/xml.sql",
+      497,
+      23298,
+      23451
+    ]
+  }
+}

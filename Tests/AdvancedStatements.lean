@@ -86,9 +86,12 @@ def advancedStatementTests : IO Nat := do
   for source in rejected do
     let statement ← expectOk s!"semantic rejection must parse: {source}" (Advanced.parse source)
     expectError source (Advanced.checkStatementDetailed statementCatalog [] statement)
-  expectError "DO UPDATE needs a conflict target"
+  let untargeted ← expectOk "raw INSERT with untargeted DO UPDATE"
     (Advanced.parse "INSERT INTO users (id, name) VALUES (1, 'Ada') ON CONFLICT DO UPDATE SET name = 'x'")
-  expectError "VARCHAR length must be positive" (Advanced.parse "CREATE TABLE invalid (name VARCHAR(0))")
+  expectError "analysis requires conflict inference for DO UPDATE"
+    (Advanced.checkStatementDetailed statementCatalog [] untargeted)
+  let invalidLength ← expectOk "VARCHAR typmod parses before analysis" (Advanced.parse "CREATE TABLE invalid (name VARCHAR(0))")
+  expectError "VARCHAR length must be positive" (Advanced.checkStatementDetailed statementCatalog [] invalidLength)
   let parameterCases : List (String × Advanced.ParameterEnv × List SqlType) := [
     ("SELECT ? BETWEEN ? AND ?", [(1,.int),(2,.int),(3,.int)], [.bool]),
     ("SELECT $2, $1, $2", [(1,.int),(2,.text)], [.text,.int,.text]),

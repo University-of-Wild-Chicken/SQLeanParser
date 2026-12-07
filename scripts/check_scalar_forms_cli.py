@@ -42,20 +42,53 @@ def boundaries():
 def catalog_script():
     """Independently compare the Lean-linked finite table to PostgreSQL pg_proc."""
     signatures = json.loads((ROOT / "fixtures/functions/signatures.json").read_text())
-    assert len(signatures) == 94
+    assert len(signatures) == 96
     assert len({(c["name"], tuple(c["inputs"])) for c in signatures}) == len(signatures)
     statements = []
     for index, case in enumerate(signatures):
+        defaults = case.get("defaulted_inputs", [])
         arguments = "ARRAY[" + ",".join(sql_literal(t) + "::regtype::oid"
-                                       for t in case["inputs"]) + "]::oid[]"
+                                       for t in case["inputs"] + defaults) + "]::oid[]"
         statements.append(
             f"SELECT {index}, EXISTS(SELECT FROM pg_catalog.pg_proc "
             "WHERE pronamespace='pg_catalog'::regnamespace "
             f"AND proname={sql_literal(case['name'])} "
             f"AND ARRAY(SELECT unnest(proargtypes::oid[]))={arguments} "
+            f"AND pronargdefaults >= {len(defaults)} "
             f"AND prorettype={sql_literal(case['output'])}::regtype::oid "
             "AND (proisstrict OR pronargs=0));")
     return "\n".join(statements), [f"{i}|t" for i in range(len(signatures))]
+
+
+def array_and_default_calls(psql):
+    # The first two native signatures are polymorphic. The final pair invokes
+    # one physical four-argument pg_proc row, with and without its default.
+    facts = run(psql, input="""SELECT json_build_array(oid::int,proname,oidvectortypes(proargtypes),
+      prorettype::regtype::text,proisstrict,pronargdefaults) FROM pg_proc
+      WHERE oid IN (378,2176,3305) ORDER BY oid;""").stdout.splitlines()
+    assert list(map(json.loads, facts)) == [
+        [378, "array_append", "anycompatiblearray, anycompatible", "anycompatiblearray", False, 0],
+        [2176, "array_length", "anyarray, integer", "integer", True, 0],
+        [3305, "jsonb_set", "jsonb, text[], jsonb, boolean", "jsonb", True, 1],
+    ]
+    inputs = "CAST('{}' AS JSONB), CAST('{x}' AS TEXT[]), CAST('1' AS JSONB)"
+    cases = [
+        ("array_append(CAST(NULL AS TEXT[]), CAST(NULL AS TEXT))", 378, "text[]", False, "default", "{NULL}"),
+        ("array_length(CAST('{}' AS TEXT[]), 1)", 2176, "int32", True, None, None),
+        (f"jsonb_set({inputs})", 3305, "jsonb", False, None, '{"x": 1}'),
+        (f"jsonb_set({inputs}, FALSE)", 3305, "jsonb", False, None, "{}"),
+    ]
+    for call, oid, base, nullable, collation, expected in cases:
+        sql = "SELECT " + call + " AS v"
+        for variant in (sql, replay("postgres", sql)["sql"]):
+            result = assert_report(["--assurance","contract"], "valid", "contract",
+                                   (("v",base,nullable),), stdin=variant)
+            assert result["outputCollations"] == [collation], (variant, result)
+            probe = "CREATE TEMP VIEW array_default_probe AS " + variant.rstrip(";") + ";"
+            probe += """SELECT json_build_array(substring(ev_action::text FROM ':funcid ([0-9]+)')::int,
+              (SELECT v::text FROM array_default_probe)) FROM pg_rewrite
+              WHERE ev_class='pg_temp.array_default_probe'::regclass AND rulename='_RETURN';"""
+            assert json.loads(run(psql, input=probe).stdout) == [oid, expected], variant
 
 
 def main():
@@ -87,11 +120,13 @@ def main():
         catalog_sql, catalog_expected = catalog_script()
         catalog = run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"], input=catalog_sql)
         assert catalog.stdout.splitlines() == catalog_expected, catalog.stdout
+        array_and_default_calls([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"])
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
     print("PASS: 50 synthetic full SELECT certificates plus 50 unchanged source renderings per factor")
     print(f"PASS: {count} validity boundaries; PostgreSQL {version}: "
           f"{len(expected)} separately bound source/rendered value and native-type observations")
-    print("PASS: 94 exact argument/return signatures and strictness rules match PostgreSQL pg_proc")
+    print("PASS: 96 callable argument/return signatures and strictness rules match PostgreSQL pg_proc")
+    print("PASS: 8 original/rendered array and default-argument resolutions, native OIDs and runtime values")
     print("Scope: fixed built-in function environment; downloaded source statements are never executed.")
 
 

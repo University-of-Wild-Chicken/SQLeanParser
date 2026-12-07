@@ -50,6 +50,9 @@ private def typedStrings : List (String × String) := [
   ("JSONB '{\"a\":1}'", "CAST('{\"a\":1}' AS JSONB)"),
   ("BYTEA '\\x00ff'", "CAST('\\x00ff' AS BYTEA)"),
   ("SMALLINT '7'", "CAST('7' AS SMALLINT)"),
+  ("CHARACTER 'abc'", "CAST('abc' AS pg_catalog.bpchar)"),
+  ("CHAR 'abc'", "CAST('abc' AS pg_catalog.bpchar)"),
+  ("BIT '101'", "CAST('101' AS pg_catalog.\"bit\")"),
   ("CHARACTER(3) 'abc'", "CAST('abc' AS CHAR(3))")
 ]
 
@@ -104,11 +107,15 @@ def extendedTypeRenderingTests : IO Nat := do
     let _ ← expectOk source ((RenderContract.check .postgres16V01 query).mapError reprStr)
     count := count + 1
   for source in [
-    "CHARACTER 'abc'", "CHAR 'abc'", "INTERVAL '1' YEAR TO SECOND",
-    "INTERVAL '1 day' DAY TO MONTH", "CAST('1' AS INTERVAL YEAR(2))",
-    "CAST('1' AS \"int4\")", "CAST('1' AS \"DATE\")", "CAST('1' AS \"char\")",
-    "CAST('1' AS public.custom)", "CAST('1' AS INTEGER[3])"] do
+    "INTERVAL '1' YEAR TO SECOND",
+    "INTERVAL '1 day' DAY TO MONTH", "CAST('1' AS INTERVAL YEAR(2))"] do
     expectError source (Advanced.parseExpression source)
+    count := count + 1
+  for (source, schema, name) in [("\"int4\"", none, "int4"), ("\"DATE\"", none, "DATE"),
+      ("\"char\"", none, "char"), ("public.custom", some "public", "custom")] do
+    let actual ← expectOk source (Advanced.parseExpression ("CAST('1' AS " ++ source ++ ")"))
+    SQLean.Tests.assert (actual == .cast (.literal (.text "1")) ⟨.named schema name, []⟩)
+      "catalog type reference lost its spelling or schema"
     count := count + 1
   let columns ← expectOk "type keywords remain identifiers"
     (Advanced.parseQuery "SELECT date, time, timestamp, interval, uuid, json, bytea FROM types")
@@ -127,7 +134,10 @@ def extendedTypeRenderingTests : IO Nat := do
     "parameter declarations lost comma-bearing modifiers or nullable suffix"
   count := count + 1
   for source in ["int32", "int64", "float32", "float64", "double"] do
-    expectError s!"metadata alias is not an SQL type: {source}" (Advanced.parseDataType source)
+    if source == "double" then expectError source (Advanced.parseDataType source)
+    else
+      let t ← expectOk source (Advanced.parseDataType source)
+      SQLean.Tests.assert (t == ⟨.named none source, []⟩) "type reference unexpectedly resolved as a metadata alias"
     let _ ← expectOk source (Advanced.parseParameterDeclarations source)
     count := count + 1
   for source in ["NUMERIC(12,4),", "DATE??", "TIME(7)", "UUID(2)", "DATE $1"] do

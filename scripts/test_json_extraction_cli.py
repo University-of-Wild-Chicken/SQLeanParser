@@ -347,10 +347,16 @@ class JsonExtractionCliTests(unittest.TestCase):
             checker.parse_results(text + text)
 
     def test_boundaries_keep_invalid_unsupported_syntax_and_checked_rejection_distinct(self):
+        rendered = subprocess.CompletedProcess([], 0, json.dumps({"status": "rendered"}), "")
         good = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
+        malformed = {"SELECT '{}'::JSON ->", "SELECT '{}'::JSON #>"}
+
+        def render(args, *, stdin=None):
+            return good if (stdin or args[-1]) in malformed else rendered
+
         with patch.object(checker, "assert_report") as reports, \
-                patch.object(checker, "invoke", return_value=good) as invoke:
+                patch.object(checker, "invoke", side_effect=render) as invoke:
             self.assertEqual(checker.boundaries(), 26)
         self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 15)
         self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 1)

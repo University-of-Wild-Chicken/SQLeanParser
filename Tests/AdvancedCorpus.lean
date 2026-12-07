@@ -41,6 +41,8 @@ mutual
       query.ctes.any (fun cte => advancedQueryFeature category fuel cte.query) ||
       query.orderBy.any (fun order => advancedExprFeature category fuel order.expr) ||
       match query.body with
+      | .namedWindows s _ es => advancedQueryFeature category fuel {body := .select s} || es.any (advancedExprFeature category fuel)
+      | .fetchWithTies child => advancedQueryFeature category fuel child
       | .values rows => rows.any (fun row => row.any (advancedExprFeature category fuel))
       | .set op _ left right =>
           (op == .intersect && category == "intersect") ||
@@ -60,6 +62,11 @@ mutual
     | fuel + 1, source =>
       match source with
       | .table .. => false
+      | .decorated source _ args => advancedFromFeature category fuel source || args.any (advancedExprFeature category fuel)
+      | .functionTable spec es => (spec.lateral && category == "lateral") || es.any (advancedExprFeature category fuel)
+      | .xmlTable _ args _ _ lateral => (lateral && category == "lateral") || args.any (advancedExprFeature category fuel)
+      | .rangeFunction call _ _ lateral _ =>
+          (lateral && category == "lateral") || advancedExprFeature category fuel call
       | .derivedAnonymous query lateral => (lateral && category == "lateral") ||
           advancedQueryFeature category fuel query
       | .derived query _ _ lateral => (lateral && category == "lateral") ||

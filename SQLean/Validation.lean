@@ -25,7 +25,7 @@ def binaryResult : BinOp → SqlType → SqlType → Option SqlType
   | .eq, left, right | .ne, left, right => if left = right then some .bool else none
   | .lt, .int, .int | .le, .int, .int | .gt, .int, .int | .ge, .int, .int => some .bool
   | .and, .bool, .bool | .or, .bool, .bool => some .bool
-  | .add, .int, .int | .sub, .int, .int | .mul, .int, .int | .div, .int, .int => some .int
+  | .add, .int, .int | .sub, .int, .int | .mul, .int, .int | .div, .int, .int | .mod, .int, .int => some .int
   | _, _, _ => none
 
 /-- Unary signs preserve integers; logical negation requires a boolean. -/
@@ -79,14 +79,14 @@ def expectType (columns : List ColumnDef) (expr : Expr) (expected : SqlType) :
   else
     invalid s!"expected {repr expected}, found {repr result.val}"
 
-/-- A table has a nonempty name, at least one column, and distinct nonempty column names. -/
+/-- PostgreSQL permits zero-column tables. Table and column names must be nonempty and columns distinct. -/
 def WellFormedTable (table : TableDef) : Prop :=
-  table.name ≠ "" ∧ table.columns ≠ [] ∧
+  table.name ≠ "" ∧
   table.columns.Pairwise (fun left right => left.name ≠ right.name) ∧
   ∀ column ∈ table.columns, column.name ≠ ""
 
 instance (table : TableDef) : Decidable (WellFormedTable table) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- A schema has distinct table names and well-formed table definitions. -/
 def WellFormedSchema (schema : Schema) : Prop :=
@@ -99,7 +99,7 @@ instance (schema : Schema) : Decidable (WellFormedSchema schema) :=
 /-- Validate an externally supplied schema before checking a query. -/
 def checkSchema (schema : Schema) : Except ValidationError (PLift (WellFormedSchema schema)) :=
   if h : WellFormedSchema schema then pure ⟨h⟩
-  else invalid "invalid schema: table and column names must be nonempty and unique, and tables must have columns"
+  else invalid "invalid schema: table and column names must be nonempty and unique"
 
 inductive WhereValid (columns : List ColumnDef) : Option Expr → Prop where
   | absent : WhereValid columns none

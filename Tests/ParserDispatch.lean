@@ -7,15 +7,11 @@ namespace SQLean.Tests
 /-- The public compatibility dispatcher must not turn unsupported PostgreSQL
 expressions into ordinary names, even when the legacy parser accepts them. -/
 def parserDispatchTests : IO Nat := do
-  let special := ["CURRENT_DATE", "CURRENT_TIME", "CURRENT_TIMESTAMP", "LOCALTIME",
-    "LOCALTIMESTAMP"]
-  for name in special do
-    expectError name (parseStatement s!"SELECT {name} FROM users")
-    let _ ← expectOk s!"quoted {name}" (parseStatement s!"SELECT \"{name}\" FROM users")
-    let _ ← expectOk s!"literal {name}" (parseStatement s!"SELECT '{name}' FROM users")
   let contextValues := [("CURRENT_USER", Advanced.ContextValue.currentUser),
     ("SESSION_USER", .sessionUser), ("SYSTEM_USER", .systemUser), ("CURRENT_ROLE", .currentRole),
-    ("CURRENT_CATALOG", .currentCatalog), ("CURRENT_SCHEMA", .currentSchema), ("USER", .user)]
+    ("CURRENT_CATALOG", .currentCatalog), ("CURRENT_SCHEMA", .currentSchema), ("USER", .user),
+    ("CURRENT_DATE", .currentDate), ("CURRENT_TIME", .currentTime none), ("CURRENT_TIMESTAMP", .currentTimestamp none),
+    ("LOCALTIME", .localTime none), ("LOCALTIMESTAMP", .localTimestamp none)]
   for (name, value) in contextValues do
     match ← expectOk name (parseStatement s!"SELECT {name} FROM users") with
     | .extended (.query {body := .select select, ..}) =>
@@ -32,7 +28,9 @@ def parserDispatchTests : IO Nat := do
     | _ => throw (IO.userError "postfix null test lost its advanced AST")
   let predicates := ["SELECT * FROM ONLY users", "UPDATE ONLY users SET age = 1", "DELETE FROM ONLY users"]
   for sql in predicates do
-    expectError sql (parseStatement sql)
+    match ← expectOk sql (parseStatement sql) with
+    | .extended _ => pure ()
+    | _ => throw (IO.userError s!"relation inheritance marker lost in {sql}")
   let quoted := ["SELECT id AS \"ISNULL\" FROM users", "SELECT id AS \"NOTNULL\" FROM users",
     "SELECT id FROM \"ONLY\"", "SELECT id FROM users /* CURRENT_DATE ISNULL ONLY */"]
   for sql in quoted do
@@ -71,13 +69,14 @@ def parserDispatchTests : IO Nat := do
     SQLean.Tests.assert (decide (parsed = expected)) s!"unreserved identifier AST changed: {source}"
   for (source, expected) in [
       ("SELECT key FROM key", keyQuery),
+      ("SELECT FROM t", {body := .select {items := [], source := some (.table "t")}}),
       ("SELECT key.* FROM key", {body := .select {
         items := [.all (some "key")], source := some (.table "key")}})] do
     let parsed ← expectOk source (Advanced.parseQuery source)
     SQLean.Tests.assert (decide (parsed = expected)) s!"unreserved query AST changed: {source}"
-  for source in ["SELECT FROM t", "SELECT key FROM WHERE", "SELECT left FROM t", "SELECT cross FROM t"] do
+  for source in ["SELECT key FROM WHERE", "SELECT left FROM t", "SELECT cross FROM t"] do
     expectError source (Advanced.parseQuery source)
   expectError "SQLite KEY boundary" (Advanced.parseSQLiteQuery "SELECT key FROM t")
-  pure (3 * (special.length + contextValues.length) + predicates.length + quoted.length + rows.length + 22)
+  pure (3 * (contextValues.length) + predicates.length + quoted.length + rows.length + 22)
 
 end SQLean.Tests

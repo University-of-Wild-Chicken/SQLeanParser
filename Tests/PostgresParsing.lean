@@ -67,6 +67,11 @@ private def returningAccepted : List String := [
 ]
 
 private def extendedAccepted : List String := [
+  "SELECT id IN (1) IN (2) FROM users",
+  "SELECT id LIKE 'x' = TRUE FROM users",
+  "SELECT 1::TEXT[3]", "SELECT id BETWEEN 1 AND 2 = TRUE FROM users", "SELECT id = 1 IN (1) FROM users",
+  "SELECT id BETWEEN SYMMETRIC 1 AND 2 FROM users",
+  "SELECT id LIKE 'x' ESCAPE '!' FROM users",
   "SELECT CAST(1 AS NUMERIC)",
   "SELECT 1::BIGINT",
   "SELECT id IN (SELECT id FROM users) FROM users"
@@ -86,16 +91,14 @@ private def rejected : List String := [
   "SELECT CAST(1)", "SELECT CAST(1 INTEGER)", "SELECT CAST(1 AS)", "SELECT CAST(AS INTEGER)",
   "SELECT CAST(1 AS INTEGER, TEXT)", "SELECT CAST(1 AS INTEGER(3))",
   "SELECT 1::", "SELECT ::INTEGER", "SELECT 1:INTEGER", "SELECT 1:::INTEGER",
-  "SELECT 1::DOUBLE", "SELECT 1::TEXT[3]",
+  "SELECT 1::DOUBLE",
   "SELECT id IN () FROM users", "SELECT id IN (1,) FROM users", "SELECT id IN 1 FROM users",
   "SELECT id NOT IN () FROM users",
   "SELECT id NOT LIKE FROM users", "SELECT id NOT ILIKE FROM users",
-  "SELECT id LIKE 'x' ESCAPE '!' FROM users", "SELECT id NOT = 1 FROM users",
+  "SELECT id NOT = 1 FROM users",
   "SELECT id BETWEEN 1 FROM users", "SELECT id BETWEEN AND 2 FROM users",
-  "SELECT id BETWEEN 1 AND FROM users", "SELECT id BETWEEN SYMMETRIC 1 AND 2 FROM users",
+  "SELECT id BETWEEN 1 AND FROM users",
   "SELECT id BETWEEN 1 OR 2 FROM users", "SELECT id BETWEEN 1 AND 2 AND FROM users",
-  "SELECT id IN (1) IN (2) FROM users", "SELECT id LIKE 'x' = TRUE FROM users",
-  "SELECT id BETWEEN 1 AND 2 = TRUE FROM users", "SELECT id = 1 IN (1) FROM users",
   "SELECT id FROM users ORDER BY id NULLS", "SELECT id FROM users ORDER BY id NULLS MIDDLE",
   "SELECT id FROM users ORDER BY id NULLS FIRST DESC",
   "SELECT id FROM users ORDER BY id NULLS FIRST NULLS LAST",

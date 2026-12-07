@@ -262,7 +262,7 @@ def extractConcreteContractTests : IO Nat := do
         SQLean.Tests.assert select.source.isNone s!"{id}: source-free AST required"
         match select.items with
         | [.expression (.extract _ (.cast (.literal (.text _)) target)) none] =>
-            SQLean.Tests.assert (target.name == registered.2.1)
+            SQLean.Tests.assert (target.name.inStockCatalog == registered.2.1)
               s!"{id}: registered exact temporal source type"
         | _ => throw (IO.userError s!"{id}: registered temporal-literal expression changed")
     | _ => throw (IO.userError s!"{id}: registered SELECT structure changed")

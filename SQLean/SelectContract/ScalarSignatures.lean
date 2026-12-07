@@ -1,4 +1,4 @@
-import SQLean.SelectContract.Profile
+import SQLean.SelectContract.ExactBuiltinCatalog
 
 /-! Fixed PostgreSQL 16 scalar signatures and contextual common-type rules.
 This module contains no recursive expression inference or executable checker.
@@ -61,9 +61,11 @@ def implicitCast (source target : ScalarType) : Bool :=
     (match a.numericRank, b.numericRank with
      | some i, some j => i ≤ j
      | _, _ => false) ||
+    ((a == .catalogAtom .internalChar || a == .catalogAtom .nodeTree) && b == .text) ||
     (a.isString && b.isString &&
       (a != .name || b == .name || b == .text)) ||
     (match a, b with
+     | .bit _, .varbit _ | .varbit _, .bit _ => true
      | .date, .timestamp _ | .date, .timestampTZ _ | .timestamp _, .timestampTZ _
      | .time _, .timeTZ _ | .time _, .interval _ => true
      | _, _ => false)
@@ -365,7 +367,9 @@ both unknown constants their JSONB/TEXT or JSONB/TEXT[] context. Known JSON and
 TEXT subjects do not become JSONB implicitly; string keys/arrays do coerce. -/
 def jsonExistenceSignature (op : Advanced.JsonExistenceOp) (arg keys : ScalarInput) :
     Option FunctionOverload :=
-  if op == .any && arg.base.isNone && keys.base.isNone then none
+  if op == .any && arg.base == some (.catalogAtom .point) && keys.base == some (.catalogAtom .point) then
+    some ⟨[.catalogAtom .point,.catalogAtom .point],.bool⟩
+  else if op == .any && arg.base.isNone && keys.base.isNone then none
   else resolveOverload (jsonExistenceCatalog op) [arg, keys]
 
 /-- The two directions share an exact JSONB/JSONB declaration; the AST retains
@@ -452,11 +456,18 @@ session-function environment. No database/user/schema value is inferred from
 relation visibility metadata. Empty search_path can make CURRENT_SCHEMA NULL;
 authentication methods without an external identity can make SYSTEM_USER NULL. -/
 def contextValueType : Advanced.ContextValue → ExactType
+  | .currentDate => ⟨.date,false⟩
+  | .currentTime p => ⟨.timeTZ (p.toList.map (min 6)),false⟩
+  | .currentTimestamp p => ⟨.timestampTZ (p.toList.map (min 6)),false⟩
+  | .localTime p => ⟨.time (p.toList.map (min 6)),false⟩
+  | .localTimestamp p => ⟨.timestamp (p.toList.map (min 6)),false⟩
   | .currentSchema => ⟨.name, true⟩
   | .systemUser => ⟨.text, true⟩
   | .currentCatalog | .currentUser | .user | .currentRole | .sessionUser => ⟨.name, false⟩
 
 def contextValueLabel : Advanced.ContextValue → Name
+  | .currentDate => "current_date" | .currentTime _ => "current_time" | .currentTimestamp _ => "current_timestamp"
+  | .localTime _ => "localtime" | .localTimestamp _ => "localtimestamp"
   | .currentSchema => "current_schema" | .currentCatalog => "current_catalog"
   | .currentUser => "current_user" | .user => "user" | .currentRole => "current_role"
   | .sessionUser => "session_user" | .systemUser => "system_user"
@@ -502,14 +513,14 @@ def makeIntervalSignature (inputs : List ScalarInput) : Option ExactType := do
   let selected ← resolveOverload makeIntervalCatalog inputs
   some ⟨selected.output, inputs.any ScalarInput.nullable⟩
 
-/-- Auditable supported-name inventory, including the four variadic-any rules. -/
+/-- Function names handled by the contextual, implicit-resolution profile. -/
 def functionNames : List Name :=
   ["abs", "sign", "ceil", "ceiling", "floor", "sqrt", "exp", "ln", "cbrt", "degrees", "radians",
    "round", "trunc", "log", "power", "div", "mod", "lower", "upper", "length", "char_length",
    "character_length", "octet_length", "btrim", "ltrim", "rtrim", "replace", "substr", "substring",
    "to_date", "to_timestamp", "now", "transaction_timestamp", "statement_timestamp",
    "clock_timestamp", "pi", "random", "json_typeof", "jsonb_typeof", "json_array_length",
-   "jsonb_array_length", "concat", "concat_ws", "num_nulls", "num_nonnulls"] ++ contextFunctionNames ++ ["make_interval", "left", "right"]
+   "jsonb_array_length", "jsonb_set", "concat", "concat_ws", "num_nulls", "num_nonnulls"] ++ contextFunctionNames ++ ["make_interval", "left", "right"]
 
 /-- Explicit supported built-in inventory. Overloads for SQL arrays, ranges,
 composite values and other absent scalar types are not implicitly admitted. -/
@@ -549,6 +560,7 @@ def functionCatalog (name : Name) : List FunctionOverload :=
   | "jsonb_typeof" => [⟨[.jsonb], .text⟩]
   | "json_array_length" => [⟨[.json], .int32⟩]
   | "jsonb_array_length" => [⟨[.jsonb], .int32⟩]
+  | "jsonb_set" => [⟨[.jsonb,.array .text,.jsonb], .jsonb⟩, ⟨[.jsonb,.array .text,.jsonb,.bool], .jsonb⟩]
   | "make_interval" => makeIntervalCatalog
   | _ => contextFunctionCatalog name
 
@@ -557,12 +569,127 @@ def builtinName : List Name → Option Name
   | ["pg_catalog", name] => some name
   | _ => none
 
+/-- PostgreSQL's exact-match step uses type identity without typmods. An
+undecorated string or NULL lacks this identity and cannot supply this rule. -/
+def exactBuiltinInputs (args : List ScalarInput) : Option (List ScalarType) :=
+  args.mapM fun arg => arg.base.map ScalarType.unmodified
+
+def resolveExactBuiltin (name : Name) (args : List ScalarInput) : Option ExactBuiltin :=
+  (exactBuiltinCatalog name).find? fun fact => decide (exactBuiltinInputs args = some fact.inputs)
+
+theorem resolveExactBuiltin_sound {name : Name} {args : List ScalarInput} {fact : ExactBuiltin}
+    (selected : resolveExactBuiltin name args = some fact) :
+    fact ∈ exactBuiltinCatalog name ∧ exactBuiltinInputs args = some fact.inputs := by
+  exact ⟨List.mem_of_find?_eq_some selected, by simpa using List.find?_some selected⟩
+
+/-- A single ordinary candidate at this arity can bind an unknown literal to
+TEXT. Known operand OIDs must still match exactly. Matching complete lists
+preserves arity even for functions with empty argument lists. -/
+def soleTextInputs : List ScalarInput → List ScalarType → Bool
+  | [], [] => true
+  | .unknown _ :: rest, target :: targets => decide (target = .text) && soleTextInputs rest targets
+  | .known type :: rest, target :: targets =>
+    decide (type.base.unmodified = target) && soleTextInputs rest targets
+  | _, _ => false
+
+/-- Pointwise witnesses for each actual argument and its selected input OID. -/
+inductive KnownOrTextInputs : List ScalarInput → List ScalarType → Prop
+  | nil : KnownOrTextInputs [] []
+  | unknown : KnownOrTextInputs rest targets →
+      KnownOrTextInputs (.unknown nullable :: rest) (.text :: targets)
+  | known : type.base.unmodified = target → KnownOrTextInputs rest targets →
+      KnownOrTextInputs (.known type :: rest) (target :: targets)
+
+theorem soleTextInputs_sound {args : List ScalarInput} {targets : List ScalarType}
+    (accepted : soleTextInputs args targets = true) : KnownOrTextInputs args targets := by
+  induction args generalizing targets with
+  | nil => cases targets <;> simp_all [soleTextInputs, KnownOrTextInputs.nil]
+  | cons arg rest ih =>
+    cases targets with
+    | nil => simp [soleTextInputs] at accepted
+    | cons target tail =>
+      cases arg with
+      | unknown nullable =>
+        obtain ⟨rfl, restMatches⟩ := (by simpa [soleTextInputs] using accepted :
+          target = .text ∧ soleTextInputs rest tail = true)
+        exact .unknown (ih restMatches)
+      | known type =>
+        obtain ⟨same, restMatches⟩ := (by simpa [soleTextInputs] using accepted :
+          type.base.unmodified = target ∧ soleTextInputs rest tail = true)
+        exact .known same (ih restMatches)
+
+def resolveSoleTextBuiltin (name : Name) (args : List ScalarInput) : Option ExactBuiltin :=
+  (exactBuiltinCatalog name).find? fun fact =>
+    fact.soleAtArity && soleTextInputs args fact.inputs
+
+theorem resolveSoleTextBuiltin_sound {name : Name} {args : List ScalarInput} {fact : ExactBuiltin}
+    (selected : resolveSoleTextBuiltin name args = some fact) :
+    fact ∈ exactBuiltinCatalog name ∧ fact.soleAtArity = true ∧ KnownOrTextInputs args fact.inputs := by
+  have info : fact.soleAtArity = true ∧ soleTextInputs args fact.inputs = true := by
+    simpa using List.find?_some selected
+  exact ⟨List.mem_of_find?_eq_some selected, info.1, soleTextInputs_sound info.2⟩
+
+/-- In the closed stock catalog, TEXT is the preferred string type. A candidate
+matching every known OID already has the maximum number of exact positions.
+An unknown input then selects the string category and its preferred type at
+each remaining position. The signature inventory excludes variadics, defaults
+and function names that could instead be interpreted as type coercions. -/
+def resolvePreferredTextBuiltin (name : Name) (args : List ScalarInput) : Option ExactBuiltin :=
+  (exactBuiltinCatalog name).find? fun fact => soleTextInputs args fact.inputs
+
+theorem resolvePreferredTextBuiltin_sound {name : Name} {args : List ScalarInput} {fact : ExactBuiltin}
+    (selected : resolvePreferredTextBuiltin name args = some fact) :
+    fact ∈ exactBuiltinCatalog name ∧ KnownOrTextInputs args fact.inputs := by
+  have accepted := List.find?_some (p := fun f : ExactBuiltin => soleTextInputs args f.inputs) selected
+  exact ⟨List.mem_of_find?_eq_some selected, soleTextInputs_sound accepted⟩
+
+/-- Stock pg_proc 2026, 2096 and 3495. For one-argument termination PostgreSQL
+binds the second INT8 timeout to its installed zero default. -/
+def backendCallOverload (name : Name) (args : List ScalarInput) : Option FunctionOverload := do
+  let inputs ← exactBuiltinInputs args
+  match name, inputs with
+  | "pg_backend_pid", [] => some ⟨[], .int32⟩
+  | "to_regclass", [.text] => some ⟨[.text], .catalogAtom .regclass⟩
+  | "pg_terminate_backend", [.int32] | "pg_terminate_backend", [.int32, .int64] =>
+      some ⟨inputs, .bool⟩
+  | _, _ => none
+
+/-- Stock pg_proc array length/lower/upper(anyarray,int4) and array_append(anycompatiblearray,
+anycompatible). The append rule uses an exact common element OID; PostgreSQL
+may also promote different input OIDs. Function results carry no input typmod. -/
+def arrayCallOverload (name : Name) : List ScalarInput → Option FunctionOverload
+  | [a,b] => do
+    let .array element ← a.base.map ScalarType.unmodified | none
+    let arg ← b.base.map ScalarType.unmodified
+    if ["array_length","array_lower","array_upper"].contains name && arg == .int32 then
+      return ⟨[element.asArray,.int32],.int32⟩
+    guard (name == "array_append" && element == arg)
+    return ⟨[element.asArray,element],element.asArray⟩
+  | _ => none
+
+def scalarCallOverload (name : Name) (args : List ScalarInput) : Option FunctionOverload :=
+  if ["lower","upper"].contains name && args.length == 1 && (args.head? >>= ScalarInput.base >>= ScalarType.rangeSubtype?).isSome then do
+    let range ← args.head? >>= ScalarInput.base
+    return ⟨[range], ← range.rangeSubtype?⟩
+  else if ["array_append","array_length","array_lower","array_upper"].contains name then arrayCallOverload name args
+  else if ["pg_backend_pid", "pg_terminate_backend", "to_regclass"].contains name then backendCallOverload name args
+  else if (exactBuiltinCatalog name).isEmpty then resolveOverload (functionCatalog name) args
+  else
+    let selected := (resolveExactBuiltin name args).orElse fun _ => resolvePreferredTextBuiltin name args
+    selected.map fun fact => ⟨fact.inputs, fact.output⟩
+
 def knownFunction (name : List Name) : Bool :=
-  (builtinName name).any functionNames.contains
+  (builtinName name).any fun callee =>
+    functionNames.contains callee || !(exactBuiltinCatalog callee).isEmpty ||
+    ["array_append", "array_length", "array_lower", "array_upper", "jsonb_build_object", "json_build_object", "pg_backend_pid", "pg_terminate_backend", "to_regclass"].contains callee
 
 def callSignature (name : List Name) (args : List ScalarInput) : Option ExactType := do
   let name ← builtinName name
-  if name == "concat" then
+  if name == "jsonb_build_object" || name == "json_build_object" then
+    if args.length ≤ 100 && args.length % 2 == 0 then
+      some ⟨if name == "jsonb_build_object" then .jsonb else .json, false⟩
+    else none
+  else if name == "concat" then
     if args.isEmpty then none else some ⟨.text, false⟩
   else if name == "concat_ws" then
     match args with
@@ -572,8 +699,10 @@ def callSignature (name : List Name) (args : List ScalarInput) : Option ExactTyp
   else if name == "num_nulls" || name == "num_nonnulls" then
     if args.isEmpty then none else some ⟨.int32, false⟩
   else
-    let overload ← resolveOverload (functionCatalog name) args
-    some ⟨overload.output, if name == "substring" then substringNullable overload args
+    let overload ← scalarCallOverload name args
+    some ⟨overload.output, if name == "array_append" then false
+      else if (overload.inputs.head? >>= ScalarType.rangeSubtype?).isSome || !(exactBuiltinCatalog name).isEmpty || name == "to_regclass" || ["array_length","array_lower","array_upper"].contains name then true
+      else if name == "substring" then substringNullable overload args
       else name == "current_schema" || name == "system_user" || args.any ScalarInput.nullable⟩
 
 /-- PostgreSQL common-type selection is directional and distinct from numeric
@@ -661,7 +790,7 @@ def arrayCastSignature (target : ScalarType) (args : List ScalarInput) : Bool :=
   let multi := args.any (fun input => input.base.any ScalarType.isArray)
   let elementTarget := if multi then target else target.arrayElement
   target.isArray && args.all (fun input => match input with
-    | .unknown _ => true
+    | .unknown nullable => nullable || !target.arrayElement.isBitString
     | .known type => explicitCastAllowed type.base elementTarget)
 
 def coalesceSignature (args : List ScalarInput) : Option ExactType := do
@@ -680,30 +809,44 @@ def equalityCatalog : List FunctionOverload :=
   (floating.flatMap fun a => floating.map fun b => ⟨[a, b], .bool⟩) ++
   (dates.flatMap fun a => dates.map fun b => ⟨[a, b], .bool⟩) ++
   ([.numeric [], .text, .char [], .bool, .time [], .timeTZ [], .interval [],
-    .uuid, .jsonb, .bytea].map fun type => ⟨[type, type], .bool⟩) ++
+    .uuid, .jsonb, .bytea, .bit [], .varbit []].map fun type => ⟨[type, type], .bool⟩) ++
   [⟨[.name, .name], .bool⟩, ⟨[.name, .text], .bool⟩, ⟨[.text, .name], .bool⟩]
 
 /-- Binary operators first try an exact signature, assuming one unknown
 operand has its known partner's type, before ordinary overload resolution. -/
 def equalityOverload (left right : ScalarInput) : Option FunctionOverload :=
-  let arrayType := match left.base, right.base with
-    | some (.array a), some (.array b) =>
-        if a.unmodified == b.unmodified && a.orderable && b.orderable then some a.unmodified.asArray else none
-    | some (.array a), none | none, some (.array a) =>
-        if a.orderable then some a.unmodified.asArray else none
-    | _, _ => none
-  if left.base.any ScalarType.isArray || right.base.any ScalarType.isArray then
-    arrayType.map fun type => ⟨[type, type], .bool⟩
+  let catalogType (input : ScalarInput) := input.base.bind fun
+    | .catalogAtom id => some id | _ => none
+  let selectedAtom := (catalogType left).orElse fun _ => catalogType right
+  if let some id := selectedAtom then
+    let matchesAtom := fun (input : ScalarInput) => input.base.all (· == .catalogAtom id)
+    if (id == .internalChar || ((id == .oid || id == .tid) && left.base.isSome && right.base.isSome)) &&
+        matchesAtom left && matchesAtom right then
+      some ⟨[.catalogAtom id, .catalogAtom id], .bool⟩
+    else if id == .internalChar &&
+        ((left.base == some .text && catalogType right == some id) ||
+         (right.base == some .text && catalogType left == some id)) then
+      some ⟨[.text, .text], .bool⟩
+    else none
   else
-    let assumed := match left.base, right.base with
-      | none, some type | some type, none => some type.unmodified
+    let arrayType := match left.base, right.base with
+      | some (.array a), some (.array b) =>
+          if a.unmodified == b.unmodified && a.orderable && b.orderable then some a.unmodified.asArray else none
+      | some (.array a), none | none, some (.array a) =>
+          if a.orderable then some a.unmodified.asArray else none
       | _, _ => none
-    match assumed with
-    | some type =>
-      match equalityCatalog.find? (fun signature => signature.inputs == [type, type]) with
-      | some signature => some signature
+    if left.base.any ScalarType.isArray || right.base.any ScalarType.isArray then
+      arrayType.map fun type => ⟨[type, type], .bool⟩
+    else
+      let assumed := match left.base, right.base with
+        | none, some type | some type, none => some type.unmodified
+        | _, _ => none
+      match assumed with
+      | some type =>
+        match equalityCatalog.find? (fun signature => signature.inputs == [type, type]) with
+        | some signature => some signature
+        | none => resolveOverload equalityCatalog [left, right]
       | none => resolveOverload equalityCatalog [left, right]
-    | none => resolveOverload equalityCatalog [left, right]
 
 /-- PostgreSQL 16 provides all six strict Boolean comparison operators for
 these 35 scalar input pairs. The selected arguments are retained explicitly;

@@ -1,3 +1,70 @@
+import Tests.UtilityContract
+import Tests.TransactionContract
+import Tests.PLQuery
+import Tests.PLCursor
+import Tests.PLDynamic
+import Tests.RoutineCommands
+import Tests.RoutineOutputs
+import Tests.RoutineDropCatalog
+import Tests.SchemaMoves
+import Tests.PLRecord
+import Tests.PLMutations
+import Tests.PLRaise
+import Tests.PLTriggerBodies
+import Tests.PLControlEntries
+import Tests.PLHandlers
+import Tests.PLLocals
+import Tests.ProcedureCall
+import Tests.CreateIndex
+import Tests.TransactionControl
+import Tests.CursorContract
+import Tests.CreateSchema
+import Tests.ViewContract
+import Tests.WithContract
+import Tests.ArraySubquery
+import Tests.GucContract
+import Tests.SessionGuc
+import Tests.PgCatalogContract
+import Tests.SystemViewContract
+import Tests.AggregateContract
+import Tests.WindowContract
+import Tests.ExplainContract
+import Tests.RoutineContract
+import Tests.NominalContract
+import Tests.OperatorObjects
+import Tests.OpFamilies
+import Tests.ForeignTables
+import Tests.CallableDefinitions
+import Tests.StructuredTypes
+import Tests.BaseTypes
+import Tests.RelationAlterations
+import Tests.MutationTargets
+import Tests.WrittenDomains
+import Tests.TypeDefinitions
+import Tests.Materializations
+import Tests.Conversions
+import Tests.Extensions
+import Tests.Correlated
+import Tests.Composite
+import Tests.Replication
+import Tests.Tablespaces
+import Tests.Comments
+import Tests.Rename
+import Tests.ProviderCommands
+import Tests.RoutineProperties
+import Tests.AlterObjects
+import Tests.Ownership
+import Tests.DefaultPrivileges
+import Tests.SequenceContract
+import Tests.DatabaseContract
+import Tests.RoleContract
+import Tests.EnumContract
+import Tests.PreparedContract
+import Tests.PreparedMaterialization
+import Tests.TruncateContract
+import Tests.DDLContract
+import Tests.MutationContract
+import Tests.StatementContract
 import Tests.ValuesQueryContract
 import Tests.Parsing
 import Tests.Validation
@@ -34,6 +101,7 @@ import Tests.PaginationCorpus
 import Tests.ExtendedTypeRendering
 import Tests.ExtendedTypeCorpus
 import Tests.PostgresGrammar
+import Tests.PostgresTypedModes
 import Tests.PostgresLexer
 import Tests.ScalarFormCorpus
 import Tests.LockingRendering
@@ -59,6 +127,8 @@ import Tests.RowComparisonRendering
 import Tests.ConcatenationContract
 import Tests.ConcatenationRendering
 import Tests.PatternMatchingContract
+import Tests.PgExpressionForms
+import Tests.PgXmlTable
 import Tests.PatternMatchingRendering
 import Tests.JsonExtractionContract
 import Tests.JsonExtractionRendering
@@ -100,6 +170,144 @@ import Tests.NullPredicatesContract
 import Tests.NullPredicatesRendering
 
 namespace SQLean.Tests
+
+private def runPostgresContracts : IO Unit := do
+  let pgLexical ← postgresLexerTests
+  IO.println s!"PASS: {pgLexical} PostgreSQL lexer and exact-source checks"
+  let typedFragments ← postgresTypedModeTests
+  IO.println s!"PASS: {typedFragments} typed PostgreSQL entry-mode certificate checks"
+  let pgGrammar ← postgresGrammarTests
+  IO.println s!"PASS: {pgGrammar} PostgreSQL grammar derivations and parser boundary checks"
+  ScopeContract.run
+  let subqueryCorpus ← subqueryCorpusTests
+  IO.println s!"PASS: {subqueryCorpus} authored scalar, EXISTS and IN-subquery full-query certificates"
+  let subquerySource ← subquerySourceCorpusTests
+  IO.println s!"PASS: {subquerySource} unchanged subquery full-query certificates (all 150 rendered)"
+  let (rowInAuthored, rowInSources) ← rowInSubqueryCorpusTests
+  IO.println s!"PASS: {rowInAuthored} authored and {rowInSources} unchanged row-IN certificates (all 50 sources rendered)"
+  let quantifiedQueries ← quantifiedSubqueryContractTests
+  IO.println s!"PASS: {quantifiedQueries} quantified-query typing, scope, constructor and transport checks"
+  let arraySubqueries ← arraySubqueryTests
+  IO.println s!"PASS: {arraySubqueries} PostgreSQL array subquery checks"
+  let withChecks ← withContractTests
+  IO.println s!"PASS: {withChecks} PostgreSQL writable WITH checks"
+  let callChecks ← procedureCallTests
+  IO.println s!"PASS: {callChecks} PostgreSQL CALL binding and coercion checks"
+  transactionControlTests
+  IO.println "PASS: PostgreSQL table locks and constraint timing"
+  cursorContractTests
+  IO.println "PASS: PostgreSQL cursor state, movement and descriptor checks"
+  let indexes ← createIndexTests
+  IO.println s!"PASS: {indexes} PostgreSQL CREATE INDEX transition checks"
+  let createSchemas ← createSchemaTests
+  IO.println s!"PASS: {createSchemas} PostgreSQL CREATE SCHEMA checks"
+  let viewChecks ← viewContractTests
+  IO.println s!"PASS: {viewChecks} PostgreSQL regular view checks"
+  plQueryTests
+  plCursorTests
+  routineCommandTests
+  routineOutputTests
+  plDynamicTests
+  plRecordTests
+  IO.println "PASS: PL/pgSQL relational query binding, row assignment and control flow"
+  plMutationTests
+  plRaiseTests
+  triggerBodyTests
+  plControlEntryTests
+  let handlerChecks ← plHandlerTests
+  IO.println s!"PASS: {handlerChecks} PL/pgSQL exception scope and flow checks"
+  let localChecks ← plLocalTests
+  IO.println s!"PASS: {localChecks} PL/pgSQL local declaration and assignment checks"
+  let transactions ← transactionContractTests
+  IO.println s!"PASS: {transactions} PostgreSQL transaction statement checks"
+  let utilities ← utilityContractTests
+  IO.println s!"PASS: {utilities} PostgreSQL utility statement checks"
+  let opObjects ← operatorObjectTests
+  IO.println s!"PASS: {opObjects} operator and aggregate transitions"
+  let opFamilies ← operatorFamilyTests
+  IO.println s!"PASS: {opFamilies} operator class/family catalog transitions"
+  let foreignTables ← foreignTableTests
+  IO.println s!"PASS: {foreignTables} PostgreSQL foreign table and schema import transitions"
+  let callables ← callableDefinitionTests
+  IO.println s!"PASS: {callables} PostgreSQL operator and aggregate definition controls"
+  let structured ← structuredTypeTests
+  IO.println s!"PASS: {structured} PostgreSQL range and composite type controls"
+  let baseTypes ← baseTypeTests
+  IO.println s!"PASS: {baseTypes} PostgreSQL base type transitions and syntax controls"
+  let typeDefs ← typeDefinitionTests
+  IO.println s!"PASS: {typeDefs} domain, composite and base type catalog transitions"
+  let mats ← materializationTests
+  IO.println s!"PASS: {mats} table and materialized view storage transitions"
+  let conversions ← conversionTests
+  IO.println s!"PASS: {conversions} catalog cast and transform transitions"
+  let extensions ← extensionTests
+  IO.println s!"PASS: {extensions} extension installs, upgrades and membership transitions"
+  let correlated ← correlatedTests
+  IO.println s!"PASS: {correlated} correlated EXISTS binding and lexical parameter checks"
+  let composite ← compositeTests
+  IO.println s!"PASS: {composite} composite record input and field selection checks"
+  let replication ← replicationTests
+  IO.println s!"PASS: {replication} logical replication state and scope checks"
+  let spaces ← tablespaceTests
+  IO.println s!"PASS: {spaces} tablespace storage and role dependency transitions"
+  let comments ← commentTests
+  IO.println s!"PASS: {comments} comment object address transitions"
+  let renames ← renameTests
+  IO.println s!"PASS: {renames} PostgreSQL rename signature, identity and action checks"
+  let providers ← providerCommandTests
+  IO.println s!"PASS: {providers} collation provider and backend loader transitions"
+  let routineOptions ← routinePropertyTests
+  IO.println s!"PASS: {routineOptions} ordered routine attribute transitions"
+  let moves ← alterObjectTests
+  IO.println s!"PASS: {moves} object relocation and extension dependencies"
+  let owned ← ownershipTests
+  IO.println s!"PASS: {owned} bulk ownership transitions"
+  let defaultAcls ← defaultPrivilegeTests
+  IO.println s!"PASS: {defaultAcls} default privilege template transitions"
+  let sequences ← sequenceContractTests
+  IO.println s!"PASS: {sequences} typed sequence transitions"
+  let dbEdits ← databaseContractTests
+  IO.println s!"PASS: {dbEdits} typed database catalog transitions"
+  let roleEdits ← roleContractTests
+  IO.println s!"PASS: {roleEdits} typed role catalog transitions"
+  let enums ← enumContractTests
+  IO.println s!"PASS: {enums} typed enum catalog transitions"
+  let nominal ← nominalContractTests
+  IO.println s!"PASS: {nominal} catalog-qualified cast and opaque DDL checks"
+  let schemaMoves ← schemaMoveTests
+  IO.println s!"PASS: {schemaMoves} catalog schema move checks"
+  let routineDrops ← routineDropCatalogTests
+  IO.println s!"PASS: {routineDrops} multi-object routine deletion checks"
+  let routines ← routineContractTests
+  IO.println s!"PASS: {routines} typed SQL and PL/pgSQL routine bodies"
+  let sessionSettings ← sessionGucTests
+  IO.println s!"PASS: {sessionSettings} PostgreSQL session setting checks"
+  let guc ← gucContractTests
+  IO.println s!"PASS: {guc} PostgreSQL Boolean GUC state transitions"
+  let systemCatalog ← pgCatalogTests
+  IO.println s!"PASS: {systemCatalog} PostgreSQL catalog binding and visibility checks"
+  let systemViews ← systemViewTests
+  IO.println s!"PASS: {systemViews} information_schema domain and base-wire checks"
+  let aggregates ← aggregateContractTests
+  IO.println s!"PASS: {aggregates} typed aggregate and grouped-query projections"
+  let windows ← windowContractTests
+  IO.println s!"PASS: {windows} typed ROW_NUMBER window projection checks"
+  let explain ← explainContractTests
+  IO.println s!"PASS: {explain} typed EXPLAIN option and descriptor checks"
+  let preparedTables ← preparedMaterializationTests
+  IO.println s!"PASS: {preparedTables} prepared table creation checks"
+  let preparedChecks ← preparedContractTests
+  IO.println s!"PASS: {preparedChecks} prepared statement registry checks"
+  let truncateChecks ← truncateContractTests
+  IO.println s!"PASS: {truncateChecks} TRUNCATE binding and option checks"
+  let ddl ← ddlContractTests
+  IO.println s!"PASS: {ddl} table DDL catalog transitions"
+  let statements ← statementContractTests
+  IO.println s!"PASS: {statements} combined source grammar and typed contract checks"
+  let mutations ← mutationContractTests
+  IO.println s!"PASS: {mutations} independent typed mutation checks"
+  let valuesQueries ← valuesQueryContractTests
+  IO.println s!"PASS: {valuesQueries} VALUES typing, anonymous scope, constructor and transport checks"
 
 def run : IO Unit := do
   let parsing ← parsingTests
@@ -368,21 +576,7 @@ def run : IO Unit := do
   IO.println s!"PASS: {collationConcrete} unchanged collation certificates under declared snapshots"
   let collationRendering ← collationRenderingTests
   IO.println s!"PASS: {collationRendering} COLLATE parsing and rendering checks"
-  let pgLexical ← postgresLexerTests
-  IO.println s!"PASS: {pgLexical} PostgreSQL lexer and exact-source checks"
-  let pgGrammar ← postgresGrammarTests
-  IO.println s!"PASS: {pgGrammar} PostgreSQL grammar derivations and parser boundary checks"
-  ScopeContract.run
-  let subqueryCorpus ← subqueryCorpusTests
-  IO.println s!"PASS: {subqueryCorpus} authored scalar, EXISTS and IN-subquery full-query certificates"
-  let subquerySource ← subquerySourceCorpusTests
-  IO.println s!"PASS: {subquerySource} unchanged subquery full-query certificates (all 150 rendered)"
-  let (rowInAuthored, rowInSources) ← rowInSubqueryCorpusTests
-  IO.println s!"PASS: {rowInAuthored} authored and {rowInSources} unchanged row-IN certificates (all 50 sources rendered)"
-  let quantifiedQueries ← quantifiedSubqueryContractTests
-  IO.println s!"PASS: {quantifiedQueries} quantified-query typing, scope, constructor and transport checks"
-  let valuesQueries ← valuesQueryContractTests
-  IO.println s!"PASS: {valuesQueries} VALUES typing, anonymous scope, constructor and transport checks"
+  runPostgresContracts
   IO.println "All tests passed. Lean proof examples compiled successfully."
 
 end SQLean.Tests

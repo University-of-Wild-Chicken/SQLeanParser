@@ -88,6 +88,7 @@ private def binaryOperator (extended : Bool) : TokenKind → Option (BinOp × Na
   | .symbol "-" => some (.sub, 4)
   | .symbol "*" => some (.mul, 5)
   | .symbol "/" => some (.div, 5)
+  | .symbol "%" => some (.mod, 5)
   | _ => none
 
 mutual

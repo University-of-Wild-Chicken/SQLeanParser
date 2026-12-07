@@ -34,8 +34,8 @@ private theorem cteBody_valid :
   · rfl
   · rfl
 
-private def cteDefinition : Advanced.CTE := ⟨"c", cteBody, []⟩
-private def cteEnvironment : CTEEnv := [⟨"c", cteColumns⟩]
+private def cteDefinition : Advanced.CTE := ⟨"c", cteBody, [], {}⟩
+private def cteEnvironment : CTEEnv := [⟨"c", cteColumns, .ordinary⟩]
 private def cteScope : Scope := .ofCTE "c" none cteColumns
 private def cteQuery : Advanced.Query := {
   ctes := [cteDefinition]
@@ -43,11 +43,11 @@ private def cteQuery : Advanced.Query := {
 
 private theorem cteDefinitions_valid :
     CTEsValid .basicV32 [] [] [] [cteDefinition] cteEnvironment [] :=
-  .cons (head := cteDefinition) (output := cteColumns) cteBody_valid (by decide) .nil
+  .cons (env := []) (uses := []) (restUses := []) (head := cteDefinition) (output := cteColumns) rfl cteBody_valid (by decide) .nil
 
 private theorem cteReference_valid :
     SourceValid .basicV32 [] [] cteEnvironment (some (.table "c")) cteScope [] :=
-  .cte (binding := ⟨"c", cteColumns⟩) (alias := none) rfl (by simp) (by decide) (Or.inl rfl)
+  .cte (binding := ⟨"c", cteColumns, .ordinary⟩) (alias := none) rfl (by simp) (by decide) (Or.inl rfl)
 
 private theorem cteQuery_valid : SelectValid .basicV32 [] [] cteQuery cteColumns := by
   apply SelectValid.certified (uses := [])

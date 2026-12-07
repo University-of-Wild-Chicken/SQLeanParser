@@ -67,7 +67,7 @@ class ContextSourceTests(unittest.TestCase):
         })
         self.assertEqual(Counter(r["observed_syntax"]["source_free"] for r in self.rows),
                          {True: 22, False: 28})
-        # Source-free syntax does not certify current_setting/privilege/inet calls.
+        # Source-free syntax does not certify privilege/inet calls.
         self.assertTrue(any(r["observed_syntax"]["source_free"]
                             and "has_table_privilege" in r["observed_syntax"]["function_names"]
                             for r in self.rows))

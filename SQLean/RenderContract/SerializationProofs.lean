@@ -19,6 +19,7 @@ mutual
       exprSql pg (translateExpr expr) = exprSql true expr := by
     cases expr with
     | literal value => cases value <;> simp only [translateExpr, exprSql]
+    | setToDefault => simp only [translateExpr, exprSql]
     | null => simp only [translateExpr, exprSql]
     | contextValue value => simp only [translateExpr, exprSql]
     | decimal raw => simp only [translateExpr, exprSql]
@@ -30,7 +31,9 @@ mutual
         simp only [translateExpr, exprSql, exprSql_translated pg left, exprSql_translated pg right]
     | unary op arg => cases op <;> simp only [translateExpr, exprSql, exprSql_translated pg arg]
     | countAll => simp only [translateExpr, exprSql]
+    | rowNumber window => simp only [translateExpr, exprSql]
     | aggregate fn arg distinct => simp only [translateExpr, exprSql, exprSql_translated pg arg]
+    | fieldSelect arg fieldName => simp only [translateExpr, exprSql, exprSql_translated pg arg]
     | isNull arg negated => simp only [translateExpr, exprSql, exprSql_translated pg arg]
     | pattern arg pattern insensitive => simp only [translateExpr, exprSql, exprSql_translated pg arg, exprSql_translated pg pattern]
     | regex arg pattern insensitive negated =>
@@ -71,6 +74,12 @@ mutual
             exprSql_translated pg element
         simp only [translateExpr, exprSql, List.attach_map_val, List.map_map, Function.comp_def, mapped]
     | substring form args =>
+        have mapped : args.map (fun arg => exprSql pg (translateExpr arg)) = args.map (exprSql true) :=
+          List.map_congr_left fun arg member =>
+            have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+            exprSql_translated pg arg
+        simp only [translateExpr, exprSql, List.attach_map_val, List.map_map, Function.comp_def, mapped]
+    | pgScalar form args =>
         have mapped : args.map (fun arg => exprSql pg (translateExpr arg)) = args.map (exprSql true) :=
           List.map_congr_left fun arg member =>
             have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
@@ -159,6 +168,7 @@ mutual
     | inQuery arg query => simp only [translateExpr, exprSql, exprSql_translated pg arg, querySql_translated pg query]
     | «exists» query => simp only [translateExpr, exprSql, querySql_translated pg query]
     | scalarQuery query => simp only [translateExpr, exprSql, querySql_translated pg query]
+    | arrayQuery query => simp only [translateExpr, exprSql, querySql_translated pg query]
   termination_by sizeOf expr
   decreasing_by all_goals (simp_all <;> omega)
 
@@ -201,6 +211,34 @@ mutual
       sourceSql pg (translateSource source) = sourceSql true source := by
     cases source with
     | table name alias columns schema => simp only [translateSource, sourceSql.eq_def]
+    | decorated base modif args =>
+        have mapped : args.map (fun arg => exprSql pg (translateExpr arg)) = args.map (exprSql true) :=
+          List.map_congr_left fun arg member =>
+            have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+            exprSql_translated pg arg
+        rw [translateSource, sourceSql.eq_def]
+        conv => rhs; rw [sourceSql.eq_def]
+        simp only [sourceSql_translated pg base, List.attach_map_val, List.map_map, Function.comp_def, mapped]
+    | functionTable spec args =>
+        have mapped : args.map (fun arg => exprSql pg (translateExpr arg)) = args.map (exprSql true) :=
+          List.map_congr_left fun arg member =>
+            have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+            exprSql_translated pg arg
+        rw [translateSource, sourceSql.eq_def]
+        conv => rhs; rw [sourceSql.eq_def]
+        simp only [List.attach_map_val, List.map_map, Function.comp_def, mapped]
+    | xmlTable spec args alias cols lateral =>
+        have mapped : args.map (fun arg => exprSql pg (translateExpr arg)) = args.map (exprSql true) :=
+          List.map_congr_left fun arg member =>
+            have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+            exprSql_translated pg arg
+        rw [translateSource, sourceSql.eq_def]
+        conv => rhs; rw [sourceSql.eq_def]
+        simp only [List.attach_map_val, List.map_map, Function.comp_def, mapped]
+    | rangeFunction call alias cols lateral ord =>
+      rw [translateSource, sourceSql.eq_def]
+      conv => rhs; rw [sourceSql.eq_def]
+      simp only [exprSql_translated pg call]
     | derivedAnonymous query lateral =>
       rw [translateSource, sourceSql.eq_def]
       conv => rhs; rw [sourceSql.eq_def]
@@ -274,14 +312,14 @@ mutual
   termination_by sizeOf select
   decreasing_by all_goals (simp_all <;> omega)
 
-  theorem querySql_translated (pg : Bool) (query : Advanced.Query) :
-      querySql pg (translateParameters query) = querySql true query := by
+  theorem querySql_translated (pg : Bool) (query : Advanced.Query) (ties : Bool := false) :
+      querySql pg (translateParameters query) "" ties = querySql true query "" ties := by
     cases query with
     | mk body ctes recursive orderBy limit offset locking offsetFirst =>
       have limitEq :
           (match _h : (match _h : limit with | none => none | some expr => some (translateExpr expr)) with
-           | none => "" | some expr => " LIMIT " ++ exprSql pg expr) =
-          (match _h : limit with | none => "" | some expr => " LIMIT " ++ exprSql true expr) := by
+           | none => "" | some expr => (if ties then " FETCH FIRST " ++ ("(" ++ exprSql pg expr ++ ")") ++ " ROWS WITH TIES" else " LIMIT " ++ exprSql pg expr)) =
+          (match _h : limit with | none => "" | some expr => (if ties then " FETCH FIRST " ++ ("(" ++ exprSql true expr ++ ")") ++ " ROWS WITH TIES" else " LIMIT " ++ exprSql true expr)) := by
         cases limit with
         | none => rfl
         | some expr => simp only [exprSql_translated pg expr]
@@ -308,6 +346,16 @@ mutual
           have : sizeOf cte.val.query < sizeOf cte.val := by cases cte.val; simp; omega
           simp only [querySql_translated pg cte.val.query]
       · cases body with
+        | namedWindows select defs es =>
+          have mapped : (es.map translateExpr).map (exprSql pg) = es.map (exprSql true) := by
+            rw [List.map_map]
+            apply List.map_congr_left
+            intro e member
+            have := List.sizeOf_lt_of_mem member
+            exact exprSql_translated pg e
+          rw [translate_window_body]
+          simp only [List.attach_map_val, selectSql_translated pg select, mapped]
+        | fetchWithTies q => rw [translate_fetch_body]; exact congrArg (fun t => "(" ++ t ++ ")") (querySql_translated pg q true)
         | values rows =>
           rw [translate_values_body]
           change ("VALUES " ++ String.intercalate ", "

@@ -1,0 +1,1973 @@
+{
+  "sourceSha256": "6a581a1cd323dc61ed52799313e3723b9ed6a5eeed458436f5b4a97568d5f4f5",
+  "binarySha256": "df8049c6bf19f87ce19e0ad966ac586761759051e4ea262e73dd02ce9351cd1a",
+  "parsed": 252,
+  "emptyCatalogOutcomes": {
+    "invalid": 72,
+    "syntax_rejected": 2,
+    "unsupported": 110,
+    "valid": 70
+  },
+  "statements": [
+    {
+      "index": 22,
+      "line": 130,
+      "sqlSha256": "99910f3ef00841939b29e7a38caaef242e05dfad931cb0bdfce240f9f16c3c53",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 24,
+      "line": 147,
+      "sqlSha256": "db3d35ead4c0e84c042b44250dcf05d37b7db1fcb1a8e6f7b97b41de07b6fdf3",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 26,
+      "line": 162,
+      "sqlSha256": "a47868c783526fee287ea8fd8e84a771a4c7f4ee80c29728733e75a3dee9c73e",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 28,
+      "line": 179,
+      "sqlSha256": "def6108bcb862502f0bc1dbcd75dbf21d41ff2b74237fefc1857748257ea361d",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 30,
+      "line": 196,
+      "sqlSha256": "09c3b5ec02988b96b7a70bade3a59a92990c0ef2374795bf001ebd73a4f3eddc",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 32,
+      "line": 211,
+      "sqlSha256": "e4d82b45aff71832f8035ffd4477a92b6b078ac37ec62767739e82d4d60befe8",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 34,
+      "line": 232,
+      "sqlSha256": "64457681939767375e11efc81a2f9560a12e149d769fb6d09270bd8f67500a7b",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 36,
+      "line": 249,
+      "sqlSha256": "b09a115c357f7b81ccdfc19c22064b3a593fe2eb982bced6bda41b6509e05056",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 38,
+      "line": 277,
+      "sqlSha256": "16ec82569febd597850b32961889a2882fe7b7d5fa9eff0121b9c5cecd658b81",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 40,
+      "line": 307,
+      "sqlSha256": "b3eab236be38ef8cbfa1fba6a7e0e2f5edf4f8ce809af79c609c70b4d8ee8bd3",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_type"
+    },
+    {
+      "index": 44,
+      "line": 337,
+      "sqlSha256": "4cde35a8d641c13c64d63d76a4125cc419455644d45a54b60720076fa8de5e4b",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_type_reference"
+    },
+    {
+      "index": 46,
+      "line": 374,
+      "sqlSha256": "77957552ea0bd50b97439a2147bd570e49f00664f4643c3207ae09b4f311c967",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 48,
+      "line": 397,
+      "sqlSha256": "33087f075e1029b8f435dbaf1826176266db3a761fd14cc52dbe3baa8f88755d",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 54,
+      "line": 426,
+      "sqlSha256": "84a26ca20be000e7a1caac24a2daf0da80c09e19e5c440e74a826e636f271c2f",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 60,
+      "line": 455,
+      "sqlSha256": "6cc172378b419a19e3c025c3e7075aae3b1b963382e5f3e8427f4028f496f575",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 64,
+      "line": 478,
+      "sqlSha256": "cce12f16c0e39398cc0767347c5a4d588e856736559aaf450269d04ad54a38df",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 66,
+      "line": 507,
+      "sqlSha256": "d68fc5bd5ad3ca51d3710ebb249f313b03382a5becaa6a94f3539d8b548de718",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 68,
+      "line": 536,
+      "sqlSha256": "89dce362c1ad0c74275ad39377631077cbf7b6318342b462a124a6b0b61115e5",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 70,
+      "line": 565,
+      "sqlSha256": "84e78fafcf5a57c95417f8586e03cefcee2916d396a6349c4b2ccd612ef5b4de",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 72,
+      "line": 594,
+      "sqlSha256": "59042b983a997540a10914e494e38157a2ea83304302b6729c9e0e87c41047bf",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 74,
+      "line": 623,
+      "sqlSha256": "f44b947f310554889a1046c1324bfa97337d953edacf886c0ac0d51524ca98fc",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 76,
+      "line": 650,
+      "sqlSha256": "2d0ce5dbfcf4fc5478df427e887c548372ecad924323f951475a4a100c08d966",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 80,
+      "line": 699,
+      "sqlSha256": "c728e652f91185cf5079b6c69e9b74304fe9595155439a765ab1df694866174b",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_slots"
+    },
+    {
+      "index": 81,
+      "line": 755,
+      "sqlSha256": "e870509014601ad12643628bc6c339dc62fca0c748d4bdc130bc8e5ca2585a36",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_slots"
+    },
+    {
+      "index": 82,
+      "line": 802,
+      "sqlSha256": "e9cb78dfb53c183e9df356e6284ef2b7c30415b55649d3e711c082e7d1809166",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 88,
+      "line": 857,
+      "sqlSha256": "1e03c87391b18e97a288186a1ce6a920cdaa36926797df8488856da02c13f583",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_slots"
+    },
+    {
+      "index": 89,
+      "line": 943,
+      "sqlSha256": "79cd395c2edcb59b085601d096de1b5b00ae9082546df8285576ec6b4329fde2",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_slots"
+    },
+    {
+      "index": 90,
+      "line": 1009,
+      "sqlSha256": "dfb28546f93bd078c88d1bcc5b606e7ef314ee9598ea3eb5a4f0337e2a24d63d",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_slots"
+    },
+    {
+      "index": 91,
+      "line": 1054,
+      "sqlSha256": "90a97a41eddacf60e55d2c407bd4b3a387174903f45725fcea46d49e361079ed",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_slots"
+    },
+    {
+      "index": 92,
+      "line": 1090,
+      "sqlSha256": "eded3c98b6662e6ba4187514e4bdc1efb4a2f08c8689ee69574023ce91d3840e",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_slots"
+    },
+    {
+      "index": 283,
+      "line": 1429,
+      "sqlSha256": "0b9f056e92c4116db530b3bb90a49d6578a3e08fe69744ad3b35d929a3953d29",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 286,
+      "line": 1447,
+      "sqlSha256": "d1da82aa818202885967bde262f25451aabce5c499d84d2c88867277a9b32cb1",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 289,
+      "line": 1490,
+      "sqlSha256": "42c1ca402b0f148d20980787691551c70982d785f3596637f5d676f2a65767d5",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 291,
+      "line": 1502,
+      "sqlSha256": "1a618d15cd5dd4c2ebd2c496bce49dae67b5cda480751bb6b368ed8011964937",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 293,
+      "line": 1514,
+      "sqlSha256": "18275b85e38c8651a0a76064a6698628fba75e5d39c100a291b97a6119ef8892",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 295,
+      "line": 1526,
+      "sqlSha256": "4111ba5054a64d3e3221cbb9ec686552263d2f5d99739f78a020034ab48d2bdf",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_record_assignment"
+    },
+    {
+      "index": 298,
+      "line": 1545,
+      "sqlSha256": "25942e72fa5193ab8d839a28aa0916ed85c819d34523f107e45c8064182ae82f",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_record_assignment"
+    },
+    {
+      "index": 301,
+      "line": 1565,
+      "sqlSha256": "eb2dbcdf80b29557be2d02c27a56c491156f8ade31a1e4302fbe62ed775aae83",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 305,
+      "line": 1575,
+      "sqlSha256": "cf26c720e98a9ac25f7827c5f76fda42a3a34c2d86b7ac82fc1c1e8b19e57a00",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 308,
+      "line": 1584,
+      "sqlSha256": "74f4fc7e5247c896a130ced57b972150e4bbb8937f4417a273b149c194506559",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 312,
+      "line": 1595,
+      "sqlSha256": "04539f22d805dff02a32dfa30ca1db7c2a1c42e45f23cce6bd92ce648a0e7ff6",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 316,
+      "line": 1607,
+      "sqlSha256": "2c36f445e262af01f4b0c66af8b84cb0f863a63b94d4addb02925dfc22cc8068",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 317,
+      "line": 1612,
+      "sqlSha256": "33585276d5107aa4ab6020ee8da0e835d4c4e52e95949ad59759e9eec6cb9010",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 320,
+      "line": 1621,
+      "sqlSha256": "888c9975bfffc7475bcb2c3994915f5df557e37f61458ddbce740777cdd8feb5",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 323,
+      "line": 1630,
+      "sqlSha256": "ca859a83aba7a34cfc90345b279d01a9ebcc14c00edf2d4ff25654e675f79678",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 327,
+      "line": 1642,
+      "sqlSha256": "75744a18eee061a98727288a0057380e10cbfb0815d902e3e8165ea064f1c164",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 328,
+      "line": 1647,
+      "sqlSha256": "0fa1faf59ca5c429fbd2dced9041b41cc69ae1fbe4384ccc3dfee9b245d0279b",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 331,
+      "line": 1656,
+      "sqlSha256": "dbcb978571e606486a5261262d5b5a6c7efbd7253fc268dc72486258fc60c793",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 337,
+      "line": 1683,
+      "sqlSha256": "1aad6a514892117923c4b3fbed86bdc3a92e5a7c9c95fab484c58c11481664b8",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "plpgsql_return"
+    },
+    {
+      "index": 338,
+      "line": 1688,
+      "sqlSha256": "ae60ca256482bfebc29056d0cc20cf13efbfb46c9b6492ca8a875affc8eb4cbb",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 341,
+      "line": 1697,
+      "sqlSha256": "1bb87b9775b40445f1b91f0bda006ea817f26f65767d0a3664e2b6001fd3452f",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 345,
+      "line": 1707,
+      "sqlSha256": "041d2ed59b0c5e28d0ea42e58a20f58bae845cf20eb1f69651dbfd0667e04d48",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 348,
+      "line": 1720,
+      "sqlSha256": "c0374192da22c2a4bc28c8114a322fca16079174d534a90cdc671c317756c94c",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 352,
+      "line": 1732,
+      "sqlSha256": "e9384b34ba5a8a6575cd30a50fd7d1ea30ec522a628b8ef7769fa4b964e45f29",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 355,
+      "line": 1746,
+      "sqlSha256": "40c39330def0203e182a2e990ffd994c962e043d3563c99e6bdd68baadbfe23e",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 359,
+      "line": 1758,
+      "sqlSha256": "f2326974c49b492011ddfba9538529f298b493eb95fa29a5f9222fbde547e3f0",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    },
+    {
+      "index": 364,
+      "line": 1779,
+      "sqlSha256": "064ad8c318e75443116e2b16c991ca9a022c5ff2b7cc9363b38aefc47bb47761",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 365,
+      "line": 1789,
+      "sqlSha256": "5a1f4a003247ebcba7308101ccddedfbdcd266ea73662ddb6a0faedc62deb98f",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 370,
+      "line": 1821,
+      "sqlSha256": "fd2f273b907a66f6476367d2558ff8e98219b3ed2ff3396b26d3ba846c29449b",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 374,
+      "line": 1834,
+      "sqlSha256": "8b164b080a4628c672b0ee98ff3ebdb34727157cbd6ce2cc3ff8df6953dfa006",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 385,
+      "line": 1877,
+      "sqlSha256": "eb2a8a799e1b960d7d6293543c355d6d0ac6ff8b4314b080311d286d3f5e8522",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 387,
+      "line": 1890,
+      "sqlSha256": "be1fe9ecffd38e5e4950b70d0812c9f3cebc48c6d238762c9d3e0ba8ce0b7b9c",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 388,
+      "line": 1897,
+      "sqlSha256": "f6dee42a6efb315302f724550e8577c4a651ae25645ecd439b7963d9e19588fa",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 396,
+      "line": 1917,
+      "sqlSha256": "9202425d0e52e1e0b3d2aa73cfb090adfd6e18a125e390b1e81e6fa47df4514d",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 398,
+      "line": 1937,
+      "sqlSha256": "ef8f0994c0842f00b7ab7a5a031ea073adbc5c95235d23c26877b13b8575f4f0",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "postgresql.22005"
+    },
+    {
+      "index": 400,
+      "line": 1949,
+      "sqlSha256": "e8aaa5ff740d15fba0216daad729732bb1b30fcebe465881d948e051f334a3c8",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 402,
+      "line": 1963,
+      "sqlSha256": "9a312e89201174f5e498dafd6018d58373d02631f778d6df036798b759ef43a8",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 404,
+      "line": 1983,
+      "sqlSha256": "9ae876cfdc71d3a6fd5a572d3e4cad220d4f86b05fe60a4ed59c31514f2fbc94",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 406,
+      "line": 2002,
+      "sqlSha256": "23f7d68bf531988a48868a71b0bbf5c0846d90e8892006fc96579881243cb799",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 407,
+      "line": 2011,
+      "sqlSha256": "6b3bfac5321f55c73bb99b2b3ff78222dce68b7731b20a796eb3072918c71b91",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 408,
+      "line": 2020,
+      "sqlSha256": "c1745423fc52dc9c636845af7a3b797fdea101334f8005a114006ed9634929fc",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 409,
+      "line": 2030,
+      "sqlSha256": "e0fd87711bbd503d30af2e4e27c6a995eb6f93e20605e1774bba9c0a2501dd6c",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 410,
+      "line": 2041,
+      "sqlSha256": "9fc16a8b14c8c3ccf6417b9cb7368e654e0bff6fe07e0f490e9a2d7016f5e1a0",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 412,
+      "line": 2053,
+      "sqlSha256": "bbe144b90feeec7b99f5e6eb0d3383e3ba5aaad92a63c7a13f7ff38a82560456",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 414,
+      "line": 2067,
+      "sqlSha256": "2c6e0f9e436109a47bebf354f276acaabb0838a31c29810e17515a289144e724",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 416,
+      "line": 2084,
+      "sqlSha256": "f5db36fd19cadab3923bb7f89697c3cd0043ba4dace127ed49ad56a63ae5fa70",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "plpgsql_raise_format"
+    },
+    {
+      "index": 417,
+      "line": 2091,
+      "sqlSha256": "6c0cb31f2ee9e732b686963a06a319604f417fa16aed21558914e596510f6e42",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "plpgsql_raise_format"
+    },
+    {
+      "index": 418,
+      "line": 2098,
+      "sqlSha256": "8783e8c05a97952bcef108ec95d242a71f86958408740c4b704e4976522609f8",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 420,
+      "line": 2110,
+      "sqlSha256": "f17643739f9e91cd5c28e64a1f6ec21a32687d2113dac172fe554d01146f6c5d",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 422,
+      "line": 2136,
+      "sqlSha256": "613386dd3748f74a274c48da9c4ad3006269ad972df21725f6f9bc34f4a6f37b",
+      "parsed": false,
+      "parseError": "parse error: 8:22: in PL/pgSQL routine body: 5:5: expected a PL/pgSQL statement"
+    },
+    {
+      "index": 423,
+      "line": 2145,
+      "sqlSha256": "7ee01e04e02e6fe003bfb73116a4f49a933f18806fae0121cd4a3422cd25f4b4",
+      "parsed": false,
+      "parseError": "parse error: 8:23: in PL/pgSQL routine body: 4:14: reserved keyword cannot head a PostgreSQL name expression"
+    },
+    {
+      "index": 424,
+      "line": 2156,
+      "sqlSha256": "7c47ccb85342bfb26febd35899eeedbd25d5f8d886f06d09f391a57f49d09d0f",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "plpgsql_return"
+    },
+    {
+      "index": 425,
+      "line": 2161,
+      "sqlSha256": "0010148ee1192c5978348c877711900b3785de8299a81efbb5b8554d19a8d322",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "plpgsql_return"
+    },
+    {
+      "index": 426,
+      "line": 2167,
+      "sqlSha256": "d92b67ae0fdf5053b749e2e04ccea4ed77e7b7f0a8af5027dec521189c0508df",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 428,
+      "line": 2175,
+      "sqlSha256": "0c827f66afc577090036ed5992025532709eb8ee554e12a85cfb06ce7faf44a3",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_fallthrough"
+    },
+    {
+      "index": 434,
+      "line": 2192,
+      "sqlSha256": "72de22982df99057b2934776705a188e72977ce838abd02fde56466b31ad5124",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_row_type"
+    },
+    {
+      "index": 438,
+      "line": 2221,
+      "sqlSha256": "08e07d8368c08981f097d63dc8e6dafb82a5fdc490654d385c3c0ffbab99804b",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "column_binding"
+    },
+    {
+      "index": 440,
+      "line": 2229,
+      "sqlSha256": "3a317f2fcbea00d5ed6e048d7ec9f87f4c808db712863c907ad81383cb7f3fc8",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "column_binding"
+    },
+    {
+      "index": 442,
+      "line": 2240,
+      "sqlSha256": "19df24dfec84001035d620be6b25eb15bbb19a1aada200a4018216c61e2e4e3e",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 444,
+      "line": 2261,
+      "sqlSha256": "5784f2f2f74527d08978a86f880f17e51c2f3235335af6fdd9be55547bbde264",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_fallthrough"
+    },
+    {
+      "index": 450,
+      "line": 2274,
+      "sqlSha256": "8d048acf1e20d1a591be4882c04b395c96f06947f8dd8903c3dfc9644ce53c8d",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_assignment_cast"
+    },
+    {
+      "index": 453,
+      "line": 2291,
+      "sqlSha256": "fb19cf3546c7e4391a84deae825c88b7a88430866a55e2d5431c843f597153c4",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_shape"
+    },
+    {
+      "index": 457,
+      "line": 2312,
+      "sqlSha256": "6f05d7007ad9fa04c555609959a2a112b4d2563fadbd9a2eaeb64a582a0ead79",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 459,
+      "line": 2322,
+      "sqlSha256": "4d6c428913fbe9f1b4aa51b18eafff41027bf41819bac48ae6fdc6d29fbe7faf",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 461,
+      "line": 2332,
+      "sqlSha256": "40c2cc6644f2a6932b67934f6acb7a912a4a86cc8942312dea24c08978d0546d",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 463,
+      "line": 2342,
+      "sqlSha256": "26c722720d4726afb1afa0cdb98a54c6f5484dd00de8b7b673ce3e4c1e78f772",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 466,
+      "line": 2354,
+      "sqlSha256": "56113d8ed65569f33ae21a3f02cac76701f229825c0f5458302da6e8ebb29b82",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 468,
+      "line": 2364,
+      "sqlSha256": "b59fcab8de4757a0c05333f6633e5966c10d281b1c22d65dd15f34d2e01ab7c5",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 470,
+      "line": 2374,
+      "sqlSha256": "874765edb07ede07b2df0c665f38345099fece8fe842bf90fe20c88efb082597",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 472,
+      "line": 2384,
+      "sqlSha256": "2d57b87a91daff73e9f93010a84d33dc897d4a18149dd85e44411b8634d02f2f",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 474,
+      "line": 2394,
+      "sqlSha256": "be845ed6af1678c8d8a6ddedd19b30268d3576845611f5f5ccccddec443368ab",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 476,
+      "line": 2404,
+      "sqlSha256": "835e3909bc1dad3b969d7ef415ef1a2cc9998f6880de39695c7ae1b5a5de4f37",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 480,
+      "line": 2420,
+      "sqlSha256": "bff45db57ffcf7f92263d6872fe025795385fa7e5e0c381f30cee75c2741b15b",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 482,
+      "line": 2433,
+      "sqlSha256": "373360ee7abf98d71415772168f1359da00cf5d66a7b9590abecc31142271b0a",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 484,
+      "line": 2446,
+      "sqlSha256": "889a253ad42302bee37ad787411925f236350b710a9ec4842412016efc6c41b3",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 486,
+      "line": 2459,
+      "sqlSha256": "28d513aac6e18775e82d308843f546bf1c406d534275a291a76a7d369ecbfd4c",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 488,
+      "line": 2469,
+      "sqlSha256": "190d34b29a43e75fed97ab9d6c1e3e422ab5946bd200966660df70f88f54ee79",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 490,
+      "line": 2479,
+      "sqlSha256": "bb5f89371397d081d6b78a73f47d5ae0dc43c66d419476a34b24e5e681c876a3",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 492,
+      "line": 2489,
+      "sqlSha256": "9035f5568e0660b72edb3826a17d27acc03fe9f6fd7fbe9d0aa746f9c085da13",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 494,
+      "line": 2499,
+      "sqlSha256": "ce7e06369b0bffa63c019f5bb6d61f2a301a3e36faa39369f1d09c00c0df1e3a",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 497,
+      "line": 2516,
+      "sqlSha256": "2020985ac1dcdec288e8161b6b18da2230b837dcd05eed9437880204c04f1af6",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 504,
+      "line": 2542,
+      "sqlSha256": "2c602981160082ac565e3b117e76b8e9b94089755028f80df23d46a9a2ce0d12",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 508,
+      "line": 2554,
+      "sqlSha256": "2c602981160082ac565e3b117e76b8e9b94089755028f80df23d46a9a2ce0d12",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 511,
+      "line": 2566,
+      "sqlSha256": "66320e56fff09eb0826aab1929eb881e30d15c8419e57682a51a481a774de4d1",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 513,
+      "line": 2579,
+      "sqlSha256": "24d75e1b990ef7b952e2dd26084c556fe5f43129faf95ed9608350eb7ec6c5bb",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 515,
+      "line": 2592,
+      "sqlSha256": "76fcbf3e677541ce0df8567becdcc1938204a6c4bee6bf298417e5ee69ad3c76",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 518,
+      "line": 2605,
+      "sqlSha256": "f69873a7db03c2438cd9ed1951238895bb285ff24333dcd55f42baa241e98ecc",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_assignment_cast"
+    },
+    {
+      "index": 522,
+      "line": 2614,
+      "sqlSha256": "f69873a7db03c2438cd9ed1951238895bb285ff24333dcd55f42baa241e98ecc",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_assignment_cast"
+    },
+    {
+      "index": 525,
+      "line": 2623,
+      "sqlSha256": "990777b3fe055e7d5b67bc9a0d4ab3875a45b68ce7fb953167637bf91751ebbc",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 527,
+      "line": 2632,
+      "sqlSha256": "990777b3fe055e7d5b67bc9a0d4ab3875a45b68ce7fb953167637bf91751ebbc",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 531,
+      "line": 2644,
+      "sqlSha256": "35774171d3658d805500b2d0cce7f813a3c638101c2750d49273a97b0241ce55",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 533,
+      "line": 2657,
+      "sqlSha256": "35774171d3658d805500b2d0cce7f813a3c638101c2750d49273a97b0241ce55",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 537,
+      "line": 2675,
+      "sqlSha256": "62fc31b46dd55b137d3d7cc60aaa08776a4ce3fdb494cb729e018beb8f504641",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 538,
+      "line": 2686,
+      "sqlSha256": "60392a413ebcd9181e3274ee25b7d1491972ac3fb5e1c3e7903fb4e3aa37e0aa",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_local_type"
+    },
+    {
+      "index": 539,
+      "line": 2696,
+      "sqlSha256": "ac7489b9e9cdd7886568fa43d1469c49e84f88220e5b432278f8cb8ff16f7350",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_local_type"
+    },
+    {
+      "index": 543,
+      "line": 2711,
+      "sqlSha256": "c39569f45728850ebb4185557fc14adabfbc2f75ecba464802cd476bf6967ffb",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 545,
+      "line": 2728,
+      "sqlSha256": "2c6602e5810071c63746dcc1ccca8332ff03f6bb519a09406dbc7a02b2255b56",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 547,
+      "line": 2745,
+      "sqlSha256": "3808373eb33b90d14cf211955f64e91581552aec3ab67991d93187b9ba4ba03f",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 549,
+      "line": 2762,
+      "sqlSha256": "a7c7b7745ec1187852acb4a20c12440e119d8a42b224ab464b7b94315f762a0e",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 551,
+      "line": 2779,
+      "sqlSha256": "47f1281e683d0bfde5fab9a493e6affb0c8de6f03928e418a7a7112a4431e3e6",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 553,
+      "line": 2797,
+      "sqlSha256": "2709321398d87fd0a7d0d757f67c730c9ea0f8e3a56f1f069ca2797b04c8ec20",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 555,
+      "line": 2819,
+      "sqlSha256": "160ebfd3ad61ec810c98f9740c1a86813b4751cafb146b29496459770df0c9f0",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 558,
+      "line": 2840,
+      "sqlSha256": "db30ac0cd955fa04347f1436bff6d2a26d75eb6453ff02141f0af2b334db1ec2",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 561,
+      "line": 2862,
+      "sqlSha256": "91ac1444e0dd36a63acdc68fefd78192ec9150e36d8997b5b4efe5ddc08c5462",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 564,
+      "line": 2876,
+      "sqlSha256": "48062a3f8372e1d4045fb11f2b11ef3c8f95ad03f7b96b426308ca814c6ad393",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 566,
+      "line": 2886,
+      "sqlSha256": "39cac0617c9e62dff841ff7885e63f5de2949194501b4b5e5ec218a00844479a",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 569,
+      "line": 2901,
+      "sqlSha256": "2a5202e4884dd150272510b6618f3ed29c463a0a8aa0437fa319fabdc4f8c52b",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 572,
+      "line": 2923,
+      "sqlSha256": "c7e7c4f4b94c12983a5dcf9a75f581c7db58e7aa3dc3e4e169365ff1a14db32c",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 575,
+      "line": 2969,
+      "sqlSha256": "3434b94853b8cf75322a08262b5ebc3bfc6d7df9d00bbd5b3d6419d7e5f5ae12",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 578,
+      "line": 2985,
+      "sqlSha256": "bf6ae8e6662b88ed6e7cff81f220b0f37a68256201a95254768b81403216db62",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 582,
+      "line": 3008,
+      "sqlSha256": "76f5ade0df8382e8226884089ce964214229541fdebbd2758e36a859dd55b181",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 583,
+      "line": 3025,
+      "sqlSha256": "b94e36f9bc03975a74a7757f3d5eba8eea826c4b4454d984aecc94bf2fbf5160",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_cursor_binding"
+    },
+    {
+      "index": 584,
+      "line": 3037,
+      "sqlSha256": "b68e7d91cf9b3b52efaf6d87da5922a525fc59b02b20eb54124756f380317d90",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 589,
+      "line": 3054,
+      "sqlSha256": "dcbd742b897fb404cd2e3f191874f599a2e101c8667781898894342367fb11d1",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 600,
+      "line": 3086,
+      "sqlSha256": "c23cfbfae9dee3996b1a962e3c69cd51c1f22f59949ea2765e806c43fddb9898",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 602,
+      "line": 3098,
+      "sqlSha256": "9ed365fad06cc6520b281b998035dd96f18995ee48b6d3a14af50710508df406",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 604,
+      "line": 3110,
+      "sqlSha256": "2f47a12b37b951e150a1e238f4d539772c76520269eea4402d068a2d2c006912",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 606,
+      "line": 3119,
+      "sqlSha256": "f84058cceb79c5e2eddeb055c1282ce6bb4602e6bf10d1a90bd5b068dd8bc916",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 608,
+      "line": 3128,
+      "sqlSha256": "bd6a776eef19fd93b4f8ff2f5413634729c76b00467adf2bda88c2dd5e18e44c",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 611,
+      "line": 3139,
+      "sqlSha256": "df14ba7df3c88ba761ed52b37736b6ec986b31d5b03e35a9f11d57c1ad849608",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 613,
+      "line": 3151,
+      "sqlSha256": "c9c4ba7c9876be508e7d8751e57b9afb2ddc284b699201bf3300ad9690361406",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 616,
+      "line": 3162,
+      "sqlSha256": "7495c4f04f70eb57f8debba5af1ef6bab53b0152d751b325861dda15ceb1a9a3",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 619,
+      "line": 3178,
+      "sqlSha256": "cd2a89546c795c1e7112f1403e86f4158ac2bd6686b1d759fa8a5e2ad5d59f79",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 621,
+      "line": 3187,
+      "sqlSha256": "96a35ddb092521d8350af8e577e31646a833a93b9a8ac95611e9b12dd9cc7c4c",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 624,
+      "line": 3199,
+      "sqlSha256": "a1f850eb55df099d0ab5cee86a42a5a7a341fc08920c989368f0145fd1063094",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_local_type"
+    },
+    {
+      "index": 626,
+      "line": 3211,
+      "sqlSha256": "f500922254535a28e24167b86b938b858b364ae6e8cb7b70635cceb384f11d49",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "cast_type"
+    },
+    {
+      "index": 630,
+      "line": 3226,
+      "sqlSha256": "a2ad2c02aed78689e21451f04992e768fdc7ee783eeed19f01db4107306025be",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 632,
+      "line": 3240,
+      "sqlSha256": "27c82e9a07a147eac31fdb95bd912eedbc41e889e05e31174b2c7f15cce5908d",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 634,
+      "line": 3253,
+      "sqlSha256": "7e5385e78adc75f6121c22c13bb67960d7225836b922087a6fbec6a4e7d8a1c2",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 636,
+      "line": 3267,
+      "sqlSha256": "8eeb42bf7855d248bd9c6340a64b32eb9da6a312f6429acdad154f22668713bc",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 638,
+      "line": 3280,
+      "sqlSha256": "47669ac818000bffafc86d4b77664ae40e5b1653dba65861520b49ef7a505ecd",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 640,
+      "line": 3292,
+      "sqlSha256": "9abd823170b484de4bae29761315951f0d300799942f37d17e7514aaf9942f57",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 642,
+      "line": 3300,
+      "sqlSha256": "946787729657ebffee8627281bda724c76481b1cd59804b844c882b564cfbbc2",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 644,
+      "line": 3308,
+      "sqlSha256": "d5358e9ddc35bd49361da3e4bdda05b9055c98e0084e47b96856e17f9dfa1fac",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 646,
+      "line": 3316,
+      "sqlSha256": "db123d5eac68d8da4fef2a1007b4d28a8dbd4e3a299dd7ec0b06b706d88d16ec",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 648,
+      "line": 3325,
+      "sqlSha256": "681af4eb00c4baee16fa63f2dd0c1abf710111cdee2896c74f55ac1dcf542cfa",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "plpgsql_raise_conflict"
+    },
+    {
+      "index": 650,
+      "line": 3334,
+      "sqlSha256": "6248cbbdc01fcc07806fba247175b89d036675b8ae55c13fd84926b1d5ee6e3e",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "plpgsql_raise_conflict"
+    },
+    {
+      "index": 652,
+      "line": 3343,
+      "sqlSha256": "f72b3e9717d438abbc2a3ac560df789c73f25fe7877219bce5ae2a0f9e816060",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_rethrow"
+    },
+    {
+      "index": 654,
+      "line": 3352,
+      "sqlSha256": "9fc8d25db22c811cc38f26e697b002b8172ddc22bf35ff8d27ae97eed31a4a2a",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 655,
+      "line": 3359,
+      "sqlSha256": "df1431d293305d622d8263add4f01cbe380492c62207a61ba6c6d266b846b584",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 656,
+      "line": 3367,
+      "sqlSha256": "3bb7ffcb43dacb6321259f3ab9e18e7ccc33aa2bb23aa6dd00b371717b2d8f14",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 658,
+      "line": 3385,
+      "sqlSha256": "b0a98f5645f6e8d747919257994aae4412559b68b191beb54b83d75196a27066",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 660,
+      "line": 3403,
+      "sqlSha256": "a901515ed2406b4fb68aa8077da9e8cde42202158ead698fda8c6bc5c96d8731",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_diagnostic_handler"
+    },
+    {
+      "index": 664,
+      "line": 3423,
+      "sqlSha256": "876eda7d447036af3fec6327c0e4e584ba5ed4162958a4bc64b0803a604ad6d6",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 667,
+      "line": 3440,
+      "sqlSha256": "213b162638bb9dbec3a07c1bf38f450aac8a1e6e2bb86c3a79ba0c0220a859c9",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 670,
+      "line": 3471,
+      "sqlSha256": "a1f701595dace6c7458b1a806b2fd1d981357f9065ae78311df504ec1e6bbc30",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 675,
+      "line": 3486,
+      "sqlSha256": "8184efaac2f78a735cee58f83d6cb37ba95a94201e700171f648d2c90fc81c2b",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 680,
+      "line": 3503,
+      "sqlSha256": "e1ed379a9c20f4d33eaa0aa5a5e147ce7b91ef0019c587d549d9553bc862da61",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 684,
+      "line": 3518,
+      "sqlSha256": "f4a1fd6f03acb9ca26525afe83321fb406eb2b5f3e118e709ea047664baeff99",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 686,
+      "line": 3526,
+      "sqlSha256": "2fb630a67f7a51db2d85f7a5a99aa0938b0607bee85f18022acbe097431b1a37",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 689,
+      "line": 3539,
+      "sqlSha256": "37ca4ca8e2977600db82a0968bd2ce6ddd4305c09052c580feccff7b11fc4ea1",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_query_shape"
+    },
+    {
+      "index": 691,
+      "line": 3562,
+      "sqlSha256": "870c77359b32066578556d321ae047dea7932863f74f43d448faf2d9b6037a51",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "postgresql.42601"
+    },
+    {
+      "index": 693,
+      "line": 3571,
+      "sqlSha256": "efde051b47dd58effa03b391e81be53ec5f06f7f5ecf6c8716f9c6ed1a67d85b",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_dynamic_sql"
+    },
+    {
+      "index": 697,
+      "line": 3587,
+      "sqlSha256": "88eb2bc3cce7d3cd8742ebbf654df223c18eea65534c806b9a702dc948fd4e51",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 698,
+      "line": 3600,
+      "sqlSha256": "2c363be1fd7a6afeb435bfb0f97814b230d46b3f2f952e2ff5e8f7c89dd81bfd",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 703,
+      "line": 3621,
+      "sqlSha256": "0aa22cd52fccbd3970231d23827b14be6d5fff423ebb6e47b20b3489c3cc1a46",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 706,
+      "line": 3640,
+      "sqlSha256": "97d34bc9422568efe6fe422dd5a867ffc39799cb0d8f5700b79cb5d0349a58ec",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_nullable_value"
+    },
+    {
+      "index": 709,
+      "line": 3664,
+      "sqlSha256": "1621fa5f353f5b5a850be5a6aeefe31ee9f1847e5f6b0a5058de92214480f595",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 713,
+      "line": 3684,
+      "sqlSha256": "960fa70e41a7f4e0bb97f022071c0f849b348cd9e347a6efb740b4aa7603e096",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 725,
+      "line": 3708,
+      "sqlSha256": "8549eff12d21311afcb3ec7cde05c9ca5c176c54d86a76af16877ec52c297d0e",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_assignment_cast"
+    },
+    {
+      "index": 741,
+      "line": 3735,
+      "sqlSha256": "49070dae9ae74bc092cb61f87dfb183601897a4ec39e15ca462227cdd66951be",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_assignment_cast"
+    },
+    {
+      "index": 742,
+      "line": 3736,
+      "sqlSha256": "49070dae9ae74bc092cb61f87dfb183601897a4ec39e15ca462227cdd66951be",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_assignment_cast"
+    },
+    {
+      "index": 744,
+      "line": 3741,
+      "sqlSha256": "d4669a98e16595fd49e9c12b50bdc54abd29153ad8e2e4b0dac011303d415300",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 749,
+      "line": 3756,
+      "sqlSha256": "4bca112cef1b704c77593dfc3354c2f301b21885bddf8f2f7cc116702b6f92d1",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 751,
+      "line": 3765,
+      "sqlSha256": "921bd154cacfbf539afcd53e5a78f01e80eec5fa62432e84f3642e1e35837812",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 754,
+      "line": 3776,
+      "sqlSha256": "a56f38ec043835d0f185c98ecce2e7e1fbca377cec59aeea19265ca4e05daeae",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 756,
+      "line": 3785,
+      "sqlSha256": "921bd154cacfbf539afcd53e5a78f01e80eec5fa62432e84f3642e1e35837812",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 759,
+      "line": 3798,
+      "sqlSha256": "fea16fba7ad22cfb089c32d812efb19b78524244cbfb77e3568a5049553df5fb",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 760,
+      "line": 3808,
+      "sqlSha256": "59db8aead7cfb0dde5843ffee5a1b855c9755992537249b2fdf9b964e98fef07",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "plpgsql_return"
+    },
+    {
+      "index": 761,
+      "line": 3810,
+      "sqlSha256": "1bc2499010715adb17e6bb0737ed47f7c495a421f1429e9a1e4ef385cac195f4",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 762,
+      "line": 3820,
+      "sqlSha256": "69e669cbc987ec9cdb9b9e92d463514708d53efde71b5b25d60b942a2ed2d81e",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_dynamic_sql"
+    },
+    {
+      "index": 763,
+      "line": 3842,
+      "sqlSha256": "ca2d9cf54a3a6204e5b0daa6009ef58270d1568a4adbaf4f7e6b951207350946",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "column_binding"
+    },
+    {
+      "index": 764,
+      "line": 3849,
+      "sqlSha256": "c70a7fe7e245c2791c17dae0fdfd90421b1ab15c40eab15a9e6e3e116e50d729",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "column_binding"
+    },
+    {
+      "index": 765,
+      "line": 3857,
+      "sqlSha256": "29895cf1f3fd915ef3eabb552da1d708c73e983cddc2946910f62e1b7bb4d650",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 766,
+      "line": 3865,
+      "sqlSha256": "d88ec0447485105ad48e46d403142b694fcb2a30273cfc7deeb65f7e26cc0ee4",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 768,
+      "line": 3881,
+      "sqlSha256": "e04eb957dffa8dc2280accd8016209d91389d0534217a33831397d8d0de14b56",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 770,
+      "line": 3893,
+      "sqlSha256": "5607b1a048370030e2941ce11c71e741f44dbc9abccffb65024249c8dd586784",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 772,
+      "line": 3906,
+      "sqlSha256": "3567086df28a8416bf52407f9d4942580bf9b12be8b0dbb17cad91bdd6b3d8c9",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 775,
+      "line": 3923,
+      "sqlSha256": "c5d7450ca3e7b37ad3a3fe18e4a63a8e521aa7529712cdb6caf22ad0e8650a00",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 777,
+      "line": 3934,
+      "sqlSha256": "9c73de1d0bf77c87abdc5060bef9b8652ca3891b0747b28fc801020ad03715d8",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 779,
+      "line": 3945,
+      "sqlSha256": "47b351ac710036b0bb37d642ae08e8672d97878db1ad44abd8395c28c7425071",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "object_address.catalog"
+    },
+    {
+      "index": 783,
+      "line": 3965,
+      "sqlSha256": "1d6e5203da325185c81458e627bebefbce7aca31844baaec6992072e39d22e96",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 786,
+      "line": 3979,
+      "sqlSha256": "da9bbf476bba975f6848b1378235d02a0b290cb23d54413c26ab86dc3c24102d",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 789,
+      "line": 3994,
+      "sqlSha256": "273fa8d683dfe4196785ca1fef8884aa1ba2c71ebf4c071bfc0a0ee17ca14481",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 792,
+      "line": 4009,
+      "sqlSha256": "10bf209fccfd7cafebc2726fca49006d8ea5f1a3f194d4ee54ef4e0ee96de7d3",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 797,
+      "line": 4029,
+      "sqlSha256": "2e1e7104813bb805a183657cb1946808dd7f28c2a756a47f214ed769e5f42d82",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 800,
+      "line": 4043,
+      "sqlSha256": "ddcba423da6ec14bdf70eee75080ab40fd77a1df061beeffe4d868d4117683e3",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 803,
+      "line": 4058,
+      "sqlSha256": "f31c9aebe4a0fdd40d90a4c01bdb2b5d5bcb399842158e2045ae585b8610d8ad",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 809,
+      "line": 4081,
+      "sqlSha256": "f17b0e07df612c76e4dd774f5d0fbaf3c323fa3ab517bc183ac868111df393bc",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_row_type"
+    },
+    {
+      "index": 815,
+      "line": 4099,
+      "sqlSha256": "aea818668363cfc57bb9a2e9c1671ad41d338b474543ecaa9aa6149a96df8755",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 822,
+      "line": 4121,
+      "sqlSha256": "2cd4813d6000539db1cb906dd318847d5461f7933e1df8d656b282f9bffdac95",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 823,
+      "line": 4127,
+      "sqlSha256": "99b5e6d95171f1dd11df2ea61f0a782d53ead9b269fb499e04c1a44a7328744f",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 831,
+      "line": 4156,
+      "sqlSha256": "e1a27f3b24a8d390dffca4f9d096b165b05c28cfb96c06fce095b1b06124dd45",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 832,
+      "line": 4168,
+      "sqlSha256": "9fafc50e5dd706cc9dbb6852eb7772e28d5c4b28882ab996cc512e138a2acb3c",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 833,
+      "line": 4182,
+      "sqlSha256": "10766739aaffdd884893ca180d33d0bb4d4ee7ab3554c283ec4f5b664dace35c",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 834,
+      "line": 4194,
+      "sqlSha256": "669996bb94c4f6ac75290146891671ba3b657c4ac5e01d05819e629dd4eab94a",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 840,
+      "line": 4215,
+      "sqlSha256": "f5bb2b0dd51e84a7a9a15884c94a71bbd10c40d3e2df89939f493e8bc9a7ff46",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 841,
+      "line": 4237,
+      "sqlSha256": "10766739aaffdd884893ca180d33d0bb4d4ee7ab3554c283ec4f5b664dace35c",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 842,
+      "line": 4249,
+      "sqlSha256": "669996bb94c4f6ac75290146891671ba3b657c4ac5e01d05819e629dd4eab94a",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 848,
+      "line": 4270,
+      "sqlSha256": "64f3979bbb1d3fb5586117eb6a7a868c24afad117ff8932b4764978402304c8f",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_plpgsql_arguments"
+    },
+    {
+      "index": 851,
+      "line": 4285,
+      "sqlSha256": "73ae8339a25164ad241863744b51d8a6e0c906f8d149d973d685086279b4e1bd",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_local_type"
+    },
+    {
+      "index": 852,
+      "line": 4298,
+      "sqlSha256": "19282aa5111751d08e68d1a0c5217bd2e3c677ba6b87e0fee46d7ddc914c737d",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 853,
+      "line": 4304,
+      "sqlSha256": "14579c01084d1309838f9a650309a2a1cf740ffca7440f060f6079110cca7119",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 854,
+      "line": 4310,
+      "sqlSha256": "ea50e110d0e23be15211d4056301351245b320f9a8d5c5e4bd19a5bc21655772",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 856,
+      "line": 4318,
+      "sqlSha256": "e68dc0a498019765890ccb5028f5a1b8dc9211c227e74aa7b05d74cbfada9e25",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 858,
+      "line": 4326,
+      "sqlSha256": "008d9fcc403646c3aba22ea2bda8c63505926a0f3d31109f768152710317a144",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "function_signature"
+    },
+    {
+      "index": 859,
+      "line": 4334,
+      "sqlSha256": "f3591615f2f1d9f9ca488e3312031cbc42702988719e6955b5813785688ee603",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 860,
+      "line": 4344,
+      "sqlSha256": "cdeb724701fe1848e7fb32fad6ca0c6eb505f0183cc5b305c0762ee700534366",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 862,
+      "line": 4350,
+      "sqlSha256": "b0043a6c4b94bff03ee92fbac67ccf058820ee7555ac7300e58d184df1f4f1a1",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_local_type"
+    },
+    {
+      "index": 863,
+      "line": 4357,
+      "sqlSha256": "a207b44da9803b8a6761ec89c1e32b6e6bd0ab8942cfc02e304ad13132356923",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_local_type"
+    },
+    {
+      "index": 864,
+      "line": 4366,
+      "sqlSha256": "ba38a85f216f718ac98a2deab88a75ca96534b9491b7eabe894ff0bcdafec237",
+      "parsed": true,
+      "contract": "valid"
+    },
+    {
+      "index": 866,
+      "line": 4372,
+      "sqlSha256": "6a8a75289923f7883f756ff0d3d64a0411ed71e72d34f5582417bf9c73f3826b",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_local_type"
+    },
+    {
+      "index": 867,
+      "line": 4380,
+      "sqlSha256": "ac7e029f61c768877a8de8d062db45794232cdfe0732f625572d476c5758d7f5",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_local_type"
+    },
+    {
+      "index": 869,
+      "line": 4393,
+      "sqlSha256": "4eca082901d048a6a8d3bfe36f3cb160ad4c41c91b6172ec2b84cc7345d8b871",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_dynamic_sql"
+    },
+    {
+      "index": 874,
+      "line": 4430,
+      "sqlSha256": "38d6cc77a658e8bd2e2a56146c994b2824e95f7e756bb7b7308f0a79b600182f",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_dynamic_sql"
+    },
+    {
+      "index": 880,
+      "line": 4485,
+      "sqlSha256": "5e30094aaddd3fca7e2b3f43e801e75d7756064f39eecfc1d612ba125d2c9153",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 882,
+      "line": 4505,
+      "sqlSha256": "ece66bc840040868cc05fd24467feab5dc65ed7bf279e8894542ade29af23428",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 884,
+      "line": 4534,
+      "sqlSha256": "6db4228a05a61f4c360034ea20ec46ec56a96ea585b37c803e94fb5568c52fde",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 896,
+      "line": 4584,
+      "sqlSha256": "dba61c565c1759c4c5a0b97b70d5b403ea848f40654e4e3adbf15044cbb21a11",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "relation_binding"
+    },
+    {
+      "index": 910,
+      "line": 4640,
+      "sqlSha256": "98da838a414b9edb2a98a4911e48f16fbdc7fcec41da5e243602313c1bc11662",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 921,
+      "line": 4691,
+      "sqlSha256": "e01b78ca3e0fc10d1409e07bf9c2a5dc7823bf1caf79825eba3029dda9ebe32c",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "plpgsql_expression"
+    },
+    {
+      "index": 931,
+      "line": 4721,
+      "sqlSha256": "66b4315799d53a262991bb9c4d17656e1e220ddb32635e5f2e30b96a99ed2881",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "postgresql.42P01"
+    },
+    {
+      "index": 933,
+      "line": 4734,
+      "sqlSha256": "eeb097266cf5b4ac37773b547d8d4cd9d610a03c07d6d8cad61690a500f92b94",
+      "parsed": true,
+      "contract": "invalid",
+      "diagnostic": "postgresql.42P01"
+    },
+    {
+      "index": 935,
+      "line": 4752,
+      "sqlSha256": "2759b8c35884bc8b695c935ea319b46c2c9bd13fe049845a5b08d1336ce5610e",
+      "parsed": true,
+      "contract": "unsupported",
+      "diagnostic": "routine_signature"
+    }
+  ]
+}

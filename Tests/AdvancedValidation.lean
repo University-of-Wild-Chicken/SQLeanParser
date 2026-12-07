@@ -206,7 +206,7 @@ private def manualAdvancedTests : IO Nat := do
   expectError "duplicate declared parameter" (Advanced.checkQuery [] [(1,.int),(1,.text)] intQuery)
   expectError "zero declared parameter" (Advanced.checkQuery [] [(0,.int)] intQuery)
   expectError "nested nullable parameter" (Advanced.checkQuery [] [(1,.nullable (.nullable .int))] intQuery)
-  expectError "invalid schema" (Advanced.checkQuery [⟨"users",[]⟩] [] intQuery)
+  let _ ← expectOk "zero-column PostgreSQL relation" (Advanced.checkQuery [⟨"users",[]⟩] [] intQuery)
   expectError "fuel exhaustion" (checkQueryFuel 0 [] [] [] intQuery)
   expectError "recursive modifier without WITH" (Advanced.checkQuery [] [] { intQuery with recursive := true })
   expectError "conflicting distinct modes" (Advanced.checkQuery [] [] { body := .select {

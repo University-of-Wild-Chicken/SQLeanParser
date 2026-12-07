@@ -14,7 +14,7 @@ private def nameList (xs : List Name) : String := paren (comma (xs.map quoteName
 
 private def binSql : BinOp → String
   | .eq => "=" | .ne => "<>" | .lt => "<" | .le => "<=" | .gt => ">" | .ge => ">="
-  | .and => "AND" | .or => "OR" | .add => "+" | .sub => "-" | .mul => "*" | .div => "/"
+  | .and => "AND" | .or => "OR" | .add => "+" | .sub => "-" | .mul => "*" | .div => "/" | .mod => "%"
 private def aggregateSql : AggregateFn → String
   | .count => "COUNT" | .sum => "SUM" | .avg => "AVG" | .min => "MIN" | .max => "MAX"
 private def joinSql : JoinKind → String
@@ -34,6 +34,7 @@ mutual
     | .literal (.int n) => toString n
     | .literal (.text s) => quoteText s
     | .literal (.bool b) => if b then "TRUE" else "FALSE"
+    | .setToDefault => "DEFAULT"
     | .null => "NULL"
     | .contextValue value => value.toSql
     | .decimal raw => raw
@@ -47,8 +48,10 @@ mutual
     | .quantifiedComparison op quantifier left right =>
         paren (exprSql left ++ " " ++ op.toSql ++ " " ++ quantifier.toSql ++ paren (exprSql right))
     | .unary op arg => paren ((match op with | .pos => "+" | .neg => "-" | .not => "NOT ") ++ exprSql arg)
+    | .rowNumber w => w.toSql
     | .countAll => "COUNT(*)"
     | .aggregate fn arg distinct => aggregateSql fn ++ paren ((if distinct then "DISTINCT " else "") ++ exprSql arg)
+    | .fieldSelect arg name => paren (exprSql arg) ++ "." ++ quoteName name
     | .isNull arg negated => paren (exprSql arg ++ if negated then " IS NOT NULL" else " IS NULL")
     | .pattern arg pattern insensitive => paren (exprSql arg ++ (if insensitive then " ILIKE " else " LIKE ") ++ exprSql pattern)
     -- Kept total for structural serialization laws; checked SQLite rendering
@@ -68,6 +71,10 @@ mutual
     | .overlap left right => paren (exprSql left ++ " && " ++ exprSql right)
     | .extract field arg => "EXTRACT(" ++ quoteText field ++ " FROM " ++ exprSql arg ++ ")"
     | .substring form args => substringSql form
+        (args.attach.map fun (arg : {v : Expr // v ∈ args}) =>
+          have : sizeOf arg.val < sizeOf args := List.sizeOf_lt_of_mem arg.property
+          exprSql arg.val)
+    | .pgScalar form args => pgScalarSql form
         (args.attach.map fun (arg : {v : Expr // v ∈ args}) =>
           have : sizeOf arg.val < sizeOf args := List.sizeOf_lt_of_mem arg.property
           exprSql arg.val)
@@ -132,6 +139,7 @@ mutual
     | .inQuery arg query => paren (exprSql arg ++ " IN " ++ paren (querySql query))
     | .exists query => "EXISTS " ++ paren (querySql query)
     | .scalarQuery query => paren (querySql query)
+    | .arrayQuery query => "ARRAY" ++ paren (querySql query)
   termination_by sizeOf expr
   decreasing_by all_goals (simp_all <;> omega)
 
@@ -161,8 +169,31 @@ mutual
 
   def sourceSql (source : From) : String :=
     match source with
+    | .decorated base modif args =>
+      let text := sourceSql base
+      match modif with
+      | .usingAlias n => (text.dropEnd 1).toString ++ " AS " ++ quoteName n ++ ")"
+      | .inheritance only => if only then "ONLY " ++ text else text ++ " *"
+      | .alias n ns => text ++ " AS " ++ quoteName n ++ (if ns.isEmpty then "" else " " ++ nameList ns)
+      | .sample m rep =>
+        let terms := args.attach.map fun a =>
+          have := List.sizeOf_lt_of_mem a.property
+          exprSql a.val
+        text ++ " TABLESAMPLE " ++ String.intercalate "." (m.map quoteName) ++
+          paren (comma (if rep then terms.dropLast else terms)) ++
+          (if rep then " REPEATABLE " ++ paren (terms.getLastD "") else "")
     | .table name alias columns schema => (schema.map (fun s => quoteName s ++ ".")).getD "" ++ quoteName name ++
       (alias.map (fun a => " AS " ++ quoteName a)).getD "" ++ (if columns.isEmpty then "" else nameList columns)
+    | .xmlTable spec args alias columns lateral => xmlTableSql spec
+        (args.attach.map fun (arg : {v : Expr // v ∈ args}) =>
+          have : sizeOf arg.val < sizeOf args := List.sizeOf_lt_of_mem arg.property
+          exprSql arg.val) alias columns lateral
+    | .functionTable s calls => functionTableSql s (calls.attach.map fun e =>
+        have := List.sizeOf_lt_of_mem e.property
+        exprSql e.val)
+    | .rangeFunction call alias columns lateral ordinality => (if lateral then "LATERAL " else "") ++
+      exprSql call ++ (if ordinality then " WITH ORDINALITY" else "") ++
+      (alias.map (fun n => " AS " ++ quoteName n)).getD "" ++ (if columns.isEmpty then "" else nameList columns)
     | .derivedAnonymous query lateral => (if lateral then "LATERAL " else "") ++ paren (querySql query)
     | .derived query alias columns lateral => (if lateral then "LATERAL " else "") ++
       paren (querySql query) ++ " AS " ++ quoteName alias ++ (if columns.isEmpty then "" else nameList columns)
@@ -200,8 +231,13 @@ mutual
         have : sizeOf cte.val < sizeOf query.ctes := List.sizeOf_lt_of_mem cte.property
         have : sizeOf cte.val.query < sizeOf cte.val := by cases cte.val; simp; omega
         quoteName cte.val.name ++ (if cte.val.columns.isEmpty then "" else nameList cte.val.columns) ++
-          " AS " ++ paren (querySql cte.val.query)) ++ " ") ++
+          " AS " ++ Advanced.cteMaterializationSql cte.val.options.materialized ++ paren (querySql cte.val.query)) ++ " ") ++
     (match _h : query.body with
+     | .namedWindows s defs args =>
+         selectSql s ++ " WINDOW " ++ comma (Advanced.namedWindowsSql defs (args.attach.map fun e =>
+           have := List.sizeOf_lt_of_mem e.property
+           exprSql e.val))
+     | .fetchWithTies q => "(" ++ Advanced.querySql true q "" true ++ ")"
      | .values rows => "VALUES " ++ comma (rows.attach.map fun (row : {r : List Advanced.Expr // r ∈ rows}) =>
          have : sizeOf row.val < sizeOf rows := List.sizeOf_lt_of_mem row.property
          paren (comma (row.val.attach.map fun (expr : {e : Advanced.Expr // e ∈ row.val}) =>

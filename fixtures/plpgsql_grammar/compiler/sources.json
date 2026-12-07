@@ -1,0 +1,50 @@
+{
+  "PerfectHash.pm": {
+    "sha256": "4076897ce1d8a00117232206b68daf7b1e20c4323fbaceb61364f4e2c53752cb",
+    "upstreamPath": "src/tools/PerfectHash.pm"
+  },
+  "errcodes.txt": {
+    "sha256": "1d1d741b7b7c6dfd8275287e31c79befed75f3b9349e1a42ef0ca147c429ff88",
+    "upstreamPath": "src/backend/utils/errcodes.txt"
+  },
+  "gen_keywordlist.pl": {
+    "sha256": "bae7469c2ef7752fcdb9ac3d0853f00da3376722138c3f9d313f77fda5666c6e",
+    "upstreamPath": "src/tools/gen_keywordlist.pl"
+  },
+  "generate-plerrcodes.pl": {
+    "sha256": "ebf112c7dca5dbe25b233a2fc1b758925aadd74dcad567a6138156b965d58f99",
+    "upstreamPath": "src/pl/plpgsql/src/generate-plerrcodes.pl"
+  },
+  "pl_comp.c": {
+    "sha256": "f6b3244317df48ba487cc8e79c76069d2d5237550a6677bbbc982f56b0c38c59",
+    "upstreamPath": "src/pl/plpgsql/src/pl_comp.c"
+  },
+  "pl_exec.c": {
+    "sha256": "7c25189767438b601217faafe69c257fd22a63d5496e16e6025a7e1f640e364b",
+    "upstreamPath": "src/pl/plpgsql/src/pl_exec.c"
+  },
+  "pl_funcs.c": {
+    "sha256": "b4dad63f684b0fa7920a6272cb3c688bac47f59070719c6e6aa33e21023deb64",
+    "upstreamPath": "src/pl/plpgsql/src/pl_funcs.c"
+  },
+  "pl_handler.c": {
+    "sha256": "d112ba86f0955160f0fdfabb6223cb75e230420d1b914768fe09d79d3ab47068",
+    "upstreamPath": "src/pl/plpgsql/src/pl_handler.c"
+  },
+  "pl_reserved_kwlist.h": {
+    "sha256": "1366624831dd43cbcd0452d7873a553638d9575e802178ffa0c395fd5e7f8ed8",
+    "upstreamPath": "src/pl/plpgsql/src/pl_reserved_kwlist.h"
+  },
+  "pl_scanner.c": {
+    "sha256": "be46dd73eb9d3654c6f11b2175386126e3d6318940064f1dda8fdfcb2a462df2",
+    "upstreamPath": "src/pl/plpgsql/src/pl_scanner.c"
+  },
+  "pl_unreserved_kwlist.h": {
+    "sha256": "3b08d8710e677dd236f423f465f3e97305f57b0f7dbd680ce245db94eefa0e36",
+    "upstreamPath": "src/pl/plpgsql/src/pl_unreserved_kwlist.h"
+  },
+  "plpgsql.h": {
+    "sha256": "ed5838e750c55f7776896b6affa85e5e3f09786fb786b076d39e6111136a946d",
+    "upstreamPath": "src/pl/plpgsql/src/plpgsql.h"
+  }
+}

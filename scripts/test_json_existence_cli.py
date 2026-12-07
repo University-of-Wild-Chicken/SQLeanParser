@@ -296,10 +296,16 @@ class JsonExistenceCliTests(unittest.TestCase):
         self.assertIn("PREPARE existence_boundary AS", script)
         self.assertNotIn("EXPLAIN EXECUTE", script)
         self.assertTrue(script.endswith("ROLLBACK;"))
+        rendered = subprocess.CompletedProcess([], 0, json.dumps({"status": "rendered"}), "")
         parse_failure = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
+        malformed = {"SELECT '{}'::JSONB ?", 'SELECT ?1', 'SELECT ?::JSONB ? $1', 'SELECT $1 ? ?'}
+
+        def render(args, *, stdin=None):
+            return parse_failure if (stdin or args[-1]) in malformed else rendered
+
         with patch.object(checker, "assert_report") as report, \
-                patch.object(checker, "invoke", return_value=parse_failure) as invoke:
+                patch.object(checker, "invoke", side_effect=render) as invoke:
             self.assertEqual(checker.boundaries(), 45)
         self.assertEqual(Counter(call.args[1] for call in report.call_args_list),
                          {"invalid": 26, "valid": 7, "unsupported": 1, "rejected": 1})

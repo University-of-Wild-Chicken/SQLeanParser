@@ -111,17 +111,18 @@ example : QueryValid .basicV36 [] valuesParams [] (RenderContract.translateParam
     [valuesParamColumn] [.numbered 1] :=
   RenderContract.query_valid_translated valuesAnonParam_valid
 
-private def valuesOutput (sql : String) (types : String := "") : IO (List OutputColumn) := do
+private def checkedOutput (sql : String) (types : String := "") (catalog : Advanced.Catalog := []) :
+    IO (List OutputColumn) := do
   let query ← expectOk sql (Advanced.parseQuery sql)
   let params ← expectOk types (Assurance.parseContractParameterTypes types)
-  let checked ← expectOk sql ((SelectContract.checkQuery .basicV36 [] params query).mapError reprStr)
+  let checked ← expectOk sql ((SelectContract.checkQuery .basicV36 catalog params query).mapError reprStr)
   have _preserved := RenderContract.translateParameters_valid checked.valid
   for profile in [RenderContract.Profile.identityV01, .postgres16V01] do
     let rendered ← expectOk sql ((RenderContract.check profile query).mapError reprStr)
     let parsed ← expectOk rendered.sql (RenderContract.parseRendered profile rendered.sql)
     SQLean.Tests.assert (decide (parsed = RenderContract.expectedQuery profile query))
       "VALUES roundtrip changed rows, query ownership, anonymous namespace or parameters"
-    let checkedAgain ← expectOk rendered.sql ((SelectContract.checkQuery .basicV36 [] params parsed).mapError reprStr)
+    let checkedAgain ← expectOk rendered.sql ((SelectContract.checkQuery .basicV36 catalog params parsed).mapError reprStr)
     SQLean.Tests.assert (checkedAgain.output == checked.output) "VALUES exact output changed"
   pure checked.output
 
@@ -138,6 +139,29 @@ private def valuesRejected (sql : String) (kind code : String) : IO Unit := do
 
 def valuesQueryContractTests : IO Nat := do
   let mut count := 0
+  let items : Advanced.Catalog := [{
+    name := "items", schema := some "app"
+    columns := [{name := "id", type := ⟨.int, []⟩, nullable := some false},
+      {name := "label", type := ⟨.text, []⟩, nullable := some true}]}]
+  let expectedItems : List OutputColumn :=
+    [⟨"id", ⟨.int32, false⟩, none⟩, ⟨"label", ⟨.text, true⟩, some .databaseDefault⟩]
+  for sql in ["TABLE app.items", "TABLE app.items * ORDER BY id",
+      "SELECT * FROM (TABLE app.items) i", "WITH c AS (TABLE app.items) TABLE c",
+      "WITH items AS (VALUES (TRUE)) TABLE app.items",
+      "TABLE app.items UNION ALL TABLE app.items", "TABLE app.items FOR UPDATE"] do
+    let output ← checkedOutput sql "" items
+    SQLean.Tests.assert (output == expectedItems) s!"TABLE relation output changed: {sql}"
+    count := count + 1
+  let parameterTable := "WITH items(x) AS (VALUES (?::INTEGER)) TABLE items OFFSET ? LIMIT ?"
+  let parameterOutput ← checkedOutput parameterTable "INTEGER,INTEGER,INTEGER" items
+  SQLean.Tests.assert (parameterOutput == [⟨"x", ⟨.int32, false⟩, none⟩])
+    "TABLE failed to resolve the shadowing CTE"
+  let tableQuery ← expectOk parameterTable (Advanced.parseQuery parameterTable)
+  let tableRender ← expectOk parameterTable ((RenderContract.check .postgres16V01 tableQuery).mapError reprStr)
+  SQLean.Tests.assert (tableRender.footprint.parameters == [.anonymous 1, .anonymous 2, .anonymous 3])
+    "TABLE changed the written order of CTE and pagination parameters"
+  valuesRejected "TABLE missing" "invalid" "relation_binding"
+  count := count + 3
   for (sql, type, nullable, collation) in [
       ("VALUES (NULL),(NULL),(1)", ScalarType.int32, true, none),
       ("VALUES ('a'),('b')", .text, false, some .databaseDefault),
@@ -148,7 +172,7 @@ def valuesQueryContractTests : IO Nat := do
       ("VALUES (1::NUMERIC(5,2)),(2::NUMERIC(7,2))", .numeric [], false, none),
       ("VALUES (1::SMALLINT),(2::BIGINT)", .int64, false, none),
       ("VALUES (ARRAY[1]),(ARRAY[2::BIGINT])", .array .int64, false, none)] do
-    let output ← valuesOutput sql
+    let output ← checkedOutput sql
     SQLean.Tests.assert (output == [⟨"column1", ⟨type, nullable⟩, collation⟩])
       s!"VALUES simultaneous column metadata changed: {sql}: {reprStr output}"
     count := count + 1
@@ -160,10 +184,10 @@ def valuesQueryContractTests : IO Nat := do
       "VALUES (1) ORDER BY column1", "VALUES (1) ORDER BY 1 LIMIT 1 OFFSET 0",
       "WITH RECURSIVE t(n) AS (VALUES (1) UNION ALL SELECT n+1 FROM t WHERE n<3) SELECT n FROM t",
       "SELECT t.x FROM (VALUES (1)), (SELECT 2 AS x)t"] do
-    let output ← valuesOutput sql
+    let output ← checkedOutput sql
     SQLean.Tests.assert (output.length == 1) s!"VALUES contextual width changed: {sql}"
     count := count + 1
-  let duplicates ← valuesOutput "SELECT * FROM (VALUES (1)), (VALUES (2))"
+  let duplicates ← checkedOutput "SELECT * FROM (VALUES (1)), (VALUES (2))"
   SQLean.Tests.assert (duplicates.map OutputColumn.name == ["column1", "column1"])
     "anonymous derived sources must retain ordered duplicate unqualified labels"
   count := count + 1
@@ -202,7 +226,7 @@ def valuesQueryContractTests : IO Nat := do
       SQLean.Tests.assert
         (rendered.transport environment (RenderContract.parameterSlot parameter) == environment parameter)
         "VALUES parameter transport changed the bound value"
-  let _ ← valuesOutput parameterSQL "INTEGER,INTEGER,INTEGER,INTEGER,INTEGER,INTEGER"
+  let _ ← checkedOutput parameterSQL "INTEGER,INTEGER,INTEGER,INTEGER,INTEGER,INTEGER"
   count := count + 1
   match RenderContract.check .sqliteV01 valuesOne with
   | .error (.unsupported diagnostic) =>

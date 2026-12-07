@@ -158,12 +158,13 @@ class LeanTrustSourceTests(unittest.TestCase):
     def test_actual_select_specification_has_only_reviewed_normative_dependencies(self) -> None:
         self.assertEqual(local_import_closure(ROOT, "SQLean.SelectContract.Spec"), {
             "SQLean.SelectContract.Spec", "SQLean.SelectContract.Profile",
-            "SQLean.SelectContract.ScalarSignatures", "SQLean.SelectContract.Recursion",
+            "SQLean.SelectContract.ScalarSignatures", "SQLean.SelectContract.PgScalarSignatures", "SQLean.SelectContract.ExactBuiltinCatalog", "SQLean.SelectContract.StockOperators",
+            "SQLean.SelectContract.Recursion",
             "SQLean.SelectContract.ExpressionSpec", "SQLean.SelectContract.Collation",
             "SQLean.SelectContract.CollationApplications", "SQLean.SelectContract.CollationRules",
             "SQLean.SelectContract.Values",
             "SQLean.CollationSyntax", "SQLean.CatalogSyntax",
-            "SQLean.AdvancedSyntax", "SQLean.SyntaxBase", "Std",
+            "SQLean.AdvancedSyntax", "SQLean.OperatorObjectSyntax", "SQLean.RuleSyntax", "SQLean.OpFamilySyntax", "SQLean.ForeignTableSyntax", "SQLean.EventTriggerSyntax", "SQLean.SequenceSyntax", "SQLean.DatabaseSyntax", "SQLean.RoleSettingSyntax", "SQLean.MembershipSyntax", "SQLean.RoleSyntax", "SQLean.EnumSyntax", "SQLean.GucSyntax", "SQLean.ExplainSyntax", "SQLean.TransactionSyntax", "SQLean.CreateSchemaSyntax", "SQLean.IndexSyntax", "SQLean.SyntaxBase", "Std",
         })
         check_specification_independence(ROOT)
 
@@ -176,6 +177,20 @@ class LeanTrustSourceTests(unittest.TestCase):
                 (root / "SQLean/SelectContract/Spec.lean").write_text(
                     f"import SQLean.SelectContract.Profile {dependency}\n", encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "SelectContract.Spec.*" + dependency):
+                    check_specification_independence(root)
+
+    def test_catalog_and_cte_specs_cannot_import_executable_checkers(self) -> None:
+        for spec, helper in (("WithContract.NominalSpec", "WithContract.Nominal"),
+                             ("CatalogStatementContract.WriteSpec", "CatalogStatementContract.Writes"),
+                             ("PgCatalogContract.Spec", "PgCatalogContract.Checker"),
+                             ("BackendEffectContract.Spec", "BackendEffectContract.Checker")):
+            with self.subTest(spec=spec), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for module, source in (("SelectContract.Spec", ""), (spec, f"import SQLean.{helper}\n")):
+                    path = (root / "SQLean").joinpath(*module.split(".")).with_suffix(".lean")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(source, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, spec + ".*" + helper):
                     check_specification_independence(root)
 
     def test_select_recursion_helper_cannot_import_executable_inference_transitively(self) -> None:

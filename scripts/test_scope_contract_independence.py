@@ -6,7 +6,7 @@ from check_lean_trust import ROOT, check_specification_independence, local_impor
 
 ALLOWED = {
     "SQLean.ScopeContract.Spec", "SQLean.ScopeContract.Embedding",
-    "SQLean.AdvancedSyntax", "SQLean.SyntaxBase", "Std",
+    "SQLean.AdvancedSyntax", "SQLean.OperatorObjectSyntax", "SQLean.RuleSyntax", "SQLean.OpFamilySyntax", "SQLean.ForeignTableSyntax", "SQLean.EventTriggerSyntax", "SQLean.SequenceSyntax", "SQLean.DatabaseSyntax", "SQLean.RoleSettingSyntax", "SQLean.MembershipSyntax", "SQLean.RoleSyntax", "SQLean.EnumSyntax", "SQLean.GucSyntax", "SQLean.ExplainSyntax", "SQLean.TransactionSyntax", "SQLean.CreateSchemaSyntax", "SQLean.IndexSyntax", "SQLean.SyntaxBase", "Std",
 }
 
 class ScopeContractIndependence(unittest.TestCase):

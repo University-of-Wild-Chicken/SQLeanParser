@@ -22,7 +22,7 @@ import extract_values_query_corpus as corpus
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / 'fixtures/values_queries'
 EXE = ROOT / '.lake/build/bin/sqlean'
-EXPECTED_CONTRACT_PROFILE = 'sqlean-basic-select-v0.36'
+EXPECTED_CONTRACT_PROFILE = 'sqlean-basic-select-v0.37'
 SOURCE_MANIFEST_SHA256 = 'cce4b0b252bdb0216e380be9b92542fb05564140854d1e72b14adfe9a2dd6106'
 SOURCE_REGISTRY_SHA256 = '0d220fed00761035100956d5067d85b5a849de59a8971ed3d8bf254f74ce13dd'
 COLLATIONS = {None, 'default', 'C', 'POSIX'}
@@ -178,8 +178,8 @@ def validate_observations(pairs, observations):
 
 def source_checks():
     pairs = load_sources()
-    # Integration must advance the shared profile with the actual v36 core.
-    assert assurance.PROFILES['contract'] == EXPECTED_CONTRACT_PROFILE, 'shared contract profile is not the required v0.36; no oracle downgrade allowed'
+    # Integration must advance the shared profile with the active SELECT checker.
+    assert assurance.PROFILES['contract'] == EXPECTED_CONTRACT_PROFILE, 'shared contract profile is not the required v0.37; no oracle downgrade allowed'
     observations = []
     for source, entry in pairs:
         row = {**source, 'output_columns': entry['output_columns']}

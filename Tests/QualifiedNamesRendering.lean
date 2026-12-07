@@ -192,7 +192,7 @@ def qualifiedNamesRenderingTests : IO Nat := do
     [.anonymous 1, .anonymous 2, .anonymous 3])
   for sql in [
       "SELECT db.s.t.c FROM s.t", "SELECT * FROM db.s.t",
-      "SELECT db.s.t.* FROM s.t", "SELECT s.*.* FROM s.t",
+      "SELECT s.*.* FROM s.t",
       "SELECT s..c FROM s.t", "SELECT s.t. FROM s.t",
       "SELECT select.t.c FROM s.t", "SELECT * FROM s.t.u.v",
       "SELECT authorization.t.c FROM s.t", "SELECT authorization.t.* FROM s.t",
@@ -200,6 +200,10 @@ def qualifiedNamesRenderingTests : IO Nat := do
       "SELECT * FROM s.*", "SELECT * FROM s.t FOR UPDATE OF s.t"] do
     expectError sql (Advanced.parseQuery sql)
     count := count + 1
+  let qualifiedStar ← expectOk "database-qualified star" (Advanced.parseQuery "SELECT db.s.t.* FROM s.t")
+  let reread ← expectOk "database-qualified star rendering" (Advanced.parseQuery (qualifiedStar.toSql true))
+  SQLean.Tests.assert (qualifiedStar == reread) "database/schema/table star must keep its complete path"
+  count := count + 1
   let invalidColumn : Advanced.Query :=
     {body := .select {items := [.expression (.column none "id" (some "s"))]}}
   let invalidStar : Advanced.Query :=

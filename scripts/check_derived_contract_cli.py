@@ -18,6 +18,7 @@ from generate_derived_contract_examples import STATES, TABLES, population
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "fixtures/derived_contract"
+COUNT_DERIVED = "SELECT * FROM (SELECT COUNT(*) AS n FROM items) d"
 SQL_TYPES = {"int": "INTEGER", "text": "TEXT"}
 
 
@@ -63,7 +64,6 @@ def boundaries():
         # notation; its function environment is outside this contract.
         "SELECT d.absent FROM (SELECT id FROM items) d",
         "SELECT * FROM items i CROSS JOIN LATERAL (SELECT i.id) d",
-        "SELECT * FROM (SELECT COUNT(*) AS n FROM items) d",
         "SELECT * FROM (SELECT id FROM items) d FOR UPDATE",
         "SELECT * FROM (SELECT id FROM items) d FOR UPDATE OF d",
     ]
@@ -84,7 +84,10 @@ def boundaries():
          "SELECT * FROM (SELECT id FROM items UNION SELECT id FROM labels) d"],
         "valid", "contract", (("id", "int32", False),))
     assert report.get("outputCollations") == [None], report
-    return len(invalid) + len(unsupported) + len(valid) + 1
+    count = assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), COUNT_DERIVED],
+                          "valid", "contract", (("n", "bigint", False),), profile="sqlean-pg16-nested-aggregates-v0.1")
+    assert count["outputCollations"] == [None], count
+    return len(invalid) + len(unsupported) + len(valid) + 2
 
 
 def reject_sqlite(case):
@@ -182,6 +185,10 @@ def main():
     with connection(args) as psql:
         result = run([*psql, "-X", "-q", "-v", "ON_ERROR_STOP=1"], input=script, timeout=120)
         validate_native(parse_results(result.stdout), expected)
+        for source in [COUNT_DERIVED, replay("postgres", COUNT_DERIVED)["sql"]]:
+            probe = ("CREATE TEMP TABLE items(id integer); INSERT INTO items VALUES (1),(2); "
+                     "CREATE TEMP VIEW counted AS " + source + "; SELECT n,pg_typeof(n) FROM counted")
+            assert run([*psql, "-XAtq", "-v", "ON_ERROR_STOP=1", "-c", probe]).stdout.strip() == "2|bigint"
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
     print("PASS: 50 derived-source complete synthetic certificates and 50 unchanged source renderings")
     print(f"PASS: {boundary_count} boundaries; PostgreSQL {version}: {len(expected)} bound positional type/row observations")

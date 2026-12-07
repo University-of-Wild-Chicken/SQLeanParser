@@ -219,12 +219,13 @@ def check_specification_independence(root: Path) -> None:
         # must never become premises through a helper's transitive imports.
         allowed = {
             initial, "SQLean.SelectContract.Profile",
-            "SQLean.SelectContract.ScalarSignatures", "SQLean.SelectContract.Recursion",
+            "SQLean.SelectContract.ScalarSignatures", "SQLean.SelectContract.PgScalarSignatures", "SQLean.SelectContract.StockOperators", "SQLean.SelectContract.ExactBuiltinCatalog",
+            "SQLean.SelectContract.Recursion",
             "SQLean.SelectContract.ExpressionSpec", "SQLean.SelectContract.Collation",
             "SQLean.SelectContract.CollationApplications", "SQLean.SelectContract.CollationRules",
             "SQLean.SelectContract.Values",
             "SQLean.CollationSyntax", "SQLean.CatalogSyntax",
-            "SQLean.AdvancedSyntax", "SQLean.SyntaxBase", "Std",
+            "SQLean.AdvancedSyntax", "SQLean.OperatorObjectSyntax", "SQLean.RuleSyntax", "SQLean.OpFamilySyntax", "SQLean.ForeignTableSyntax", "SQLean.EventTriggerSyntax", "SQLean.SequenceSyntax", "SQLean.DatabaseSyntax", "SQLean.RoleSettingSyntax", "SQLean.MembershipSyntax", "SQLean.RoleSyntax", "SQLean.EnumSyntax", "SQLean.GucSyntax", "SQLean.ExplainSyntax", "SQLean.TransactionSyntax", "SQLean.CreateSchemaSyntax", "SQLean.IndexSyntax", "SQLean.SyntaxBase", "Std",
         }
         forbidden = sorted(local_import_closure(root, initial) - allowed)
         if forbidden:
@@ -232,10 +233,208 @@ def check_specification_independence(root: Path) -> None:
                              "normative boundary: " + ", ".join(forbidden))
         print("PASS: SelectContract.Spec import closure is independent of parser, "
               "renderer, and executable inference", flush=True)
+        normative_dependencies = {
+            "SQLean.SetReturningContract.Spec": set(),
+            "SQLean.MutationContract.Spec": {"SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
+            "SQLean.DDLContract.Spec": set(),
+            "SQLean.DDLContract.SchemaCreateSpec": {"SQLean.DDLContract.Spec","SQLean.TableNamespace"},
+            "SQLean.NominalContract.Spec": set(),
+            "SQLean.EnumContract.Spec": {"SQLean.NominalContract.Spec"},
+            "SQLean.SchemaContract.Spec": set(),
+            "SQLean.MaintenanceContract.IndexSpec": {"SQLean.MaintenanceContract.Spec", "SQLean.PrivilegeContract.Spec", "SQLean.TransactionControl.Spec"},
+            "SQLean.EventTriggerContract.Spec": {"SQLean.EventTriggerContract.Tags"},
+            "SQLean.ReplicationContract.Spec": set(),
+            "SQLean.ForeignContract.Spec": set(),
+            "SQLean.MaintenanceContract.Spec": {"SQLean.PrivilegeContract.Spec", "SQLean.TransactionControl.Spec"},
+            "SQLean.SessionGucContract.Spec": {"SQLean.SystemConfigContract.Spec","SQLean.GucContract.Spec","SQLean.TransactionControl.Spec"},
+            "SQLean.SystemConfigContract.Spec": {"SQLean.GucContract.Spec", "SQLean.TransactionControl.Spec"},
+            "SQLean.StatisticsContract.Spec": {"SQLean.PrivilegeContract.Spec"},
+            "SQLean.CompositeContract.Spec": {"SQLean.SelectContract.Spec"},
+            "SQLean.RowPolicyContract.Spec": {"SQLean.PrivilegeContract.Spec", "SQLean.CompositeContract.Spec"},
+            "SQLean.CollationVersionContract.Spec": set(),
+            "SQLean.LibraryLoadContract.Spec": set(),
+            "SQLean.LanguageRoutineContract.Spec": {"SQLean.ConversionContract.Spec"},
+            "SQLean.RoutinePropertyContract.Spec": {"SQLean.AlterObjectContract.Spec","SQLean.GucContract.Spec"},
+            "SQLean.AlterObjectContract.Spec": set(),
+            "SQLean.OwnershipContract.Spec": {"SQLean.PrivilegeContract.Spec"},
+            "SQLean.PrivilegeContract.Spec": set(),
+            "SQLean.TransactionControl.Spec": set(),
+            "SQLean.CursorContract.Spec": set(),
+            "SQLean.IndexDefinitionContract.Spec": {"SQLean.IndexContract.Spec","SQLean.DDLContract.Spec","SQLean.BaseTypeContract.Spec"},
+            "SQLean.IndexContract.Spec": {"SQLean.DDLContract.Spec"},
+            "SQLean.RoleContract.Spec": {"SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec",
+                "SQLean.RoleContract.MembershipGraph", "SQLean.RoleContract.Settings", "SQLean.DatabaseState"},
+            "SQLean.DefaultPrivilegeContract.CreationSpec": {"SQLean.DefaultPrivilegeContract.Spec","SQLean.PrivilegeContract.Spec",
+                "SQLean.SequenceContract.Spec", "SQLean.SequenceContract.Parameters", "SQLean.NominalContract.Spec", "SQLean.DatabaseContract.Spec",
+                "SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec", "SQLean.RoleContract.Spec",
+                "SQLean.RoleContract.MembershipGraph", "SQLean.RoleContract.Settings", "SQLean.DatabaseState"},
+            "SQLean.DefaultPrivilegeContract.Spec": {"SQLean.PrivilegeContract.Spec", "SQLean.SequenceContract.Spec",
+                "SQLean.SequenceContract.Parameters", "SQLean.NominalContract.Spec", "SQLean.DatabaseContract.Spec", "SQLean.SchemaContract.Spec",
+                "SQLean.GucContract.Spec", "SQLean.RoleContract.Spec", "SQLean.RoleContract.MembershipGraph", "SQLean.RoleContract.Settings", "SQLean.DatabaseState"},
+            "SQLean.OperatorObjectContract.Spec": {"SQLean.ConversionContract.Spec"},
+            "SQLean.OpFamilyContract.Spec": {"SQLean.SelectContract.Spec","SQLean.OpFamilyContract.IntegerCatalog"},
+            "SQLean.ForeignTableContract.Spec": {"SQLean.ForeignContract.Spec","SQLean.TypeDefinitionContract.Spec","SQLean.DDLContract.Spec","SQLean.SelectContract.Spec","SQLean.TableNamespace"},
+            "SQLean.CallableDefinitionContract.Spec": {"SQLean.BaseTypeContract.Spec","SQLean.OperatorObjectContract.Spec","SQLean.ConversionContract.Spec"},
+            "SQLean.CollationDefinitionContract.Spec": {"SQLean.BaseTypeContract.Spec"},
+            "SQLean.SearchDefinitionContract.Spec": {"SQLean.CollationDefinitionContract.Spec","SQLean.BaseTypeContract.Spec"},
+            "SQLean.StructuredTypeContract.Spec": {"SQLean.BaseTypeContract.Spec","SQLean.CollationVersionContract.Spec","SQLean.ConversionContract.Spec"},
+            "SQLean.BaseTypeContract.Spec": {"SQLean.AdvancedSyntax"},
+            "SQLean.RelationAlterContract.Spec": {"SQLean.RelationSettingsContract.Spec", "SQLean.ForeignContract.Spec", "SQLean.TypeDefinitionContract.Spec", "SQLean.DDLContract.Spec", "SQLean.SelectContract.Spec"},
+            "SQLean.WrittenDomainContract.Spec": {"SQLean.TypeDefinitionContract.Spec", "SQLean.DDLContract.Spec", "SQLean.SelectContract.Spec"},
+            "SQLean.TypeDefinitionContract.Spec": {"SQLean.DDLContract.Spec", "SQLean.SelectContract.Spec"},
+            "SQLean.MaterializationContract.Spec": {"SQLean.ViewContract.Spec","SQLean.DDLContract.Spec","SQLean.SelectContract.Spec"},
+            "SQLean.ConversionContract.Spec": set(),
+            "SQLean.ExtensionContract.Spec": {"SQLean.CommentContract.Spec","SQLean.DatabaseContract.Spec", "SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec",
+                "SQLean.RoleContract.Spec", "SQLean.RoleContract.MembershipGraph", "SQLean.RoleContract.Settings", "SQLean.DatabaseState"},
+            "SQLean.TablespaceContract.Spec": {"SQLean.DatabaseContract.Spec", "SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec",
+                "SQLean.RoleContract.Spec", "SQLean.RoleContract.MembershipGraph", "SQLean.RoleContract.Settings", "SQLean.DatabaseState"},
+            "SQLean.CommentContract.Spec": {"SQLean.DatabaseContract.Spec", "SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec",
+                "SQLean.RoleContract.Spec", "SQLean.RoleContract.MembershipGraph", "SQLean.RoleContract.Settings", "SQLean.DatabaseState"},
+            "SQLean.SequenceContract.Spec": {"SQLean.SequenceContract.Parameters", "SQLean.NominalContract.Spec", "SQLean.DatabaseContract.Spec",
+                "SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec", "SQLean.RoleContract.Spec",
+                "SQLean.RoleContract.MembershipGraph", "SQLean.RoleContract.Settings", "SQLean.DatabaseState"},
+            "SQLean.DatabaseContract.Spec": {"SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec", "SQLean.RoleContract.Spec",
+                "SQLean.RoleContract.MembershipGraph", "SQLean.RoleContract.Settings", "SQLean.DatabaseState"},
+            "SQLean.CallContract.Signature": set(),
+            "SQLean.CallContract.Spec": {"SQLean.CursorContract.Spec", "SQLean.CallContract.Signature", "SQLean.UtilityRules", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.RoutineContract.Spec", "SQLean.WithContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec",
+                "SQLean.PLpgSQL.Spec", "SQLean.PLpgSQL.Flow", "SQLean.PLpgSQL.Conditions", "SQLean.AssignmentContract"},
+            "SQLean.WithContract.NominalSpec": {"SQLean.ZippedProjection.Spec", "SQLean.WithContract.Spec", "SQLean.CatalogStatementContract.WriteSpec", "SQLean.CatalogStatementContract.RowSpec",
+                "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec",
+                "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
+            "SQLean.PgCatalogContract.Spec": {"SQLean.PgCatalogContract.Inventory"},
+            "SQLean.BackendEffectContract.Spec": {"SQLean.SetReturningContract.Spec"},
+            "SQLean.WithContract.Spec": {"SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
+            "SQLean.TriggerContract.Spec": {"SQLean.ConversionContract.Spec", "SQLean.SelectContract.Spec"},
+            "SQLean.SecurityLabelContract.Spec": {"SQLean.ConversionContract.Spec"},
+            "SQLean.SelectContract.Descriptor.Spec": {"SQLean.NestedAggregateContract.Spec", "SQLean.AggregateContract.Spec",
+                "SQLean.CorrelatedContract.Spec", "SQLean.WindowContract.Spec", "SQLean.SetReturningContract.Spec"},
+            "SQLean.SelectIntoContract.Spec": {"SQLean.ViewDefinitionContract.Spec", "SQLean.SelectContract.Descriptor.Spec",
+                "SQLean.NestedAggregateContract.Spec", "SQLean.AggregateContract.Spec", "SQLean.CorrelatedContract.Spec",
+                "SQLean.WindowContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.ViewContract.Spec",
+                "SQLean.DDLContract.Spec", "SQLean.DDLContract.SchemaCreateSpec", "SQLean.TableNamespace"},
+            "SQLean.ViewDefinitionContract.Spec": {"SQLean.SelectContract.Descriptor.Spec", "SQLean.NestedAggregateContract.Spec",
+                "SQLean.AggregateContract.Spec", "SQLean.CorrelatedContract.Spec", "SQLean.WindowContract.Spec",
+                "SQLean.SetReturningContract.Spec", "SQLean.ViewContract.Spec", "SQLean.DDLContract.Spec", "SQLean.TableNamespace"},
+            "SQLean.ExplainContract.Spec": {"SQLean.NestedAggregateContract.Spec", "SQLean.AggregateContract.Spec",
+                "SQLean.CorrelatedContract.Spec", "SQLean.WindowContract.Spec", "SQLean.SetReturningContract.Spec"},
+            "SQLean.ExplainContract.CommandSpec": {"SQLean.PreparedMaterialization.Spec", "SQLean.DDLContract.HeapSettings", "SQLean.ExplainContract.Spec", "SQLean.NestedAggregateContract.Spec",
+                "SQLean.AggregateContract.Spec", "SQLean.CorrelatedContract.Spec", "SQLean.WindowContract.Spec", "SQLean.MutationContract.Spec",
+                "SQLean.WithContract.Spec", "SQLean.CursorContract.Spec", "SQLean.MaterializationContract.Spec",
+                "SQLean.PreparedContract.Spec", "SQLean.AssignmentContract", "SQLean.SetReturningContract.Spec",
+                "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.ViewContract.Spec",
+                "SQLean.DDLContract.Spec", "SQLean.TableNamespace"},
+            "SQLean.RuleContract.Spec": {"SQLean.RuleSyntax", "SQLean.MutationTreeContract.Spec", "SQLean.WithContract.Spec", "SQLean.UtilityRules",
+                "SQLean.AssignmentContract", "SQLean.CatalogStatementContract.Spec", "SQLean.MutationContract.Spec",
+                "SQLean.NominalContract.Spec", "SQLean.SetReturningContract.Spec"},
+            "SQLean.RelationSettingsContract.Spec": set(),
+            "SQLean.SchemaMoveContract.Spec": {"SQLean.CatalogObjectContract.Spec", "SQLean.RenameContract.Spec", "SQLean.ObjectOwnerContract.Spec", "SQLean.SecurityLabelContract.Spec", "SQLean.ConversionContract.Spec"},
+            "SQLean.CatalogObjectContract.Spec": {"SQLean.RenameContract.Spec", "SQLean.ObjectOwnerContract.Spec", "SQLean.SecurityLabelContract.Spec", "SQLean.ConversionContract.Spec"},
+            "SQLean.RoutineDropContract.Spec": {"SQLean.RenameContract.Spec", "SQLean.ObjectOwnerContract.Spec", "SQLean.SecurityLabelContract.Spec", "SQLean.ConversionContract.Spec"},
+            "SQLean.ObjectDropContract.Spec": {"SQLean.RoutineDropContract.Spec", "SQLean.RenameContract.Spec", "SQLean.ObjectOwnerContract.Spec", "SQLean.SecurityLabelContract.Spec", "SQLean.ConversionContract.Spec"},
+            "SQLean.RenameContract.Spec": {"SQLean.ObjectOwnerContract.Spec", "SQLean.SecurityLabelContract.Spec", "SQLean.ConversionContract.Spec"},
+            "SQLean.ObjectOwnerContract.Spec": {"SQLean.SecurityLabelContract.Spec", "SQLean.ConversionContract.Spec"},
+            "SQLean.HandlerContract.Spec": {"SQLean.ConversionContract.Spec", "SQLean.PostgresEncoding"},
+            "SQLean.TextSearchContract.Spec": set(),
+            "SQLean.CopyContract.Spec": {"SQLean.PostgresEncoding", "SQLean.CopyContract.Options", "SQLean.WithContract.Spec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
+            "SQLean.WindowContract.Spec": set(),
+            "SQLean.CatalogStatementContract.WriteSpec": {"SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec",
+                "SQLean.AssignmentContract", "SQLean.NominalContract.Spec"},
+            "SQLean.CatalogStatementContract.RowSpec": {"SQLean.CatalogStatementContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec",
+                "SQLean.AssignmentContract", "SQLean.NominalContract.Spec"},
+            "SQLean.CatalogStatementContract.Spec": {"SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
+            "SQLean.GucContract.Spec": set(),
+            "SQLean.CorrelatedContract.Spec": {"SQLean.SelectContract.Spec"},
+            "SQLean.NotificationContract.Spec": {"SQLean.CTERowsContract.Spec", "SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.AssignmentContract", "SQLean.SetReturningContract.Spec", "SQLean.CorrelatedContract.Spec"},
+            "SQLean.DDLContract.TableStorageSpec": {"SQLean.DDLContract.HeapSettings", "SQLean.DDLContract.StorageProperties", "SQLean.DDLContract.SchemaCreateSpec", "SQLean.DDLContract.Spec", "SQLean.TableNamespace", "SQLean.SequenceContract.Parameters"},
+            "SQLean.DDLContract.StorageProperties": {"SQLean.DDLContract.SchemaCreateSpec", "SQLean.DDLContract.Spec", "SQLean.TableNamespace", "SQLean.SequenceContract.Parameters"},
+            "SQLean.ScopedWithContract.Spec": {"SQLean.WindowContract.Spec", "SQLean.IndexInferenceContract.Spec", "SQLean.ZippedProjection.Spec", "SQLean.CatalogStatementContract.WriteSpec", "SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
+            "SQLean.ZippedProjection.Spec": {"SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
+            "SQLean.IndexInferenceContract.Spec": {"SQLean.ZippedProjection.Spec", "SQLean.CatalogStatementContract.WriteSpec", "SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
+            "SQLean.CTERowsContract.Spec": {"SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.AssignmentContract", "SQLean.SetReturningContract.Spec", "SQLean.CorrelatedContract.Spec"},
+            "SQLean.NestedAggregateContract.Spec": {"SQLean.AggregateContract.Spec", "SQLean.CorrelatedContract.Spec"},
+            "SQLean.AggregateContract.Spec": {"SQLean.CorrelatedContract.Spec"},
+            "SQLean.SystemViewContract.Spec": set(),
+            "SQLean.ViewContract.Rejection": {"SQLean.ViewContract.Spec", "SQLean.DDLContract.Spec", "SQLean.TableNamespace"},
+            "SQLean.ViewContract.Spec": {"SQLean.DDLContract.Spec"},
+            "SQLean.PreparedMaterialization.Spec": {"SQLean.MaterializationContract.Spec", "SQLean.PreparedContract.Spec",
+                "SQLean.ViewContract.Spec", "SQLean.DDLContract.Spec", "SQLean.AssignmentContract", "SQLean.DDLContract.HeapSettings"},
+            "SQLean.PreparedContract.Spec": {"SQLean.AssignmentContract"},
+            "SQLean.TruncateContract.Spec": set(),
+            "SQLean.PLpgSQL.Portal": {"SQLean.CallContract.Signature", "SQLean.WithContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.CursorContract.Spec", "SQLean.PLpgSQL.Spec", "SQLean.AssignmentContract", "SQLean.PLpgSQL.Flow", "SQLean.PLpgSQL.Conditions"},
+            "SQLean.PLpgSQL.Spec": {"SQLean.CallContract.Signature", "SQLean.WithContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.AssignmentContract", "SQLean.PLpgSQL.Flow", "SQLean.PLpgSQL.Conditions"},
+            "SQLean.RoutineContract.Spec": {"SQLean.CursorContract.Spec", "SQLean.CallContract.Signature", "SQLean.UtilityRules", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.WithContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.PLpgSQL.Spec", "SQLean.PLpgSQL.Flow", "SQLean.PLpgSQL.Conditions", "SQLean.AssignmentContract"},
+        }
+        physical = "SQLean.PreparedMaterialization.Spec"
+        query_destination = "SQLean.QueryMaterialization.Spec"
+        normative_dependencies[query_destination] = normative_dependencies[physical] | {physical}
+        normative_dependencies["SQLean.ExplainContract.CommandSpec"].add(query_destination)
+        for owner in ("SQLean.RoutineContract.Spec", "SQLean.CallContract.Spec"):
+            normative_dependencies[owner].update({"SQLean.WindowContract.Spec", "SQLean.RoutineContract.Polymorphic"})
+        # A PL body can carry a complete CTE derivation for nested SQL.
+        # The first range binding can itself be an independently typed aggregate.
+        for owner in ("SQLean.CTERowsContract.Spec", "SQLean.NotificationContract.Spec"):
+            normative_dependencies[owner].add("SQLean.AggregateContract.Spec")
+        pl_query_rules = {"SQLean.MutationTreeContract.Spec", "SQLean.CTERowsContract.Spec", "SQLean.AggregateContract.Spec",
+                          "SQLean.CorrelatedContract.Spec", "SQLean.CatalogStatementContract.RowSpec"}
+        for owner in ("SQLean.PLpgSQL.Spec", "SQLean.PLpgSQL.Portal", "SQLean.RoutineContract.Spec", "SQLean.CallContract.Spec"):
+            for child in ("SQLean.ForeignTableContract.Spec", "SQLean.ExtensionContract.Spec", "SQLean.CallableDefinitionContract.Spec", "SQLean.ViewDefinitionContract.Spec", "SQLean.IndexContract.Spec", "SQLean.ExplainContract.Spec", query_destination, "SQLean.TruncateContract.Spec", "SQLean.MaintenanceContract.Spec", "SQLean.CatalogObjectContract.Spec", "SQLean.SessionGucContract.Spec", "SQLean.DDLContract.Spec"):
+                normative_dependencies[owner].add(child)
+                normative_dependencies[owner].update(normative_dependencies.get(child, set()))
+            normative_dependencies[owner].update(pl_query_rules)
+        schema_rules = {"SQLean.TriggerContract.Spec", "SQLean.SchemaContract.Spec", "SQLean.DDLContract.SchemaCreateSpec",
+                        "SQLean.ViewDefinitionContract.Spec", "SQLean.SequenceContract.Spec", "SQLean.IndexContract.Spec", "SQLean.IndexDefinitionContract.Spec"}
+        normative_dependencies["SQLean.SchemaElementContract.Spec"] = schema_rules.union(
+            *(normative_dependencies.get(rule, set()) for rule in schema_rules))
+        privilege_rules = {"SQLean.RoutineDropContract.Spec","SQLean.DefaultPrivilegeContract.Spec","SQLean.GucContract.Spec"}
+        normative_dependencies["SQLean.ExtendedPrivilegeContract.Spec"] = privilege_rules.union(
+            *(normative_dependencies[rule] for rule in privilege_rules))
+        family_rules = {"SQLean.OpFamilyContract.Spec", "SQLean.ConversionContract.Spec"}
+        normative_dependencies["SQLean.OperatorFamilyDefinitionContract.Spec"] = family_rules.union(
+            *(normative_dependencies[rule] for rule in family_rules))
+        normative_dependencies["SQLean.MutationTreeContract.Spec"] = {
+            "SQLean.WithContract.Spec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec",
+            "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract",
+        }
+        written_mutations = normative_dependencies["SQLean.MutationTreeContract.Spec"] | {"SQLean.MutationTreeContract.Spec"}
+        for rule in ("SQLean.PreparedContract.Spec", physical, query_destination, "SQLean.ExplainContract.CommandSpec",
+                     "SQLean.RoutineContract.Spec", "SQLean.CallContract.Spec"):
+            normative_dependencies[rule].update(written_mutations)
+        normative_dependencies["SQLean.PostgresGrammar.TypedModes.Spec"] = (
+            normative_dependencies["SQLean.PLpgSQL.Spec"] | {"SQLean.PLpgSQL.Spec", "SQLean.MutationContract.Spec",
+            "SQLean.PostgresGrammar.TypedModes.Syntax", "SQLean.PostgresGrammar.Entry"})
+        modifier_rules = {"SQLean.ConversionContract.Spec", "SQLean.NominalContract.Spec", "SQLean.DDLContract.Spec"}
+        normative_dependencies["SQLean.TypeModifierContract.Spec"] = modifier_rules
+        normative_dependencies["SQLean.PostgresGrammar.TypedModes.Spec"].update(modifier_rules | {"SQLean.TypeModifierContract.Spec"})
+        for spec, dependencies in normative_dependencies.items():
+            if spec in {"SQLean.PreparedContract.Spec", "SQLean.StructuredTypeContract.Spec"} or dependencies & {
+                "SQLean.PreparedContract.Spec", "SQLean.StructuredTypeContract.Spec"
+            }:
+                dependencies.update(modifier_rules | {"SQLean.TypeModifierContract.Spec"})
+            if spec == "SQLean.StructuredTypeContract.Spec" or "SQLean.StructuredTypeContract.Spec" in dependencies:
+                dependencies.add("SQLean.WrittenDomainContract.Spec")
+                dependencies.update(normative_dependencies["SQLean.WrittenDomainContract.Spec"])
+        constraint_owners = {"SQLean.DDLContract.Spec", "SQLean.TriggerContract.Spec", "SQLean.AssertionContract"}
+        normative_dependencies["SQLean.AssertionContract"] = set()
+        for spec, dependencies in normative_dependencies.items():
+            if spec in constraint_owners or dependencies & constraint_owners:
+                dependencies.add("SQLean.ConstraintActions")
+        for spec, dependencies in normative_dependencies.items():
+            if not root.joinpath(*spec.split(".")).with_suffix(".lean").is_file():
+                continue
+            extra = local_import_closure(root, spec) - (allowed | dependencies | {spec})
+            if extra:
+                raise ValueError(f"{spec} imports modules outside its reviewed normative boundary: "
+                                 + ", ".join(sorted(extra)))
+            print(f"PASS: {spec} imports only normative rules and immutable syntax", flush=True)
     syntax_boundary = {
         "SQLean.RenderContract.Profile",
-        "SQLean.AdvancedSyntax", "SQLean.SyntaxBase", "Std",
+        "SQLean.AdvancedSyntax", "SQLean.OperatorObjectSyntax", "SQLean.RuleSyntax", "SQLean.OpFamilySyntax", "SQLean.ForeignTableSyntax", "SQLean.EventTriggerSyntax", "SQLean.SequenceSyntax", "SQLean.DatabaseSyntax", "SQLean.RoleSettingSyntax", "SQLean.MembershipSyntax", "SQLean.RoleSyntax", "SQLean.EnumSyntax", "SQLean.GucSyntax", "SQLean.ExplainSyntax", "SQLean.TransactionSyntax", "SQLean.CreateSchemaSyntax", "SQLean.IndexSyntax", "SQLean.SyntaxBase", "Std",
     }
+    constraint_actions = "SQLean.ConstraintActions"
+    if root.joinpath(*constraint_actions.split(".")).with_suffix(".lean").is_file():
+        forbidden = local_import_closure(root, constraint_actions) - ((syntax_boundary - {"SQLean.RenderContract.Profile"}) | {constraint_actions})
+        if forbidden:
+            raise ValueError("ConstraintActions imports modules outside its syntax boundary: " + ", ".join(sorted(forbidden)))
     for domain in ("Admissibility", "SQLiteAdmissibility"):
         initial = f"SQLean.RenderContract.{domain}"
         if not root.joinpath(*initial.split(".")).with_suffix(".lean").is_file():
@@ -249,7 +448,7 @@ def check_specification_independence(root: Path) -> None:
                              + ", ".join(forbidden))
         print(f"PASS: {domain} import closure is independent of parser, renderer, and validators",
               flush=True)
-    scope_syntax = {"SQLean.AdvancedSyntax", "SQLean.SyntaxBase", "Std"}
+    scope_syntax = {"SQLean.AdvancedSyntax", "SQLean.OperatorObjectSyntax", "SQLean.RuleSyntax", "SQLean.OpFamilySyntax", "SQLean.ForeignTableSyntax", "SQLean.EventTriggerSyntax", "SQLean.SequenceSyntax", "SQLean.DatabaseSyntax", "SQLean.RoleSettingSyntax", "SQLean.MembershipSyntax", "SQLean.RoleSyntax", "SQLean.EnumSyntax", "SQLean.GucSyntax", "SQLean.ExplainSyntax", "SQLean.TransactionSyntax", "SQLean.CreateSchemaSyntax", "SQLean.IndexSyntax", "SQLean.SyntaxBase", "Std"}
     for domain in ("Spec", "Embedding"):
         initial = f"SQLean.ScopeContract.{domain}"
         if not root.joinpath(*initial.split(".")).with_suffix(".lean").is_file():
@@ -263,15 +462,14 @@ def check_specification_independence(root: Path) -> None:
                              "syntax-only boundary: " + ", ".join(forbidden))
         print(f"PASS: ScopeContract.{domain} import closure is independent of parser, "
               "renderer, and validators", flush=True)
-    initial = "SQLean.PostgresGrammar.Spec"
-    if root.joinpath(*initial.split(".")).with_suffix(".lean").is_file():
-        allowed = {initial, "SQLean.PostgresGrammar.Syntax", "Std"}
-        forbidden = sorted(local_import_closure(root, initial) - allowed)
-        if forbidden:
-            raise ValueError("PostgresGrammar.Spec imports modules outside its reviewed "
-                             "syntax-only boundary: " + ", ".join(forbidden))
-        print("PASS: PostgresGrammar.Spec is independent of lexer, LR tables, and parser",
-              flush=True)
+    for initial in ("SQLean.PostgresGrammar.Spec", "SQLean.PostgresGrammar.Exclusion"):
+        if root.joinpath(*initial.split(".")).with_suffix(".lean").is_file():
+            allowed = {initial, "SQLean.PostgresGrammar.Spec", "SQLean.PostgresGrammar.Syntax", "Std"}
+            forbidden = sorted(local_import_closure(root, initial) - allowed)
+            if forbidden:
+                raise ValueError(f"{initial} imports modules outside its reviewed syntax-only boundary: "
+                                 + ", ".join(forbidden))
+            print(f"PASS: {initial} is independent of lexer, LR tables, and parser", flush=True)
 
 
 def check_sources(root: Path) -> list[str]:

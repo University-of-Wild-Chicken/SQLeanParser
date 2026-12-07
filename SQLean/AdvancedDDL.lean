@@ -13,7 +13,7 @@ private def defaultExpression : Nat → Expr → Bool
   | n + 1, .extract _ arg | n + 1, .unary _ arg | n + 1, .cast arg _ | n + 1, .collate arg _ | n + 1, .isNull arg _ => defaultExpression n arg
   | n + 1, .subscript base indices =>
       defaultExpression n base && (indices.flatMap Subscript.expressions).all (defaultExpression n)
-  | n + 1, .array args | n + 1, .row args | n + 1, .substring _ args | n + 1, .call _ args | n + 1, .coalesce args | n + 1, .greatest args | n + 1, .least args =>
+  | n + 1, .array args | n + 1, .row args | n + 1, .pgScalar _ args | n + 1, .substring _ args | n + 1, .call _ args | n + 1, .coalesce args | n + 1, .greatest args | n + 1, .least args =>
       args.all (defaultExpression n)
   | n + 1, .namedCall _ args => args.all (fun arg => defaultExpression n arg.expression)
   | n + 1, .caseExpr operand branches otherwise => operand.all (defaultExpression n) &&
@@ -41,7 +41,10 @@ def checkCatalogDefaults (catalog : Catalog) : Except ValidationError Unit := do
         (if table.primaryKey.contains column.name then { column with nullable := some false } else column)
 
 def createTableCatalog (catalog : Catalog) (query : CreateTable) : Except ValidationError Catalog := do
-  requireCheck (!query.name.isEmpty && !query.columns.isEmpty) "CREATE TABLE needs a name and columns"
+  requireCheck query.schema.isNone "qualified CREATE TABLE requires a creation namespace inventory"
+  let some query := query.compactDefinition?
+    | invalid "table storage and inheritance need their registered DDL contract"
+  requireCheck (!query.name.isEmpty) "CREATE TABLE needs a name"
   let columnPrimaries := query.columns.filter (·.primaryKey)
   let tablePrimaries := query.constraints.filterMap fun constraint => match constraint with
     | .primaryKey names => some names | _ => none
@@ -72,7 +75,7 @@ private def replaceColumn (table : CatalogTable) (name : Name) (column : Column)
 private def alterOne (catalog : Catalog) (table : CatalogTable) (action : AlterAction) :
     Except ValidationError CatalogTable := do
   match action with
-  | .addColumn column ifNotExists =>
+  | .addColumn column ifNotExists _ =>
       if table.columns.any (·.name == column.name) then
         if ifNotExists then return table else return ← invalid s!"duplicate column '{column.name}'"
       requireCheck (!column.name.isEmpty && !(table.columns.any (·.name == column.name)))
@@ -137,7 +140,7 @@ def alterTableCatalog (catalog : Catalog) (name : Name) (actions : List AlterAct
   let some table := catalog.findTable name | invalid s!"unknown table '{name}'"
   requireCheck (!actions.isEmpty) "ALTER TABLE needs an action"
   let targets := actions.map fun action => match action with
-    | .addColumn column _ => column.name
+    | .addColumn column _ _ => column.name
     | .dropColumn column _ _ | .renameColumn column _ | .setType column _
     | .setNotNull column | .dropNotNull column | .setDefault column _ | .dropDefault column => column
     | .renameTable _ => ""

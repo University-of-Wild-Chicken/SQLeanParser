@@ -16,6 +16,8 @@ structure LexError where
 structure SourcePiece where
   trivia : String
   token : Token
+  /-- Decoded IDENT or SCONST value for typed consumers. Raw spelling stays in token. -/
+  value? : Option String := none
   deriving Repr, BEq, DecidableEq
 
 def reconstruct (pieces : List SourcePiece) (trailing : String) : String :=
@@ -141,25 +143,37 @@ private def integerValue (base : Nat) (input : List Char) : Nat :=
     let n := if digit c then c.toNat - '0'.toNat else c.toLower.toNat - 'a'.toNat + 10
     value * base + n) 0
 
-private inductive QuoteMode where
-  | plain
-  | escaped
-  | unicode (escape : Char)
+private def integerRadix (text : String) : Nat :=
+  let s := text.toLower
+  if s.startsWith "0x" then 16 else if s.startsWith "0o" then 8 else if s.startsWith "0b" then 2 else 10
 
-private def unicodeUnit (mode : QuoteMode) (input : List Char) :
+private def numericInteger (text : String) : Nat :=
+  let base := integerRadix text
+  integerValue base (if base == 10 then text.toList else text.toList.drop 2)
+
+/-- Decode an already classified PostgreSQL ICONST, including PG16's
+base prefixes and digit separators. -/
+def tokenInteger? (t : Token) : Option Nat := do
+  guard (Generated.tokenKind "ICONST" == some t.kind)
+  return numericInteger t.lexeme
+
+private inductive UnicodeSyntax where
+  | escaped
+  | ampersand
+
+private def unicodeUnit (mode : UnicodeSyntax) (input : List Char) :
     Except String (Nat × Nat) := do
   let (skip, count) ← match mode with
     | .escaped => match input.head? with
       | some 'u' => pure (1, 4)
       | some 'U' => pure (1, 8)
       | _ => throw "Unicode surrogate must be followed by a Unicode escape"
-    | .unicode _ => pure (if input.head? == some '+' then (1, 6) else (0, 4))
-    | .plain => throw "Unicode escape in ordinary string"
+    | .ampersand => pure (if input.head? == some '+' then (1, 6) else (0, 4))
   let digits := (input.drop skip).take count
   if digits.length != count || !digits.all hexDigit then throw "invalid Unicode escape"
   pure (integerValue 16 digits, skip + count)
 
-private def unicodeBytes (mode : QuoteMode) (escape : Char) (input : List Char) :
+private def unicodeBytes (mode : UnicodeSyntax) (escape : Char) (input : List Char) :
     Except String (List UInt8 × Nat) := do
   let (value, count) ← unicodeUnit mode input
   let (scalar, consumed) ←
@@ -187,41 +201,29 @@ private def escapedBytes (input : List Char) : Except String (List UInt8 × Nat)
     | _ => c
   pure (String.utf8EncodeChar decoded, 1)
 
-private def decodeQuoted (delimiter : Char) (mode : QuoteMode) :
+private def decodeQuoted (delimiter : Char) (backslash : Bool) :
     Nat → List Char → List UInt8 → Except String String
   | 0, _, _ => .error "unterminated literal"
   | fuel + 1, input, acc => do
       let c := input.headD '\u0000'
       if c == delimiter then
         if (input.drop 1).head? == some delimiter then
-          return ← decodeQuoted delimiter mode fuel (input.drop 2) ((String.utf8EncodeChar c).reverse ++ acc)
+          return ← decodeQuoted delimiter backslash fuel (input.drop 2) ((String.utf8EncodeChar c).reverse ++ acc)
         else
           let remaining := input.drop 1
           match if delimiter == '\'' then continuation (remaining.length + 1) remaining 0 false
               else none with
-          | some count => return ← decodeQuoted delimiter mode fuel (remaining.drop count) acc
+          | some count => return ← decodeQuoted delimiter backslash fuel (remaining.drop count) acc
           | none =>
               if acc.contains 0 then throw "NUL is not permitted in string values"
               match String.fromUTF8? acc.reverse.toByteArray with
               | some value => pure value
               | none => throw "escape string is not valid UTF-8"
       else if c == '\u0000' then throw "unterminated literal"
-      else match mode with
-        | .escaped =>
-            if c == '\\' then
-              let (bytes, count) ← escapedBytes (input.drop 1)
-              return ← decodeQuoted delimiter mode fuel (input.drop (count + 1)) (bytes.reverse ++ acc)
-            else return ← decodeQuoted delimiter mode fuel (input.drop 1) ((String.utf8EncodeChar c).reverse ++ acc)
-        | .unicode escape =>
-            if c == escape then
-              if (input.drop 1).head? == some escape then
-                return ← decodeQuoted delimiter mode fuel (input.drop 2)
-                  ((String.utf8EncodeChar c).reverse ++ acc)
-              else
-                let (bytes, count) ← unicodeBytes mode escape (input.drop 1)
-                return ← decodeQuoted delimiter mode fuel (input.drop (count + 1)) (bytes.reverse ++ acc)
-            else return ← decodeQuoted delimiter mode fuel (input.drop 1) ((String.utf8EncodeChar c).reverse ++ acc)
-        | .plain => return ← decodeQuoted delimiter mode fuel (input.drop 1) ((String.utf8EncodeChar c).reverse ++ acc)
+      else if backslash && c == '\\' then
+        let (bytes, count) ← escapedBytes (input.drop 1)
+        return ← decodeQuoted delimiter backslash fuel (input.drop (count + 1)) (bytes.reverse ++ acc)
+      else return ← decodeQuoted delimiter backslash fuel (input.drop 1) ((String.utf8EncodeChar c).reverse ++ acc)
 
 private def stringValue (raw : String) : Except String String := do
   let input := raw.toList
@@ -229,12 +231,29 @@ private def stringValue (raw : String) : Except String String := do
     let delimiter := '$' :: ((input.drop 1).takeWhile (· != '$')) ++ ['$']
     return String.ofList ((input.drop delimiter.length).take (input.length - 2 * delimiter.length))
   let escaped := input.head?.any (fun c => c == 'e' || c == 'E')
-  decodeQuoted '\'' (if escaped then .escaped else .plain) (input.length + 1)
+  decodeQuoted '\'' escaped (input.length + 1)
     (input.drop (if escaped then 2 else 1)) []
 
-private def unicodeValue (raw : String) (escape : Char) : Except String String :=
+/-- scan.l first joins the quoted segments. parser.c then applies str_udeescape
+to the combined value, even when an escape spans a continuation. -/
+private def decodeUnicode (escape : Char) : Nat → List Char → List UInt8 → Except String String
+  | _, [], acc => match String.fromUTF8? acc.reverse.toByteArray with
+    | some value => pure value
+    | none => throw "invalid UTF-8 after Unicode escape conversion"
+  | 0, _ :: _, _ => throw "Unicode escape validation exhausted its input bound"
+  | fuel + 1, c :: rest, acc => do
+      if c != escape then
+        decodeUnicode escape fuel rest ((String.utf8EncodeChar c).reverse ++ acc)
+      else if rest.head? == some escape then
+        decodeUnicode escape fuel (rest.drop 1) ((String.utf8EncodeChar escape).reverse ++ acc)
+      else
+        let (bytes, count) ← unicodeBytes .ampersand escape rest
+        decodeUnicode escape fuel (rest.drop count) (bytes.reverse ++ acc)
+
+private def unicodeValue (raw : String) (escape : Char) : Except String String := do
   let input := raw.toList
-  decodeQuoted (input[2]!) (.unicode escape) (input.length + 1) (input.drop 3) []
+  let value ← decodeQuoted (input[2]!) false (input.length + 1) (input.drop 3) []
+  decodeUnicode escape value.length value.toList []
 
 private def numeric (input : List Char) : Except String (String × Nat) := do
   let (base, allowed) : Nat × (Char → Bool) :=
@@ -268,6 +287,15 @@ private def numeric (input : List Char) : Except String (String × Nat) := do
   if (input.drop count).head?.any wordStart then throw "trailing junk after numeric literal"
   let floating := hasDot || exponent || integerValue 10 (input.take count) > 2147483647
   return (if floating then "FCONST" else "ICONST", count)
+
+/-- Decoded decimal spelling and source character count, including all PG16
+integer radices. The parser keeps the decimal point and exponent for floats. -/
+def normalizedNumericPrefix (input : List Char) : Except String (String × Nat) := do
+  let (_,count) ← numeric input
+  let raw := String.ofList (input.take count)
+  let value := if integerRadix raw == 10 then raw.replace "_" "" else toString (numericInteger raw)
+  return (value,count)
+
 
 private def operatorLength : List Char → Nat
   | [] => 0
@@ -359,7 +387,7 @@ private def lexRaw : Nat → List Char → Nat → List SourcePiece →
       let raw := String.ofList (rest.take length)
       let finish := start + raw.utf8ByteSize
       let token : Token := ⟨kind, raw, start, finish⟩
-      lexRaw fuel (rest.drop length) finish (⟨gap, token⟩ :: acc)
+      lexRaw fuel (rest.drop length) finish (⟨gap, token, none⟩ :: acc)
 
 private def hasKind (token : Token) (name : String) : Bool :=
   Generated.tokenKind name == some token.kind
@@ -367,7 +395,8 @@ private def hasKind (token : Token) (name : String) : Bool :=
 private def withKind (piece : SourcePiece) (name : String) : SourcePiece :=
   { piece with token.kind := (Generated.tokenKind name).getD piece.token.kind }
 
-private def lookaheadName (token : Token) (next : Token) : Option String :=
+/-- The contextual replacement selected by the PostgreSQL token filter. -/
+def lookaheadName (token : Token) (next : Token) : Option String :=
   if hasKind token "FORMAT" && hasKind next "JSON" then some "FORMAT_LA"
   else if hasKind token "NOT" && ["BETWEEN", "IN_P", "LIKE", "ILIKE", "SIMILAR"].any
       (hasKind next ·) then some "NOT_LA"
@@ -378,58 +407,133 @@ private def lookaheadName (token : Token) (next : Token) : Option String :=
   else if hasKind token "WITHOUT" && hasKind next "TIME" then some "WITHOUT_LA"
   else none
 
+/-- PostgreSQL introduces WITH_LA only for WITH immediately preceding TIME
+or ORDINALITY. These are terminal kinds before the contextual filter runs. -/
+theorem withLA_requires_lookahead {token next : Token}
+    (updated : lookaheadName token next = some "WITH_LA") :
+    Generated.tokenKind "WITH" = some token.kind ∧
+      (Generated.tokenKind "TIME" = some next.kind ∨
+       Generated.tokenKind "ORDINALITY" = some next.kind) := by
+  unfold lookaheadName at updated
+  split at updated
+  · simp at updated
+  split at updated
+  · simp at updated
+  split at updated
+  · simp at updated
+  split at updated
+  · rename_i matched
+    simpa [hasKind] using matched
+  split at updated <;> simp at updated
+
 private def unicodeEscapeChar (value : String) : Option Char :=
   match value.toList with
   | [c] =>
       if hexDigit c || c == '+' || c == '\'' || c == '"' || space c then none else some c
   | _ => none
 
+private def escapeTokenValue (raw : String) : Except String Char := do
+  let decoded ← stringValue raw
+  let some escape := unicodeEscapeChar decoded | throw "invalid Unicode escape character"
+  if escape.utf8Size != 1 then throw "invalid Unicode escape character"
+  return escape
+
+private def scanUnicodeTail (input : List Char) (raw : String) (size : Nat) :
+    Except String (String × Nat) := do
+  let rest := input.drop size
+  let gap ← trivia (rest.length + 1) rest 0
+  let ahead := rest.drop gap
+  let word := ahead.takeWhile wordCont
+  if (String.ofList word).toLower != "uescape" then return (← unicodeValue raw '\\', size)
+  let after := ahead.drop word.length
+  let space ← trivia (after.length + 1) after 0
+  let argument := after.drop space
+  let (optionKind, width) ← tokenShape argument
+  unless optionKind == "SCONST" do throw "UESCAPE requires a simple string literal"
+  let escape ← escapeTokenValue (String.ofList (argument.take width))
+  return (← unicodeValue raw escape, size + gap + word.length + space + width)
+
+/-- Read one PostgreSQL text literal, including newline continuation and
+an optional UESCAPE clause. The consumed count is in source characters. -/
+def scanTextLiteral (input : List Char) : Except String (String × Nat) := do
+  let (kind, size) ← tokenShape input
+  let raw := String.ofList (input.take size)
+  if raw.contains '\u0000' then throw "NUL is not permitted in SQL source"
+  if kind == "SCONST" then return (← stringValue raw, size)
+  unless kind == "USCONST" do throw "expected a PostgreSQL text literal"
+  scanUnicodeTail input raw size
+
+/-- PostgreSQL's default NAMEDATALEN is 64 including the final NUL.
+Clipping identifiers skips an entire UTF-8 character if it would straddle the bound. -/
+private def clipIdentifier (name : String) : String := Id.run do
+  if name.utf8ByteSize < 64 then return name
+  let mut n := 0
+  let mut result := ""
+  for c in name.toList do
+    n := n + c.utf8Size
+    if n ≥ 64 then break
+    result := result.push c
+  return result
+
+/-- Decode the complete U&"..." identifier, including UESCAPE and native byte clipping. -/
+def scanUnicodeIdentifier (input : List Char) : Except String (String × Nat) := do
+  let (kind,size) ← tokenShape input
+  unless kind == "UIDENT" do throw "expected a Unicode identifier"
+  let raw := String.ofList (input.take size)
+  let (name,width) ← scanUnicodeTail input raw size
+  return (clipIdentifier name,width)
+
 private def filterTokens : Nat → List SourcePiece → Except LexError (List SourcePiece)
   | 0, _ => .error ⟨0, "token filter exhausted its input bound"⟩
   | _ + 1, [] => pure []
   | fuel + 1, piece :: rest => do
+      let atPiece := fun message => LexError.mk piece.token.startOffset message
       if hasKind piece.token "UIDENT" || hasKind piece.token "USCONST" then
-        let name := if hasKind piece.token "UIDENT" then "IDENT" else "SCONST"
-        match rest with
-        | escape :: value :: tail =>
-            if hasKind escape.token "UESCAPE" then
+        let (escape, last, tail) ← match rest with
+          | keyword :: tail => do
+            if !hasKind keyword.token "UESCAPE" then pure ('\\', none, rest)
+            else
+              let value :: tail := tail
+                | throw ⟨keyword.token.endOffset, "UESCAPE requires a simple string literal"⟩
               if !hasKind value.token "SCONST" then
                 throw ⟨value.token.startOffset, "UESCAPE requires a simple string literal"⟩
-              let decoded ← (stringValue value.token.lexeme).mapError (⟨value.token.startOffset, ·⟩)
-              let some escapeChar := unicodeEscapeChar decoded
-                | throw ⟨value.token.startOffset, "invalid Unicode escape character"⟩
-              if escapeChar.utf8Size != 1 then
-                throw ⟨value.token.startOffset, "invalid Unicode escape character"⟩
-              let _ ← (unicodeValue piece.token.lexeme escapeChar).mapError
-                (⟨piece.token.startOffset, ·⟩)
-              let renamed := withKind piece name
-              let raw := piece.token.lexeme ++ escape.trivia ++ escape.token.lexeme ++
-                value.trivia ++ value.token.lexeme
-              let merged := { renamed with token := { renamed.token with
-                lexeme := raw
-                endOffset := value.token.endOffset } }
-              return merged :: (← filterTokens fuel tail)
-            else
-              let _ ← (unicodeValue piece.token.lexeme '\\').mapError (⟨piece.token.startOffset, ·⟩)
-              return withKind piece name :: (← filterTokens fuel rest)
-        | [escape] =>
-            if hasKind escape.token "UESCAPE" then
-              throw ⟨escape.token.endOffset, "UESCAPE requires a simple string literal"⟩
-            else
-              let _ ← (unicodeValue piece.token.lexeme '\\').mapError (⟨piece.token.startOffset, ·⟩)
-              return withKind piece name :: (← filterTokens fuel rest)
-        | [] =>
-            let _ ← (unicodeValue piece.token.lexeme '\\').mapError (⟨piece.token.startOffset, ·⟩)
-            return [withKind piece name]
-      else
-        if hasKind piece.token "SCONST" then
-          let _ ← (stringValue piece.token.lexeme).mapError (⟨piece.token.startOffset, ·⟩)
-        let head := match rest.head? with
-          | some next => match lookaheadName piece.token next.token with
-            | some name => withKind piece name
-            | none => piece
+              let escape ← (escapeTokenValue value.token.lexeme).mapError (⟨value.token.startOffset, ·⟩)
+              pure (escape, some (keyword, value), tail)
+          | [] => pure ('\\', none, [])
+        let decoded ← (unicodeValue piece.token.lexeme escape).mapError atPiece
+        let ident := hasKind piece.token "UIDENT"
+        let head := withKind piece (if ident then "IDENT" else "SCONST")
+        let token := match last with
+          | some (keyword, value) =>
+            { head.token with lexeme := head.token.lexeme ++ keyword.trivia ++ keyword.token.lexeme ++
+                value.trivia ++ value.token.lexeme, endOffset := value.token.endOffset }
+          | none => head.token
+        return {head with token, value? := some (if ident then clipIdentifier decoded else decoded)} ::
+          (← filterTokens fuel tail)
+      let value? ← if hasKind piece.token "SCONST" then
+          pure (some (← (stringValue piece.token.lexeme).mapError atPiece))
+        else if hasKind piece.token "IDENT" then do
+          let raw := piece.token.lexeme
+          let decoded ← if raw.startsWith "\"" then
+              (decodeQuoted '"' false (raw.length + 1) (raw.toList.drop 1) []).mapError atPiece
+            else pure raw.toLower
+          pure (some (clipIdentifier decoded))
+        else pure none
+      let head := match rest.head? with
+        | some next => match lookaheadName piece.token next.token with
+          | some name => withKind piece name
           | none => piece
-        return head :: (← filterTokens fuel rest)
+        | none => piece
+      return {head with value?} :: (← filterTokens fuel rest)
+
+/-- First unquoted word after PostgreSQL whitespace and comments. Used to
+dispatch selected typed statement families before choosing their lexer. -/
+def leadingWord? (source : String) : Option String := do
+  let input := source.toList
+  let start ← (trivia (input.length + 1) input 0).toOption
+  let words := input.drop start
+  guard (words.head?.any wordStart)
+  return (String.ofList (words.takeWhile wordCont)).toLower
 
 /-- Scan and apply PostgreSQL's contextual token substitutions. The returned
 proof binds exact source bytes, including all comments and whitespace. -/

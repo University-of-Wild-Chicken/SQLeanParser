@@ -1,5 +1,52 @@
 import SQLean.PostgresGrammar.Report
 
+open SQLean.PostgresGrammar
+
+private def usage : String :=
+  "Usage: sqlean_pg_grammar [--mode NAME] [--prove-rejection] [--max-transitions N] [--jsonl | --file PATH | SQL]\n\
+   Modes: default, type-name, plpgsql-expr, plpgsql-assign1, plpgsql-assign2, plpgsql-assign3.\n\
+   With no SQL, read stdin. --jsonl reads {id,sql} per line using the selected mode.\n\
+   Each successful report certifies a grammar derivation and exact source preservation.\n\
+   --prove-rejection searches for an independent exclusion proof on at most 16 parser tokens.\n\
+   SQL static validity and PostgreSQL C semantic actions are unchecked."
+
+private inductive Input where
+  | sql (source : String)
+  | file (path : String)
+  | jsonl
+
+private structure Options where
+  mode : Option RawParseMode := none
+  fuel : Option Nat := none
+  input : Option Input := none
+  help : Bool := false
+  proveRejection : Bool := false
+
+private def Options.withInput (options : Options) (input : Input) : Except String Options :=
+  if options.input.isSome then .error "supply exactly one SQL argument, --file PATH, or --jsonl"
+  else .ok { options with input := some input }
+
+private def parseArgs : List String → Options → Except String Options
+  | [], options => pure options
+  | "--help" :: rest, options => parseArgs rest { options with help := true }
+  | "--max-transitions" :: value :: rest, options => do
+      if options.fuel.isSome then throw "--max-transitions may only be specified once"
+      let some fuel := value.toNat? | throw "--max-transitions requires a nonnegative integer"
+      parseArgs rest { options with fuel := some fuel }
+  | "--prove-rejection" :: rest, options => do
+      if options.proveRejection then throw "--prove-rejection may only be specified once"
+      parseArgs rest {options with proveRejection := true}
+  | "--mode" :: name :: rest, options => do
+      if options.mode.isSome then throw "--mode may only be specified once"
+      let some mode := RawParseMode.ofString? name | throw s!"unknown grammar mode: {name}"
+      parseArgs rest { options with mode := some mode }
+  | "--jsonl" :: rest, options => do parseArgs rest (← options.withInput .jsonl)
+  | "--file" :: path :: rest, options => do parseArgs rest (← options.withInput (.file path))
+  | ["--max-transitions"], _ => throw "--max-transitions requires a nonnegative integer"
+  | ["--mode"], _ => throw "--mode requires a grammar mode name"
+  | ["--file"], _ => throw "--file requires a path"
+  | arg :: rest, options => do parseArgs rest (← options.withInput (.sql arg))
+
 private def readStdin : IO String := do
   let input ← IO.getStdin
   let mut chunks := #[]
@@ -9,7 +56,7 @@ private def readStdin : IO String := do
     chunks := chunks.push line
   pure (String.join chunks.toList)
 
-private def batch (fuel : Nat) : IO UInt32 := do
+private def batch (mode : RawParseMode) (fuel : Nat) (proveRejection : Bool) : IO UInt32 := do
   let input ← IO.getStdin
   let mut result : UInt32 := 0
   repeat
@@ -26,28 +73,28 @@ private def batch (fuel : Nat) : IO UInt32 := do
           ("status", Lean.toJson "invalid-request"), ("diagnostic", Lean.toJson error)]).compress
         result := 2
     | .ok (id, sql) =>
-        let (report, code) := SQLean.PostgresGrammar.report sql fuel
+        let (report, code) := reportMode mode sql fuel proveRejection
         IO.println (Lean.Json.mkObj [
           ("id", Lean.toJson id), ("result", report)]).compress
         if result == 0 && code != 0 then result := code
   pure result
 
 def main (args : List String) : IO UInt32 := do
-  let (fuel, args) ← match args with
-    | "--max-transitions" :: amount :: rest =>
-        match amount.toNat? with
-        | some fuel => pure (fuel, rest)
-        | none => throw (IO.userError "--max-transitions requires a nonnegative integer")
-    | _ => pure (1000000, args)
-  if args == ["--jsonl"] then return ← batch fuel
-  if args == ["--help"] then
-    IO.println "Usage: sqlean_pg_grammar [--max-transitions N] [--jsonl | --file PATH | SQL]\nWith no SQL, read stdin. --jsonl reads {id,sql} per line. This API certifies grammar derivations and exact source preservation, not SQL static validity or C semantic actions."
+  let options ← match parseArgs args {} with
+    | .ok options => pure options
+    | .error message =>
+      (← IO.getStderr).putStrLn s!"{message}\n{usage}"
+      return 2
+  if options.help then
+    IO.println usage
     return 0
-  let source ← match args with
-    | [] => readStdin
-    | ["--file", path] => IO.FS.readFile path
-    | [source] => pure source
-    | _ => throw (IO.userError "expected one SQL argument, --file PATH, or --jsonl")
-  let (report, code) := SQLean.PostgresGrammar.report source fuel
+  let mode := options.mode.getD .default
+  let fuel := options.fuel.getD 1000000
+  let source ← match options.input with
+    | none => readStdin
+    | some (.file path) => IO.FS.readFile path
+    | some (.sql sql) => pure sql
+    | some .jsonl => return ← batch mode fuel options.proveRejection
+  let (report, code) := reportMode mode source fuel options.proveRejection
   IO.println report.compress
   pure code

@@ -1,0 +1,112 @@
+{
+  "tables": [],
+  "conversionState": {
+    "superuser": true,
+    "searchPath": [
+      "pg_catalog",
+      "app"
+    ],
+    "usableSchemas": [
+      "pg_catalog",
+      "app"
+    ],
+    "closedTypes": [
+      "shade",
+      "text",
+      "hstore",
+      "internal"
+    ],
+    "closedFunctions": [
+      "hstore_to_plpython3"
+    ],
+    "types": [
+      {
+        "oid": 17001,
+        "schema": "app",
+        "name": "shade",
+        "kind": "e",
+        "owned": true,
+        "usage": true,
+        "defined": true,
+        "pinned": false,
+        "arrayOid": null,
+        "isArray": false,
+        "length": 4,
+        "byValue": true,
+        "alignment": "i"
+      },
+      {
+        "oid": 25,
+        "schema": "pg_catalog",
+        "name": "text",
+        "kind": "b",
+        "owned": true,
+        "usage": true,
+        "defined": true,
+        "pinned": true,
+        "arrayOid": null,
+        "isArray": false,
+        "length": -1,
+        "byValue": false,
+        "alignment": "i"
+      },
+      {
+        "oid": 17002,
+        "schema": "app",
+        "name": "hstore",
+        "kind": "b",
+        "owned": true,
+        "usage": true,
+        "defined": true,
+        "pinned": false,
+        "arrayOid": null,
+        "isArray": false,
+        "length": -1,
+        "byValue": false,
+        "alignment": "i"
+      },
+      {
+        "oid": 2281,
+        "schema": "pg_catalog",
+        "name": "internal",
+        "kind": "p",
+        "owned": true,
+        "usage": true,
+        "defined": true,
+        "pinned": true,
+        "arrayOid": null,
+        "isArray": false,
+        "length": 8,
+        "byValue": true,
+        "alignment": "d"
+      }
+    ],
+    "functions": [
+      {
+        "oid": 17200,
+        "schema": "app",
+        "name": "hstore_to_plpython3",
+        "args": [
+          2281
+        ],
+        "result": 2281,
+        "kind": "f",
+        "setResult": false,
+        "volatility": "i",
+        "owned": true,
+        "executable": true,
+        "pinned": false
+      }
+    ],
+    "languages": [
+      {
+        "name": "plpython3u",
+        "oid": 17100,
+        "usage": true,
+        "pinned": false
+      }
+    ],
+    "casts": [],
+    "transforms": []
+  }
+}

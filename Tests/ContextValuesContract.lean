@@ -246,8 +246,11 @@ def contextValuesContractTests : IO Nat := do
     [{name := "?column?", type := ⟨.bool, true⟩}])
     "NAME comparison with scalar subquery retains Boolean output and possible NULL"
   count := count + 1
-  for sql in ["SELECT application.current_schema()", "SELECT current_setting('role')",
-      "SELECT version()"] do
+  for expr in ["current_setting('role')", "version()"] do
+    SQLean.Tests.assert (sameOutputTypes (← contextOutput s!"SELECT {expr} AS value")
+      [{name := "value", type := ⟨.text, true⟩}]) s!"session metadata function: {expr}"
+    count := count + 1
+  for sql in ["SELECT application.current_schema()", "SELECT inet_server_addr()"] do
     let query ← expectOk sql (Advanced.parseQuery sql)
     match SelectContract.checkQuery .basicV32 [] [] query with
     | .error (.unsupported _) => pure ()
@@ -305,13 +308,23 @@ def contextValuesCorpusTests : IO Nat := do
   pure records.size
 
 /-- Eligibility and output metadata are authored before running the checker.
-Thirteen closed source queries obtain full certificates; the other thirty-seven
+Sixteen closed source queries obtain full certificates; the other thirty-four
 retain rendering certificates without invented schemas/session-helper contracts. -/
 def contextValuesConcreteContractTests : IO Nat := do
   let registered : List (String × List SelectContract.OutputColumn) := [
     ("context_values:postgres:src/test/regress/sql/expressions.sql:statement-12", [{name := "?column?", type := ⟨.bool, false⟩}]),
     ("context_values:postgres:src/test/regress/sql/expressions.sql:statement-13", [{name := "current_schema", type := ⟨.name, true⟩}]),
     ("context_values:postgres:src/test/regress/sql/guc.sql:statement-156", [{name := "?column?", type := ⟨.bool, false⟩}]),
+    ("context_values:postgres:src/test/regress/sql/privileges.sql:statement-100", [
+      {name := "session_user", type := ⟨.name, false⟩}, {name := "current_role", type := ⟨.name, false⟩},
+      {name := "current_user", type := ⟨.name, false⟩}, {name := "role", type := ⟨.text, true⟩}]),
+    ("context_values:postgres:src/test/regress/sql/privileges.sql:statement-116", [
+      {name := "c_r_ok", type := ⟨.bool, false⟩}, {name := "c_u_ok", type := ⟨.bool, false⟩},
+      {name := "role", type := ⟨.text, true⟩}]),
+    ("context_values:pgweb:pkg/statements/sql/info_simple.sql:whole-file", [
+      {name := "session_user", type := ⟨.name, false⟩}, {name := "current_user", type := ⟨.name, false⟩},
+      {name := "current_database", type := ⟨.name, false⟩},
+      {name := "current_schemas", type := ⟨.array .name, false⟩}, {name := "version", type := ⟨.text, true⟩}]),
     ("context_values:postgres:src/test/regress/sql/privileges.sql:statement-150", [{name := "session_user", type := ⟨.name, false⟩}, {name := "current_user", type := ⟨.name, false⟩}]),
     ("context_values:postgres:src/test/regress/sql/temp.sql:statement-160", [{name := "is_temp_schema", type := ⟨.bool, true⟩}]),
     ("context_values:materialize:test/sqllogictest/current_database.slt:sqllogic-query-12", [{name := "current_database", type := ⟨.name, false⟩}]),
@@ -373,7 +386,7 @@ def contextValuesConcreteContractTests : IO Nat := do
     "context_values:pgweb:pkg/statements/sql/info.sql:whole-file",
     "context_values:pgweb:pkg/statements/sql/info_simple.sql:whole-file",
     "context_values:river:riverdriver/riverpgxv5/river_pgx_v5_driver.go:go-string-44649"]
-  SQLean.Tests.assert (registered.length == 13 && expectedIds.length == 50 &&
+  SQLean.Tests.assert (registered.length == 16 && expectedIds.length == 50 &&
     decide expectedIds.Nodup && decide (registered.map Prod.fst).Nodup)
     "fixed context source registry must be unique"
   let source ← IO.FS.readFile "fixtures/context_values/concrete.jsonl"
@@ -421,9 +434,9 @@ def contextValuesConcreteContractTests : IO Nat := do
         have _postgres := postgres.roundTrip
     ids := id :: ids
     statements := sql :: statements
-  SQLean.Tests.assert (certified == 13 && positions == 15 && decide ids.Nodup &&
+  SQLean.Tests.assert (certified == 16 && positions == 27 && decide ids.Nodup &&
     decide statements.Nodup && expectedIds.all ids.contains)
-    "all registered original sources and fifteen certified columns must be present exactly once"
+    "all registered original sources and twenty-seven certified columns must be present exactly once"
   pure certified
 
 end SQLean.Tests

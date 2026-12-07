@@ -139,18 +139,20 @@ def boundaries():
     unsupported = [
         "SELECT ROW('x') ~ 'x'",
         "SELECT unknown_function() ILIKE 'x'",
+        "SELECT ~ 'x'",
     ]
     promoted = [
+        ("SELECT 'x' ILIKE 'y' ESCAPE '#'", (('?column?', 'bool', False),)),
         ("SELECT (SELECT 'x') ~ 'x'", (('?column?', 'bool', True),)),
         ("SELECT 'x' ILIKE (SELECT 'x')", (('?column?', 'bool', True),)),
     ]
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    syntax = [
-        "SELECT 'x' ~", "SELECT ~ 'x'", "SELECT 'x' !~*",
-        "SELECT 'x' ~** 'y'", "SELECT 'x' !~~ 'y'",
-        "SELECT 'x' ILIKE 'y' ESCAPE '#'",
-    ]
+    operator_forms = ["SELECT 'x' ~** 'y'", "SELECT 'x' !~~ 'y'"]
+    for sql in operator_forms:
+        result = invoke(["--render-assurance", "identity", sql])
+        assert result.returncode == 0 and json.loads(result.stdout)["status"] == "rendered", (sql, result.stdout)
+    syntax = ["SELECT 'x' ~", "SELECT 'x' !~*"]
     for status, queries in (("invalid", invalid), ("unsupported", unsupported)):
         for sql in queries:
             assert_report(["--assurance", "contract", sql], status, "contract")
@@ -161,7 +163,7 @@ def boundaries():
             1, "invalid", "input.parse"), report
     # Coarse expanded typing must not silently erase the exact regex signature.
     assert_report(["--assurance", "checked", "SELECT 'x' ~ 'x'"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(syntax) + 1 + len(promoted)
+    return len(invalid) + len(unsupported) + len(syntax) + len(operator_forms) + 1 + len(promoted)
 
 
 def main():

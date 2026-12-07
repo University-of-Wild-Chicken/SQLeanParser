@@ -1,0 +1,153 @@
+{
+  "tables": [],
+  "operatorFamilyState": {
+    "actor": "sqlean_test",
+    "superuser": true,
+    "ownedRoles": [
+      "op_reader",
+      "pg_checkpoint",
+      "pg_create_subscription",
+      "pg_database_owner",
+      "pg_execute_server_program",
+      "pg_monitor",
+      "pg_read_all_data",
+      "pg_read_all_settings",
+      "pg_read_all_stats",
+      "pg_read_server_files",
+      "pg_signal_backend",
+      "pg_stat_scan_tables",
+      "pg_use_reserved_connections",
+      "pg_write_all_data",
+      "pg_write_server_files",
+      "sqlean_test"
+    ],
+    "ownedSchemas": [
+      "app",
+      "information_schema",
+      "pg_catalog",
+      "pg_toast",
+      "public"
+    ],
+    "schemas": [
+      "app",
+      "information_schema",
+      "pg_catalog",
+      "pg_toast",
+      "public"
+    ],
+    "usableSchemas": [
+      "app",
+      "information_schema",
+      "pg_catalog",
+      "pg_toast",
+      "public"
+    ],
+    "createSchemas": [
+      "app",
+      "information_schema",
+      "pg_catalog",
+      "pg_toast",
+      "public"
+    ],
+    "creationSchema": "app",
+    "searchPath": [
+      "pg_catalog",
+      "app"
+    ],
+    "methods": [
+      "brin",
+      "btree",
+      "gin",
+      "gist",
+      "hash",
+      "heap",
+      "spgist"
+    ],
+    "closedNames": [
+      "ints",
+      "hints",
+      "incomplete",
+      "ints_btree",
+      "absent",
+      "fresh"
+    ],
+    "prototypes": [
+      {
+        "method": "hash",
+        "slot": {
+          "isFunction": false,
+          "number": 1,
+          "left": 23,
+          "right": 23
+        },
+        "oid": 96,
+        "symbol": "=",
+        "args": [
+          23,
+          23
+        ],
+        "result": 16
+      },
+      {
+        "method": "hash",
+        "slot": {
+          "isFunction": true,
+          "number": 1,
+          "left": 23,
+          "right": 23
+        },
+        "oid": 450,
+        "symbol": "hashint4",
+        "args": [
+          23
+        ],
+        "result": 23
+      },
+      {
+        "method": "hash",
+        "slot": {
+          "isFunction": true,
+          "number": 2,
+          "left": 23,
+          "right": 23
+        },
+        "oid": 425,
+        "symbol": "hashint4extended",
+        "args": [
+          23,
+          20
+        ],
+        "result": 20
+      }
+    ],
+    "defaults": [
+      [
+        "btree",
+        20
+      ],
+      [
+        "btree",
+        21
+      ],
+      [
+        "btree",
+        23
+      ],
+      [
+        "hash",
+        20
+      ],
+      [
+        "hash",
+        21
+      ],
+      [
+        "hash",
+        23
+      ]
+    ],
+    "families": [],
+    "classes": [],
+    "members": []
+  }
+}

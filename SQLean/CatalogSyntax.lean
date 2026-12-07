@@ -36,6 +36,11 @@ def CatalogTable.matchesReference (table : CatalogTable) (name : Name)
     | none => table.exposeUnqualified
     | some schema => table.schema == some schema
 
+def CatalogTable.keys (table : CatalogTable) : List (List Name) :=
+  table.uniqueKeys ++ (if table.primaryKey.isEmpty then [] else [table.primaryKey]) ++
+  table.namedKeys.map Prod.snd ++
+  (table.columns.filter (fun col => col.primaryKey || col.unique)).map (fun col => [col.name])
+
 abbrev Catalog := List CatalogTable
 
 def Catalog.schemaAware (catalog : Catalog) : Bool :=

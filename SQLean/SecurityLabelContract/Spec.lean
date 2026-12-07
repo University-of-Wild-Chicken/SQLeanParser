@@ -1,0 +1,188 @@
+import SQLean.ConversionContract.Spec
+namespace SQLean.SecurityLabelContract
+open Advanced
+
+def profileName := "sqlean-pg16-security-label-v0.1"
+
+def catalogOf : LabelNamedKind → String
+  | .table => "pg_class"
+  | .sequence => "pg_class"
+  | .view => "pg_class"
+  | .materializedView => "pg_class"
+  | .index => "pg_class"
+  | .foreignTable => "pg_class"
+  | .column => "pg_class"
+  | .collation => "pg_collation"
+  | .conversion => "pg_conversion"
+  | .statistics => "pg_statistic_ext"
+  | .tsParser => "pg_ts_parser"
+  | .tsDictionary => "pg_ts_dict"
+  | .tsTemplate => "pg_ts_template"
+  | .tsConfig => "pg_ts_config"
+  | .database => "pg_database"
+  | .role => "pg_authid"
+  | .subscription => "pg_subscription"
+  | .tablespace => "pg_tablespace"
+  | .accessMethod => "pg_am"
+  | .eventTrigger => "pg_event_trigger"
+  | .extension => "pg_extension"
+  | .fdw => "pg_foreign_data_wrapper"
+  | .language => "pg_language"
+  | .publication => "pg_publication"
+  | .schema => "pg_namespace"
+  | .server => "pg_foreign_server"
+
+structure Address where
+  catalog : String
+  oid : Nat
+  subId : Int
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+structure Object where
+  catalog : String
+  oid : Nat
+  schema : Option Name
+  name : Name
+  /-- relkind, typtype or prokind when the object belongs to one of those catalogs. -/
+  kind : String
+  owned : Bool
+  args : List Nat
+  arrayOid : Option Nat
+  columns : List (Name × Int)
+  deriving Repr, BEq, Inhabited
+
+structure Entry where
+  address : Address
+  provider : Name
+  label : String
+  deriving Repr, BEq, Inhabited
+
+structure State where
+  database : Name
+  superuser : Bool
+  searchPath : List Name
+  usableSchemas : List Name
+  providers : List Name
+  /-- Whether the loaded dummy provider uses the pinned PostgreSQL test implementation. -/
+  stockDummy : Bool
+  objects : List Object
+  labels : List Entry
+  deriving Repr, BEq, Inhabited
+
+def legal (s : State) := !s.database.isEmpty && s.providers.Nodup && (!s.stockDummy || s.providers.contains "dummy") &&
+  s.searchPath.Nodup && s.searchPath.all s.usableSchemas.contains &&
+  (s.objects.map fun o => (o.catalog,o.oid)).Nodup &&
+  (s.objects.map fun o => (o.catalog,o.schema,o.name,o.args)).Nodup &&
+  s.objects.all (fun o => o.oid > 0 && o.oid < 4294967296 && (o.columns.map Prod.fst).Nodup &&
+    (o.columns.map Prod.snd).Nodup && o.columns.all (fun (_,i) => i != 0)) &&
+  (s.labels.map fun l => (l.address,l.provider)).Nodup
+
+inductive Error where | provider | kind | privilege | invalidName | sql (code : String) | outside deriving Repr
+
+def supported : LabelNamedKind → Bool
+  | .table | .sequence | .view | .materializedView | .foreignTable | .column | .database | .role | .subscription
+  | .tablespace | .eventTrigger | .language | .publication | .schema => true
+  | _ => false
+
+def provider (s : State) (n : Option Name) : Except Error Name := do
+  if let some p := n then
+    if s.providers.contains p then return p else throw .provider
+  let [p] := s.providers | throw .provider
+  return p
+
+def paths (s : State) (ns : Option Name) := (ns.map List.singleton).getD s.searchPath
+
+def find (s : State) (catalog : String) (ns : Option Name) (n : Name) : Option Object := do
+  guard (ns.all s.usableSchemas.contains)
+  (paths s ns).findSome? fun schema => s.objects.find? fun o =>
+    o.catalog == catalog && o.schema == some schema && o.name == n
+
+def bindType (s : State) (t : DataType) : Option Object := do
+  guard t.modifiers.isEmpty
+  let (ns,n) ← ConversionContract.typeName t.name.scalarBase
+  let o ← find s "pg_type" ns n
+  if t.name.isArray then
+    let oid ← o.arrayOid
+    s.objects.find? fun a => a.catalog == "pg_type" && a.oid == oid
+  else return o
+
+def correctRelation (o : Object) : LabelNamedKind → Bool
+  | .table => ["r","p"].contains o.kind | .foreignTable => o.kind == "f" | .view => o.kind == "v"
+  | .materializedView => o.kind == "m" | .sequence => o.kind == "S" | .column => ["r","p","f","m","v","c"].contains o.kind
+  | _ => false
+
+def named (s : State) (kind : LabelNamedKind) (path : List Name) : Except Error (Object × Int) := do
+  unless supported kind do throw .kind
+  let cl := catalogOf kind
+  if cl != "pg_class" then
+    let [n] := path | throw .outside
+    let some o := s.objects.find? (fun o => o.catalog == cl && o.schema.isNone && o.name == n) | throw .outside
+    return (o,0)
+  let ids := if kind == .column then path.dropLast else path
+  let (ns,n) ← match ids with
+    | [n] => pure (none,n)
+    | [ns,n] => pure (some ns,n)
+    | [db,ns,n] => if db == s.database then pure (some ns,n) else throw .outside
+    | _ => throw .outside
+  let some o := find s cl ns n | throw .outside
+  unless correctRelation o kind do throw .kind
+  if kind == .column then
+    let some (_,i) := o.columns.find? (fun x => some x.1 == path.getLast?) | throw .outside
+    return (o,i)
+  return (o,0)
+
+def target (s : State) : LabelTarget → Except Error (Object × Int)
+  | .named k ids => named s k ids
+  | .writtenType d t => do
+    let some o := bindType s t.lookupType | throw .outside
+    if d && o.kind != "d" then throw .kind
+    return (o,0)
+  | .writtenLargeObject token => do
+    let oid ← (largeObjectOidValue token).mapError Error.sql
+    let some o := s.objects.find? (fun x => x.catalog == "pg_largeobject" && x.oid == oid) | throw .outside
+    return (o,0)
+  | .typeName d t => do
+    let some o := bindType s t | throw .outside
+    if d && o.kind != "d" then throw .kind
+    return (o,0)
+  | .largeObject oid => do
+    let some o := s.objects.find? (fun x => x.catalog == "pg_largeobject" && x.oid == oid) | throw .outside
+    return (o,0)
+  | .routine k id => do
+    unless id.schema.all s.usableSchemas.contains do throw .outside
+    let args ← match id.arguments with
+      | none => pure none
+      | some ast => match ast.mapM (bindType s) with
+        | none => throw .outside | some os => pure (some (os.map (·.oid)))
+    let matching := fun (ns : Name) => s.objects.filter (fun x => x.catalog == "pg_proc" && x.name == id.name &&
+      x.schema == some ns && args.all (· == x.args))
+    let path := paths s id.schema
+    let candidates := if args.isSome then ((path.map matching).find? (!·.isEmpty)).getD [] else path.flatMap matching
+    let [o] := candidates | throw .outside
+    let ok := match k with | .procedure => o.kind == "p" | .aggregate => o.kind == "a"
+                           | .function => ["f","w","a"].contains o.kind | .routine => true
+    unless ok do throw .outside
+    return (o,0)
+
+def applyLabel (s : State) (cmd : SecurityLabel) : Except Error (Address × List Entry) := do
+  let p ← provider s cmd.provider
+  let (o,i) ← target s cmd.target
+  unless s.superuser || o.owned do throw .privilege
+  unless p == "dummy" && s.stockDummy do throw .outside
+  if let some v := cmd.label then
+    if ["secret","top secret"].contains v then
+      unless s.superuser do throw .privilege
+    else unless ["classified","unclassified"].contains v do throw .invalidName
+  let addr := Address.mk o.catalog o.oid i
+  let others := s.labels.filter fun x => x.address != addr || x.provider != p
+  return (addr,others ++ cmd.label.toList.map (Entry.mk addr p))
+
+structure Certificate (state : Option State) (c : SecurityLabel) where
+  inventory : State
+  address : Address
+  after : List Entry
+  supplied : state = some inventory
+  input : legal inventory = true
+  written : applyLabel inventory c = .ok (address,after)
+  output : legal {inventory with labels := after} = true
+end SQLean.SecurityLabelContract

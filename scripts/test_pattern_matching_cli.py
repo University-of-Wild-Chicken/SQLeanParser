@@ -341,15 +341,22 @@ class PatternMatchingCliTests(unittest.TestCase):
             checker.parse_results(text + text)
 
     def test_boundaries_distinguish_invalid_unsupported_syntax_and_coarse_checked_rejection(self):
+        rendered = subprocess.CompletedProcess([], 0, json.dumps({"status": "rendered"}), "")
         good = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
+        malformed = {"SELECT 'x' ~", "SELECT 'x' !~*"}
+
+        def render(args, *, stdin=None):
+            return good if (stdin or args[-1]) in malformed else rendered
+
         with patch.object(checker, "assert_report") as reports, \
-                patch.object(checker, "invoke", return_value=good) as invoke:
+                patch.object(checker, "invoke", side_effect=render) as invoke:
             self.assertEqual(checker.boundaries(), 41)
         self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 30)
-        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 2)
+        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 3)
         self.assertEqual(sum(call.args[1:] == ("rejected", "checked") for call in reports.call_args_list), 1)
-        self.assertEqual(len(invoke.call_args_list), 6)
+        self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 3)
+        self.assertEqual(len(invoke.call_args_list), 4)
         for code, status, diagnostic in ((0, "rendered", "input.parse"),
                                          (1, "invalid", "coverage.regex"),
                                          (3, "unsupported", "input.parse")):

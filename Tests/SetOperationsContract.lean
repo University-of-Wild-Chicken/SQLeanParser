@@ -76,7 +76,7 @@ private theorem nullUnion_valid :
         (right := {name := "?column?", input := .known ⟨.int32, false⟩})
         (base := .int32) (derivation := .none)
         (by decide) (by decide) (by decide) (by decide) rfl (Or.inl ⟨rfl, rfl⟩) .nil)
-      (by decide) .nil .absent .absent
+      .nil .absent .absent
   · decide
 
 example : SelectValid .basicV32 [] [] (RenderContract.translateParameters nullUnion)

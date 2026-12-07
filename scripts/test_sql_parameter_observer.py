@@ -25,6 +25,16 @@ def annotated(text):
 
 
 class SqlParameterObserverTests(unittest.TestCase):
+    def test_new_postgres_operand_positions(self):
+        pairs = [
+            ("SELECT ? AT TIME ZONE ?", "SELECT $1 AT TIME ZONE $2"),
+            ("SELECT ? NOT SIMILAR TO ? ESCAPE ?", "SELECT $1 NOT SIMILAR TO $2 ESCAPE $3"),
+            ("SELECT ?^?", "SELECT $1^$2"),
+            ("SELECT x.zone ? 'key'", "SELECT x.zone ? 'key'"),
+        ]
+        for source, expected in pairs:
+            self.assertEqual(postgres_parameters(source), expected)
+
     def test_fixed_numeric_character_offsets(self):
         source = "SELECT ? ? ? AS v"
         spans = parameter_spans(source)

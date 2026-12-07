@@ -37,10 +37,16 @@ private def accepted : List String := [
 ]
 
 private def extendedAccepted : List String := [
+  "SELECT", "SELECT FROM users",
   "SELECT id FROM users OFFSET 1",
   "SELECT id = NOT active FROM users",
   "SELECT -NOT active FROM users",
   "SELECT NULL FROM users",
+  "BEGIN", "COMMIT", "ROLLBACK",
+  "INSERT INTO users VALUES (DEFAULT)",
+  "INSERT INTO users VALUES (DEFAULT + 1)",
+  "INSERT INTO users OVERRIDING SYSTEM VALUE VALUES (13)",
+  "INSERT INTO users (id) OVERRIDING USER VALUE SELECT 4",
   "INSERT INTO users DEFAULT VALUES",
   "INSERT INTO users SELECT id FROM users",
   "INSERT INTO users VALUES (1) ON CONFLICT (id) DO NOTHING",
@@ -62,8 +68,8 @@ private def paginationAccepted :
 ]
 
 private def rejected : List String := [
-  "", ";", "-- only comment", "SELECT", "INSERT", "UPDATE", "DELETE",
-  "SELECT FROM users", "SELECT DISTINCT FROM users", "SELECT DISTINCT DISTINCT id FROM users",
+  "", ";", "-- only comment", "INSERT", "UPDATE", "DELETE",
+  "SELECT DISTINCT FROM users", "SELECT DISTINCT DISTINCT id FROM users",
   "SELECT * + 1 FROM users",
   "SELECT id FROM users ORDER id", "SELECT id FROM users ORDER BY",
   "SELECT id FROM users ORDER BY id,", "SELECT id FROM users ORDER BY id ASC DESC",
@@ -81,8 +87,10 @@ private def rejected : List String := [
   "INSERT INTO users VALUES ()", "INSERT INTO users VALUES (1,)",
   "INSERT INTO users VALUES (1),", "INSERT INTO users VALUES (1), ()",
   "INSERT INTO users VALUES 1", "INSERT INTO users VALUES ((1)",
-  "INSERT INTO users VALUES (DEFAULT)",
 
+  "INSERT INTO users (id) DEFAULT VALUES",
+  "INSERT INTO users OVERRIDING SYSTEM VALUE DEFAULT VALUES",
+  "INSERT INTO users OVERRIDING VALUE VALUES (1)",
   "UPDATE users", "UPDATE users SET", "UPDATE users SET = 1",
   "UPDATE users SET id", "UPDATE users SET id =", "UPDATE users SET id == 1",
   "UPDATE users SET id = 1,", "UPDATE users SET id = 1 name = 'Ada'",
@@ -90,7 +98,7 @@ private def rejected : List String := [
   "UPDATE users SET id = 1 LIMIT 1",
   "DELETE users", "DELETE FROM", "DELETE FROM users WHERE",
   "DELETE * FROM users", "DELETE FROM users LIMIT 1",
-  "BEGIN", "COMMIT", "ROLLBACK",
+  "BEGIN invalid", "COMMIT AND", "ROLLBACK TO",
   "SELECT * FROM users;;", "INSERT INTO users VALUES (1);;",
   "UPDATE users SET id = 1;;", "DELETE FROM users;;",
   "SELECT * FROM users; DELETE FROM users",

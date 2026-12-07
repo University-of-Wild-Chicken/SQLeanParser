@@ -1,3 +1,5 @@
 # Optional, isolated syntax-oracle dependency. Not used by the Lean build.
 # This wheel bundles PostgreSQL 17.7's raw parser (libpg_query).
 pglast==7.21
+# The schema-backed PostgreSQL 16 comparison uses libpq Parse and Describe.
+psycopg[binary]==3.2.13

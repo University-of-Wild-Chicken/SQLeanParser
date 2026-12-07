@@ -1,0 +1,16 @@
+{
+  "tables": [],
+  "foreignState": {
+    "actor": "owner", "sessionUser":"owner", "superuser":true, "roles":["owner"],
+    "wrappers":[{"name":"postgres_fdw","owner":"owner","handler":["public","postgres_fdw_handler"],"validator":["public","postgres_fdw_validator"],"options":[],"usage":true}],
+    "servers":[{"name":"loopback","owner":"owner","wrapper":"postgres_fdw","kind":null,"version":null,"options":[],"usage":true}],
+    "mappings":[{"role":"owner","server":"loopback","options":[]}]
+  },
+  "foreignTableState": {
+    "names":{"creationSchema":"app","namespaces":["pg_catalog","app"],"searchPath":["pg_catalog","app"],"createSchemas":["app"],"relations":[],"types":[]},
+    "builtinUsage":["int4","varchar"], "postgresWrapper":"postgres_fdw", "extensionSchema":"public","tables":[],
+    "remotes":[{"server":"loopback","mappingRole":"owner","schema":"remote","present":true,"tables":[
+      {"name":"items","partition":false,"columns":[{"name":"id","type":{"name":"int4","modifier":-1,"collation":null},"notNull":true,"defaultSQL":null,"generated":false}]}
+    ]}]
+  }
+}

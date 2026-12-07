@@ -341,10 +341,16 @@ class ConcatenationCliTests(unittest.TestCase):
             checker.parse_results(output + output)
 
     def test_parser_and_semantic_boundaries_keep_their_exact_classifications(self):
+        rendered = subprocess.CompletedProcess([], 0, json.dumps({"status": "rendered"}), "")
         good = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
+        malformed = {"SELECT 'x' ||"}
+
+        def render(args, *, stdin=None):
+            return good if (stdin or args[-1]) in malformed else rendered
+
         with patch.object(checker, "assert_report", return_value={"outputCollations": ["default"]}) as reports, \
-                patch.object(checker, "invoke", return_value=good) as invoke:
+                patch.object(checker, "invoke", side_effect=render) as invoke:
             self.assertEqual(checker.boundaries(), 17)
         self.assertEqual(len(invoke.call_args_list), 3)
         self.assertTrue(all(call.args[0][:2] == ["--render-assurance", "identity"]

@@ -50,6 +50,16 @@ def parseContract (profile : SelectContract.Profile) (catalog : Advanced.Catalog
   let query ← Advanced.parseQuery source
   pure ⟨query, checkContract profile catalog params query fuel⟩
 
+/-- Use the registered range-function descriptors with exact PostgreSQL parameter
+declarations, then project the resulting columns into the expanded ABI. -/
+def expandedRangeOutput (profile : SelectContract.Profile) (catalog : Advanced.Catalog)
+    (params : SelectContract.ParameterEnv) (query : Advanced.Query) (fuel : Nat) :
+    Except SelectContract.Failure (List ColumnDef) := do
+  let result ← SelectContract.checkQuery profile catalog params query fuel
+  return result.output.map fun column =>
+    let base := column.type.base.dataType.sqlType
+    ⟨column.name, if column.type.nullable then base.asNullable else base⟩
+
 /-- The existing expanded check, exposed with an explicit resource bound and
 ordered output names. Its result types are the older coarse SqlType families. -/
 def expandedCheck (catalog : Advanced.Catalog) (params : Advanced.ParameterEnv)
@@ -60,7 +70,14 @@ def expandedCheck (catalog : Advanced.Catalog) (params : Advanced.ParameterEnv)
   Advanced.checkParameterEnv params
   -- Type traversal must finish before consulting the fuel-bounded collector:
   -- a truncated list of anonymous parameters is not a notation violation.
-  let output ← Advanced.checkQueryFuel fuel catalog.toSchema params [] query
+  let output ← match Advanced.checkQueryFuel fuel catalog.toSchema params [] query with
+    | .error e =>
+      if e.message == Advanced.rangeRequiresDescriptor && params.isEmpty then
+        (expandedRangeOutput .basicV37 catalog [] query fuel).mapError fun
+          | .invalid d | .unsupported d => ⟨d.message⟩
+          | .inconclusive _ => ⟨"advanced validation depth exhausted"⟩
+      else .error e
+    | .ok cols => .ok cols
   Advanced.checkParameterUses (Advanced.queryParameters fuel query)
   pure output
 

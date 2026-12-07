@@ -195,7 +195,7 @@ class ArraySubscriptCliTests(unittest.TestCase):
         metadata = ("v|numeric\n" * 2 + "v|integer[]\n" * 2 if metadata is None else metadata)
         errors = transcript("subscript_error", 1, ["22003"]) if errors is None else errors
         results = [subprocess.CompletedProcess(["psql"], 0, stdout, "") for stdout in
-                   (values, metadata, errors, "16.15\n")]
+                   ("integer[]|{1,2}|1\n", "integer[]|{1,2}|1\n", values, metadata, errors, "16.15\n")]
         with patch.object(checker, "load_cases", return_value=(rows, [concrete])), \
                 patch.object(checker, "runtime_cases", return_value=[runtime]), \
                 patch.object(checker, "label_cases", return_value=[]), \
@@ -212,8 +212,11 @@ class ArraySubscriptCliTests(unittest.TestCase):
 
     def test_pipeline_executes_only_authored_cases_with_fail_fast_native_commands(self):
         calls, validity, replays = self.exercise_main()
-        self.assertEqual(len(calls), 4)
-        for call in calls[:3]:
+        self.assertEqual(len(calls), 6)
+        for call in calls[:2]:
+            self.assertIn("ON_ERROR_STOP=1", call.args[0])
+            self.assertIn("pg_typeof(a),a::text,a[1]", call.kwargs["input"])
+        for call in calls[2:5]:
             self.assertIn("ON_ERROR_STOP=1", call.args[0])
             self.assertEqual(call.kwargs["timeout"], 120)
             self.assertNotIn("never_execute_concrete", call.kwargs["input"])
@@ -253,9 +256,11 @@ class ArraySubscriptCliTests(unittest.TestCase):
         result = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
         with patch.object(checker, "assert_report") as reports, \
+                patch.object(checker, "replay", return_value={"sql": "SELECT CAST('{}' AS INTEGER[][1])"}) as replay, \
                 patch.object(checker, "invoke", return_value=result) as invoke:
-            self.assertEqual(checker.boundaries(), 20)
-        self.assertEqual(len(invoke.call_args_list), 8)
+            self.assertEqual(checker.boundaries(), 18)
+            replay.assert_called_once_with("postgres", "SELECT '{1,2}'::INTEGER[][1]")
+        self.assertEqual(len(invoke.call_args_list), 5)
         self.assertTrue(all(call.args[0][:2] == ["--render-assurance", "identity"]
                             for call in invoke.call_args_list))
         self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 9)

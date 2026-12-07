@@ -91,9 +91,10 @@ def keywordFunctionsRenderingTests : IO Nat := do
     unsupported (.call [uppercase] [text "abc", 1])
     unsupported (.call ["custom", name] [text "abc", 1])
     count := count + 3 + (← roundTrip (.call [uppercase] [text "abc", 1]) [])
-    for source in [name ++ "(,)", name ++ "('x',)", name ++ "('x' 1)", name ++ "(*)"] do
+    for source in [name ++ "(,)", name ++ "('x',)", name ++ "('x' 1)", name ++ "(,*)"] do
       expectError source (Advanced.parseExpression source)
       count := count + 1
+    parsed (name ++ "(*)") (.pgScalar (.quantifiedCall .star [name] [] []) [])
     parsed (name ++ "(x=>?)") (.namedCall [name] [.named "x" (anon 1)])
     match SelectContract.checkQuery .basicV32 [] []
         (queryOf (.namedCall [name] [.named "x" (text "abc")])) with

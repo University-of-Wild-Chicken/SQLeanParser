@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Check typed SQL/XML construction and PostgreSQL regression-view descriptors on PostgreSQL 16."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+from check_postgresql_cli import ROOT, connection, run, sql_literal
+from check_pg_expression_forms_cli import cli
+
+
+# Each record specifies the result label, SQL type/typmod, nullability, native text
+# value, and (for successful analysis) any error deferred to execution.
+VALID = [
+    ("xmlexists('/a' passing '<a/>')", "xmlexists", "bool", "boolean", False, "true", "00000"),
+    ("xmlexists('/b' passing by value xmlparse(document '<a/>') by ref)", "xmlexists", "bool", "boolean", False, "false", "00000"),
+    ("xmlexists(null passing by ref '<a/>' by value)", "xmlexists", "bool", "boolean", True, None, "00000"),
+    ("xmlexists('/d' passing null by ref)", "xmlexists", "bool", "boolean", True, None, "00000"),
+    ("xmlparse(content 42)", "xmlparse", "xml", "xml", False, "42", "00000"),
+    ("xmlparse(content null)", "xmlparse", "xml", "xml", True, None, "00000"),
+    ("xmlparse(document '<' strip whitespace)", "xmlparse", "xml", "xml", False, None, "2200M"),
+    ("xmlparse(document '<d/>' preserve whitespace)", "xmlparse", "xml", "xml", False, "<d/>", "00000"),
+    ("xmlserialize(document '<d><a>42</a></d>' as varchar no indent)", "xmlserialize", "varchar", "character varying", False, "<d><a>42</a></d>", "00000"),
+    ("xmlserialize(content '<d/>' as char(2))", "xmlserialize", "char(2)", "character(2)", False, None, "22001"),
+    ("xmlserialize(content xmlparse(content 'xy') as char(3))", "xmlserialize", "char(3)", "character(3)", False, "xy", "00000"),
+    ("xmlserialize(content '<e/>' as name)", "xmlserialize", "name", "name", False, "<e/>", "00000"),
+    ("xmlserialize(content null::pg_catalog.xml as text indent)", "xmlserialize", "text", "text", True, None, "00000"),
+    ("xmlelement(name e)", "xmlelement", "xml", "xml", False, "<e/>", "00000"),
+    ("xmlelement(name e, null)", "xmlelement", "xml", "xml", False, "<e/>", "00000"),
+    ("xmlelement(name e,xmlattributes(1 as a,'&' as b),null,'<')", "xmlelement", "xml", "xml", False, '<e a="1" b="&amp;">&lt;</e>', "00000"),
+    ("xmlforest(1 as a,2 as a)", "xmlforest", "xml", "xml", False, "<a>1</a><a>2</a>", "00000"),
+    ("xmlforest(null as a,null as b)", "xmlforest", "xml", "xml", True, None, "00000"),
+    ("xmlpi(name \"bad name\")", "xmlpi", "xml", "xml", False, "<?bad_x0020_name?>", "00000"),
+    ("xmlpi(name xml)", "xmlpi", "xml", "xml", False, None, "42601"),
+    ("xmlpi(name t,2)", "xmlpi", "xml", "xml", False, "<?t 2?>", "00000"),
+    ("xmlpi(name t,null)", "xmlpi", "xml", "xml", True, None, "00000"),
+    ("xmlroot('<e/>',version no value, standalone yes)", "xmlroot", "xml", "xml", False, '<?xml version="1.0" standalone="yes"?><e/>', "00000"),
+    ("xmlroot(null,version '1.0', standalone no value)", "xmlroot", "xml", "xml", True, None, "00000"),
+    ("xmlconcat('<e/>',null)", "xmlconcat", "xml", "xml", False, "<e/>", "00000"),
+    ("xmlconcat(null,null)", "xmlconcat", "xml", "xml", True, None, "00000"),
+    ("xmlparse(content 'plain text') IS DOCUMENT", "?column?", "bool", "boolean", False, "false", "00000"),
+]
+INVALID = [
+    ("xmlexists(1 passing null)", "42883"), ("xmlexists('/a' passing true)", "42883"),
+    ("xmlserialize(content 1 as text)", "42804"), ("xmlserialize(document true as bytea)", "42804"),
+    ("xmlserialize(content '<e/>' as int)", "42846"), ("xmlserialize(content '<e/>' as bytea)", "42846"),
+    ("xmlconcat('value'::text)", "42804"), ("xmlroot(123, version no value)", "42804"),
+    ("xmlforest(1)", "42601"), ("xmlelement(name e,xmlattributes(1))", "42601"),
+    ("xmlelement(name e,xmlattributes(1 as x,2 as x))", "42601"),
+]
+VIEW_IDS = {135, 136, 137, 143}
+TABLES = [{"name": "emp", "columns": [{"name": "name", "type": "text"}, {"name": "age", "type": "int"},
+                                        {"name": "salary", "type": "int"}]}]
+OBSERVE = """
+CREATE FUNCTION pg_temp.observe(q text) RETURNS text LANGUAGE plpgsql AS $x$
+DECLARE a record; val text; state text:='00000';
+BEGIN
+  EXECUTE 'CREATE TEMP VIEW probe AS ' || q;
+  SELECT attname, format_type(atttypid,atttypmod) AS type,
+         (SELECT collname FROM pg_collation WHERE oid=attcollation) AS collation INTO STRICT a
+    FROM pg_attribute WHERE attrelid='pg_temp.probe'::regclass AND attnum=1;
+  BEGIN EXECUTE 'SELECT * FROM probe' INTO val; EXCEPTION WHEN OTHERS THEN state:=SQLSTATE; END;
+  DROP VIEW probe;
+  RETURN json_build_array('00000',a.attname,a.type,a.collation,state,val)::text;
+EXCEPTION WHEN OTHERS THEN RETURN json_build_array(SQLSTATE)::text;
+END $x$;
+"""
+
+
+def check_views(binary, pg):
+    records = []
+    with (ROOT / "fixtures/statement_families/concrete.jsonl").open() as data:
+        for row in map(json.loads, data):
+            if row["grammar_family"] == "ViewStmt" and "/xml.sql:statement-" in row["id"]:
+                n = int(row["id"].rsplit("-", 1)[1])
+                if n in VIEW_IDS:
+                    records.append((n, row["sql"]))
+    assert {n for n, _ in records} == VIEW_IDS
+    with tempfile.TemporaryDirectory() as directory:
+        schema = Path(directory) / "catalog.json"
+        schema.write_text(json.dumps({"tables": TABLES}))
+        for n, source in records:
+            canonical = subprocess.run([str(binary), "--postgres"], input=source, capture_output=True,
+                                       text=True, timeout=20, check=True).stdout
+            for sql in (source, canonical):
+                report = cli(binary, ["--assurance", "contract", "--schema", str(schema)], sql, 0)
+                assert report["status"] == "valid" and report["evidence"] == "declarative-derivation", (sql, report)
+                name = report["outputViews"][0]["name"]
+                assert name.isalnum()
+                setup = "CREATE TABLE emp(name text, age int, salary int); INSERT INTO emp VALUES ('Ana',30,60);"
+                observed = run([*pg, "-XqAt", "-v", "ON_ERROR_STOP=1"], input="BEGIN; " + setup + sql.strip().rstrip(";") + "; " +
+                               "SELECT json_agg(json_build_object('name',attname,'type',format_type(atttypid,atttypmod),"
+                               "'nullable',NOT attnotnull, 'collation',nullif(attcollation,0)::regcollation::text) ORDER BY attnum) "
+                               f"FROM pg_attribute WHERE attrelid='{name}'::regclass AND attnum>0; SELECT * FROM {name}; ROLLBACK;").stdout.splitlines()
+                native = json.loads(observed[0])
+                for col in native:
+                    if col["collation"] == '"default"':
+                        col["collation"] = "default"
+                    if col["type"] == "character varying":
+                        col["type"] = "varchar"
+                assert native == report["viewColumns"], (n, native, report["viewColumns"])
+                expected = {135:'<element _x003A_one:="1" two="deuce">content&amp;</element>',
+                            136:"<employee><name>Ana</name><age>30</age><pay>60</pay></employee>",
+                            137:"<abc>x</abc>", 143:"<foo><bar>42</bar></foo>"}
+                assert observed[1:] == [expected[n]], (n, observed)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--binary", type=Path, default=ROOT / ".lake/build/bin/sqlean")
+    p.add_argument("--local-bin", required=True)
+    args = p.parse_args()
+    probes = []
+    for good, rows in ((True, VALID), (False, INVALID)):
+        for row in rows:
+            source = "SELECT " + row[0]
+            canonical = cli(args.binary, ["--render-assurance", "postgres"], source, 0)["sql"]
+            for sql in (source, canonical):
+                report = cli(args.binary, ["--assurance", "contract"], sql, int(not good))
+                if good:
+                    _, label, typ, display, nullable, val, state = row
+                    assert report["evidence"] == "declarative-derivation", (sql, report)
+                    assert report["outputColumns"] == [dict(name=label, type=typ, nullable=nullable)], (sql, report)
+                    expected = ["00000", label, display, report["outputCollations"][0], state, val]
+                else:
+                    assert report["diagnostic"]["code"] == "postgresql." + row[1], (sql, report)
+                    expected = [row[1]]
+                probes.append((sql, expected))
+    with connection(args) as pg:
+        check_views(args.binary, pg)
+        for opt in ("content", "document"):
+            query = "SET xmloption TO " + opt + "; " + OBSERVE + "\n".join(
+                "SELECT pg_temp.observe(" + sql_literal(sql) + ");" for sql, _ in probes)
+            native = run([*pg, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=query).stdout.splitlines()
+            assert len(native) == len(probes)
+            for (sql, expected), line in zip(probes, native):
+                assert json.loads(line) == expected, (sql, opt, expected, line)
+    print(f"PASS: {len(VALID)} valid and {len(INVALID)} invalid PostgreSQL XML queries, "
+          f"{2*len(probes)} source/canonical comparisons across both XML settings, "
+          f"{len(VIEW_IDS)} unchanged upstream view definitions, attributes and data.")
+
+
+if __name__ == "__main__":
+    main()

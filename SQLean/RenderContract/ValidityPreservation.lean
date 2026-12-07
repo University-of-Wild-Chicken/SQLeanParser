@@ -106,10 +106,30 @@ theorem predicate_valid_translated_core
 
 /-- Relation identity and NULL-extension ancestry do not depend on parameter
 notation, including for sources outside the independent validity fragment. -/
+@[simp] theorem is_range_scalar_translated (expr : Advanced.Expr) :
+    isRangeScalar (translateExpr expr) = isRangeScalar expr := by
+  cases expr <;> simp only [translateExpr_case, translateExpr, isRangeScalar]
+  case pgScalar form _ => cases form <;> rfl
+
+@[simp] theorem range_scalar_name_translated (expr : Advanced.Expr) :
+    rangeScalarName? (translateExpr expr) = rangeScalarName? expr := by
+  simp only [rangeScalarName?, is_range_scalar_translated, output_label_translated]
+
+@[simp] theorem range_function_name_translated (expr : Advanced.Expr) :
+    rangeFunctionName (translateExpr expr) = rangeFunctionName expr := by
+  have named : namedFunctionLabel? (translateExpr expr) = namedFunctionLabel? expr := by
+    cases expr <;> simp [translateExpr, namedFunctionLabel?]
+  simp only [rangeFunctionName, named, range_scalar_name_translated]
+
 @[simp] theorem from_relations_translated (source : Advanced.From) :
     fromRelations (translateSource source) = fromRelations source := by
   cases source with
+  | decorated base modif args => cases modif <;> simp only [translateSource, fromRelations, from_relations_translated base]
   | table name alias columns schema => simp only [translateSource, fromRelations]
+  | functionTable spec args =>
+    cases args <;> simp [fromRelations, range_function_name_translated]
+  | xmlTable spec args alias cols lateral => simp only [translateSource, fromRelations]
+  | rangeFunction call alias cols lateral ord => simp only [translateSource, fromRelations, rangeFunctionAlias, range_function_name_translated]
   | derivedAnonymous query lateral => simp only [translateSource, fromRelations]
   | derived query alias columns lateral => simp only [translateSource, fromRelations]
   | join kind left right condition =>
@@ -125,7 +145,11 @@ decreasing_by all_goals (simp_all <;> omega)
 @[simp] theorem from_derived_names_translated (source : Advanced.From) :
     fromDerivedNames (translateSource source) = fromDerivedNames source := by
   cases source with
+  | decorated base modif args => cases modif <;> simp only [translateSource, fromDerivedNames, from_derived_names_translated base]
   | table name alias columns schema => simp only [translateSource, fromDerivedNames]
+  | functionTable spec args => simp only [translateSource, fromDerivedNames]
+  | xmlTable spec args alias cols lateral => simp only [translateSource, fromDerivedNames]
+  | rangeFunction call alias cols lateral ord => simp only [translateSource, fromDerivedNames]
   | derivedAnonymous query lateral => simp only [translateSource, fromDerivedNames]
   | derived query alias columns lateral => simp only [translateSource, fromDerivedNames]
   | join kind left right condition =>
@@ -224,6 +248,35 @@ decreasing_by all_goals subst_vars; all_goals (try simp); all_goals omega
       simp only [projectionSortKeys] at ih
       cases item <;> simp [projectionSortKeys, translateSelectItem, unknown_sort_key_translated, ih]
 
+@[simp] theorem distinct_on_target_translated (pending : List PendingColumn) (expr : Advanced.Expr) :
+    distinctOnTarget pending (translateExpr expr) = distinctOnTarget pending expr := by
+  unfold distinctOnTarget
+  rw [sort_syntax_translated]
+  cases sortSyntax expr <;> try rfl
+  all_goals cases expr <;> simp only [translateExpr, translateExpr_case]
+
+@[simp] theorem distinct_on_targets_translated (pending : List PendingColumn) (keys : List Advanced.Expr) :
+    distinctOnTargets pending (keys.map translateExpr) = distinctOnTargets pending keys := by
+  induction keys with
+  | nil => rfl
+  | cons head tail ih =>
+    simp only [distinctOnTargets, List.map_cons, List.mapM_cons, distinct_on_target_translated] at *
+    rw [ih]
+
+theorem distinct_on_valid_translated {distinct : Bool} {locking : List Advanced.LockingClause}
+    {pending : List PendingColumn} {orders : List Advanced.OrderBy} {keys : List Advanced.Expr}
+    (valid : DistinctOnValid distinct locking pending orders keys) :
+    DistinctOnValid distinct locking pending (orders.map translateOrderBy) (keys.map translateExpr) := by
+  have ordersEq : (orders.map translateOrderBy).map Advanced.OrderBy.expr =
+      (orders.map Advanced.OrderBy.expr).map translateExpr := by
+    simp [List.map_map, Function.comp_def, translateOrderBy]
+  cases keys with
+  | nil => rfl
+  | cons head tail =>
+    simp only [DistinctOnValid, List.map_cons, ordersEq, distinct_on_targets_translated] at *
+    rw [← List.map_cons (f := translateExpr), distinct_on_targets_translated]
+    exact valid
+
 @[simp] theorem sort_target_index_translated (profile : Profile)
     (keys : List (Name × Option UnknownSortValue)) (resolved : List Nat)
     (expr : Advanced.Expr) :
@@ -268,10 +321,11 @@ theorem sort_list_valid_translated_core
       (uses.map translateParameter) := by
   cases valid with
   | nil => exact .nil
-  | @cons _ _ _ _ _ _ _ _ item head tail =>
+  | @cons _ _ _ _ _ _ _ _ item direction head tail =>
+      have bound : (translateOrderBy item).direction.stock = true := by simpa only [translateOrderBy] using direction
       cases item
       simpa only [List.map_cons, List.map_append, translateOrderBy] using
-        SortListValid.cons (sort_valid_translated_core preserved head) (sort_list_valid_translated_core preserved tail)
+        SortListValid.cons (item := translateOrderBy _) bound (by simpa only [translateOrderBy] using sort_valid_translated_core preserved head) (sort_list_valid_translated_core preserved tail)
 termination_by sizeOf orders
 decreasing_by all_goals subst_vars; all_goals (try simp); all_goals omega
 
@@ -304,8 +358,9 @@ theorem set_orders_valid_translated (valid : SetOrdersValid output orders) :
     SetOrdersValid output (orders.map translateOrderBy) := by
   induction valid with
   | nil => exact .nil
-  | cons head tail ih =>
-    simpa only [List.map_cons, translateOrderBy] using SetOrdersValid.cons (set_sort_valid_translated head) ih
+  | @cons items item direction head tail ih =>
+    have bound : (translateOrderBy item).direction.stock = true := by simpa only [translateOrderBy] using direction
+    simpa only [List.map_cons, translateOrderBy] using SetOrdersValid.cons (item := translateOrderBy item) bound (by simpa only [translateOrderBy] using set_sort_valid_translated head) ih
 
 theorem parameter_order_translated (ordered : ParameterOrder uses) :
     ParameterOrder (uses.map translateParameter) := by
@@ -417,6 +472,8 @@ private theorem translated_cte_query (cte : Advanced.CTE) :
     (translateCTE cte).query = translateParameters cte.query := by rw [translateCTE]
 private theorem translated_cte_name (cte : Advanced.CTE) :
     (translateCTE cte).name = cte.name := by rw [translateCTE]
+private theorem translated_cte_options (cte : Advanced.CTE) :
+    (translateCTE cte).options = cte.options := by rw [translateCTE]
 private theorem translated_cte_columns (cte : Advanced.CTE) :
     (translateCTE cte).columns = cte.columns := by rw [translateCTE]
 
@@ -437,6 +494,64 @@ private theorem without_with_size_lt (query : Advanced.Query) (nonempty : query.
     | cons head tail => cases head; simp [withoutWith]; omega
 
 
+@[simp] theorem contains_xml_table_translated (src : Advanced.From) :
+    containsXmlTable (translateSource src) = containsXmlTable src := by
+  cases src <;> simp only [translateSource,containsXmlTable]
+  case decorated base _ _ => exact contains_xml_table_translated base
+  case join k l r c => rw [contains_xml_table_translated l,contains_xml_table_translated r]
+termination_by sizeOf src
+decreasing_by all_goals (simp_all <;> omega)
+
+@[simp] theorem independent_join_right_translated (src : Advanced.From) :
+    independentJoinRight (translateSource src) = independentJoinRight src := by
+  cases src <;> simp only [translateSource,independentJoinRight,contains_xml_table_translated]
+
+private theorem traversal_range_translated (name : Name) (src : Advanced.From) :
+    traversalRange name (translateSource src) = traversalRange name src := by
+  cases src with
+  | join kind left right cond =>
+    simp only [translateSource, traversalRange, traversal_range_translated name left, traversal_range_translated name right]
+  | _ => simp only [translateSource, traversalRange]
+termination_by sizeOf src
+decreasing_by all_goals simp <;> omega
+
+private theorem traversal_leaf_translated (q : Advanced.Query) :
+    traversalLeaf (translateParameters q) = traversalLeaf q := by
+  cases q with
+  | mk body _ _ _ _ _ _ _ => cases body <;> simp only [traversalLeaf, translateParameters, translateQueryBody]
+
+private theorem traversal_self_translated (n : Name) (q : Advanced.Query) :
+    traversalDirectSelf n (translateParameters q) = traversalDirectSelf n q := by
+  cases q with
+  | mk body _ _ _ _ _ _ _ =>
+    cases body <;> simp only [traversalDirectSelf, translateParameters, translateQueryBody]
+    case select s =>
+      cases s with
+      | mk items src w g h d ds => cases src <;> simp only [translateSelect, Option.any, traversal_range_translated]
+
+private theorem traversal_operands_translated (opts : CTEOptions) (name : Name) (l r : Advanced.Query) :
+    traversalOperands opts name (translateParameters l) (translateParameters r) = traversalOperands opts name l r := by
+  simp only [traversalOperands, traversal_leaf_translated, traversal_self_translated]
+
+theorem table_calls_valid_translated (w : TableCallsValid profile params scope es inputs uses) :
+    TableCallsValid profile params scope (es.map translateExpr) inputs (uses.map translateParameter) := by
+  induction w with
+  | nil => exact .nil
+  | cons typed cs _ ih =>
+    simpa only [List.map_cons, translateExpr, List.attach_map_val, List.map_append] using
+      TableCallsValid.cons (expr_list_valid_translated typed) (expr_collation_list_valid_translated cs) ih
+  | scalar name typed coll _ ih =>
+    simpa only [List.map_cons, List.map_append, projected_collation_translated] using
+      TableCallsValid.scalar (name := (range_scalar_name_translated _).trans name)
+        (expr_valid_translated typed) (expr_collation_valid_translated coll) ih
+
+theorem xml_table_valid_translated (w : XmlTableValid profile params outerScope spec args alias names scope uses) :
+    XmlTableValid profile params outerScope spec (args.map translateExpr) alias names scope (uses.map translateParameter) := by
+  obtain ⟨⟨_,_,_,typed,cs,shape⟩⟩ := w
+  exact ⟨⟨_,_,_,expr_list_valid_translated typed,expr_collation_list_valid_translated cs,
+    by simpa only [scalar_inputs_translated,pg_string_literals_translated] using shape⟩⟩
+
+set_option maxHeartbeats 2000000 in
 mutual
   /-- The complete source derivation survives translation: ON predicates retain
   their child scope, outer joins retain exact output nullability, USING/NATURAL
@@ -450,6 +565,11 @@ mutual
       exact query_valid_translated childValid
     cases valid with
     | empty => exact SourceValid.empty
+    | usingAlias bound fresh =>
+      simpa [translateSource,translateJoinCondition] using SourceValid.usingAlias
+        (by simpa [translateSource,translateJoinCondition] using source_valid_translated bound) fresh
+    | inheritance bound =>
+      simpa [translateSource] using SourceValid.inheritance (by simpa [translateSource] using source_valid_translated bound)
     | table unshadowed present sameName aliasValid columns =>
         simpa only [Option.map_some, translateSource, List.map_nil] using
           SourceValid.table unshadowed present sameName aliasValid columns
@@ -459,25 +579,46 @@ mutual
     | cte resolved aliasValid columnsValid aliasRequired =>
         simpa only [Option.map_some, translateSource, List.map_nil] using
           SourceValid.cte resolved aliasValid columnsValid aliasRequired
-    | cross leftValid rightValid aliases =>
+    | cross leftValid rightValid namespaces =>
         simpa only [Option.map_some, translateSource, translateJoinCondition, List.map_append] using
           SourceValid.cross (source_valid_translated leftValid) (source_valid_translated rightValid)
-            aliases
-    | on leftValid rightValid aliases kindValid condition =>
+            ⟨namespaces.1,by simpa only [independent_join_right_translated] using namespaces.2⟩
+    | on leftValid rightValid namespaces kindValid condition =>
         simpa only [Option.map_some, translateSource, translateJoinCondition, List.map_append] using
           SourceValid.on (source_valid_translated leftValid) (source_valid_translated rightValid)
-            aliases
+            ⟨namespaces.1,by simpa only [independent_join_right_translated] using namespaces.2⟩
             kindValid (predicate_valid_translated_core preserved condition)
-    | «using» leftValid rightValid aliases kindValid nonempty unique keysValid =>
+    | «using» leftValid rightValid namespaces kindValid nonempty unique keysValid =>
         simpa only [Option.map_some, translateSource, translateJoinCondition, List.map_append] using
           SourceValid.using (source_valid_translated leftValid) (source_valid_translated rightValid)
-            aliases
+            ⟨namespaces.1,by simpa only [independent_join_right_translated] using namespaces.2⟩
             kindValid nonempty unique keysValid
-    | natural leftValid rightValid aliases kindValid unique keysValid =>
+    | natural leftValid rightValid namespaces kindValid unique keysValid =>
         simpa only [Option.map_some, translateSource, translateJoinCondition, List.map_append] using
           SourceValid.natural (source_valid_translated leftValid) (source_valid_translated rightValid)
-            aliases
+            ⟨namespaces.1,by simpa only [independent_join_right_translated] using namespaces.2⟩
             kindValid unique keysValid
+    | xmlTable derived =>
+        simpa only [Option.map_some,translateSource,List.attach_map_val] using SourceValid.xmlTable (xml_table_valid_translated derived)
+    | xmlTableCross left derived aliases =>
+        simpa only [Option.map_some,translateSource,translateJoinCondition,List.attach_map_val,List.map_append] using
+          SourceValid.xmlTableCross (source_valid_translated left) (xml_table_valid_translated derived) aliases
+    | functionTableCross left calls shape aliases =>
+      simpa only [Option.map_some,translateSource,List.attach_map_val,translateJoinCondition,List.map_append] using
+        SourceValid.functionTableCross (source_valid_translated left) (table_calls_valid_translated calls) shape aliases
+    | functionSingleCross left calls shape aliases =>
+      simpa only [Option.map_some,translateSource,translateJoinCondition,List.map_append] using
+        SourceValid.functionSingleCross (source_valid_translated left)
+          (by simpa only [List.map_cons,List.map_nil] using table_calls_valid_translated calls) shape aliases
+    | functionTable calls shape =>
+      simpa only [Option.map_some,translateSource,List.attach_map_val] using
+        SourceValid.functionTable (table_calls_valid_translated calls) shape
+    | functionSingle call shape =>
+      simpa only [Option.map_some,translateSource,List.map_cons,List.map_nil] using
+        SourceValid.functionSingle (by simpa only [List.map_cons,List.map_nil] using table_calls_valid_translated call) shape
+    | series builtin args colls overload output =>
+        simpa only [Option.map_some, translateSource, translateExpr, List.attach_map_val] using
+          SourceValid.series builtin (expr_list_valid_translated args) (expr_collation_list_valid_translated colls) overload output
     | derivedAnonymous queryValid nonLateral =>
         simpa only [Option.map_some, translateSource] using
           SourceValid.derivedAnonymous (query_valid_translated queryValid) nonLateral
@@ -497,9 +638,22 @@ mutual
       intro childEnv child childOutput childUses smaller childValid
       exact query_valid_translated childValid
     cases valid with
+    | inertWindows inert child =>
+        have transferred := query_valid_translated child
+        rw [translateParameters] at transferred ⊢
+        simp only [translate_window_body,List.map_nil] at *
+        apply QueryValid.inertWindows inert
+        simpa only [translateQueryBody] using transferred
+    | @fetchTies _ q _ _ sorted count locks child =>
+        rw [translate_fetch_query]
+        apply QueryValid.fetchTies (q := translateParameters q)
+        · rw [translateParameters]; simpa using sorted
+        · rw [translateParameters]; cases eq : q.limit <;> simp_all
+        · rw [translateParameters]; exact locks
+        · exact query_valid_translated child
     | @basic ctes env visible cteUses scope sourceUses output selectUses pending whereUses orderBy orderUses limit limitUses
-        offset offsetUses locking offsetFirst select names definitions source items inputs nonempty distinctComparable distinctCollations
-        predicate orders orderCollations limitValid offsetValid lockingValid noGrouping noHaving noDistinctOn =>
+        offset offsetUses locking offsetFirst select names definitions source items inputs targets distinctComparable distinctCollations
+        predicate orders orderCollations limitValid offsetValid lockingValid noGrouping noHaving distinctOn =>
       have itemSize : sizeOf select.items < sizeOf select := by cases select; simp; omega
       have whereSize : sizeOf select.whereClause < sizeOf select := by cases select; simp; omega
       cases offsetFirst <;>
@@ -514,7 +668,7 @@ mutual
           cases relation : select.source <;> simpa [relation] using translated
         · simpa only [translateSelect, List.attach_map_val] using items_valid_translated_core preserved items
         · simpa only [translateSelect, List.attach_map_val] using items_input_valid_translated_core preserved inputs
-        · exact nonempty
+        · simpa [translateSelect] using targets
         · simpa only [translateSelect] using distinctComparable
         · simpa only [translateSelect] using distinctCollations
         · have translated := predicate_valid_translated_core preserved predicate
@@ -530,7 +684,7 @@ mutual
         · simp only [translateSelect, List.attach_map_val, noGrouping, List.map_nil]
         · simp only [translateSelect]
           split <;> simp_all
-        · simp only [translateSelect, List.attach_map_val, noDistinctOn, List.map_nil]
+        · simpa only [translateSelect, List.attach_map_val] using distinct_on_valid_translated distinctOn
     | @values ctes env visible cteUses rows cells rowUses output orderBy limit limitUses offset offsetUses offsetFirst
         names definitions shape cellsValid columns nonempty orders limitValid offsetValid =>
       cases offsetFirst <;>
@@ -551,7 +705,7 @@ mutual
           split <;> simp_all only [Option.map_none, Option.map_some] <;> exact translated
     | @set ctes env visible cteUses left leftInputs leftUses right rightInputs rightUses op all output
         orderBy limit limitUses offset offsetUses offsetFirst names definitions leftValid rightValid
-        leftUnlocked rightUnlocked columns nonempty orders limitValid offsetValid =>
+        leftUnlocked rightUnlocked columns orders limitValid offsetValid =>
       cases offsetFirst <;>
         simp only [translateParameters, translateQueryBody, List.attach_map_val,
           Bool.false_eq_true, ↓reduceIte, List.map_append]
@@ -564,7 +718,6 @@ mutual
         · simpa only [translateParameters] using leftUnlocked
         · simpa only [translateParameters] using rightUnlocked
         · exact columns
-        · exact nonempty
         · exact set_orders_valid_translated orders
         · have translated := pagination_valid_translated_core preserved limitValid
           split <;> simp_all only [Option.map_none, Option.map_some] <;> exact translated
@@ -597,9 +750,22 @@ mutual
       intro childEnv child childOutput childUses smaller childValid
       exact query_valid_translated childValid
     cases valid with
+    | inertWindows inert child =>
+        have transferred := set_operand_valid_translated child
+        rw [translateParameters] at transferred ⊢
+        simp only [translate_window_body,List.map_nil] at *
+        apply SetOperandValid.inertWindows inert
+        simpa only [translateQueryBody] using transferred
+    | @fetchTies _ q _ _ sorted count locks child =>
+        rw [translate_fetch_query]
+        apply SetOperandValid.fetchTies (q := translateParameters q)
+        · rw [translateParameters]; simpa using sorted
+        · rw [translateParameters]; cases eq : q.limit <;> simp_all
+        · rw [translateParameters]; exact locks
+        · exact set_operand_valid_translated child
     | @basic ctes env visible cteUses scope sourceUses output selectUses pending whereUses orderBy orderUses limit limitUses
-        offset offsetUses locking offsetFirst select names definitions source items inputs nonempty distinctComparable distinctCollations
-        predicate orders orderCollations limitValid offsetValid lockingValid noGrouping noHaving noDistinctOn =>
+        offset offsetUses locking offsetFirst select names definitions source items inputs targets distinctComparable distinctCollations
+        predicate orders orderCollations limitValid offsetValid lockingValid noGrouping noHaving distinctOn =>
       have itemSize : sizeOf select.items < sizeOf select := by cases select; simp; omega
       have whereSize : sizeOf select.whereClause < sizeOf select := by cases select; simp; omega
       cases offsetFirst <;>
@@ -615,7 +781,7 @@ mutual
           cases relation : select.source <;> simpa [relation] using translated
         · simpa only [translateSelect, List.attach_map_val] using items_valid_translated_core preserved items
         · simpa only [translateSelect, List.attach_map_val] using items_input_valid_translated_core preserved inputs
-        · exact nonempty
+        · simpa [translateSelect] using targets
         · simpa only [translateSelect] using distinctComparable
         · simpa only [translateSelect] using distinctCollations
         · have translated := predicate_valid_translated_core preserved predicate
@@ -632,7 +798,7 @@ mutual
           simp only at noHaving
           subst_vars
           rfl
-        · simp only [List.attach_map_val, noDistinctOn, List.map_nil]
+        · simpa only [List.attach_map_val] using distinct_on_valid_translated distinctOn
     | values complete =>
       have translated := query_valid_translated complete
       simp only [translateParameters, translateQueryBody, List.attach_map_val] at translated ⊢
@@ -668,9 +834,9 @@ mutual
         (uses.map translateParameter) := by
     cases valid with
     | nil => exact .nil
-    | @cons env output uses remaining visible restUses head body aliases tail =>
+    | @cons env output uses remaining visible restUses head ordinary body aliases tail =>
         simpa only [List.map_cons, List.map_append, translateCTE] using
-          CTEsValid.cons (head := {head with query := translateParameters head.query}) (query_valid_translated body)
+          CTEsValid.cons (head := {head with query := translateParameters head.query}) ordinary (query_valid_translated body)
             aliases (ctes_valid_translated tail)
   termination_by 2 * sizeOf ctes
   decreasing_by all_goals subst_vars; cases head; simp; omega
@@ -681,7 +847,7 @@ mutual
         (uses.map translateParameter) := by
     cases valid with
     | union names notShadowed prefixFree definitions anchorFree stepReference anchor anchorInputs
-        aliases step leftUnlocked rightUnlocked merged sameTypes collation =>
+        aliases step leftUnlocked rightUnlocked merged sameTypes collation operands generated =>
       rw [translateCTE, translateParameters, translateQueryBody]
       simp only [List.attach_map_val, List.map_append]
       apply RecursiveCTEValid.union
@@ -701,6 +867,8 @@ mutual
       · exact merged
       · exact sameTypes
       · exact collation
+      · simpa only [traversal_operands_translated] using operands
+      · exact generated
   termination_by 2 * sizeOf cte
   decreasing_by all_goals simp <;> omega
 
@@ -710,10 +878,11 @@ mutual
         (uses.map translateParameter) := by
     cases valid with
     | nil => exact .nil
-    | @ordinary remaining env output uses visible restUses head forwardFree noSelf body aliases tail =>
+    | @ordinary remaining env output uses visible restUses head ordinary forwardFree noSelf body aliases tail =>
       simp only [List.map_cons, List.map_append]
       apply RecursiveCTEsValid.ordinary
         (output := output)
+      · simpa only [translateCTE] using ordinary
       · simpa only [translated_cte_query] using (no_forward_cte_references_translated _ _).mpr forwardFree
       · simpa only [translated_cte_name, translated_cte_query, recursive_references_translated] using noSelf
       · simpa only [translated_cte_query] using query_valid_translated body
@@ -724,7 +893,7 @@ mutual
       apply RecursiveCTEsValid.recursive
       · simpa only [translated_cte_query] using (no_forward_cte_references_translated _ _).mpr forwardFree
       · exact recursive_cte_valid_translated body
-      · simpa only [translated_cte_name] using recursive_ctes_valid_translated tail
+      · simpa only [translated_cte_name, translated_cte_options] using recursive_ctes_valid_translated tail
   termination_by 2 * sizeOf ctes
   decreasing_by all_goals cases head <;> simp <;> omega
 end

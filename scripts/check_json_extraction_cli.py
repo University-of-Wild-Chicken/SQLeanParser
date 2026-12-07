@@ -171,11 +171,11 @@ def boundaries():
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
     valid = ["SELECT '{}'::JSONB ? 'a'"]
-    syntax = [
-        "SELECT '{}'::JSON ->", "SELECT '{}'::JSON #>", "SELECT -> 'a'",
-        "SELECT '{}'::JSON ->>> 'a'", "SELECT '{}'::JSON #>-1",
-        "SELECT '{}'::JSONB @@ '$.a'",
-    ]
+    operator_forms = ["SELECT -> 'a'", "SELECT '{}'::JSON ->>> 'a'", "SELECT '{}'::JSON #>-1", "SELECT '{}'::JSONB @@ '$.a'"]
+    for sql in operator_forms:
+        result = invoke(["--render-assurance", "identity", sql])
+        assert result.returncode == 0 and json.loads(result.stdout)["status"] == "rendered", (sql, result.stdout)
+    syntax = ["SELECT '{}'::JSON ->", "SELECT '{}'::JSON #>"]
     for status, queries in (("invalid", invalid), ("unsupported", unsupported), ("valid", valid)):
         for sql in queries:
             assert_report(["--assurance", "contract", sql], status, "contract")
@@ -185,7 +185,7 @@ def boundaries():
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), report
     assert_report(["--assurance", "checked", "SELECT '{}'::JSON -> 'a'"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(valid) + len(syntax) + 1 + len(promoted)
+    return len(invalid) + len(unsupported) + len(valid) + len(syntax) + len(operator_forms) + 1 + len(promoted)
 
 
 def main():

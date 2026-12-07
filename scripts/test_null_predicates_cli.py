@@ -324,8 +324,8 @@ class NullPredicatesCliTests(unittest.TestCase):
                 patch.object(checker, "invoke", return_value=failure) as invoke:
             self.assertEqual(checker.boundaries(), 3506)
         self.assertEqual(Counter(c.args[1] for c in reports.call_args_list),
-                         {"valid": 660, "invalid": 2828, "unsupported": 10})
-        self.assertEqual(invoke.call_count, 8)
+                         {"valid": 660, "invalid": 2828, "unsupported": 11})
+        self.assertEqual(invoke.call_count, 7)
         for status, exit_, diagnostic in (("rendered", 0, "input.parse"),
                                          ("unsupported", 3, "input.parse"), ("invalid", 1, "coverage.other")):
             with self.subTest(status=status), patch.object(checker, "assert_report"), \
@@ -340,6 +340,7 @@ class NullPredicatesCliTests(unittest.TestCase):
         sources = [{"id": eligible_id, "sql": "SELECT 1 IS DISTINCT FROM 1 /* never_execute_source */"},
                    {"id": "render_only", "sql": "SELECT value ISNULL FROM never_execute_source"}]
         texts = [
+            "t\n?column?|boolean\n", "t\n?column?|boolean\n",
             transcript("exact_types", ["false", "boolean"]) if values is None else values,
             transcript("json_null", ["false"]) if nulls is None else nulls,
             transcript("containment_error", ["22P02"]) if errors is None else errors,
@@ -365,10 +366,12 @@ class NullPredicatesCliTests(unittest.TestCase):
 
     def test_pipeline_never_executes_downloaded_inputs_and_certifies_fixed_columns(self):
         native, validity, certs, replays = self.exercise_main()
-        self.assertEqual((len(native), len(validity), len(certs)), (6, 3, 1))
+        self.assertEqual((len(native), len(validity), len(certs)), (8, 3, 1))
         self.assertEqual(certs[0].args[1:], ("valid", "contract", (("yes", "bool", False),)))
         self.assertEqual(sum("never_execute_source" in c.args[1] for c in replays), 4)
-        for call in native[:5]:
+        for call in native[:2]:
+            self.assertIn(checker.RECORD_PREDICATE, call.kwargs["input"])
+        for call in native[2:7]:
             self.assertEqual(call.kwargs["timeout"], 120)
             self.assertIn("ON_ERROR_STOP=1", call.args[0])
             self.assertNotIn("never_execute_source", call.kwargs["input"])

@@ -1,9 +1,8 @@
-import SQLean.PostgresGrammar.Parser
-import SQLean.PostgresGrammar.Generated
+import SQLean.PostgresGrammar.Report
 import Tests.Support
 
 /-! Grammar recognition witnesses, deliberately separate from typed SQL AST
-certificates. Upstream C action checks and source lexing are not exercised here. -/
+certificates. Entry-mode cases also exercise source lexing and fragment extraction. -/
 namespace SQLean.Tests
 open PostgresGrammar
 
@@ -72,8 +71,33 @@ private def examples : List (String × List String) := [
     ["CREATE", "ASSERTION", "IDENT", "CHECK", "'('", "TRUE_P", "')'", "';'"])
 ]
 
+/-- The six alternatives of parse_toplevel have distinct production IDs, even
+where the three assignment markers select the same fragment nonterminal. -/
+private def entryModeCases : List (RawParseMode × String × Nat) := [
+  (.default, "SELECT 1;", 1),
+  (.typeName, "/* α */ timestamp(3) with time zone[]", 2),
+  (.plpgsqlExpr, "42::int + 1", 3),
+  (.plpgsqlAssign1, "target := 'α'", 4),
+  (.plpgsqlAssign2, "rec.item := 2", 5),
+  (.plpgsqlAssign3, "s.rec.item := 3", 6)
+]
+
+/-- Exercise the pinned grammar's opt_with → WITH_LA rule at the token layer. -/
+def checkOptWithTokenWitness : IO Unit := do
+  let optWith ← grammarTokens ["ALTER", "ROLE", "CURRENT_ROLE", "WITH_LA"]
+  let certificate ← expectOk "token-only opt_with → WITH_LA"
+    ((parseTokens Generated.grammar Generated.tables optWith).mapError reprStr)
+  SQLean.Tests.assert (certificate.tree.productionIds.contains 148)
+    "the token-only witness must reduce production 148"
+
 def postgresGrammarTests : IO Nat := do
   let mut count := 0
+  let invalid := [{sampleToken with kind := 4}]
+  let some rejection := Exclusion.check tinyGrammar invalid | throw (IO.userError "Missing invalid-token chart")
+  have _negative : ∀ tree, ¬ Derives tinyGrammar (.nonterminal 10) invalid tree := rejection.excludes
+  SQLean.Tests.assert ((Exclusion.check tinyGrammar [sampleToken]).isNone &&
+    (Exclusion.check tinyGrammar invalid 0).isNone) "invalid rejection on a valid input or exhausted search"
+  count := count + 3
   let accepted ← expectOk "tiny grammar" ((parseTokens tinyGrammar tinyTables [sampleToken]).mapError reprStr)
   have _independent : Derives tinyGrammar (.nonterminal 10) [sampleToken] accepted.tree := accepted.valid
   count := count + 1
@@ -118,6 +142,22 @@ def postgresGrammarTests : IO Nat := do
     | .error (.«syntax» _ _) => pure ()
     | .error error => throw (IO.userError s!"malformed grammar stream misclassified: {reprStr error}")
     | .ok _ => throw (IO.userError "malformed grammar stream acquired a certificate")
+    count := count + 1
+  checkOptWithTokenWitness
+  count := count + 1
+  for (mode, source, expectedRoot) in entryModeCases do
+    let parsed ← expectOk mode.label ((parseMode mode source).mapError reprStr)
+    have _source : parsed.render = source := parsed.render_exact
+    have _outer : Derives Generated.grammar (.nonterminal Generated.grammar.startSymbol)
+        (mode.parserTokens parsed.lexical.tokens) parsed.grammatical.tree := parsed.grammar_valid
+    have _fragment : Derives Generated.grammar (.nonterminal mode.fragmentKind)
+        parsed.lexical.tokens parsed.fragmentTree := parsed.fragment_valid
+    have _child : ∃ id, parsed.grammatical.tree = .rule id
+        (mode.marker?.toList.map GrammarTree.terminal ++ [parsed.fragmentTree]) :=
+      parsed.fragment_child
+    match parsed.grammatical.tree with
+    | .rule id _ => SQLean.Tests.assert (id == expectedRoot) s!"wrong root for {mode.label}"
+    | .terminal _ => throw (IO.userError s!"missing root production for {mode.label}")
     count := count + 1
   pure count
 

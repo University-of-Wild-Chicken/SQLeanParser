@@ -195,7 +195,10 @@ def jsonExtractionRenderingTests : IO Nat := do
     let parsed ← expectOk source (Advanced.parseExpression source)
     SQLean.Tests.assert (decide (parsed = expected)) s!"JSON operator precedence/grouping: {source}"
     count := count + 1
-  for source in ["a->", "->a", "a#>", "a->>>b", "a#>>>b", "a#>-1", "a#>>+1"] do
+  for source in ["->a", "a->>>b", "a#>>>b", "a#>-1", "a#>>+1"] do
+    let _ ← expectOk source (Advanced.parseExpression source)
+    count := count + 1
+  for source in ["a->", "a#>", "a#>>>"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1
   -- Domain traversal sees malformed operands even behind nested extraction.

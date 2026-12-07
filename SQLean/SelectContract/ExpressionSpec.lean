@@ -12,26 +12,6 @@ syntax retains the older assurance tiers until its own independent rules land.
 namespace SQLean.SelectContract
 open Advanced
 
-/-- Well-formed metadata is distinct from support by the chosen scalar profile. -/
-def DataTypeWellFormed (type : DataType) : Prop :=
-  match type.name.scalarBase, type.modifiers with
-  | .varchar, [] | .char, [] | .numeric, [] => True
-  | .varchar, [n] | .char, [n] => 0 < n ∧ n ≤ 10485760
-  | .numeric, [p] => 0 < p ∧ p ≤ 1000
-  | .numeric, [p, s] => 0 < p ∧ p ≤ 1000 ∧ s ≤ 1000
-  | .time, [] | .timeTZ, [] | .timestamp, [] | .timestampTZ, [] | .interval, [] => True
-  | .time, [p] | .timeTZ, [p] | .timestamp, [p] | .timestampTZ, [p] | .interval, [p] => p ≤ 6
-  | .intervalRange _, [] => True
-  | .intervalRange fields, [p] => fields.allowsPrecision = true ∧ p ≤ 6
-  | .intervalRange _, _ => False
-  | .varchar, _ | .char, _ | .numeric, _
-  | .time, _ | .timeTZ, _ | .timestamp, _ | .timestampTZ, _ | .interval, _ => False
-  | _, modifiers => modifiers = []
-
-instance (type : DataType) : Decidable (DataTypeWellFormed type) := by
-  unfold DataTypeWellFormed
-  split <;> infer_instance
-
 def KeyWellFormed (names key : List Name) : Prop :=
   key ≠ [] ∧ key.Nodup ∧ ∀ name ∈ key, name ∈ names
 
@@ -39,7 +19,7 @@ instance (names key : List Name) : Decidable (KeyWellFormed names key) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 def TableWellFormed (table : CatalogTable) : Prop :=
-  table.name ≠ "" ∧ (∀ schema ∈ table.schema, schema ≠ "") ∧ table.columns ≠ [] ∧
+  table.name ≠ "" ∧ (∀ schema ∈ table.schema, schema ≠ "") ∧
   (table.columns.map Advanced.Column.name).Nodup ∧
   (∀ column ∈ table.columns, column.name ≠ "" ∧ DataTypeWellFormed column.type) ∧
   (∀ key ∈ table.uniqueKeys, KeyWellFormed (table.columns.map Advanced.Column.name) key) ∧
@@ -131,13 +111,46 @@ instance (scope : Scope) (qualifier : Option Name) (name : Name) (column : Outpu
 
 /-- Direct array-to-array casts must use target-directed element coercion.
 Allowing the ordinary inferred-array route would invent transitive casts. -/
+private def bitDigits (s : String) : Bool :=
+  let binary := fun (c : Char) => c == '0' || c == '1'
+  match s.toList with
+  | 'x' :: rest | 'X' :: rest => rest.all (fun c => c.isDigit || ('a' ≤ c.toLower && c.toLower ≤ 'f'))
+  | 'b' :: rest | 'B' :: rest => rest.all binary
+  | cs => cs.all binary
+
+def validBitLiteral (value : Value) (target : DataType) : Bool :=
+  match value, target.name.inStockCatalog with
+  | .text s, .bit | .text s, .varbit => bitDigits s
+  | .text _, .array elem | .text _, .declaredArray elem .. => !(elem.scalarBase matches .bit | .varbit)
+  | _, _ => true
+
+/-- Decimal block and offset components within PostgreSQL's unsigned storage widths. -/
+def tidLiteral (s : String) : Bool := Id.run do
+  let s := s.trimAscii.toString
+  unless s.startsWith "(" && s.endsWith ")" do return false
+  let [block,offset] := ((s.drop 1).dropEnd 1).toString.splitOn "," | return false
+  let dec := fun (x : String) (limit : Nat) => x.trimAsciiStart.toString.toNat?.any (· < limit)
+  return dec block 4294967296 && dec offset 65536
+
 def OrdinaryCast : Advanced.Expr → DataType → Prop
   | .array _, target => target.name.isArray = false
+  | .literal value, target =>
+    if target.name.inStockCatalog.scalarBase matches .bit | .varbit then validBitLiteral value target = true
+    else if let some (.catalogAtom atom) := concreteType target then
+      if atom.geometry then match value with
+        | .text s => atom == .point ∧ pointLiteral s = true
+        | _ => True
+      else if atom == .tid then match value with | .text s => tidLiteral s = true | _ => True
+      else if atom == .xml then match value with | .text s => simpleXmlDocument s = true | _ => True
+      else True
+    else if target.name.scalarBase == .named (some "pg_catalog") "xml" then
+      match value with | .text s => target.name.isArray = false ∧ simpleXmlDocument s = true | _ => True
+    else True
   | _, _ => True
 
 instance (expr : Advanced.Expr) (target : DataType) : Decidable (OrdinaryCast expr target) := by
   unfold OrdinaryCast
-  split <;> infer_instance
+  repeat' first | split | infer_instance
 
 /-- Cast context reaches raw nested constructors, not arbitrary expressions. -/
 def OrdinaryArrayElement : Advanced.Expr → Prop
@@ -339,6 +352,9 @@ mutual
     | castArray (args : ArrayValidCore subqueries params env scope base es uses)
         (supported : concreteType target = some base) (declaration : DataTypeWellFormed target) :
         ExprValidCore subqueries params env scope (.cast (.array es) target) (some ⟨base, false⟩) uses
+    | pgScalar (args : ExprListValidCore subqueries params env scope es ts uses)
+        (signature : pgFormSelection form (scalarInputs es ts) (es.map pgStringLiteral) (es.map pgColumnName) = .ok selected) :
+        ExprValidCore subqueries params env scope (.pgScalar form es) (some selected.result) uses
     | substring (args : ExprListValidCore subqueries params env scope es ts uses)
         (arguments : SubstringArguments form (scalarInputs es ts) callInputs)
         (signature : resolveOverload substringCatalog callInputs = some selected) :
@@ -392,25 +408,28 @@ mutual
     | inList (arg : ExprValidCore subqueries params env scope a ta ua) (values : ExprListValidCore subqueries params env scope es ts us)
         (nonempty : es ≠ []) (signature : comparisonListSignature (ta :: ts) = some result) :
         ExprValidCore subqueries params env scope (.inList a es) result (ua ++ us)
-    | exists (query : subqueries env child output uses) :
+    | exists (query : subqueries (CTEEnv.nested env) child output uses) :
         ExprValidCore subqueries params env scope (.exists child) (some ⟨.bool, false⟩) uses
-    | scalarQuery (query : subqueries env child [column] uses) :
+    | scalarQuery (query : subqueries (CTEEnv.nested env) child [column] uses) :
         ExprValidCore subqueries params env scope (.scalarQuery child)
           (some ⟨column.type.base, true⟩) uses
+    | arrayQuery (query : subqueries (CTEEnv.nested env) child [column] uses) :
+        ExprValidCore subqueries params env scope (.arrayQuery child)
+          (some ⟨column.type.base.asArray, false⟩) uses
     | quantifiedRowQuery (args : ExprListValidCore subqueries params env scope fields types ua)
-        (query : subqueries env child output uq)
+        (query : subqueries (CTEEnv.nested env) child output uq)
         (nonempty : fields ≠ []) (arity : fields.length = output.length)
         (signature : quantifiedRowSignature op (scalarInputs fields types)
           (output.map (fun column => ScalarInput.known column.type)) = some selected) :
         ExprValidCore subqueries params env scope (.quantifiedQuery op quantifier (.row fields) child)
           (some ⟨.bool, true⟩) (ua ++ uq)
     | quantifiedQuery (arg : ExprValidCore subqueries params env scope a ta ua)
-        (query : subqueries env child [column] uq)
+        (query : subqueries (CTEEnv.nested env) child [column] uq)
         (signature : comparisonOverload op (scalarInput a ta) (.known column.type) = some selected) :
         ExprValidCore subqueries params env scope (.quantifiedQuery op quantifier a child)
           (some ⟨.bool, (scalarInput a ta).nullable || column.type.nullable⟩) (ua ++ uq)
     | inQuery (arg : ExprValidCore subqueries params env scope a ta ua)
-        (query : subqueries env child [column] uq)
+        (query : subqueries (CTEEnv.nested env) child [column] uq)
         (signature : equalityOverload (scalarInput a ta) (.known column.type) = some selected) :
         ExprValidCore subqueries params env scope (.inQuery a child)
           (some ⟨.bool, (scalarInput a ta).nullable || column.type.nullable⟩) (ua ++ uq)
@@ -418,7 +437,7 @@ mutual
     finalized output columns. Each field pair selects its own equality
     operator; no common type is chosen across different row positions. -/
     | inRowQuery (args : ExprListValidCore subqueries params env scope fields types ua)
-        (query : subqueries env child output uq)
+        (query : subqueries (CTEEnv.nested env) child output uq)
         (nonempty : fields ≠ []) (arity : fields.length = output.length)
         (signature : rowDistinctSignature (scalarInputs fields types)
           (output.map (fun column => ScalarInput.known column.type)) = some selected) :
@@ -493,12 +512,19 @@ mutual
           (tc :: conditions) (tr :: results) (uc ++ ur ++ uses)
 end
 
+/-- A diagnostic witness includes the source operands' static typing and a closed
+stock PostgreSQL rejection with the indicated SQLSTATE. Unmodeled cases cannot inhabit it. -/
+structure PgFormRefuted (subqueries : SubqueryJudgment) (params : ParameterEnv) (env : CTEEnv)
+    (scope : Scope) (form : PgScalarForm) (es : List Advanced.Expr) (code : String) : Prop where
+  cause : ∃ ts uses reason, ExprListValidCore subqueries params env scope es ts uses ∧
+    pgFormSelection form (scalarInputs es ts) (es.map pgStringLiteral) (es.map pgColumnName) = .error reason ∧ reason.sqlstate = some code
+
 abbrev ExprValid (params : ParameterEnv) (scope : Scope) (expr : Advanced.Expr) (type : ExprType) (uses : List Parameter)
     (subqueries : SubqueryJudgment := NoSubqueries) (env : CTEEnv := []) : Prop :=
   ExprValidCore subqueries params env scope expr type uses
 
 namespace ExprValid
-export ExprValidCore (int bigInt numericInt decimal minInt32 minInt64 foldedInteger text bool null contextValue parameter column binary concat arrayConcat rowComparison distinctScalar distinctNullLeft distinctNullRight distinctRows distinctRowNullLeft distinctRowNullRight unary isNull isNullRow pattern ilike regex extract jsonAccess jsonExistence containment arrayContainment overlap cast collate array castArray substring defaultCall namedCall call coalesce greatest least nullIf caseExpr quantifiedComparison subscript inList «exists» scalarQuery inQuery quantifiedQuery quantifiedRowQuery inRowQuery between)
+export ExprValidCore (int bigInt numericInt decimal minInt32 minInt64 foldedInteger text bool null contextValue parameter column binary concat arrayConcat rowComparison distinctScalar distinctNullLeft distinctNullRight distinctRows distinctRowNullLeft distinctRowNullRight unary isNull isNullRow pattern ilike regex extract jsonAccess jsonExistence containment arrayContainment overlap cast collate array castArray pgScalar substring defaultCall namedCall call coalesce greatest least nullIf caseExpr quantifiedComparison subscript inList «exists» scalarQuery arrayQuery inQuery quantifiedQuery quantifiedRowQuery inRowQuery between)
 end ExprValid
 
 abbrev ExprListValid (params : ParameterEnv) (scope : Scope) (exprs : List Advanced.Expr) (types : List ExprType) (uses : List Parameter)

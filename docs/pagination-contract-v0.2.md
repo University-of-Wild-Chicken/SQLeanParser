@@ -42,10 +42,13 @@ literal pagination interface.
 
 The SQLite parser also retains `LIMIT offset, count` **for unsigned integer
 literals only** and represents it in canonical LIMIT/OFFSET fields.
-`LIMIT ALL`, OFFSET-before-LIMIT, and expression-valued comma pagination are
-deferred. In particular, accepting anonymous `?` expressions in reversed clause
-order would need an explicit binding-order design; silently renumbering them
-is not allowed.
+At the v0.2 checkpoint, `LIMIT ALL` and OFFSET-before-LIMIT were deferred.
+The current advanced PostgreSQL parser accepts both clause orders and records
+the written order of parameters. It lowers `LIMIT ALL` to `some .null`,
+following PostgreSQL's `select_limit_value` rule. The existing pagination
+judgment then certifies the bound with zero parameter occurrences. The
+identity and PostgreSQL renderers emit `LIMIT NULL`. Both spellings leave
+the row count unbounded in PostgreSQL. [Pinned grammar](../fixtures/postgresql_grammar/source/src/backend/parser/gram.y#L13024).
 
 ## 2. Independent static rules
 
@@ -281,3 +284,20 @@ The audit's known special-form interpretation defects (`ISNULL`/`NOTNULL`,
 session/time value forms, and `ONLY`) also remain pending; reproducing the
 parser's AST in the renderer does not resolve those source-interpretation
 defects. The historical reports remain unchanged for comparison.
+
+
+## PostgreSQL FETCH and OFFSET row units
+
+`FETCH FIRST` and `FETCH NEXT` accept singular or plural row units.
+PostgreSQL represents an omitted count as one. The parser lowers `ONLY` to
+the existing limit expression and retains the order of the offset and count
+for parameter binding. A parenthesized count can contain an expression.
+`OFFSET n ROW` and `OFFSET n ROWS` use the same offset as `OFFSET n`.
+
+`WITH TIES` has a distinct typed query constructor. Its static derivation
+requires a sorted child, a count, and locking clauses compatible with
+PostgreSQL's grammar actions. The result descriptor and parameter occurrences
+come from the sorted query. PostgreSQL rendering preserves ties semantics.
+SQLite rendering assurance declines the construct. The native gate exercises
+rows grouped on repeated sort keys, zero and omitted counts, both pagination
+orders, bound parameters and the runtime error for a negative count.

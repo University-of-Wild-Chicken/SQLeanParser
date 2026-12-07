@@ -157,12 +157,11 @@ def setOperationsRenderingTests : IO Nat := do
       {a with orderBy := [⟨1, false, none⟩]},
       {a with limit := some 1},
       {a with limit := some 1, offset := some 0},
-      {a with ctes := [⟨"c", b, []⟩]}] do
+      {a with ctes := [⟨"c", b, [], {}⟩]}] do
     for query in [compound .union true modified b, compound .union true a modified] do
       boundary query "unsupported" "coverage.sqlite.operand-local-clauses"
       count := count + 1
-  boundary (compound .union true {body := .select {items := []}} b)
-    "invalid" "representation.select-list" .identityV01
+  reconstruct .identityV01 (compound .union true {body := .select {items := []}} b)
   boundary (compound .union true (scalar (.parameter (.anonymous 2)))
     (scalar (.parameter (.anonymous 1)))) "invalid" "representation.parameters" .identityV01
   boundary (compound .union true (scalar (.parameter (.anonymous 1)))

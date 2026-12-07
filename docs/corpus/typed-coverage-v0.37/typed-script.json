@@ -1,0 +1,24 @@
+{
+  "canonicalChanges": [],
+  "controls": 7,
+  "lostTypedRefutations": [],
+  "native_accepted_typed_gaps": [],
+  "outcomes": {
+    "accepted/typed": 1252,
+    "rejected/grammar-rejected": 15,
+    "rejected/typed": 38
+  },
+  "rawReductionGaps": [],
+  "reductionAcceptanceControls": 17,
+  "reductionControls": 36,
+  "server_version_num": "160015",
+  "sha256": {
+    "driver": "6b7d6de1e57c3c4d9012b28ec2dd4eddfa93510fb9c3fc17122461850c197b27",
+    "postgres": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "production_witnesses": "ef37852443f6f4bf023e1950f1c37647a1253f8bf729e389ac278573ad8dd61f",
+    "sqlean": "7e2ab544851cd526244d0c196d965dbca52fa755b50c1417597488bb01dc0a4e"
+  },
+  "source_canonical_static_checks": 152,
+  "staticRefutationGaps": [],
+  "witnesses": 1305
+}

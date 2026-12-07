@@ -124,19 +124,23 @@ mutual
     | foldedInteger (typed : ExprValidCore subqueries params env scope expr type uses)
         (folded : rawIntegerValue expr = some value) :
         ExprCollationValidCore subqueries profile params env scope expr type .none
-    | exists (query : subqueries env child output uses) :
+    | exists (query : subqueries (CTEEnv.nested env) child output uses) :
         ExprCollationValidCore subqueries profile params env scope (.exists child)
           (some ⟨.bool, false⟩) .none
-    | scalarQuery (query : subqueries env child [column] uses)
+    | scalarQuery (query : subqueries (CTEEnv.nested env) child [column] uses)
         (reentry : column.type.base.collatable = false ∨ column.collation.isSome = true) :
         ExprCollationValidCore subqueries profile params env scope (.scalarQuery child)
           (some ⟨column.type.base, true⟩) (.stored column.collation)
+    | arrayQuery (query : subqueries (CTEEnv.nested env) child [column] uses)
+        (reentry : column.type.base.collatable = false ∨ column.collation.isSome = true) :
+        ExprCollationValidCore subqueries profile params env scope (.arrayQuery child)
+          (some ⟨column.type.base.asArray, false⟩) (.stored column.collation)
     /-- PARAM_SUBLINK reentry is a stored child identity, independently of
     scalar SubLink's implicit-invalid collation boundary. -/
     | quantifiedRowQuery (typed : ExprValidCore subqueries params env scope
           (.quantifiedQuery op quantifier (.row fields) child) result uses)
         (left : ExprCollationListValidCore subqueries profile params env scope fields types derivations)
-        (query : subqueries env child output queryUses)
+        (query : subqueries (CTEEnv.nested env) child output queryUses)
         (selected : quantifiedRowSignature op (scalarInputs fields types)
           (output.map (fun column => ScalarInput.known column.type)) = some signatures)
         (pairs : SubqueryComparisonCollations fields types derivations output signatures) :
@@ -144,7 +148,7 @@ mutual
           (.quantifiedQuery op quantifier (.row fields) child) result .none
     | quantifiedQuery (typed : ExprValidCore subqueries params env scope (.quantifiedQuery op quantifier arg child) result uses)
         (left : ExprCollationValidCore subqueries profile params env scope arg type derivation)
-        (query : subqueries env child [column] queryUses)
+        (query : subqueries (CTEEnv.nested env) child [column] queryUses)
         (selected : comparisonOverload op (scalarInput arg type) (.known column.type) = some signature)
         (arguments : signature.inputs = [leftType, rightType])
         (merge : CollationDerivation.merge
@@ -153,7 +157,7 @@ mutual
         ExprCollationValidCore subqueries profile params env scope (.quantifiedQuery op quantifier arg child) result .none
     | inQuery (typed : ExprValidCore subqueries params env scope (.inQuery arg child) result uses)
         (left : ExprCollationValidCore subqueries profile params env scope arg type derivation)
-        (query : subqueries env child [column] queryUses)
+        (query : subqueries (CTEEnv.nested env) child [column] queryUses)
         (selected : equalityOverload (scalarInput arg type) (.known column.type) = some signature)
         (arguments : signature.inputs = [leftType, rightType])
         (merge : CollationDerivation.merge
@@ -162,7 +166,7 @@ mutual
         ExprCollationValidCore subqueries profile params env scope (.inQuery arg child) result .none
     | inRowQuery (typed : ExprValidCore subqueries params env scope (.inQuery (.row fields) child) result uses)
         (left : ExprCollationListValidCore subqueries profile params env scope fields types derivations)
-        (query : subqueries env child output queryUses)
+        (query : subqueries (CTEEnv.nested env) child output queryUses)
         (selected : rowDistinctSignature (scalarInputs fields types)
           (output.map (fun column => ScalarInput.known column.type)) = some signatures)
         (pairs : SubqueryComparisonCollations fields types derivations output signatures) :
@@ -179,7 +183,7 @@ mutual
         (application : CollationApplication expr es types targets)
         (coercions : contextualCollations es types derivations targets = some coerced)
         (merge : CollationDerivation.mergeList coerced = some input) :
-        ExprCollationValidCore subqueries profile params env scope expr type (resultCollation type input)
+        ExprCollationValidCore subqueries profile params env scope expr type (applicationResultCollation expr type input)
     | independent (typed : ExprValidCore subqueries params env scope expr type uses)
         (children : ExprCollationListValidCore subqueries profile params env scope es types derivations)
         (shape : IndependentCollationChildren expr es) :
@@ -323,7 +327,7 @@ abbrev ExprCollationValid (profile : Profile) (params : ParameterEnv) (scope : S
   ExprCollationValidCore subqueries profile params env scope expr type derivation
 
 namespace ExprCollationValid
-export ExprCollationValidCore (atom foldedInteger «exists» scalarQuery inQuery quantifiedQuery quantifiedRowQuery inRowQuery parameter column application independent cast collate castArray subscript rowComparison rowDistinct inList between extract defaultCall namedCall substring searchedCase simpleCase rec)
+export ExprCollationValidCore (atom foldedInteger «exists» scalarQuery arrayQuery inQuery quantifiedQuery quantifiedRowQuery inRowQuery parameter column application independent cast collate castArray subscript rowComparison rowDistinct inList between extract defaultCall namedCall substring searchedCase simpleCase rec)
 end ExprCollationValid
 
 abbrev ExprCollationListValid (profile : Profile) (params : ParameterEnv) (scope : Scope) (exprs : List Advanced.Expr) (types : List ExprType) (derivations : List CollationDerivation)

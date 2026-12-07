@@ -67,6 +67,10 @@ def parsingTests : IO Nat := do
     .binary .sub (.binary .sub (.literal (.int 10)) (.literal (.int 3))) (.literal (.int 2)),
     .binary .div (.binary .div (.literal (.int 12)) (.literal (.int 3))) (.literal (.int 2))])
     "subtraction and division must associate left"
+  let modulo ← expectOk "remainder precedence" (parseQuery "SELECT 17 % 5 * 2 FROM t")
+  SQLean.Tests.assert (modulo.selectList == [.binary .mul (.binary .mod (.literal (.int 17)) (.literal (.int 5)))
+    (.literal (.int 2))]) "legacy remainder must bind at multiplicative precedence"
+  let _ ← expectOk "rendered remainder" (parseQuery (toSql modulo))
   let escaped ← expectOk "escaping" (parseQuery "SELECT 'O''Brien', \"a\"\"b\" FROM \"T\"")
   SQLean.Tests.assert (escaped == { table := "T", selectList := [.literal (.text "O'Brien"), .column "a\"b"] })
     "quoted names or escaped strings changed"

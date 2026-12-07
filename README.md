@@ -5,16 +5,15 @@ coverage is complete. APIs and proof profiles remain experimental; the
 [coverage and release checklist](docs/releases/0.0.1-alpha.md) records the
 current assurance levels and outstanding obligations.
 
-A Lean 4 SQL parser with public AST interfaces, canonical SQL rendering, and proof-carrying static validation. It supports SELECT with joins, grouping, aggregates, derived tables, ordinary and recursive CTEs, UNION/UNION ALL, and queries without FROM, plus single-table INSERT, UPDATE, and DELETE. PostgreSQL extensions include DISTINCT ON, aggregate FILTER, casts, LIKE/ILIKE, IN/BETWEEN, NULLS ordering, and mutation RETURNING. The advanced statement interface also supports correlated IN/EXISTS and scalar subqueries, LATERAL, USING/NATURAL joins, INTERSECT/EXCEPT, ON CONFLICT, INSERT SELECT, NULL, exact decimal/exponent literals, typed parameters, and table DDL. The project uses Lean **4.34.0**, with no external Lean package dependencies.
+A Lean 4 SQL parser with public AST interfaces, canonical SQL rendering, and proof-carrying static validation. It supports SELECT with joins, grouping, aggregates, derived tables, ordinary and recursive CTEs, UNION/UNION ALL, and queries without FROM, plus INSERT, UPDATE, DELETE and PostgreSQL 16 MERGE. PostgreSQL extensions include DISTINCT ON, aggregate FILTER, casts, LIKE/ILIKE, IN/BETWEEN, NULLS ordering, and mutation RETURNING. The advanced statement interface also supports correlated IN/EXISTS and scalar subqueries, LATERAL, USING/NATURAL joins, INTERSECT/EXCEPT, ON CONFLICT, INSERT SELECT, NULL, exact decimal/exponent literals, typed parameters, and table DDL. The project uses Lean **4.34.0**, with no external Lean package dependencies.
 
-The [SELECT validity contract draft](docs/SELECT_validity_contract.md) now has a
-first implementation with explicit assurance tiers. The independent proof tier
-currently covers source-free SELECTs, base tables and nested non-LATERAL
-derived tables joined with CROSS or INNER/LEFT/RIGHT/FULL JOIN using ON,
-USING or NATURAL matching. The broader SELECT
-family and mutation/DDL syntax remain available through the existing APIs and
-the expanded executable-check tier. This is an initial contract milestone,
-not a claim that the complete draft has been implemented.
+The independent proof tier covers a growing set of typed statements. The
+[PostgreSQL 16 bootstrap checkpoint](docs/postgresql-16-typed-coverage.md)
+describes the SELECT, mutation, table DDL, transaction, utility and embedded
+language rules, their native checks, and the remaining typed coverage. The typed parser accepts all 276 statements in the [pinned application syntax cohort](docs/corpus/typed-coverage-v0.37/README.md).
+The public CLI selects a statement-specific profile with `--assurance contract`. PostgreSQL 16.15 described 270 of those inputs. SQLean certified 268 matching output descriptors and identified both Q15 view errors. The frozen replay also records one positive certificate for every executable statement family.
+
+The full-source replay also produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The replay records canonical raw-tree comparisons and per-statement static outcomes. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
 
 The full PostgreSQL target is pinned to **16.15**, commit
 `f0595c3d839debdb140903621c1b44a4f4d86256`. A separate
@@ -23,11 +22,17 @@ context-free production and returns a concrete syntax tree with an independent
 Lean derivation. Its UTF-8 lexer retains exact source spelling and byte offsets,
 and its source renderer carries an exact reconstruction proof. This API is
 available as `SQLean.PostgresGrammar.parse`, `sqlean --postgres-grammar`, and
-`sqlean_pg_grammar` (including JSONL batch input). The report explicitly keeps
+`sqlean_pg_grammar` (including JSONL batch input). Use `parseMode` in Lean
+or `--mode` on either CLI to select any of PostgreSQL's six raw parser entry
+modes. For example, `sqlean_pg_grammar --mode type-name 'numeric(10,2)[]'`
+certifies a `Typename` derivation over those source tokens. PL/pgSQL expressions
+and assignments have their own fragment derivations. The report explicitly keeps
 PostgreSQL's C semantic actions and static SQL validity unchecked. Full grammar
 data does not expand the typed AST or certify every PostgreSQL statement.
 
-The [v0.36 VALUES increment](docs/values-query-contract-v0.36.md) adds
+Use `sqlean --postgres-typed` to inspect a typed script. Each top-level statement has its UTF-8 byte span, structured AST, canonical SQL and the same static report as `--assurance contract`. Pass a schema with `--schema`. For a script whose catalog changes, supply a `statementContexts` array with one schema snapshot per statement. The report identifies whether it used per-statement snapshots or a shared snapshot. The five fragment modes expose typed type names, expressions and assignment paths. [Script and fragment API](docs/postgresql-16-typed-coverage.md#typed-scripts-and-fragments)
+
+At the preceding checkpoint, the [v0.36 VALUES increment](docs/values-query-contract-v0.36.md) adds
 VALUES query bodies and PostgreSQL 16 anonymous derived sources to independent
 validity and renderer preservation. Fifty authored queries and fifty unchanged
 source queries pass their finite gates; all fifty sources have complete
@@ -545,11 +550,10 @@ printf '%s\n' 'SELECT id FROM users' | lake exe sqlean
 
 The CLI prints canonical SQL; `--ast` selects AST output. `--schema` additionally validates the statement and reports selected/RETURNING output types (or the mutation category when no rows are returned). Syntax/validation failures exit with status 1; invalid CLI arguments exit with status 2. Parsing or certifying SQL does not execute it. DDL validation reports an in-memory catalog transition without changing a database.
 
-SELECT assurance is opt-in, so existing CLI output and all earlier parser APIs
-keep their behavior. Choose one tier before checking:
+Choose an assurance tier explicitly when a machine-readable report is needed.
 
-- `--assurance contract` uses `sqlean-basic-select-v0.36` with its declared
-  collation snapshot.
+- `--assurance contract` uses `sqlean-basic-select-v0.37` for queries and a statement-specific
+  profile for other supported forms.
   `valid` carries an independent declarative derivation in the Lean API.
   `invalid` reports a violated profile condition, `unsupported` reports a
   missing rule or excluded feature, and `inconclusive` reports budget exhaustion.
@@ -587,8 +591,7 @@ Exit status is 0 for `valid`/`checked`/`parsed`, 1 for
 `unsupported`, and 4 for `inconclusive`. Parse errors remain separate from
 AST-validity outcomes and are printed on stderr. `--max-depth N` changes the
 SELECT checking budget (default 1,024); zero is inconclusive, not invalid SQL.
-It cannot be used with syntax mode, and custom budgets for mutations/DDL are
-unsupported. Assurance mode cannot be combined with `--ast` or `--postgres`.
+The declarative tier also accepts a custom budget for mutation and DDL checks. Assurance mode cannot be combined with `--ast` or `--postgres`.
 
 The current independent profile has the following explicit boundary:
 
@@ -700,8 +703,11 @@ qualifier. Outer locking of a derived source remains Unsupported, including base
 children.
 Independent rules for grouping/aggregates, correlation and LATERAL remain future
 milestones.
-DISTINCT ON also requires a separate rule. These forms
-remain supported by the expanded parser/checker. The contract draft remains the
+The independent PostgreSQL DISTINCT ON rule accepts keys and sort items that denote
+unique projected labels or in-range ordinals. Keys need known sortable types and
+determinate collations. An initial ORDER BY may permute or omit keys until the
+first tie-breaker, which requires all keys to have appeared. The expanded checker
+also covers expression keys and grouped queries. The contract draft remains the
 target for the general SELECT family; the first implementation does not claim
 complete coverage or completeness of its checker.
 
@@ -1014,7 +1020,7 @@ DELETE FROM orders WHERE status = 'cancelled'
 RETURNING orders.*, CAST(amount AS TEXT) AS amount_text;
 ```
 
-The statement certificate validates the complete mutation before checking RETURNING. Projection names resolve against the target table; wildcards, qualified columns, aliases, and scalar expressions are supported. Aggregates are forbidden, and the projection must be nonempty. Bare mutations still return an empty output-type list; RETURNING statements report their projection types. The legacy mutation constructors retain their existing expression grammar. The advanced statement constructors add target aliases, ON CONFLICT, rich mutation expressions, and RETURNING subqueries. UPDATE FROM, DELETE USING, and old/new row aliases remain unsupported. The library does not execute mutations or model trigger effects. See PostgreSQL's [RETURNING documentation](https://www.postgresql.org/docs/current/dml-returning.html).
+The statement certificate validates the complete mutation before checking RETURNING. Projection names resolve against the target table and any joined mutation sources. Wildcards, qualified columns, aliases, and scalar expressions are supported. Aggregates are forbidden, and the projection must be nonempty. Bare mutations still return an empty output-type list; RETURNING statements report their projection types. The legacy mutation constructors retain their existing expression grammar. The advanced statement constructors add target aliases, ON CONFLICT, rich mutation expressions, and RETURNING subqueries. The independent mutation contract supports UPDATE FROM and DELETE USING. Stored-row effects and old/new row alias syntax are outside this PostgreSQL 16 profile. The library does not execute mutations or model trigger effects. See PostgreSQL's [RETURNING documentation](https://www.postgresql.org/docs/current/dml-returning.html).
 
 The original relational and CRUD grammar remains available through the compatibility APIs. Its grammar is:
 
@@ -1063,13 +1069,13 @@ castType  = INT | INTEGER | TEXT | BOOL | BOOLEAN | REAL | DOUBLE PRECISION ;
 
 In this compatibility grammar, qualification, PostgreSQL scalar expressions, IS NULL, and aggregates extend SELECT; RETURNING supports the scalar subset. Legacy INSERT values and UPDATE/DELETE clauses retain their original unqualified expression grammar. Advanced mutations use `Advanced.Expr`, including NULL, decimals, parameters, and subqueries. Aggregates take one expression, except COUNT(*). COUNT(DISTINCT *) is rejected. Ordinary columns named `count`, `sum`, `avg`, `min`, or `max` remain usable without parentheses. Nested SELECTs cannot contain semicolons.
 
-Postfix casts bind before unary signs, followed by multiplication/division, addition/subtraction, the predicate/comparison tier, NOT, AND, and OR. Binary chains associate left. This subset uses a single nonchainable tier for comparison operators, LIKE/ILIKE, IN, BETWEEN, and IS NULL; use parentheses for mixed forms such as `(name LIKE 'a%') = TRUE`. It does not implement PostgreSQL's complete operator precedence table. Comparison chains such as `a < b < c` are rejected. Integers are arbitrary-precision decimal numerals; a leading sign is a separate unary AST node. The original compatibility grammar takes unsigned integer LIMIT/OFFSET literals. The advanced grammar accepts expression bounds, including parameters and casts, with either LIMIT/OFFSET order or OFFSET alone. SQLite comma-style LIMIT remains literal-only and requires LIMIT before OFFSET; LIMIT ALL remains deferred in the typed AST. See the [pagination contract](docs/pagination-contract-v0.2.md) for static and runtime obligations.
+Postfix casts bind before unary signs, followed by multiplication/division, addition/subtraction, the predicate/comparison tier, NOT, AND, and OR. Binary chains associate left. This subset uses a single nonchainable tier for comparison operators, LIKE/ILIKE, IN, BETWEEN, and IS NULL; use parentheses for mixed forms such as `(name LIKE 'a%') = TRUE`. It does not implement PostgreSQL's complete operator precedence table. Comparison chains such as `a < b < c` are rejected. Integers are arbitrary-precision decimal numerals; a leading sign is a separate unary AST node. The original compatibility grammar takes unsigned integer LIMIT/OFFSET literals. The advanced grammar accepts expression bounds, including parameters and casts, with either LIMIT/OFFSET order or OFFSET alone. PostgreSQL `LIMIT ALL` produces an explicit NULL limit in the typed AST and renders as `LIMIT NULL`. SQLite comma-style LIMIT remains literal-only and requires LIMIT before OFFSET. See the [pagination contract](docs/pagination-contract-v0.2.md) for static and runtime obligations.
 
 GROUP BY and ORDER BY accept expressions, whole-key result aliases, or one-based selected-column positions. Zero, negative, and out-of-range positions are rejected by validation. GROUP BY prefers an input column when its name conflicts with a result alias; ORDER BY prefers the output name. Output-name lookup includes natural bare-column names and explicit aliases; repeated names must denote identical expressions after column resolution. Aliases inside larger expressions and aliases in HAVING are not substituted. With DISTINCT, sort expressions must occur in the selected projection after alias/ordinal expansion. Wildcards expand in FROM/JOIN column order.
 
 An aggregate query's SELECT, HAVING, and ORDER BY expressions must use grouping keys, constants, aggregates, or expressions built from them. GROUP BY expressions are compared structurally after resolving column names, so an unqualified column and its uniquely resolved qualified form agree. Functional dependencies, such as assuming another column is determined by a grouped primary key, are not inferred. Aggregates are forbidden in WHERE, ON, GROUP BY, and arguments to other aggregates. HAVING also creates an aggregate query when GROUP BY is absent.
 
-The typed AST remains a SQL subset, separate from the complete grammar interface. Remaining unsupported typed forms include recursive SEARCH/CYCLE, window functions, variadic call notation, additional JSON/array operators, database-qualified relation names, DML CTEs, UPDATE FROM, DELETE USING, row-valued IN, per-value DEFAULT, and transaction commands. DDL is limited to the table forms described below; foreign keys, CHECK constraints, views, indexes, sequences, permissions, and schema DDL are not modeled. Exactly one statement and at most one trailing semicolon are accepted.
+The public typed AST covers all 125 outer PostgreSQL statement families to varying depths. The source-production and corpus reports track syntax acceptance and static contracts for each family. Open forms include recursive SEARCH/CYCLE, general window frames, SQL/JSON and XML expressions, and database-qualified query relations. Table DDL includes checked foreign keys, CHECK constraints, identity and generated attributes, inheritance and partitions in the registered catalog profiles. Indexes, sequences, privileges, schemas and views have their own static contracts. The typed CLI accepts one statement with an optional trailing semicolon. [Typed coverage and remaining work](docs/postgresql-16-typed-coverage.md) · [Frozen corpus replay](docs/corpus/typed-coverage-v0.37/README.md)
 
 Keywords are case-insensitive. Unquoted identifiers begin with ASCII letters or `_`, followed by ASCII letters, digits, or `_`; the advanced lexer also permits `$` after the first character. Double-quoted identifiers preserve spelling and allow reserved words. The original reserved-word policies are in `Parser.crudReservedWords` and `Parser.relationalReservedWords`; advanced syntax has its own reserved-word set. Escape quotes by doubling them: `'O''Brien'` and `"a""b"`. Empty quoted identifiers are rejected. Strings and quoted identifiers support Unicode. Both lexers accept `--` line comments and `/* ... */` comments; the advanced lexer additionally supports nested block comments. Parse errors carry a zero-based character offset and one-based line/column positions.
 

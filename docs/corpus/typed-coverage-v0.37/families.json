@@ -1,0 +1,515 @@
+{
+  "postgresql_version": "16.15",
+  "total_statement_families": 125,
+  "sha256": {
+    "sqlean": "df8049c6bf19f87ce19e0ad966ac586761759051e4ea262e73dd02ce9351cd1a",
+    "sqlean_pg_grammar": "c2fa96df405bed0ddf2472385e0525f45a77df73850b5628238f4d64d9c8dd4a",
+    "check_postgresql_typed_families.py": "507e6b442f83d311721424d402373db8f50778a063bf65a7018e647b2287e11f"
+  },
+  "scope": "At least one typed independent certificate for each listed family.",
+  "with_witness": {
+    "AlterTSDictionaryStmt": {
+      "sql": "ALTER TEXT SEARCH DICTIONARY d (Accept=false)",
+      "profile": "sqlean-pg16-text-search-ddl-v0.1"
+    },
+    "AlterTSConfigurationStmt": {
+      "sql": "ALTER TEXT SEARCH CONFIGURATION cfg ADD MAPPING FOR word WITH d",
+      "profile": "sqlean-pg16-text-search-ddl-v0.1"
+    },
+    "SecLabelStmt": {
+      "sql": "SECURITY LABEL ON TABLE app.archive IS 'classified'",
+      "profile": "sqlean-pg16-security-label-v0.1"
+    },
+    "RuleStmt": {
+      "sql": "CREATE RULE no_negative AS ON INSERT TO controls WHERE new.id < 0 DO INSTEAD NOTHING",
+      "profile": "sqlean-pg16-rule-v0.1"
+    },
+    "CreateTrigStmt": {
+      "sql": "CREATE TRIGGER tally AFTER UPDATE OF id ON controls FOR EACH ROW WHEN (new.id <> old.id) EXECUTE FUNCTION register_change()",
+      "profile": "sqlean-pg16-create-trigger-v0.1"
+    },
+    "CreateAmStmt": {
+      "sql": "CREATE ACCESS METHOD custom_tree TYPE INDEX HANDLER bthandler",
+      "profile": "sqlean-pg16-handler-ddl-v0.1"
+    },
+    "CreatePLangStmt": {
+      "sql": "CREATE LANGUAGE custom_language HANDLER plpgsql_call_handler",
+      "profile": "sqlean-pg16-handler-ddl-v0.1"
+    },
+    "CreateConversionStmt": {
+      "sql": "CREATE CONVERSION app.conv FOR 'LATIN1' TO 'UTF8' FROM iso8859_1_to_utf8",
+      "profile": "sqlean-pg16-handler-ddl-v0.1"
+    },
+    "CopyStmt": {
+      "sql": "COPY (SELECT 1 AS id) TO STDOUT WITH (FORMAT csv, HEADER)",
+      "profile": "sqlean-pg16-copy-v0.1"
+    },
+    "LockStmt": {
+      "sql": "LOCK TABLE ONLY controls IN ROW EXCLUSIVE MODE NOWAIT",
+      "profile": "sqlean-pg16-transaction-control-v0.1"
+    },
+    "ConstraintsSetStmt": {
+      "sql": "SET CONSTRAINTS public.check_later DEFERRED",
+      "profile": "sqlean-pg16-transaction-control-v0.1"
+    },
+    "DeclareCursorStmt": {
+      "sql": "DECLARE inspection SCROLL CURSOR FOR SELECT 1 AS id",
+      "profile": "sqlean-pg16-cursor-v0.1"
+    },
+    "FetchStmt": {
+      "sql": "FETCH NEXT FROM inspection",
+      "profile": "sqlean-pg16-cursor-v0.1"
+    },
+    "ClosePortalStmt": {
+      "sql": "CLOSE inspection",
+      "profile": "sqlean-pg16-cursor-v0.1"
+    },
+    "IndexStmt": {
+      "sql": "CREATE INDEX lookup ON records (id DESC)",
+      "profile": "sqlean-pg16-column-index-v0.1"
+    },
+    "RemoveFuncStmt": {
+      "sql": "DROP PROCEDURE public.typed_witness(integer)",
+      "profile": "sqlean-pg16-drop-routine-v0.1"
+    },
+    "DefineStmt": {
+      "sql": "CREATE TYPE app.fresh AS ENUM ('yes','no')",
+      "profile": "sqlean-pg16-enum-ddl-v0.1"
+    },
+    "AlterOperatorStmt": {
+      "sql": "ALTER OPERATOR app.=== (integer,integer) SET (RESTRICT = pg_catalog.eqsel)",
+      "profile": "sqlean-pg16-operator-aggregate-ddl-v0.1"
+    },
+    "RemoveOperStmt": {
+      "sql": "DROP OPERATOR app.=== (integer,integer)",
+      "profile": "sqlean-pg16-operator-aggregate-ddl-v0.1"
+    },
+    "RemoveAggrStmt": {
+      "sql": "DROP AGGREGATE app.total(integer)",
+      "profile": "sqlean-pg16-operator-aggregate-ddl-v0.1"
+    },
+    "CreateOpFamilyStmt": {
+      "sql": "CREATE OPERATOR FAMILY app.ints USING hash",
+      "profile": "sqlean-pg16-operator-classes-v0.1"
+    },
+    "CreateOpClassStmt": {
+      "sql": "CREATE OPERATOR CLASS hints FOR TYPE int USING hash FAMILY ints AS OPERATOR 1 =, FUNCTION 1 pg_catalog.hashint4(integer)",
+      "profile": "sqlean-pg16-operator-classes-v0.1"
+    },
+    "AlterOpFamilyStmt": {
+      "sql": "ALTER OPERATOR FAMILY ints USING hash ADD FUNCTION 2 pg_catalog.hashint4extended(integer,bigint)",
+      "profile": "sqlean-pg16-operator-classes-v0.1"
+    },
+    "DropOpClassStmt": {
+      "sql": "DROP OPERATOR CLASS hints USING hash",
+      "profile": "sqlean-pg16-operator-classes-v0.1"
+    },
+    "DropOpFamilyStmt": {
+      "sql": "DROP OPERATOR FAMILY ints USING hash",
+      "profile": "sqlean-pg16-operator-classes-v0.1"
+    },
+    "CreateForeignTableStmt": {
+      "sql": "CREATE FOREIGN TABLE app.link (n integer) SERVER loopback",
+      "profile": "sqlean-pg16-foreign-tables-v0.1"
+    },
+    "ImportForeignSchemaStmt": {
+      "sql": "IMPORT FOREIGN SCHEMA remote LIMIT TO (items) FROM SERVER loopback INTO app",
+      "profile": "sqlean-pg16-foreign-tables-v0.1"
+    },
+    "CreateDomainStmt": {
+      "sql": "CREATE DOMAIN app.positive AS integer CONSTRAINT above_zero CHECK (VALUE > 0)",
+      "profile": "sqlean-pg16-type-definitions-v0.1"
+    },
+    "AlterDomainStmt": {
+      "sql": "ALTER DOMAIN app.positive SET DEFAULT 5",
+      "profile": "sqlean-pg16-type-definitions-v0.1"
+    },
+    "AlterCompositeTypeStmt": {
+      "sql": "ALTER TYPE app.pair ADD ATTRIBUTE x varchar(4)",
+      "profile": "sqlean-pg16-type-definitions-v0.1"
+    },
+    "AlterTypeStmt": {
+      "sql": "ALTER TYPE app.payload SET (STORAGE = main)",
+      "profile": "sqlean-pg16-type-definitions-v0.1"
+    },
+    "CreateAsStmt": {
+      "sql": "CREATE TABLE app.ct_copy AS SELECT 1 AS i",
+      "profile": "sqlean-pg16-materialization-v0.1"
+    },
+    "CreateMatViewStmt": {
+      "sql": "CREATE MATERIALIZED VIEW app.ct_view AS SELECT i FROM app.ct_copy WITH NO DATA",
+      "profile": "sqlean-pg16-materialization-v0.1"
+    },
+    "RefreshMatViewStmt": {
+      "sql": "REFRESH MATERIALIZED VIEW app.ct_view",
+      "profile": "sqlean-pg16-materialization-v0.1"
+    },
+    "CreateCastStmt": {
+      "sql": "CREATE CAST (app.shade AS text) WITH INOUT AS ASSIGNMENT",
+      "profile": "sqlean-pg16-conversion-ddl-v0.1"
+    },
+    "DropCastStmt": {
+      "sql": "DROP CAST (app.shade AS text)",
+      "profile": "sqlean-pg16-conversion-ddl-v0.1"
+    },
+    "CreateTransformStmt": {
+      "sql": "CREATE TRANSFORM FOR app.hstore LANGUAGE plpython3u (FROM SQL WITH FUNCTION app.hstore_to_plpython3(internal))",
+      "profile": "sqlean-pg16-conversion-ddl-v0.1"
+    },
+    "DropTransformStmt": {
+      "sql": "DROP TRANSFORM FOR app.hstore LANGUAGE plpython3u",
+      "profile": "sqlean-pg16-conversion-ddl-v0.1"
+    },
+    "CreateExtensionStmt": {
+      "sql": "CREATE EXTENSION audit VERSION '1'",
+      "profile": "sqlean-pg16-extension-v0.1"
+    },
+    "AlterExtensionStmt": {
+      "sql": "ALTER EXTENSION audit UPDATE",
+      "profile": "sqlean-pg16-extension-v0.1"
+    },
+    "AlterExtensionContentsStmt": {
+      "sql": "ALTER EXTENSION audit ADD TABLE app.events",
+      "profile": "sqlean-pg16-extension-v0.1"
+    },
+    "CreateTableSpaceStmt": {
+      "sql": "CREATE TABLESPACE fast LOCATION '/srv/sample'",
+      "profile": "sqlean-pg16-tablespace-ddl-v0.1"
+    },
+    "AlterTblSpcStmt": {
+      "sql": "ALTER TABLESPACE fast SET (random_page_cost=1.5)",
+      "profile": "sqlean-pg16-tablespace-ddl-v0.1"
+    },
+    "DropTableSpaceStmt": {
+      "sql": "DROP TABLESPACE fast",
+      "profile": "sqlean-pg16-tablespace-ddl-v0.1"
+    },
+    "CommentStmt": {
+      "sql": "COMMENT ON COLUMN app.t.c IS 'field'",
+      "profile": "sqlean-pg16-object-comment-v0.1"
+    },
+    "AlterDefaultPrivilegesStmt": {
+      "sql": "ALTER DEFAULT PRIVILEGES GRANT USAGE ON SEQUENCES TO reader",
+      "profile": "sqlean-pg16-default-privileges-v0.1"
+    },
+    "CreateSeqStmt": {
+      "sql": "CREATE SEQUENCE fresh_counter AS SMALLINT",
+      "profile": "sqlean-pg16-sequence-ddl-v0.1"
+    },
+    "AlterSeqStmt": {
+      "sql": "ALTER SEQUENCE fresh_counter RESTART WITH 13",
+      "profile": "sqlean-pg16-sequence-ddl-v0.1"
+    },
+    "CreatedbStmt": {
+      "sql": "CREATE DATABASE fresh",
+      "profile": "sqlean-pg16-database-ddl-v0.1"
+    },
+    "AlterDatabaseStmt": {
+      "sql": "ALTER DATABASE postgres CONNECTION LIMIT 20",
+      "profile": "sqlean-pg16-database-ddl-v0.1"
+    },
+    "AlterDatabaseSetStmt": {
+      "sql": "ALTER DATABASE postgres SET enable_seqscan TO OFF",
+      "profile": "sqlean-pg16-database-ddl-v0.1"
+    },
+    "DropdbStmt": {
+      "sql": "DROP DATABASE IF EXISTS absent",
+      "profile": "sqlean-pg16-database-ddl-v0.1"
+    },
+    "AlterOwnerStmt": {
+      "sql": "ALTER DATABASE postgres OWNER TO root",
+      "profile": "sqlean-pg16-database-ddl-v0.1"
+    },
+    "AlterRoleSetStmt": {
+      "sql": "ALTER ROLE reader SET enable_seqscan TO OFF",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "ClusterStmt": {
+      "sql": "CLUSTER app.data USING data_idx",
+      "profile": "sqlean-pg16-index-maintenance-v0.1"
+    },
+    "AlterSystemStmt": {
+      "sql": "ALTER SYSTEM SET enable_seqscan TO off",
+      "profile": "sqlean-pg16-alter-system-v0.1"
+    },
+    "CreateStatsStmt": {
+      "sql": "CREATE STATISTICS ON (id+1) FROM app.data",
+      "profile": "sqlean-pg16-extended-statistics-v0.1"
+    },
+    "AlterStatsStmt": {
+      "sql": "ALTER STATISTICS app.hist SET STATISTICS 42",
+      "profile": "sqlean-pg16-extended-statistics-v0.1"
+    },
+    "AlterGroupStmt": {
+      "sql": "ALTER GROUP team ADD USER reader",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "CreatePolicyStmt": {
+      "sql": "CREATE POLICY visible ON app.data FOR SELECT TO reader USING (id > 0)",
+      "profile": "sqlean-pg16-row-policy-v0.1"
+    },
+    "AlterPolicyStmt": {
+      "sql": "ALTER POLICY existing ON app.data USING (id < 10)",
+      "profile": "sqlean-pg16-row-policy-v0.1"
+    },
+    "CreateEventTrigStmt": {
+      "sql": "CREATE EVENT TRIGGER fresh ON ddl_command_end WHEN tag IN ('CREATE TABLE') EXECUTE FUNCTION public.observe()",
+      "profile": "sqlean-pg16-event-trigger-v0.1"
+    },
+    "AlterEventTrigStmt": {
+      "sql": "ALTER EVENT TRIGGER log DISABLE",
+      "profile": "sqlean-pg16-event-trigger-v0.1"
+    },
+    "CreatePublicationStmt": {
+      "sql": "CREATE PUBLICATION fresh FOR TABLE data (id)",
+      "profile": "sqlean-pg16-logical-replication-v0.1"
+    },
+    "AlterPublicationStmt": {
+      "sql": "ALTER PUBLICATION pub SET (publish = 'insert')",
+      "profile": "sqlean-pg16-logical-replication-v0.1"
+    },
+    "CreateSubscriptionStmt": {
+      "sql": "CREATE SUBSCRIPTION fresh CONNECTION '' PUBLICATION remote WITH (connect=false,slot_name=NONE)",
+      "profile": "sqlean-pg16-logical-replication-v0.1"
+    },
+    "AlterSubscriptionStmt": {
+      "sql": "ALTER SUBSCRIPTION sub ADD PUBLICATION another WITH (refresh=false)",
+      "profile": "sqlean-pg16-logical-replication-v0.1"
+    },
+    "DropSubscriptionStmt": {
+      "sql": "DROP SUBSCRIPTION sub",
+      "profile": "sqlean-pg16-logical-replication-v0.1"
+    },
+    "CreateFdwStmt": {
+      "sql": "CREATE FOREIGN DATA WRAPPER added",
+      "profile": "sqlean-pg16-foreign-catalog-v0.1"
+    },
+    "AlterFdwStmt": {
+      "sql": "ALTER FOREIGN DATA WRAPPER demo NO VALIDATOR",
+      "profile": "sqlean-pg16-foreign-catalog-v0.1"
+    },
+    "CreateForeignServerStmt": {
+      "sql": "CREATE SERVER fresh FOREIGN DATA WRAPPER demo",
+      "profile": "sqlean-pg16-foreign-catalog-v0.1"
+    },
+    "AlterForeignServerStmt": {
+      "sql": "ALTER SERVER remote VERSION '2'",
+      "profile": "sqlean-pg16-foreign-catalog-v0.1"
+    },
+    "CreateUserMappingStmt": {
+      "sql": "CREATE USER MAPPING FOR reader SERVER remote",
+      "profile": "sqlean-pg16-foreign-catalog-v0.1"
+    },
+    "AlterUserMappingStmt": {
+      "sql": "ALTER USER MAPPING FOR PUBLIC SERVER remote OPTIONS (ADD opt 'yes')",
+      "profile": "sqlean-pg16-foreign-catalog-v0.1"
+    },
+    "DropUserMappingStmt": {
+      "sql": "DROP USER MAPPING FOR PUBLIC SERVER remote",
+      "profile": "sqlean-pg16-foreign-catalog-v0.1"
+    },
+    "ReindexStmt": {
+      "sql": "REINDEX TABLE app.data",
+      "profile": "sqlean-pg16-index-maintenance-v0.1"
+    },
+    "VacuumStmt": {
+      "sql": "VACUUM (ONLY_DATABASE_STATS)",
+      "profile": "sqlean-pg16-vacuum-analyze-v0.1"
+    },
+    "AnalyzeStmt": {
+      "sql": "ANALYZE (SKIP_LOCKED, BUFFER_USAGE_LIMIT 128)",
+      "profile": "sqlean-pg16-vacuum-analyze-v0.1"
+    },
+    "AlterCollationStmt": {
+      "sql": "ALTER COLLATION a.english REFRESH VERSION",
+      "profile": "sqlean-pg16-collation-version-v0.1"
+    },
+    "LoadStmt": {
+      "sql": "LOAD 'plpgsql'",
+      "profile": "sqlean-pg16-load-v0.1"
+    },
+    "AlterFunctionStmt": {
+      "sql": "ALTER FUNCTION a.f(integer) STABLE STRICT",
+      "profile": "sqlean-pg16-routine-properties-v0.1"
+    },
+    "AlterObjectSchemaStmt": {
+      "sql": "ALTER FUNCTION a.f(int) SET SCHEMA b",
+      "profile": "sqlean-pg16-object-schema-dependencies-v0.1"
+    },
+    "AlterObjectDependsStmt": {
+      "sql": "ALTER ROUTINE a.f(integer) DEPENDS ON EXTENSION plpgsql",
+      "profile": "sqlean-pg16-object-schema-dependencies-v0.1"
+    },
+    "DropOwnedStmt": {
+      "sql": "DROP OWNED BY worker CASCADE",
+      "profile": "sqlean-pg16-bulk-ownership-v0.1"
+    },
+    "ReassignOwnedStmt": {
+      "sql": "REASSIGN OWNED BY worker TO CURRENT_USER",
+      "profile": "sqlean-pg16-bulk-ownership-v0.1"
+    },
+    "GrantStmt": {
+      "sql": "GRANT SELECT (id) ON app.data TO reader",
+      "profile": "sqlean-pg16-object-privileges-v0.1"
+    },
+    "RevokeStmt": {
+      "sql": "REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA app FROM reader CASCADE",
+      "profile": "sqlean-pg16-object-privileges-v0.1"
+    },
+    "GrantRoleStmt": {
+      "sql": "GRANT team TO reader WITH ADMIN OPTION",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "RevokeRoleStmt": {
+      "sql": "REVOKE team FROM reader",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "CreateRoleStmt": {
+      "sql": "CREATE ROLE worker NOLOGIN",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "CreateUserStmt": {
+      "sql": "CREATE USER worker INHERIT",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "CreateGroupStmt": {
+      "sql": "CREATE GROUP worker",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "AlterRoleStmt": {
+      "sql": "ALTER USER worker LOGIN",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "DropRoleStmt": {
+      "sql": "DROP GROUP IF EXISTS absent",
+      "profile": "sqlean-pg16-role-ddl-v0.1"
+    },
+    "AlterEnumStmt": {
+      "sql": "ALTER TYPE app.state ADD VALUE 'done'",
+      "profile": "sqlean-pg16-enum-ddl-v0.1"
+    },
+    "CallStmt": {
+      "sql": "CALL typed_witness(1)",
+      "profile": "sqlean-pg16-procedure-call-v0.1"
+    },
+    "VariableSetStmt": {
+      "sql": "SET enable_seqscan TO off",
+      "profile": "sqlean-pg16-guc-v0.1"
+    },
+    "VariableResetStmt": {
+      "sql": "RESET enable_indexscan",
+      "profile": "sqlean-pg16-guc-v0.1"
+    },
+    "VariableShowStmt": {
+      "sql": "SHOW enable_hashjoin",
+      "profile": "sqlean-pg16-guc-v0.1"
+    },
+    "CreateSchemaStmt": {
+      "sql": "CREATE SCHEMA sample AUTHORIZATION owner",
+      "profile": "sqlean-pg16-create-schema-v0.1"
+    },
+    "ViewStmt": {
+      "sql": "CREATE VIEW sample_view AS SELECT id FROM users",
+      "profile": "sqlean-pg16-view-v0.1"
+    },
+    "PrepareStmt": {
+      "sql": "PREPARE witness(int) AS SELECT $1 AS result",
+      "profile": "sqlean-pg16-prepared-v0.1"
+    },
+    "ExecuteStmt": {
+      "sql": "EXECUTE witness(1)",
+      "profile": "sqlean-pg16-prepared-v0.1"
+    },
+    "DeallocateStmt": {
+      "sql": "DEALLOCATE witness",
+      "profile": "sqlean-pg16-prepared-v0.1"
+    },
+    "TruncateStmt": {
+      "sql": "TRUNCATE TABLE users",
+      "profile": "sqlean-pg16-truncate-v0.1"
+    },
+    "CreateFunctionStmt": {
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE sql RETURN 1",
+      "profile": "sqlean-pg16-routine-body-v0.1"
+    },
+    "SelectStmt": {
+      "sql": "SELECT DISTINCT ON (id) id FROM users ORDER BY id",
+      "profile": "sqlean-basic-select-v0.37"
+    },
+    "InsertStmt": {
+      "sql": "INSERT INTO users (id) VALUES (7)",
+      "profile": "sqlean-pg16-mutation-v0.1"
+    },
+    "UpdateStmt": {
+      "sql": "UPDATE users SET age = 18 RETURNING id",
+      "profile": "sqlean-pg16-mutation-v0.1"
+    },
+    "DeleteStmt": {
+      "sql": "DELETE FROM users RETURNING *",
+      "profile": "sqlean-pg16-mutation-v0.1"
+    },
+    "MergeStmt": {
+      "sql": "MERGE INTO users u USING inventory i ON u.id = i.sku WHEN MATCHED THEN DELETE",
+      "profile": "sqlean-pg16-mutation-v0.1"
+    },
+    "CreateStmt": {
+      "sql": "CREATE TABLE example (value int)",
+      "profile": "sqlean-pg16-table-ddl-v0.1"
+    },
+    "AlterTableStmt": {
+      "sql": "ALTER TABLE users ADD COLUMN nickname text",
+      "profile": "sqlean-pg16-table-ddl-v0.1"
+    },
+    "RenameStmt": {
+      "sql": "ALTER TABLE users RENAME COLUMN age TO years",
+      "profile": "sqlean-pg16-table-ddl-v0.1"
+    },
+    "DropStmt": {
+      "sql": "DROP TABLE users",
+      "profile": "sqlean-pg16-table-ddl-v0.1"
+    },
+    "ListenStmt": {
+      "sql": "LISTEN jobs",
+      "profile": "sqlean-pg16-utility-v0.1"
+    },
+    "NotifyStmt": {
+      "sql": "NOTIFY jobs, 'new'",
+      "profile": "sqlean-pg16-utility-v0.1"
+    },
+    "UnlistenStmt": {
+      "sql": "UNLISTEN *",
+      "profile": "sqlean-pg16-utility-v0.1"
+    },
+    "CheckPointStmt": {
+      "sql": "CHECKPOINT",
+      "profile": "sqlean-pg16-utility-v0.1"
+    },
+    "DiscardStmt": {
+      "sql": "DISCARD PLANS",
+      "profile": "sqlean-pg16-utility-v0.1"
+    },
+    "TransactionStmtLegacy": {
+      "sql": "BEGIN",
+      "profile": "sqlean-pg16-transaction-v0.1"
+    },
+    "TransactionStmt": {
+      "sql": "COMMIT",
+      "profile": "sqlean-pg16-transaction-v0.1"
+    },
+    "ExplainStmt": {
+      "sql": "EXPLAIN (FORMAT JSON) SELECT 1",
+      "profile": "sqlean-pg16-explain-v0.1"
+    },
+    "DoStmt": {
+      "sql": "DO 'BEGIN PERFORM 1; ASSERT found; END'",
+      "profile": "sqlean-pg16-plpgsql-block-v0.1"
+    }
+  },
+  "rejected_by_postgresql_action": {
+    "CreateAssertionStmt": {
+      "sql": "CREATE ASSERTION always_fails CHECK (TRUE)",
+      "rule": "SQLean.AssertionContract.rejected"
+    }
+  },
+  "unaccounted": []
+}

@@ -1,0 +1,7 @@
+# Foreign wrappers, servers and user mappings
+
+The typed parser covers the seven PostgreSQL 16 statement families for creating and altering foreign-data wrappers and foreign servers, and creating, altering and dropping user mappings. Handler and validator clauses retain qualified names. Server definitions retain their type and version. ALTER SERVER distinguishes an omitted version from explicitly setting the version to NULL. Generic option changes preserve their order, including successive edits to the same option.
+
+The static checker resolves wrappers, servers, current and session roles, named roles and PUBLIC. It checks actor privileges and the order of existence tests. `CREATE SERVER IF NOT EXISTS` can succeed when the named server already exists and the requested wrapper is absent. The checker derives the resulting option lists, server definitions and user mappings. A wrapper with an installed options validator requires a separate contract for that function when an edit calls it.
+
+The CLI reads `foreignState` from the schema document and returns `outputForeignState`. The snapshot supplies the full registered object inventory, the actor's effective USAGE, direct owners, and superuser status. The local PostgreSQL gate round-trips all 247 original inputs from the seven families and compares 62 original/canonical commands with the actual catalogs and SQLSTATEs. [Independent rules](../SQLean/ForeignContract/Spec.lean) · [Native gate](../scripts/check_foreign_catalog_cli.py)

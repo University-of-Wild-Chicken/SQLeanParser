@@ -302,8 +302,10 @@ def boundary_cases():
 
 def boundary_classification(row):
     id_ = row['id']
-    parse_gaps = {'scalar-zero-columns', 'exists-zero-columns', 'in-zero-columns', 'in-row-zero'}
     invalid = {
+        'scalar-zero-columns': 'scalar_subquery_arity',
+        'in-zero-columns': 'in_subquery_arity',
+        'in-row-zero': 'in_row_subquery_arity',
         'scalar-two-columns': 'scalar_subquery_arity',
         'scalar-unknown-arithmetic': 'operator_signature',
         'scalar-unknown-coalesce': 'conditional_signature',
@@ -327,14 +329,13 @@ def boundary_classification(row):
         'correlated-qualified': 'subquery_correlation',
         'correlated-unqualified-fallback': 'subquery_correlation',
     }
-    if id_ in parse_gaps:
-        return {'status': 'parse-excluded', 'diagnostic': 'input.parse'}
     if id_ in invalid:
         return {'status': 'invalid', 'diagnostic': invalid[id_]}
     if id_ in unsupported:
         return {'status': 'unsupported', 'diagnostic': unsupported[id_]}
     valid = {
         'in-row': ('?column?', 'bool', True),
+        'exists-zero-columns': ('exists', 'bool', False),
         'scalar-many': ('?column?', 'int32', True),
         'scalar-many-equal': ('?column?', 'int32', True),
         'exists-bad-literal': ('exists', 'bool', False),
@@ -356,12 +357,6 @@ def boundaries():
     rendered = []
     for row in boundary_cases():
         expected = boundary_classification(row)
-        if expected['status'] == 'parse-excluded':
-            result = invoke(['--render-assurance', 'identity'], stdin=row['sql'])
-            report = json.loads(result.stdout)
-            assert (result.returncode, report['status'], report['diagnostic']['code']) == (1, 'invalid', 'input.parse'), (row['id'], report)
-            rendered.append(None)
-            continue
         canonical = replay('postgres', row['sql'])['sql']
         for sql in (row['sql'], canonical):
             if expected['status'] == 'valid':

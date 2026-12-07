@@ -58,9 +58,9 @@ class ContextValuesCliTests(unittest.TestCase):
         self.assertEqual(self.case("explicit-varchar-cast")["postgres_display_type"], "character varying(3)")
         self.assertEqual(self.case("explicit-char-cast")["postgres_display_type"], "character(12)")
 
-    def test_fixed_source_registries_separate_thirteen_certificates_from_nine_helper_boundaries(self):
+    def test_fixed_source_registries_cover_all_closed_context_statements(self):
         registry, unsupported = checker.source_registry(), checker.unsupported_source_free()
-        self.assertEqual((len(registry), sum(map(len, registry.values())), len(unsupported)), (13, 15, 9))
+        self.assertEqual((len(registry), sum(map(len, registry.values())), len(unsupported)), (21, 32, 1))
         self.assertFalse(registry.keys() & unsupported)
         _, sources = checker.load_cases()
         self.assertEqual({r["id"] for r in sources if r["observed_syntax"]["source_free"]},
@@ -68,7 +68,8 @@ class ContextValuesCliTests(unittest.TestCase):
         self.assertEqual(len([r for r in sources if not r["observed_syntax"]["source_free"]]), 28)
         nullable = [column for columns in registry.values() for column in columns if column[2]]
         self.assertEqual(Counter((name, type_) for name, type_, _ in nullable),
-                         {("current_schema", "name"): 2, ("is_temp_schema", "bool"): 1})
+                         {("current_schema", "name"): 2, ("is_temp_schema", "bool"): 1,
+                          ("role", "text"): 2, ("version", "text"): 1, ("has_table_privilege", "bool"): 5})
         self.assertTrue(any(columns == (("coalesce", "name", False),) for columns in registry.values()))
 
     def test_loader_rejects_missing_duplicate_reordered_or_mistyped_populations(self):
@@ -285,12 +286,12 @@ class ContextValuesCliTests(unittest.TestCase):
         self.assertTrue(sql.endswith("ROLLBACK;"))
         failure = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
-        with patch.object(checker, "assert_report") as reports, \
+        with patch.object(checker, "assert_report", return_value={"diagnostic": {"code": "postgresql.42601"}}) as reports, \
                 patch.object(checker, "invoke", return_value=failure) as invoke:
             self.assertEqual(checker.boundaries(), 25)
         self.assertEqual(Counter(c.args[1] for c in reports.call_args_list),
-                         {"invalid": 10, "valid": 4, "unsupported": 2, "checked": 1})
-        self.assertEqual(len(invoke.call_args_list), 8)
+                         {"invalid": 12, "valid": 4, "unsupported": 2, "checked": 1})
+        self.assertEqual(len(invoke.call_args_list), 6)
         for status, code, diagnostic in (("rendered", 0, "input.parse"), ("unsupported", 3, "input.parse"),
                                          ("invalid", 1, "coverage.unsupported")):
             report = {"status": status, "diagnostic": {"code": diagnostic}}

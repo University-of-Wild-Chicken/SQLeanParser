@@ -1,0 +1,2016 @@
+{
+  "scope": "Every PostgreSQL-native Python command in the captured CI workflow, run against one frozen sqlean executable.",
+  "workflow": ".github/workflows/ci.yml",
+  "workflow_sha256": "62b1b2bf15dabaeb08629040fcf8f09afd6d6b78b80f1893104133d9ba015b46",
+  "sqlean_sha256": "df8049c6bf19f87ce19e0ad966ac586761759051e4ea262e73dd02ce9351cd1a",
+  "sqlean_pg_grammar_sha256": "c2fa96df405bed0ddf2472385e0525f45a77df73850b5628238f4d64d9c8dd4a",
+  "lean_module_inventory": {
+    "files": 459,
+    "sha256_paths_and_hashes": "3aa2b788835122b1c0632fba497b1c6c47546de53e1c276479275767e46411ac"
+  },
+  "lean_tests_inventory": {
+    "files": 171,
+    "sha256_paths_and_hashes": "69fff4d7801c7e2d59b53175aba0a492b222a7696bd9ad728a6a1b9ba6f1de09"
+  },
+  "main_lean_sha256": "7179043eb917ff376458b8304f57b12ad82a30015ab9030d6c43df741aa40e7d",
+  "postgresql_version": "16.15",
+  "postgresql_server_version_num": 160015,
+  "postgresql_binaries_sha256": {
+    "postgres": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "initdb": "df8c50fd508bb31db312a8519a2e7922c63b44f7d963c39d58dc107169078a0d",
+    "psql": "df8031178589c31c7bc20aa2adf902e1cc3f0aa9ea12428aa5db3d476cbcac1a"
+  },
+  "python_version": "3.12.3",
+  "fixture_inventory": {
+    "files": 1021,
+    "sha256_paths_and_hashes": "e0d8a27b1c7ca879e82aa8937cd2d39bf66299950e9729f30d4419067a6414e9"
+  },
+  "script_inventory": {
+    "files": 404,
+    "sha256_paths_and_hashes": "0adcd04a89fa030d55a8d8c8b74b7d628424801def7265205e8853df13f56c9b"
+  },
+  "inventory_encoding": "Sorted repository-relative POSIX path, tab, lowercase SHA-256 of file bytes, newline. Python bytecode caches excluded.",
+  "command_template": "python3 <checker> --local-bin <pg16-bindir> <extra_args>",
+  "passed": 195,
+  "total": 195,
+  "checks": [
+    {
+      "checker": "scripts/check_advanced_cli.py",
+      "checker_sha256": "00a0bb73c2019f0f603944e694498e06c4118f99c79e29f0bdc4c7aef06e2dd8",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "0e2e14822049677bd5db4291137977a3449d4e81f7869fe60b3a8b731f208f08",
+      "summary": [
+        "PASS: 750 advanced examples executed by PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+        "PASS: 750 CLI certificates; 1500 source/canonical result/status comparisons; 526 mutation/DDL state comparisons",
+        "PASS: 61 independent result/catalog oracles"
+      ]
+    },
+    {
+      "checker": "scripts/check_aggregate_cli.py",
+      "checker_sha256": "50641d81ca5196e6f89475ec3a1f24811185dd914637abb5e47122492a618bbc",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "2c075adb75d5e2a12d2df5ca42dd8259ba47b9547d49fc53a81965e447434507",
+      "summary": [
+        "PASS: 56 aggregate and GROUP BY cases including five application sources, 89 native SQLSTATEs; PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_alter_object_cli.py",
+      "checker_sha256": "df66f479a07bd9df53285a74f8e98aa0ddae32f845e20f3c25338c5f6669091f",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "456b9e17fdb437e3755e3f7228ac2738c52a31d36a13dad4d2e65458aa87b2f2",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_application_rows_cli.py",
+      "checker_sha256": "e5aaab85054e2880569a9bea41d471cd71c7baf6cd9e21cd0d7c3a910d5cb6d3",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "75ec15b614e3eabb86100d1666e397e0c84a49b08ff0c6140d5dc87c816353f2",
+      "summary": [
+        "PASS: five River inputs in both spellings, duplicate-key and NULL-mask effects, padding, ordered scheduling and conflicts, scoped counts, catalog lookup, notification and unmatched arbiter controls"
+      ]
+    },
+    {
+      "checker": "scripts/check_array_coercion_collations_cli.py",
+      "checker_sha256": "e4fb1b851a7483ccbbc9390cc5cf549b19081964a531abe6052cac03282ce13c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "01d2d60c4ec7c9931aaa5ef3e678407887e5aa20d0c43eb31417108f63fb4673",
+      "summary": [
+        "PASS: 181 authored array-coercion cases; source/canonical certificates; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+        "PASS: 554 exact descriptors and type/OID/collation observations, including real JSON null collations"
+      ]
+    },
+    {
+      "checker": "scripts/check_array_concatenation_cli.py",
+      "checker_sha256": "b9d579d997ba1095deb6d59ac81184925eede302c290caf0f30f396641e885dc",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "381cd64cdfe99621275fa376cb7b2a9c5ddf2285e6979ec6eb76d3b47264f5eb",
+      "summary": [
+        "PASS: 50 synthetic and 50 unchanged-source array concatenation certificates/renderings",
+        "PASS: 15 boundaries and 50 explicit SQLite array exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 values/OIDs, 100 SQL-NULL observations, 112 exact prepared descriptors",
+        "PASS: 14 runtime errors and 3 non-strict generic overloads"
+      ]
+    },
+    {
+      "checker": "scripts/check_array_constructors_cli.py",
+      "checker_sha256": "07e4dda414f67206992bbb45cd596116f736c773dd0979808f4a8a3a82c55df2",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "a1a2120ac3da73355b55e3c695c682c1985685a3d6e1572a9f4e290e48bc3079",
+      "summary": [
+        "PASS: 50 ARRAY constructor certificates, 50 unchanged source renderings and 50 SQLite rejections",
+        "PASS: 15 static boundaries and 6 character modifier regressions; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 112 value/OID observations",
+        "PASS: 120 exact result descriptors and 14 expected runtime errors"
+      ]
+    },
+    {
+      "checker": "scripts/check_array_predicates_cli.py",
+      "checker_sha256": "f28176fa434c6cebf9ac53dd91ee801ac38b215fe0512cf0c3367c91d8b282e3",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d0bff4b92ce64eac680e629f8abc91e0caf2bb2d4590c8f0b050e2bdc17a214c",
+      "summary": [
+        "PASS: 50 synthetic and 50 unchanged source renderings per array predicate factor",
+        "PASS: 100 authored and 11 fixed source full-query certificates",
+        "PASS: 41 boundaries and 100 explicit SQLite exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 200 value/OID observations, 218 descriptors",
+        "PASS: 18 runtime errors, 3 predicates, 19 element mappings and VARCHAR coercion"
+      ]
+    },
+    {
+      "checker": "scripts/check_array_quantified_cli.py",
+      "checker_sha256": "818f97270b4b656fb41082954b846ec024bd00a3ee67c8f1134046e125007c85",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "a9301f27132e282042fe3122b57ed745fea619c80056102fae2b403afd70e1af",
+      "summary": [
+        "PASS: 50 quantified array certificates, 50 unchanged source renderings and 50 SQLite rejections",
+        "PASS: 15 boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID observations",
+        "PASS: 106 descriptors, 10 expected errors and 192 scalar operators"
+      ]
+    },
+    {
+      "checker": "scripts/check_array_subquery_cli.py",
+      "checker_sha256": "f76a531e92820b5ab949f8f6f500d12ac37d2e72d7b2c567dd11a4e02f40fce6",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bd6d12f0da8c8ecadd3151c1406dc5c52ae219783f2005e518c639de033a79f2",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_array_subscripts_cli.py",
+      "checker_sha256": "65388bd4e641ec798f6d47c53c99c6f6c738fe513d6cb6e0fefb788f7cf5dd17",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "5b82239a4614ca2dc43292fbac6803cbd02b34dc033c9680da05a8aa3d284519",
+      "summary": [
+        "PASS: 50 subscript/slice certificates, 50 unchanged source renderings and 50 SQLite rejections",
+        "PASS: 18 boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID observations",
+        "PASS: 274 descriptors, 87 output-label certificates and 10 expected errors"
+      ]
+    },
+    {
+      "checker": "scripts/check_array_types_cli.py",
+      "checker_sha256": "6eb0d75cacd5b105148e45a716b5f080ca1cd1ca74d51060f4002d0a5686db09",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "b63624dfe44a4be4568ad6113dd4932de867379e51840eaf7893d3eb19979497",
+      "summary": [
+        "PASS: 50 array type complete certificates, 50 unchanged source renderings and 50 explicit SQLite rejections",
+        "PASS: 13 parameter-modifier/operator regressions; 11 failure boundaries",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 126 bound value/OID observations and 126 exact result descriptors",
+        "PASS: 2 expected JSON-null conversion errors, distinguished from SQL NULL array elements"
+      ]
+    },
+    {
+      "checker": "scripts/check_assertion_cli.py",
+      "checker_sha256": "fcc52274aebbae11ea7f964171caa7458f8117b69a298939e1375335e7cf8e9e",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "b9a6015462b8a94666ee42715a47d674abbd9a20f29161c5819da837218d6467",
+      "summary": [
+        "PASS: 8 authored and 49 generated typed rejections, 114 original/canonical SQLSTATE comparisons, 50 grammar witnesses rejected by PostgreSQL 160015 {'0A000': 49, '42601': 1}"
+      ]
+    },
+    {
+      "checker": "scripts/check_base_types_cli.py",
+      "checker_sha256": "ca7852f07d9ad5e6804faee7dd33d7a526fa0556671b513d0c8eb425347bc27f",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f5b7fae360835737cb9f564a9489396e7bd207ae667d73923b116c5851cf4478",
+      "summary": [
+        "PASS: 18 upstream and 55 generated shell/base/ALTER TYPE round trips",
+        "PASS: 118 source/canonical PostgreSQL 16.15 catalog and SQLSTATE comparisons across both assurance tiers"
+      ]
+    },
+    {
+      "checker": "scripts/check_callable_definitions_cli.py",
+      "checker_sha256": "69d2e2cb4a6a6e68530466c648cdccb5dadd07d6fbf08680292cfd3357751d77",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "52184799bed75607cc2ee45fff23d6547dc029bc0b3f7a5ccd6f74edd6857e3a",
+      "summary": [
+        "PASS: 13 upstream and 32 accepted synthetic definitions; 2 native grammar-action errors",
+        "PASS: 98 stock PostgreSQL 16.15 source/canonical catalog transitions and SQLSTATE comparisons, both assurance tiers"
+      ]
+    },
+    {
+      "checker": "scripts/check_catalog_casts_cli.py",
+      "checker_sha256": "b3573cd28baf010bafa8e0fcbe6945ee9bb9e6d56eee3709a2daf1b97f05ba35",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "9f13cb5210ee5e94ca70f8be051aa00eaa61dfa7d258ec02d3804dba6c2dab6d",
+      "summary": [
+        "PASS: 30 casts, 58 source/canonical PREPARE outcomes and 38 execution/descriptor comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_catalog_objects_cli.py",
+      "checker_sha256": "d6c54457520cf0c767f81cdec249aeb1e3730dc1d546b23c1e54aec251749db7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "39bc029b1d80496c8a1671ead4828b47906bae39d656510fe9e8a2eb63e1f16d",
+      "summary": [
+        "PASS: 96 unchanged and 100 generated object address inputs; 172 original/canonical PostgreSQL 160015 checks, {'valid': 56, '42883': 1, '42725': 1, '42809': 1, '42601': 1, '42704': 7, '0A000': 1, '22003': 2, '22P02': 2, '42501': 7, '55000': 2, '42P17': 5}"
+      ]
+    },
+    {
+      "checker": "scripts/check_collation_boundaries_cli.py",
+      "checker_sha256": "cf1898bc2bd1ae2df913c1d1be6d0ce401f76efd6a65fd017344e96bfb964696",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "0c6070a605f2745bbc632ce48bff8558fc891f1c964842d93dc96f252784ce12",
+      "summary": [
+        "PASS: PostgreSQL 16: 242 PREPARE outcomes, 150 view-analysis outcomes, 114 exact type/collation descriptors; two visibility snapshots",
+        "PASS: 121 source/canonical static classifications; ten independent snapshot API boundaries"
+      ]
+    },
+    {
+      "checker": "scripts/check_collation_search_definitions_cli.py",
+      "checker_sha256": "819443a2adc620a1b9a6ae7394a39ca18117f6474ced2b18fa1fa403481bf6e7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "8c1054ff8de11357e60d6f270d5d3c50060e7f65913b9bf45b25168de2fcb92f",
+      "summary": [
+        "PASS: 11 upstream and 8 generated definitions, 112 native original/canonical comparisons in both assurance tiers including 42 catalog successes."
+      ]
+    },
+    {
+      "checker": "scripts/check_collation_version_cli.py",
+      "checker_sha256": "ca37e659044d600d86fd026dbbda2d9f0ed55e0f60f9e4c8cb35b2dacdbecf6a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "68b31e46a6e7de3622cbadd589a9d4cabc8a1dc113e74caf8e9479aacc4523b8",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_collations_cli.py",
+      "checker_sha256": "ccb0673cfe6adb656e1825beb871f9f07a135391b712677cb79ef04443c54540",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f5e6cd79e8c565ac8fefb763b015e97b6e4a99c31138264efc324f1dda6175fe",
+      "summary": [
+        "PASS: 50 authored static contracts with exact output collation identities in original and rendered SQL",
+        "PASS: 50 unchanged source contracts/rendering pairs: 18 declared contexts and 32 observed fixture contexts",
+        "PASS: 50 registered SQLite boundaries: 6 parse exclusions and 44 rendering exclusions (39 collation, 4 scalar-function signatures, 1 PostgreSQL type)",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 400 row comparisons, 400 exact collation observations, 100 exact descriptor positions"
+      ]
+    },
+    {
+      "checker": "scripts/check_comments_cli.py",
+      "checker_sha256": "96956e29a2b7477286c033b9317842b96dcb9948de3813779b1a93f8e753207b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "59532d86195f63ddb3aee7913aba5f7d689770f2ee125ef0c7cfe66e79256108",
+      "summary": [
+        "PASS: 32 COMMENT forms and 64 original/canonical object address, description or SQLSTATE comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_concatenation_cli.py",
+      "checker_sha256": "ce20fe2dec71de51f6d47a91756015928bd3a085e91394ebbae1d0151fa5a7ef",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "b11efd25d8d7786480ef065b14aa994125810b396b999b602d22f0d72c8dfb48",
+      "summary": [
+        "PASS: 50 concatenation certificates and 50 unchanged source renderings",
+        "PASS: 17 boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID observations",
+        "PASS: 110 descriptors, 10 expected errors and 5 native overloads",
+        "PASS: SQLite 3.45.1: 40 observations and 25 dialect exclusions"
+      ]
+    },
+    {
+      "checker": "scripts/check_context_values_cli.py",
+      "checker_sha256": "b326171436fd013497f94b918470ab74678bb817f99bc388edd3faeb41d9f1b0",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d5736987f10a06c7f240cbd457114b590dc488f8500ceeff9220846ebdc06c7b",
+      "summary": [
+        "PASS: 50 authored full-query certificates; 50 source renderings and 16 fixed source certificates",
+        "PASS: 25 static/parser boundaries; 50 exact SQLite exclusions/input boundaries",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID, 100 SQL NULL, 136 descriptor, 8 expected-error observations",
+        "PASS: 58 catalog/B-tree declarations, 15 analysis outcomes; native states {'state_queries': 10, 'state_values': 110, 'static_queries': 2, 'render_profiles': 2, 'restoration_checks': 1, 'role_cleanup_checks': 1}"
+      ]
+    },
+    {
+      "checker": "scripts/check_conversion_cli.py",
+      "checker_sha256": "7ea9b1e6298ee589eefbd19887e04f13e43d6c7486653cddeb0a59b7f5c8f4cd",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "92ba9c1eda66d1aa6f8f697f646aa638ee5a09d01483670cfed2fd385ad4d5fb",
+      "summary": [
+        "PASS: 37 cast/transform forms, 74 original/canonical signatures, catalogs, dependencies or SQLSTATEs on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_conversion_identities_cli.py",
+      "checker_sha256": "49b2186c2d6a4ba7da998feea734792b4e6d0a7bcea8299a42f44d996928e1a5",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "3dc6e0cc6a00420890fbf70ce76a5e6f2072fc44ea94a12168f010e8785ffe5c",
+      "summary": [
+        "PASS: 452 source/canonical cast and transform identities, 200 fixed generated inputs, exact SQLSTATEs, stored catalog/dependency transitions and two incomplete-snapshot boundaries."
+      ]
+    },
+    {
+      "checker": "scripts/check_copy_cli.py",
+      "checker_sha256": "fb8fe8cb426b3cfc691e1609326cb652bca57acc6fe4cbe34847111c0ec0ae12",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "94c6ac809d33253593ff6a7e8972ce75a707f5e674fac93f287dd7ca76742973",
+      "summary": [
+        "PASS: 50/50 pinned COPY statements round-trip; 94 original/canonical native byte, catalog, privilege and SQLSTATE checks"
+      ]
+    },
+    {
+      "checker": "scripts/check_correlated_exists_cli.py",
+      "checker_sha256": "abb8c6ae36a047ceb876aaf992c11bd7cce7f40b865b0425204c36efa2c7dccf",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "b59c33d72f7dee670eb125fded59fba2d5fe6aaaa20ce843388efa511ec522d5",
+      "summary": [
+        "PASS: pinned BenchBase Q4 and Q21 under their complete native schema, lexical-scope, SQLSTATE, parameter-order and row controls"
+      ]
+    },
+    {
+      "checker": "scripts/check_create_index_cli.py",
+      "checker_sha256": "6d76e3f92412e55d1af88eb37cf4db1cfc248de9b81abb8fa5bd67ba0105cf3b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "7edea45e24a4c64f878eb3c6cc32b5d4328222b5b7aeeb60a9458c4a67e8163a",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_create_population_cli.py",
+      "checker_sha256": "a507028999cb2e005eb92ede541488bc396dbca93ab0590c21ee686901b4f634",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4881278665b11c2480ca771a6de97cb765ba38324893d233feb06f127a7b3ef7",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_create_schema_cli.py",
+      "checker_sha256": "8fc71674598c8f8efe6443264342ddc500496a306db04794daf7c954f67cc4ad",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "abed71a19eccf0ae4c96fe90ffcb8499a1fd71dc88300bb1cf3e62531bb321bb",
+      "summary": [
+        "Checked 50 CREATE SCHEMA source/canonical catalog or SQLSTATE pairs and 0 native grammar rejections among 50 inputs.",
+        "Checked 49 CREATE SCHEMA source/canonical catalog or SQLSTATE pairs and 1 native grammar rejections among 50 inputs."
+      ]
+    },
+    {
+      "checker": "scripts/check_cte_contract_cli.py",
+      "checker_sha256": "0bb1cf170af680d73f482fd041d94d4313e50075d7b8d1262dcc1e0c96e7b393",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "8e82e3288d10683fa02d746b7ce0f092e8315623dbf3e1a9b8691df2037a8a9e",
+      "summary": [
+        "PASS: 50 authored and 13 fixed source certificates; 50 original source renderings",
+        "PASS: 30 static boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 400 typed row observations, 174 descriptor positions, 56 analysis/planning observations",
+        "PASS: SQLite 3.45.1: 288 row/label observations, 32 expected analysis errors, 10 input/render exclusions"
+      ]
+    },
+    {
+      "checker": "scripts/check_cursor_cli.py",
+      "checker_sha256": "c34a5096058215d7456367f15210a605886b77ff2a9b7363318714712b0ce062",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "9bacd90bf88fc8eda9cd7b84ff3736484ceaf0a08486d2bca9a88182fc6cbd77",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_database_ddl_cli.py",
+      "checker_sha256": "875eaafed0cdee972b4b79f76745258d3b30f3981a00f14337af54f883a57a74",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "8379f9e2c29b03d9550b25cfbe84ae00c5a415ffa5d61afa319288c2e88af729",
+      "summary": [
+        "PASS: 29 database DDL forms, 94 original/canonical committed catalogs or SQLSTATE comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_default_privileges_cli.py",
+      "checker_sha256": "156c5e8d24576a667d072d6aac6a8b21d7783f089e700a174a6ae8a2447834cd",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f524792c1db0bba93627a59daabe471445f08fc41ff97ec7dccfc861328f3256",
+      "summary": [
+        "PASS: 36 default privilege forms, 72 original/canonical pg_default_acl and SQLSTATE comparisons plus four isolated sequence creations and 18 chained explicit object ACL transitions on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_derived_contract_cli.py",
+      "checker_sha256": "2564e998013155eef1e82af96875c98b02954faa20680fdbb9a500c71a875f05",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "5bf6ca8f296ea1d734339df75a44fb3cf2a3abfd02cd911b4a1cf8ab1e7cfa20",
+      "summary": [
+        "PASS: 50 derived-source complete synthetic certificates and 50 unchanged source renderings",
+        "PASS: 18 boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 400 bound positional type/row observations",
+        "PASS: SQLite 3.45.1: 320 bound row/label observations; 10 explicit alias-list rejections"
+      ]
+    },
+    {
+      "checker": "scripts/check_dialect_cli.py",
+      "checker_sha256": "d65c0d6a63a8e6b3f18a7b36b3e8b47600baa77713dbb2b306dcec11c78e4c28",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "edf7703e226ed9209015298a962c49658b5bdb9e7a1be63dcaddd88d82907697",
+      "summary": [
+        "PASS: SQLite 3.45.1; 150 examples, 364 source/render/binding observations, 23 profile boundary cases",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1); 50 NUMERIC scale examples, 100 source/render observations with actual EXECUTE bindings"
+      ]
+    },
+    {
+      "checker": "scripts/check_distinct_on_cli.py",
+      "checker_sha256": "87599ab8892050decd7f04f8b5e39f636abe68926b33f1b7d1b17e0308715436",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d268249df8b2d966fe52a7060e942f12de95f2794bc482c697ec899fcadff5e5",
+      "summary": [
+        "PASS: 16 DISTINCT ON cases {'valid': 7, 'invalid': 5, 'unsupported': 4}; 32 source/canonical contract and PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) PREPARE results; 14 native result descriptions; 4 ordered row captures"
+      ]
+    },
+    {
+      "checker": "scripts/check_domain_definitions_cli.py",
+      "checker_sha256": "bab5c2fee4836f6091ce7b647d0b40003357df4c169dff3b000e92d5be42f3d3",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "89ec9f0ae13f6589939e6c7d8d787639c63259b9e353ce22f547bdb56dcae4ba",
+      "summary": [
+        "PASS: 424 domain source/canonical observations, 280 Lean no-successor proofs, {('control', 'invalid'): 40, ('control', 'valid'): 20, ('generated', 'invalid'): 146, ('generated', 'valid'): 54, ('upstream', 'invalid'): 94, ('upstream', 'valid'): 70}"
+      ]
+    },
+    {
+      "checker": "scripts/check_empty_targets_cli.py",
+      "checker_sha256": "05fdc84365bebd1008c050c4a747f6caa71334710a96c8b9d67a7c478033f3f4",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "15a8ab3c08d906f4171f5829e7c62b6693269fc24a3e14fcf5c2bbbd709c50f5",
+      "summary": [
+        "PASS: 32 native zero-field descriptors and row counts, 14 negative comparisons and 4 syntax rejections"
+      ]
+    },
+    {
+      "checker": "scripts/check_enum_ddl_cli.py",
+      "checker_sha256": "237008cdae925602cb837b69936e2df5c3eca2dfb6ffd2bfee32f77ece9a3e34",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "689b67336d753491c34dedd15bf16c84d3cb1956bc91e16ae074b420f265cefc",
+      "summary": [
+        "PASS: 23 enum DDL forms, 46 original/canonical SQLSTATE and committed catalog comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_event_trigger_cli.py",
+      "checker_sha256": "77eb0c63ce9c0a2dbd4cfef213859ea5fb08ae9ec2efb5b3b3bfad170a43f2fd",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "65d3895dad725b5a121e555dc73551117f9ab1279ba99893248f1baf25f00153",
+      "summary": [
+        "PASS: 32 event trigger sources, 28 original/canonical catalog checks, 384 native command-tag checks"
+      ]
+    },
+    {
+      "checker": "scripts/check_exact_builtins_cli.py",
+      "checker_sha256": "38b2bea6b9bffcd9bb2c333511c0a68bf696202f216a77bcfbd77fdcaafc0266",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "9c13e95cc2652741cb0b6dad4f5a9a31fa0761fc66a31df0996bc2dc65b0f65a",
+      "summary": [
+        "PASS: PostgreSQL 160015: 175 exact pg_proc overloads across 109 names; 440 source/rendered certificates, resolved function OIDs, output types, typmods and collations",
+        "PASS: 22 source/rendered runtime observations, 9 native controls and one declared-parameter check",
+        "PASS: 45 sole-candidate unknown-TEXT signatures and the unchanged River PGGetProductAndVersion query, source and rendered output metadata and rows"
+      ]
+    },
+    {
+      "checker": "scripts/check_explain_children_cli.py",
+      "checker_sha256": "fd349492341a4d72ac1b20a8dafa720690e8e1ef0a4ae4e20c87e67d06f0ad30",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "ecab89929cd9fbc81db0506c5fa501d0e78455102cbe3c14ad5525942d92acd6",
+      "summary": [
+        "PASS: 46 EXPLAIN child comparisons on original and canonical SQL, including prepared signatures, cursor absence, row effects, and stored materialization state"
+      ]
+    },
+    {
+      "checker": "scripts/check_explain_cli.py",
+      "checker_sha256": "2375c1162aa13405438b9a1a2b5950ca7b15958f274c50abec6448fe973511ed",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "c1104c82af7b0be6f049c4feb4fe330c523aba6d1ab05672c696dd5e33f74fcd",
+      "summary": [
+        "PASS: 39 EXPLAIN cases on PostgreSQL 160015, {'valid': 25, 'invalid': 13, 'unsupported': 1}"
+      ]
+    },
+    {
+      "checker": "scripts/check_extended_privileges_cli.py",
+      "checker_sha256": "9199107684e4b4b1295867ef1b233c71a6da08932b6f3b6a55d411ee241182dc",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f4f8bf3001c5c4f4310f343e7fc937639e35c8cc132c1385c6afab508dbf4920",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_extended_types_cli.py",
+      "checker_sha256": "71daaba72d5b8a6fea0f5db756031872678899fc89d330eb9b39852e524daa82",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "dc51ff40d30785b11d77b2db6e11956c0f308fd8f52bbc3ce0122bb25c152a85",
+      "summary": [
+        "PASS: 50 synthetic exact-type certificates; 50 unchanged concrete statements; identity/PostgreSQL roundtrip and canonical checks",
+        "PASS: 21 comparison boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 PREPARE/EXECUTE value and native-type observations"
+      ]
+    },
+    {
+      "checker": "scripts/check_extensions_cli.py",
+      "checker_sha256": "490e9adb797ae9b934f43d52483b7df52f8d19ab5b6fe435a81cef2822c041f5",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d056b476ea117f348dc330db323d90acde5700c900edc7a3b33dcda290cf9300",
+      "summary": [
+        "PASS: 32 extension forms; 64 original/canonical catalog, membership, ACL or SQLSTATE comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_extract_cli.py",
+      "checker_sha256": "09db3a5a5599f860260a1aa3c91774f10906f85f2e8feca37b171ecf5504c2cb",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "83b18584f037bcb6bd2613bb935d124fc391018276a21f92ee977c914afd1d7d",
+      "summary": [
+        "PASS: 50 synthetic and 50 unchanged source EXTRACT certificates/renderings",
+        "PASS: 23 boundaries, 6 NULL short-circuits and 50 SQLite exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 112 values/OIDs, 112 SQL-NULL observations, 130 exact prepared descriptors",
+        "PASS: 18 expected errors and 6 native declarations"
+      ]
+    },
+    {
+      "checker": "scripts/check_fetch_cli.py",
+      "checker_sha256": "76be39a2b26af7d49dd67dfcbbe7cf4b9ccb3c39e37b371992203fa091056349",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "fafb9e19880484528c7c1efd1549067067cfc593692af5169f6ae40650e4f67c",
+      "summary": [
+        "PASS: 30 source/canonical FETCH and OFFSET queries, 8 syntax refutations, negative row counts, EXPLAIN and parameter order"
+      ]
+    },
+    {
+      "checker": "scripts/check_foreign_catalog_cli.py",
+      "checker_sha256": "64107e64e3d1133604777e03b3fdee82fed87ef361f062eadeb419a4483c8cbf",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "24acd922f7ae039623c83c7a580a2975e5ef6b33b8c23b8aec76668322ac9bd8",
+      "summary": [
+        "PASS: 247 original foreign DDL syntax round trips and 62 PostgreSQL catalog, option and privilege checks"
+      ]
+    },
+    {
+      "checker": "scripts/check_foreign_definitions_cli.py",
+      "checker_sha256": "831dc2713bbbee05be623ed4dcc51b356d498c0376098b39f8a1e73b16812e7d",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d8a45c59900c2bb3185f4e10a1568c0fe16eb415144cc1246beb34e98ea588ef",
+      "summary": [
+        "Checked 50 unchanged foreign definitions and their canonical forms, PG16 outcomes {'42704': 34, '00000': 7, '0A000': 3, '42P01': 4, '3F000': 2}",
+        "PASS: 244 source/canonical PostgreSQL foreign-table observations, 100 fixed-case Lean refutations, exact pg_inherits, pg_attribute, pg_depend and partition bounds, including original postgres_fdw statement 1610."
+      ]
+    },
+    {
+      "checker": "scripts/check_foreign_tables_cli.py",
+      "checker_sha256": "73c9a96b7c7e0d10b2bee307457bfd0da7b853fc48a84abac39e2edb124e2013",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "52f6895d658b674e659ce17b0c5441854f40f96c3e969b60b3fc351864bb04c5",
+      "summary": [
+        "PASS: 29 foreign table/import forms, 58 original/canonical catalog/SQLSTATE comparisons and six loopback result probes on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_generate_series_cli.py",
+      "checker_sha256": "f09b957326cfdb2ec46719d3f14b18f2eca7f158989964aec3ea5c3d4fbbb6de",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "abe8e61d2fe6edc0fa6ff24c657153d1773ec9814a718c13a738007e297d0282",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_guc_cli.py",
+      "checker_sha256": "fe665724123596348bd4511d9b7bbc99c741142ff573595974151e89559f706e",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d0a4a593cde36b6d3e75cabcb01083aba49a9e1647985c4c438f2b5f677bb24a",
+      "summary": [
+        "PASS: 34 Boolean GUC transitions, 68 native SQLSTATEs and three effective current/reset comparisons per SQL form on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_handler_cli.py",
+      "checker_sha256": "a1b73156de2ba703a8b776d7da70cd6defe99bd3a0bd169cea74fc577cd80a6a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "e01bcd16a19245ac1a06c9f2079cad36ba29cbd9fd606a717a15a25a03628207",
+      "summary": [
+        "PASS: 16 pinned handler declarations round-trip; 48 native language, access method, and encoding conversion catalog/SQLSTATE comparisons plus live method and language invocation"
+      ]
+    },
+    {
+      "checker": "scripts/check_index_definitions_cli.py",
+      "checker_sha256": "c646f3c24fea21bff288758fb21eab36e3fc517fcacbda7fad5056cdcf7caea4",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "a6f4185db196e253bd13df30bdf372735fdfbf843bf4a42a98bd41b40cc1849f",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_index_maintenance_cli.py",
+      "checker_sha256": "50358a66fcea8d70b78d36b5efb9c14106d55d2552976f4a01eec70a7b9242df",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f47e4d8575ad2f7341e58f7e2817365162e5f26563e05b7d36ce6aaa18df192f",
+      "summary": [
+        "PASS: 76 original index maintenance syntax round trips, 46 native index, SQLSTATE and transaction comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_interval_fields_cli.py",
+      "checker_sha256": "332f5e2061240247f2601aeee6aa93c772b417b774e8e61ca3970fbcab1e4a35",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "a1d8e69c6cb8b0412885870dc3275269211865061bf3c115adbfe62ccdd6192d",
+      "summary": [
+        "PASS: 50 synthetic and 50 unchanged source interval qualifier certificates/renderings",
+        "PASS: 20 boundaries, 8 parameter modifier cases and 50 SQLite exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 116 values/OIDs, 116 SQL-NULL observations, 132 exact prepared descriptors",
+        "PASS: 8 expected errors and 50 exact native typmod integers"
+      ]
+    },
+    {
+      "checker": "scripts/check_join_contract_cli.py",
+      "checker_sha256": "7864456deeebc993c59ea280f961ce532f357d7dd63a47efb2449f114d90582a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "967a4cbb859930be3ab0d84df656b69cb15d1f32a8c78b073f393a02b3b28ee9",
+      "summary": [
+        "PASS: 50 JOIN full-query certificates and 50 unchanged source rendering examples",
+        "PASS: 17 validity boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 200 separately bound row observations",
+        "PASS: SQLite 3.45.1: 200 bound source/canonical row and label observations"
+      ]
+    },
+    {
+      "checker": "scripts/check_json_containment_cli.py",
+      "checker_sha256": "b3e51427e1b5c51a8095f77ed8d3fbe0d5901de81ba9c7a5b3a6c8f18c1bc277",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "2013bcbfff3fa820e4115e22e1e0121d310e2493450713ea0875d4081c299de9",
+      "summary": [
+        "PASS: 50 JSONB containment synthetic certificates; 50 source renderings and 42 source certificates",
+        "PASS: 26 boundaries and 50 explicit SQLite dialect exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID observations, 112 descriptors",
+        "PASS: 8 expected errors and 2 native overloads"
+      ]
+    },
+    {
+      "checker": "scripts/check_json_existence_cli.py",
+      "checker_sha256": "1260984e81db967622a250d8531704b8a1580e79f1fd49fe8f9aa95ef99e8bf7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bb0cbb5d3938ac8dc07b5897e814a7c2554b3de223bbb44a0cc97a1988ecc4dc",
+      "summary": [
+        "PASS: 50 synthetic full-query certificates; 50 source renderings and 44 closed-registry source certificates",
+        "PASS: 45 boundaries; SQLite: 25 operator exclusions and 25 earlier input boundaries",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID observations, 100 SQL NULL observations, 120 exact descriptors, 10 expected errors",
+        "PASS: 4 native declarations including POINT ambiguity; 32 analysis outcomes"
+      ]
+    },
+    {
+      "checker": "scripts/check_json_extraction_cli.py",
+      "checker_sha256": "a2ec4d360996e4fdf7a106f73333fc492e80d9b5aa6c12622430d530136729a5",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "20a486f17010f2de4e60bcec5fa641369d8c06860504892f23f2778460be03d9",
+      "summary": [
+        "PASS: 50 synthetic and 50 unchanged JSON extraction source certificates and renderings",
+        "PASS: 26 boundaries and 50 explicit SQLite dialect exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID and 100 SQL NULL observations",
+        "PASS: 118 descriptors, 10 expected errors and 12 native overloads"
+      ]
+    },
+    {
+      "checker": "scripts/check_keyword_functions_cli.py",
+      "checker_sha256": "b04f578df5e6c7ca3a8de4c8b0d370ef2e38520215782e59559615757033fdec",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "927c6e30f289944721214c4f3fb1416a14f387eb03c1590f42bf0240ed17f982",
+      "summary": [
+        "PASS: 50 authored and 49 fixed source certificates; 50 original-source renderings",
+        "PASS: 1279 static/parser boundaries; 50 exact SQLite exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID, 100 SQL NULL, 124 descriptor, 16 expected-error observations",
+        "PASS: two exact native declarations and 1266 native analysis outcomes"
+      ]
+    },
+    {
+      "checker": "scripts/check_language_routines_cli.py",
+      "checker_sha256": "ebc9a1905b5640462069b30a8d0c74b3fe43911de2a670c94e67f0daef4243b7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "10a2152837c9b1b7506566692938305c6cf608e8553e5cde5c109954acc31510",
+      "summary": [
+        "PASS: 100 source/canonical external declaration and DO comparisons with real pg_proc fields, safe native calls and SQLSTATEs on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_library_load_cli.py",
+      "checker_sha256": "a28b798e2980afc61c79c42b5243ccfdca5ab8396e57c5811da22442452fe0ce",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "3117d2ffdab708a6b5bc6c3d8ced222fe927025106c206a7c72899a2f9368ad5",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_locking_cli.py",
+      "checker_sha256": "3c9ee0084c531caae05bec8e7baa7f55886a86861c56a93425bffd57e451e749",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "e59f5319cb54d34b6c921f40e074b3933356231930d139865b516759c1e3f646",
+      "summary": [
+        "PASS: 50 locking validity certificates, 50 unchanged concrete sources, identity/PostgreSQL canonical checks, and 50 explicit SQLite parse rejections (38 row locking; 12 OFFSET-before-LIMIT)",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 200 PREPARE/EXECUTE typed-row observations, 8 controlled contention/release observations"
+      ]
+    },
+    {
+      "checker": "scripts/check_maintenance_cli.py",
+      "checker_sha256": "a7f1870101698226fe124acde2a2810d5506f55458c93ded94d1be8112282941",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "ad680648a6419a8009dfbf84abde5081a0e5e161be72bcf3f524654ecbf1a0ed",
+      "summary": [
+        "PASS: 100 original maintenance syntax round trips, 64 PostgreSQL option, target and transaction comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_materialization_cli.py",
+      "checker_sha256": "06b5c9ce25c940d30650158ddb3d416a07c3e228b8a417793bad1188b00be752",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "86a3aab5fb54b9dca25e9524f8f8a3809911a3ddfec32272a27673638e83d096",
+      "summary": [
+        "PASS: 37 materialization forms, 74 original/canonical comparisons of rows, visibility, indexes, storage, type modifiers, collations or SQLSTATEs on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_membership_cli.py",
+      "checker_sha256": "7605a0c2a09051b158f999b45f7f0c40e4fdfedf665e4a164ae1066e00b5f999",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "64af6a71a0c847295a8dcd04e4f0f5929a78335b55a2cd9b34970b15324004ed",
+      "summary": [
+        "PASS: 48 role membership cases, 96 source/canonical graph, permission or SQLSTATE comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_merged_join_cli.py",
+      "checker_sha256": "b96bd8efc1de7ded147503dc8339cee853d71123643a9272c99b993e23753a7c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "3ef9ef25aa18a4781f8e61f1103761667fc8bc8d03c98a888294013038388ee3",
+      "summary": [
+        "PASS: each of USING and NATURAL has 50 complete synthetic certificates and 50 unchanged source renderings",
+        "PASS: 10 boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 800 bound row observations and 8 type/typmod triples",
+        "PASS: SQLite 3.45.1: 800 bound row/label observations across four populations"
+      ]
+    },
+    {
+      "checker": "scripts/check_mutation_contract_cli.py",
+      "checker_sha256": "ef63ee148e4cf894a694f426c377424908452f7ae03d6bee6a0194ed259d0f7f",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "7928e87a97170f9eb814c7a362a7414a3335a354d2e756ee1a3b9268fe3b6921",
+      "summary": [
+        "PASS: crud: 150 mutation contract and PG 160015 PREPARE outcomes, 0 ordered result columns; {'valid': 150}",
+        "PASS: returning: 50 mutation contract and PG 160015 PREPARE outcomes, 91 ordered result columns; {'valid': 50}",
+        "PASS: boundaries: 61 mutation contract and PG 160015 PREPARE outcomes, 53 ordered result columns; {'valid': 33, 'invalid': 20, 'unsupported': 7, 'inconclusive': 1}",
+        "PASS: merge: 24 mutation contract and PG 160015 PREPARE outcomes, 0 ordered result columns; {'valid': 12, 'invalid': 11, 'unsupported': 1}"
+      ]
+    },
+    {
+      "checker": "scripts/check_named_arguments_cli.py",
+      "checker_sha256": "204e05441dd6e895bd1815d1f1bd75dcc06846af7a92375267a36a4ca60bae8e",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "5c459ccb6c27efbf0959cda771ca0de74115e80de83d7215563943ca01f9e724",
+      "summary": [
+        "PASS: 50 authored and seven fixed source certificates; 50 original-source renderings",
+        "PASS: all 128 default subsets; 173 static/parser boundaries; 50 exact SQLite exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 356 value/OID, 356 SQL NULL, 376 descriptor, 12 expected-error observations",
+        "PASS: exact seven-slot catalog declaration/defaults and 159 native analysis outcomes"
+      ]
+    },
+    {
+      "checker": "scripts/check_named_procedure_calls_cli.py",
+      "checker_sha256": "f6c08c1d08defec85fca2d96911f642566dee476bf634b08c816a66519fffd99",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4476b51bc647fbbda3cbfc2a4ac4e5b64d5212e00c10f540f3aada36ca5c4cd8",
+      "summary": [
+        "Checked 45 unchanged and 50 generated CALL statements, including two native grammar rejections, seven named source calls, ten argument-order and aggregate-notation controls, and a PL/pgSQL OUT write."
+      ]
+    },
+    {
+      "checker": "scripts/check_named_windows_cli.py",
+      "checker_sha256": "9cc30a1153cd6be3cb3bb8a83d6331aaed0986dd6bd3e819d68d24d966903ac8",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "c692cf7bdee5afdb603ad89fb0c15e43c97849796378e1fd43cee305720a2bbe",
+      "summary": [
+        "PASS: 9 original/synthetic named WINDOW breakpoints, 28 native source/canonical comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_nested_aggregate_cli.py",
+      "checker_sha256": "637e777495cc39b8a31519e22fbc57781d24e58619f16ab6fa764cd81e54ebfa",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "2e22f68960c480a003fb66132bda5135dc642729a559eb00fcd418d8473d443b",
+      "summary": [
+        "PASS: 9 nested aggregate controls on original and rendered SQL, including lexical shadowing, width and grouping errors"
+      ]
+    },
+    {
+      "checker": "scripts/check_null_predicates_cli.py",
+      "checker_sha256": "381629bb91a6b7874d16cc4d805370bf780a05d9a5aded1fbaee7e6136ab715b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "0107995a8bcfb95fe925ef2766e2316528cd7529eaf3a064f7cab60a6be510ce",
+      "summary": [
+        "PASS: 100 authored and 47 fixed source certificates; 100 original-source renderings",
+        "PASS: 3506 static/parser boundaries; 46 exact SQLite exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 200 value/OID, 200 SQL NULL, 224 descriptor, 16 expected-error observations",
+        "PASS: 3488 native analysis outcomes; SQLite 3.45.1: 108 observations"
+      ]
+    },
+    {
+      "checker": "scripts/check_object_drop_catalog_cli.py",
+      "checker_sha256": "3761bf93d68a7203e3754d41735e6be70449c2d9f59a64110e6d5d97eaa201a0",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "ed65cd074f99d9adcb2bffbcae86f83a94eb712809d8a0509b217fc21a6632dc",
+      "summary": [
+        "PASS: 230 original and canonical PostgreSQL object-drop catalog/SQLSTATE comparisons plus 137 exact corpus records and their renders"
+      ]
+    },
+    {
+      "checker": "scripts/check_object_owner_cli.py",
+      "checker_sha256": "752cc2ace4418aa5c78af6b6cdfcc1a459b587c5d67b32aef9c522ac38ed3384",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f27777357899d4bdf5ca53cccfd89b86bda1519361d26998a376f9d1eb13fb06",
+      "summary": [
+        "PASS: 50 pinned ALTER OWNER statements and 84 native owner, ACL and SQLSTATE comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_object_privileges_cli.py",
+      "checker_sha256": "d4de5c233a726b8c78d7050f3e50e79eb8502971c970a4c0c814729ad80f45a7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "669294ca8482d4d12a7d7601c9de6df27109228a255e0676ecd6cb3cc6368844",
+      "summary": [
+        "PASS: 24 object privilege commands, 48 PostgreSQL comparisons with expanded object and column ACLs"
+      ]
+    },
+    {
+      "checker": "scripts/check_operator_definitions_cli.py",
+      "checker_sha256": "fe4bd05819be8e89be157cee24d62a1557ddc0202d562d08b4da4b0bb3eeb92b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "65def352b1138a31cc5b3233968535785faea5984f226724118f42cc0463d51c",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_operator_families_cli.py",
+      "checker_sha256": "3bc52d66b7f328a0915f8a1ce0b3cd3228cc359bb18601e3919d0a9a2ca3cd07",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "a186e77c1ba6dc4322f4d578d24999c409b5a2adbd22c68f1911691e8e6d7f3c",
+      "summary": [
+        "PASS: 24 operator class/family forms, 48 original/canonical catalog, dependency and SQLSTATE comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_operator_family_definitions_cli.py",
+      "checker_sha256": "272ba32c7986a8a2dec062f8d0fbb295a3e0304412aeea487eb0c413e803212a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "fc42613af92a6b405eab345906b597271467bbcb77bd37cb5c87facfdbf1eec4",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_operator_objects_cli.py",
+      "checker_sha256": "538610a341ec3f48d589789fb824360035a63bb97f96ef0f7d8159d5bc4f012c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bbc55c27c2d7812945bc830d9b0264d4242fbab32d0f94a25cdc903d9da78eea",
+      "summary": [
+        "PASS: 23 operator/aggregate DDL cases, 46 original/canonical catalog, link and SQLSTATE comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_ordering_constants_cli.py",
+      "checker_sha256": "0592c317d3112b529829adb4c10ec88e9e94f8c5a34ad5d30c8bd7fd640d0596",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "c5646ca11b82a4f1f5a029c0c3ec4fcd49efdac35a3b7384f73922c96fba897a",
+      "summary": [
+        "PASS: 108 authored ORDER BY boundaries and exact renderer roundtrips",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 216 source/canonical PREPARE outcomes"
+      ]
+    },
+    {
+      "checker": "scripts/check_ownership_cli.py",
+      "checker_sha256": "7663b6ea48cd3c851782f7edd2b2b3695559f44b3f80fe61dda7a5e4976b2043",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f51d1f279664d85fdbff5a08a110b77a74694bb3b5f434e289bb5199dc7a44cc",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_pagination_cli.py",
+      "checker_sha256": "3c8157cc131557fb843f6362c9a260a8450622f08e0f1172e6a18b17adc3870b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "88f40c2b2eef82f7654bcf196b89e3beefd812c64b74152c6ffcf8ed6e1474c4",
+      "summary": [
+        "PASS: 50 full-validity synthetic SELECTs in 3 rendering profiles; 50 unchanged concrete SELECTs in identity/PostgreSQL profiles; exact parameter maps and canonical rechecks",
+        "PASS: LIMIT ALL and both OFFSET orders in 3 PostgreSQL source/canonical pairs",
+        "PASS: 25 static/grammar boundaries; SQLite 3.45.1: 204 bound executions; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 224 real EXECUTE observations"
+      ]
+    },
+    {
+      "checker": "scripts/check_parameter_execution.py",
+      "checker_sha256": "75cee70a04c1d253d4d56c38f6221298353515fe841cc6aaf211c45736e4d5df",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "fb68953b964acbe8b6549a0e246f9556a1c55573d8c98664eb3f6353ec0ac6b5",
+      "summary": [
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1); 13 fixed cases x empty/seeded; real EXECUTE and literal rows each match independent expectations; mutation states match"
+      ]
+    },
+    {
+      "checker": "scripts/check_pattern_matching_cli.py",
+      "checker_sha256": "eaab889fa30fe5de214d83d645840193bffb39e470eee1887209ab0baae9298c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "98707e55496c6809981795b67e0ddeaff2d5ef063ec774770837ff6330b2e5e6",
+      "summary": [
+        "PASS: 50 ILIKE + 50 regex certificates; 50 unchanged source renderings per factor",
+        "PASS: 41 boundaries and 100 explicit SQLite dialect exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 200 value/OID observations, 216 descriptors",
+        "PASS: 12 expected errors and 12 native overload checks"
+      ]
+    },
+    {
+      "checker": "scripts/check_pg_expression_forms_cli.py",
+      "checker_sha256": "597f9e6da443df908c821980cae9940800b7d3da17e58dbbf10d14d16bcd07e1",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "26cd88f1fdad09845f819cdbbf0d6f97c89a95f13954fa4b6290072f033b2749",
+      "summary": [
+        "PASS PostgreSQL 160015: 30 valid descriptors/results, 17 typed refutations, 3 grammar-action rejections, 4 execution errors; 3 bound-parameter cases, 251 original/canonical native observations. In 762 stock-type combinations, 177 result types and 481 refutations matched, 104 unsupported."
+      ]
+    },
+    {
+      "checker": "scripts/check_pg_is_predicates_cli.py",
+      "checker_sha256": "d9dfb389a6467d7ced50bde37d3a9a21c204e2478ea14c09545b23c6e15362e6",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "aba2eb33a73fe31635de820514adda00cb84b292a51dff7c23267f115fb0cca2",
+      "summary": [
+        "PASS PG160015: 139 query cases, 556 original/canonical result, descriptor or SQLSTATE comparisons under both xmloption settings; pinned is_json_view metadata and rows."
+      ]
+    },
+    {
+      "checker": "scripts/check_pg_json_constructors_cli.py",
+      "checker_sha256": "ae4346f88d8b174f32e82065f14b580e6482e95eaee3a18c1a054fed76994db7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "e10af049e62d627ba9ccecc3afd12b70105617150c0d6cf45634d547617d5f44",
+      "summary": [
+        "PASS: 327 SQL/JSON queries, 654 original/canonical comparisons ({'valid': 286, 'invalid': 368}), 21 authored execution outcomes, and both stored JSON object/array view definitions."
+      ]
+    },
+    {
+      "checker": "scripts/check_pg_system_catalog_cli.py",
+      "checker_sha256": "df553c1d1becf862c38a26b8b1df9042721591bf52771240ec3d70161954773c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "586df99d50ffaa5b6548df2a4a25de60a9b76a9262138c4adb2fab958626712f",
+      "summary": [
+        "PASS: PostgreSQL 160015: 59 complete stock catalog attributes, 34 native source/rendered descriptions and analysis controls, including seven unchanged River/Temporal queries",
+        "PASS: metadata corruption, missing metadata, shadowed relations and competing functions checked"
+      ]
+    },
+    {
+      "checker": "scripts/check_pg_xml_constructors_cli.py",
+      "checker_sha256": "39bfcb64b9ee2f0e526bb2700b443a5e4e66af40d1d41170f3d5e9c8af8e102a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "6602ef0d8cea5c0f54dafe533d5eea30789cda2675abaaad0cb649cb748c6f23",
+      "summary": [
+        "PASS: 23 valid and 9 invalid PostgreSQL XML queries, 128 source/canonical comparisons across both XML settings, 4 unchanged upstream view definitions, attributes and data."
+      ]
+    },
+    {
+      "checker": "scripts/check_pg_xmltable_cli.py",
+      "checker_sha256": "2552f4d84c6fce5caeb426682d14bf2e959233ce26e740ce65d454e28661573b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "600a6b0e75dbc562875c710d18fb833b36834770a6b7f1af9afff782f66c2023",
+      "summary": [
+        "PASS: 15 typed XMLTABLE queries, 8 refutations, 5 parser boundaries, 102 native comparisons, two stored upstream XMLTABLE view catalogs and ordered results."
+      ]
+    },
+    {
+      "checker": "scripts/check_pl_handlers_cli.py",
+      "checker_sha256": "a03c482110ace3b7833395c3b06bbf6d8060b367282c561cee27e366fa27d1d3",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "b8ce93d3404fe132aa2b35fb8c114e3e8b8580f9bd35c795cf677fa741d9e596",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_calls_case_cli.py",
+      "checker_sha256": "2a5cb951e34a0dba78897af1b7ebd150fb9e61f9774d1f7f21cbcfde14c0b9b2",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "19c4ff35bd4f384ac8db4c200aaee8ee881c7fc1347b06065c4f759576ccc3f2",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_cli.py",
+      "checker_sha256": "866f30baffdc71b24d698e8d65117464f5d3791ff5a2f356885eb8c1b98af1e9",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "3f9b22a7a72f8a6336f3fc3d710bbe4a08a8fd915e1badbb85f85ae379256186",
+      "summary": [
+        "PASS: 30 PL/pgSQL static reports (5 unchanged sources), 51 PostgreSQL 160015 SQLSTATE observations"
+      ]
+    },
+    {
+      "checker": "scripts/check_plpgsql_composite_types_cli.py",
+      "checker_sha256": "aba6adb5fb728edc7bc12ea4d9d83b3e146dc17d6e3955b778031a41dd64dcd9",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "26ee4d7e4d7c39e621042a8bf2d01b8c496c9eb748af86d0223ffd9f42725699",
+      "summary": [
+        "Checked 54 source/canonical PL/pgSQL named-composite calls and SQLSTATEs, including eight complete upstream routine definitions and a type-only relation lookup."
+      ]
+    },
+    {
+      "checker": "scripts/check_plpgsql_cte_cli.py",
+      "checker_sha256": "75d27f4613ccfa5aa9f2c69a9a65e30b4c01a703bbfb332430c0c2c0d58aeb42",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "2e5794975a4886e30bf65d59df4c90c2089019708ef426d5011e05723a5772ad",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_cursor_cli.py",
+      "checker_sha256": "1d0b110779bb902c0157881b2d5bd247f749c84df81757e78d568c0f5be29ac5",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "72ad6787d9e24af3a2d0d6d3542d71976a5bc75651078c00876b2a7eecb25b51",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_directives_cli.py",
+      "checker_sha256": "7c03fbd4b28683f9e48a8f0a3eea76f126fb532696427720d71a92bf2d266787",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "c013ec8dd7a91bb292f40d9c50f11a239e299e327f874f857f0f3e20f22d74e9",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_do_corpus_cli.py",
+      "checker_sha256": "430b24cd5f01a33d0f29a8d6ff04502e2efec81a38da201a5740413deeac4bb0",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "839d6e80ce23968ab6dfc983747d4631e35eb7a819a92e187ea8bddfab956274",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_dynamic_cli.py",
+      "checker_sha256": "5be17c50ef26f1b91261c7e50fbda4507eadcd0c5521ea664f696c05fdd805e7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "0b6aecf5cc1481e5e69bc0eb65c6eb61ac90cfeb8dd32736a3c7f8cc57c2add3",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_foreach_rows_cli.py",
+      "checker_sha256": "56eb404ea7a5713af6d99004a20f4b93131b1613f2635c5047148bfa7035de89",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "6ea63c4139537256cd05e1d126c44b9197da39851013db1507dc4ad256d04cc0",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_function_attributes_cli.py",
+      "checker_sha256": "8cf64c392d971f5bdd9e5b63ba4117208d929b6764631542bb2c1f9d5c941577",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "6696a4dd5eb6164f652e5cb886abbcb3253a906080551db2b7605c10712837d4",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_labels_cli.py",
+      "checker_sha256": "6d243c725d9c4f263ee57fb3793f58b74a525d539fbe861fb8accca0e53a8638",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "6351ace7257f32237d92358a2d376e9d0a1375e6ca8da0802b97c9df81d4ba5d",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_locals_cli.py",
+      "checker_sha256": "7523593fecc87af2e21f854234fd8d5e58d8789ff6df0831f367ee730c04964c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "49ea588c89a0529bd51723071321bbde93adcc4a4d8852b1b086a568b2b1bf50",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_mutations_cli.py",
+      "checker_sha256": "b5d4f6e1e890c283f8c11d9661615b0d9f6a5a41be64d36a2c203a99dcd605c7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "28bc87a147c21464d2b1a92ea7fb1dc342f5b93b91c56c2dfa64aaa163d85c03",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_perform_rows_cli.py",
+      "checker_sha256": "722b1b01142fc300067b241f809a463c3897a3acdb01251d44c4e599b798e973",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "976c64e67bd7e4279c3a6c034f75c70477b1bb329e0f62cd70ef2b7f5f9fcb86",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_positioned_cli.py",
+      "checker_sha256": "18bbed12d654d456a709f8a19977f8808f792b1eedcfe241876a21483a356f7b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "1b1e6cfef1fdab08aa329077231916e7953820aca220735af1d19a4fbc14b437",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_query_cli.py",
+      "checker_sha256": "748771b0ac9bbc5d5452af52c859d8713d975e4c8fb821d4be77c2a4a03f89cf",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "e8458b67beb6163e47ad772d6d12b25002b15571b92c1c3b01ee00e8251e2edf",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_query_value_cli.py",
+      "checker_sha256": "fb8f7debb0a438670689ccdd4cf4f7fae5795a07633dbab19216022edd74f055",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bbc82d721c32897441528fafd2d85fde79cd3bd6618f4a6ed711a9c75f06743a",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_raise_cli.py",
+      "checker_sha256": "5859209c1d8e902ac8bcc14d9e113cd6e8ea13e47e5aa9c4b8fb3acfdba0a92b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "3b1de453d77a5c3021a94c28aef15a3b15fbed30c34a6abd7b97067a1d3add7c",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_record_cli.py",
+      "checker_sha256": "0c50e4555903f318a6dfec70e2997ec86056982eadf5f74c81ca3237e2c1585f",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "099be92c62dd4c655c59df5ea3a8eab9249bcd8bf56720f34b07ee65a6855d30",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_refcursor_cli.py",
+      "checker_sha256": "d971dc127ea7f8e62af64882c39d1e63a30d9e989a29f57582ad7e2d711ecc43",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bff4592e7c79c417b651808372a0ce80f8f8f39c96a819bc0d82d76c42f15949",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_rejections_cli.py",
+      "checker_sha256": "66eff9cd0dbcd3704a3566fcf214f0b04e6a7f10677bddbe88205d346eb1bc81",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "20e3796086c6b33642f8b0fbfb6fcb889d85fb73237171a3d2d33eb42cc999a0",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_return_into_cli.py",
+      "checker_sha256": "bec1325169be8840bbd7ccb022be077e7ec0a3315bb449049e3f49f38ce5c1c2",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "9b7a3c06f956c10fa62fed9df3f465031ce6f9ece1034d17367785f7bf183abe",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_routine_comment_cli.py",
+      "checker_sha256": "5c301ce1726bc83c799cf156fae71a83db7b1ddfd1b8f56e3aaa0c51d01825a8",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "be7bc5d5505e66e185f20181aab8e60ee1b5047c1b886a8e74f5c1c2f488b30f",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_subscript_store_cli.py",
+      "checker_sha256": "5ce055ee3a13ee5ea9f69bbbc9a62c78d7307e0ddf513f47f889d168789b2938",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bd542758b59fecb17656f2ab30d6cfea834cd40e3d6ff75d7d566379a9bc4f91",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_trigger_bodies_cli.py",
+      "checker_sha256": "7ce3197755e801379bbf096b59cbb0a54566defbf5c956a77da62dd898eb857a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "fae9effc1ed5c91ad3217c783964e5119337fb4d442aee502eb652e2cfbe5eb7",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_plpgsql_type_refs_cli.py",
+      "checker_sha256": "b4f1104a5f7bd1a16c152992a758b037bcbcea33d8a920d97a80ed349f750eef",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "8b5cb9ca469bf0cd749757565bf4b7ac51c0c9d1a970c22fd67534e8e8dcbaa7",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_postgresql_cli.py",
+      "checker_sha256": "c9ad221dcca27a9a1383cc2055af0dfc3353df8e9f0688c6c5a506c8b6b9b31f",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "7d3059b2eba568cbebaa44611b154fe008b5af24dcaaf3f9ac9a247583de1930",
+      "summary": [
+        "PASS: 300 examples certified by the CLI and executed by PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+        "PASS: 600 source/canonical result comparisons on empty and populated tables",
+        "PASS: 100 RETURNING mutation-state comparisons and 36 independent result oracles"
+      ]
+    },
+    {
+      "checker": "scripts/check_postgresql_raw_actions_cli.py",
+      "checker_sha256": "5430bd3e6ad8ac8600590236ee45e09f27af037dfaa060c45b61cc898acd4560",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4f14d961b12e112fee0c993fb78083d46403ff640daf89dc62107c4edcfdb43c",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_postgresql_text_literals_cli.py",
+      "checker_sha256": "35b67dbeacdb1debaf9d50c6817a047fbdc719dd9d3692d07f0760a14809466c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "b975074fcdab8e8cdf5fca17b6e35c2211cf03a03b3ac340b1c78ee56b3eb0fc",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_prepared_cli.py",
+      "checker_sha256": "c2d5484abcd9fd421e596c9da52359406534d882df24898c1c8a9b8c5849d853",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "5e94c140937e30bfb5ca93f7bbd562da3296eeef65bcb43023e6489437b91075",
+      "summary": [
+        "PASS: 24 PREPARE/EXECUTE/DEALLOCATE session transitions and native registries, 3 execution descriptors and results, 6 registry/budget guards, 4 parser boundaries, PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_prepared_materialization_cli.py",
+      "checker_sha256": "1c767b0b208aef4ea9cc232d05c4edd2f7fbb337a5c73ecb207e4a693f836ac7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "e5809ddecd6c1a8289bccd25c5006ae6623a1c27eade573fc6add1ae7f1bd92f",
+      "summary": [
+        "PASS: 50 original and 4 generated ExecuteStmt round trips",
+        "PASS: 48 accepted synthetic witnesses and two native grammar-action rejections; 98 source/canonical prepared table and EXPLAIN comparisons, real relation rows, tuple descriptors, persistence, tablespaces and transaction-end actions"
+      ]
+    },
+    {
+      "checker": "scripts/check_procedure_call_cli.py",
+      "checker_sha256": "f13cf87c0134e489e92e9959e8571a4784896926c80be486e33e8853b9cb90fb",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "503d7a996b88aef2582a62247f911884ead64b2d2a43ca23a11c2951ace02c85",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_qualified_names_cli.py",
+      "checker_sha256": "2d745cadc9e24bcd3af34610157e2d14d440ea0f6f88e8864266fe83ec87da63",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "e64dd2ba04fba4d9759c16c37e6bcb18eb256a1fb33f8a7af85d96c120297e11",
+      "summary": [
+        "PASS: 50 qualified-name full-query certificates; 50 unchanged source rendering examples; 50 SQLite exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 200 bound row observations, 166 ordered column descriptors, 25 analysis boundaries, 7 namespace visibility checks, 8 two-session first-target observations"
+      ]
+    },
+    {
+      "checker": "scripts/check_quantified_subqueries_cli.py",
+      "checker_sha256": "505e83463d94578fe1382a7e853f13f4248a6f0f712015b9f38f0a2f3425fc33",
+      "extra_args": [
+        "--source-registry"
+      ],
+      "exit_code": 0,
+      "log_sha256": "6453163550d3fce6ad00a86b9f05389686a843763d0944a0d6ba0bb7c7ae2ee2",
+      "summary": [
+        "PASS:50 scalar + 50 row + 18 direction quantified-query fixtures; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 944 typed rows + 944 collation captures, 236 descriptors, 30 PREPARE controls",
+        "PASS:97 fixed authentic certificates; all 101 unchanged sources rendered, none executed"
+      ]
+    },
+    {
+      "checker": "scripts/check_query_materialization_cli.py",
+      "checker_sha256": "dbc4630c6a9489327a0e54549fc373a068126b208acf96fd5bab2c13485fe8c8",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "a901dbc7e34411d15e37a673e928e24e98d16cda1cb6dd7a0130f8c8d85bd710",
+      "summary": [
+        "PASS: 80 native source and canonical query destinations, both assurance tiers"
+      ]
+    },
+    {
+      "checker": "scripts/check_recursive_boundaries.py",
+      "checker_sha256": "9d706ccee81a685a6434c502706a57b03824c4a52ee071d5d9e11a82cf8cb229",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "b8ebb117cc9b7f9ad62a4cbc4049d0a5f32aebce15aca6f8b2eaa1e518c47ca9",
+      "summary": [
+        "PASS: 85 authored recursive boundaries: 42 exact static outputs, 38 Invalid, 5 Unsupported",
+        "PASS: PostgreSQL 16: 170 source/canonical PREPARE outcomes; 90 prepared result descriptions"
+      ]
+    },
+    {
+      "checker": "scripts/check_recursive_contract_cli.py",
+      "checker_sha256": "1451574d9c3e3849fe7cf4750e0206b56c2902e81b5462e538b8c992cfbfab44",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "13a7c0f3f38870ef96eb5c74b3925a7c51ab2cc4f33e955af27dd20d635d204b",
+      "summary": [
+        "PASS: 50 authored + 21 fixed source static contracts; 50 unchanged source rendering pairs",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 400 result comparisons, 116 exact descriptor positions",
+        "PASS: SQLite 3.45.1: 312 result comparisons, 16 registered analysis errors, 9 input/render exclusions"
+      ]
+    },
+    {
+      "checker": "scripts/check_relation_alterations_cli.py",
+      "checker_sha256": "ba3d0738e74aeeb5ea467b85d748481c0fb70f907b195e0cbdff1fe3c969e168",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "e15ffddf4348d1dede798b3e93c49075b7accd2da875f3ee7482588cc6ad58ba",
+      "summary": [
+        "PASS: 275 PostgreSQL source/canonical outcomes, 148 Lean refutations, {'legacy': 90, ('corpus', '42P01'): 88, ('corpus', '00000'): 6, ('corpus', '42704'): 12, ('corpus', '3F000'): 2, ('control', '55000'): 8, ('control', '00000'): 30, ('control', '42703'): 8, ('control', '42809'): 8, ('control', '42601'): 2, ('control', '42704'): 12, ('control', '22023'): 2, ('control', '42P17'): 4, ('control', '42710'): 2}"
+      ]
+    },
+    {
+      "checker": "scripts/check_relation_settings_cli.py",
+      "checker_sha256": "2f252b5578e177aaa71da9119663623ae046ba9d721b25154fc797f1595fa952",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "0834a944d071b3af7b744b8caedc1d71d779b7f16e54a4b853c99520eb1a81b9",
+      "summary": [
+        "PASS: 78 native ALTER relation catalog/SQLSTATE comparisons, including atomic changes, trigger and rewrite firing modes, RLS, persistence, replica identity, attribute and index storage"
+      ]
+    },
+    {
+      "checker": "scripts/check_remainder_cli.py",
+      "checker_sha256": "5a6c652d1cb9a4c1395b12d0e1058340ce666442dd5b6585580470e902f4a33c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "5eea5d81328c5ec37ad6d671b395aded35ee98f9b1754bccdd587bfeaf01ce86",
+      "summary": [
+        "PASS: 36 PostgreSQL operator type pairs, NULL and parameter typing, runtime division by zero, five cross-dialect precedence cases"
+      ]
+    },
+    {
+      "checker": "scripts/check_rename_cli.py",
+      "checker_sha256": "07339b73c73bf9f93983a7a0d81a8cb50dbf85dde6e865b8a78c746be71053cf",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "1537b8841c3cae738609a87cb88c8938119295c89c08bb00a5f2fe5d206b9d4e",
+      "summary": [
+        "PASS: 50 unchanged and 55 generated RenameStmt round trips; 158 native OID, member, privilege and SQLSTATE comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_render_cli.py",
+      "checker_sha256": "7ae92ef9ed61348c5cdad07c3e88805e26f22dbb9ba762c886f46f1e47e923dd",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d3efc0232d119f3cacffbd6a23c696af5771497ffd22bce0fdcbb717e1362c4f",
+      "summary": [
+        "PASS: 80 render CLI cases; profiles, diagnostics, byte stability, and binding maps",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1); 64 fixed render observations including actual EXECUTE and SQLSTATE errors"
+      ]
+    },
+    {
+      "checker": "scripts/check_replication_cli.py",
+      "checker_sha256": "126c5138cfc38185fe4d170d7eda5bb2446c2cd945d30818f264ea0c2fa5edaf",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "9c33d68442fb52f06a594c28fb56399fad65106d5d097564357c3c171a0631e7",
+      "summary": [
+        "PASS: 164 source/canonical publication and subscription controls, with local catalog transitions, native SQLSTATEs, and explicit publisher-dependent boundaries."
+      ]
+    },
+    {
+      "checker": "scripts/check_role_ddl_cli.py",
+      "checker_sha256": "0fbfa814a9a58b669cf5cf6851c493d44890775aef710227b88efe140d20046c",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "cd9872d621834b8e221b2d4e0cc7feeca5b43207d127b6284b026fc038e64840",
+      "summary": [
+        "PASS: 37 role DDL cases, 74 source/canonical catalog or SQLSTATE comparisons plus four parser-action controls and a CREATE ROLE/CREATE SCHEMA/DROP ROLE dependency chain on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_role_declarations_cli.py",
+      "checker_sha256": "67d46b8dc07cb396307fea22333d3b4d792a1d56ab59d2a947f1a082206c1e44",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "a8a25658de940fa5834d1a17916c86afeb8a371b3644632fb9f71af7ed963764",
+      "summary": [
+        "PASS: 508 fixed role declarations and 29 privilege and attribute controls, source/canonical AST, SQLSTATE and pg_authid/pg_auth_members comparisons on PostgreSQL 160015; {'invalid': 283, 'valid': 225}"
+      ]
+    },
+    {
+      "checker": "scripts/check_role_parameter_cli.py",
+      "checker_sha256": "09a3ef42aea19279d1fea2d6b79e49d27e52399f98b9d90e7ffa817286c1a32b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "179bc412afe4ee01769081d325802c041755d54d8574293d35b033596d47d6bb",
+      "summary": [
+        "PASS: 40 original and 5 generated persistent role settings round trips; 50 native catalog, placeholder and SQLSTATE comparisons; all 40 upstream outcomes (18 accepted) on the fixture"
+      ]
+    },
+    {
+      "checker": "scripts/check_role_settings_cli.py",
+      "checker_sha256": "5a74e53b7142d09bbf1d2ae64fbee532f464f430c8d5787bd3a663b7d8b8a101",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d5dfed4bdfe7866a273e6de75ce68982721c0d25853153c93a5a34fcbc10c623",
+      "summary": [
+        "PASS: 24 persistent setting forms, 48 original/canonical pg_db_role_setting or SQLSTATE comparisons, two fresh logins on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_routine_cli.py",
+      "checker_sha256": "d95aaaaf7f9c904fbf0538052ec129ae56747a10b11cf9284ac05cada1104982",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "8bf4746db62d34eab2290561015a805b213527ed4fa6fc30a7c0dda1d8470a96",
+      "summary": [
+        "PASS: 109 routine cases, 215 original/canonical SQLSTATEs, 136 signatures and calls on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_routine_commands_cli.py",
+      "checker_sha256": "74de5977f0e9e3d5d468797b7d3c10fb6a00a07dd762eef693b9138ac9aa35c8",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "98ad99c8c76f454f5a7d43e88e9c6def0587a65cb24b3a2d07c4d28b48c1c715",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_routine_creation_cli.py",
+      "checker_sha256": "a97400292abc4f55895c710428ccce22712baecf606eb05ab3d3c2e10f511ab5",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d7a653b92125d7cd490933b2b70cde2c40adbc9bce98c1ae5f3f01ff4fc50464",
+      "summary": [
+        "PASS: 11 evolving routine definitions, 22 native comparisons, six creation-context checks on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_routine_declaration_options_cli.py",
+      "checker_sha256": "059c9706e236547aee11e7117815a5568d78872b96750d2977dc1fe32f2f8440",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "259267903f67a3cbd10eee72c4f0362e84ea6d2d80a4cd8f2be4d6ae39803eef",
+      "summary": [
+        "PASS: 38 routine option, window, embedded validation and invocation comparisons, deferred bodies and option round trips on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_routine_defaults_cli.py",
+      "checker_sha256": "a86e870d1687f0aeb7565a1d5d367656835c26b6bea32fb54b57543cecf3086a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "9eb5e059b9a2e669325604f3401c5d2dae33360f544ffc391d8e1080432cccf1",
+      "summary": [
+        "PASS: 22 source/canonical SQL and PL/pgSQL default and RETURN comparisons, omitted CALL arguments, replacement, 13 numeric scanner boundaries and a PL integer loop"
+      ]
+    },
+    {
+      "checker": "scripts/check_routine_drop_catalog_cli.py",
+      "checker_sha256": "6182aa085b480afea5c326fb1b135902e9c38fb481956e7a85ab556afc6f03fc",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "577c3ec42bf22fc7a2b3e3e62e98b1c2ec6bd6c54e432d9b3999d594e7a849ca",
+      "summary": [
+        "PASS: 50 original and 12 production-generated DROP routine forms",
+        "PASS: 164 source and canonical PostgreSQL routine-drop OID/dependency or SQLSTATE comparisons plus all 50 unchanged upstream sources"
+      ]
+    },
+    {
+      "checker": "scripts/check_routine_function_bindings_cli.py",
+      "checker_sha256": "6ce09b34c9997c6702c10afdee19814a27af9e1a5b4cfaa90b9d4499d4a934cf",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "9e244abe3901318f1816f41372e5782c90823057d71c6b955ec4490b0695d31b",
+      "summary": [
+        "Checked 32 source/canonical SQL and PL/pgSQL function bindings, including the upstream mutually recursive pair, nested calls, overload identity, void PERFORM, handled errors and wrong-kind diagnoses."
+      ]
+    },
+    {
+      "checker": "scripts/check_routine_outputs_cli.py",
+      "checker_sha256": "6dcc00092b8d3ba2254049b5b74e610c6c17943b50b5591f51e9b0ad6b0b52a9",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "76bbc3a1003de63035ddce2ab5ac0773eba4e2529ccff466b6583f3260043569",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_routine_properties_cli.py",
+      "checker_sha256": "04e84dbaa8e05163e90b0e4445a1dedff16c0efa37223a441ec9037322d3a162",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "342018d8e2d6f5c354b2ce649798a4cae9d8ca0401643560f87b39ccb00c857e",
+      "summary": [
+        "Checked 100 fixed ALTER inputs against pg_proc, pg_depend and SQLSTATE, 96 typed, 4 rejected by both parsers.",
+        "Checked 29 fixed ALTER inputs against pg_proc, pg_depend and SQLSTATE, 29 typed, 0 rejected by both parsers."
+      ]
+    },
+    {
+      "checker": "scripts/check_routine_signature_types_cli.py",
+      "checker_sha256": "b8bb59d859956160f1c489117ae86b1495e0281e5293152a2c84706794bb75df",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "8c0cb1926a6af226ea5594c2d877b5be3e6206754829a038d8312de5fd594697",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_routine_type_refs_cli.py",
+      "checker_sha256": "676dda89dda548d07e813ad9b0a526de1c5ab3ca3c8f7d5f51b00ac17af69711",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "2b8c6e41bcacf66a89e39b7c2f9aef3937b43135e5bdd5e54dbab9f2837c7c1b",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_row_comparisons_cli.py",
+      "checker_sha256": "8086964e3fab86ef42f610d99cd432fe4d86437bb3704c7297f0de328b6bdc86",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "dca6ac11eb3359756ad50386f6670c4540d3df335f4cb4a24c4bf1b135b99a00",
+      "summary": [
+        "PASS: 50 row comparison certificates and 50 unchanged source renderings",
+        "PASS: 21 boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 100 value/OID observations",
+        "PASS: 112 descriptors, 10 expected errors and 198 B-tree operators",
+        "PASS: SQLite 3.45.1: 66 source/rendered observations and 12 dialect exclusions"
+      ]
+    },
+    {
+      "checker": "scripts/check_row_in_subqueries_cli.py",
+      "checker_sha256": "caa26b4dea3435ff06e0c389eb88396f0e5bbc3ef6a3f89a2f2694793e49e97b",
+      "extra_args": [
+        "--source-registry"
+      ],
+      "exit_code": 0,
+      "log_sha256": "55925ee258ad48f44b54b41d1982b33259fcc18188c13669563e729871a4fc6e",
+      "summary": [
+        "PASS:50 authored row-IN queries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 400 typed rows + 400 collation captures, 100 descriptor positions, 22 PREPARE controls",
+        "PASS: 200 authored SQLite source/canonical row and label observations",
+        "PASS: 12 fixed authentic certificates; all 50 unchanged sources rendered, none executed"
+      ]
+    },
+    {
+      "checker": "scripts/check_row_policy_cli.py",
+      "checker_sha256": "3997daf6c1ac8227853b6515dea5f8991ef725ab32c74cca53aaabe18e30cca7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "45c855dc9c240e53ff955f9ac70759d459a79744ac202dd42ebb5519dc4a32cd",
+      "summary": [
+        "PASS: 64/64 upstream policy sources round-trip, 42 native catalog and SQLSTATE comparisons, 25 composite predicate controls, 14 original remainder policies in both spellings"
+      ]
+    },
+    {
+      "checker": "scripts/check_rule_cli.py",
+      "checker_sha256": "fd5102db29a5d21bc3337a1eed5d49ab35d947934d5b6b6c02e1ec8138eef17a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "df87f7d8bed596a8a1c3aadcb34ca5c33dc0003690dfe35840adf7d5d7b9d7b1",
+      "summary": [
+        "PASS: 37/50 pinned rules round-trip; 48 native rule SQLSTATE/catalog comparisons and two firing sequences verified row rewrites, view output and dependencies"
+      ]
+    },
+    {
+      "checker": "scripts/check_scalar_forms_cli.py",
+      "checker_sha256": "5473c12f75e99158db3e7e3e0445753a9c7bb0ff4ef5f1dde54c05d6f9a6afc3",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4b18f7f9af88cfe939d743f52356add2f727658b1bf1194b9256ad1a6422f55e",
+      "summary": [
+        "PASS: 50 synthetic full SELECT certificates plus 50 unchanged source renderings per factor",
+        "PASS: 10 validity boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 200 separately bound source/rendered value and native-type observations",
+        "PASS: 96 callable argument/return signatures and strictness rules match PostgreSQL pg_proc",
+        "PASS: 8 original/rendered array and default-argument resolutions, native OIDs and runtime values"
+      ]
+    },
+    {
+      "checker": "scripts/check_schema_elements_cli.py",
+      "checker_sha256": "4b766f7dbad680452a18c14f1da94989478ddac6580edb008c8dd06055ce0576",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "353b79a122063dfe0d0c394a22fa0e08ab7bdeda9ce7239c5322cf7b2968a67c",
+      "summary": [
+        "Checked seven multistatement schema creations and seven native errors in original and canonical SQL, including child execution order, owners, columns, indexes, and sequence parameters."
+      ]
+    },
+    {
+      "checker": "scripts/check_schema_moves_cli.py",
+      "checker_sha256": "23dc2f5d3b5ff8ec7fd6be13378420c0f288b3bd2555228ac8ade8eacdcdac6a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "526db04701ff2f46251d7d343c0d9fc1c836d7ea93e6887037609efbd11b9440",
+      "summary": [
+        "PASS: 50 original and 27 generated ALTER SET SCHEMA round trips",
+        "PASS: 150 PostgreSQL namespace row, pg_depend edge, role and SQLSTATE comparisons, including all 25 upstream expanded-target sources; 49 accepted and one native grammar-action rejection in the synthetic family"
+      ]
+    },
+    {
+      "checker": "scripts/check_schema_table_cli.py",
+      "checker_sha256": "4208f6ee44002faf2f52e065170fdfa73445480981c4b95edd97c176737f3bf3",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "46014c194b19c6b2861aa1a148c9341c8fd30772866b63230c3528b462173a1c",
+      "summary": [
+        "PASS: 28 native schema-aware CREATE TABLE transitions including names, row types, key indexes and visibility"
+      ]
+    },
+    {
+      "checker": "scripts/check_security_label_cli.py",
+      "checker_sha256": "8c9e7a3cca845f47090f901269fc1ce5a650fbe4e41fb898e63761863818303e",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "43f0772beaa67ff4ce49a4de438371e675795ad4b758ec55ecb1f98542456aa1",
+      "summary": [
+        "PASS: 100 pinned SECURITY LABEL statements round-trip; 70 native provider, ownership, SQLSTATE and shared/local catalog comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_select_into_cli.py",
+      "checker_sha256": "a19f8c6ebf2d47a4a183bc8a5bf409784fc0fc90314ad0d510d6eceed662ab97",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "251cfdb91d3125a570ea705327fb1a35db8d40bc711e4184c78f79610e681efe",
+      "summary": [
+        "PASS: standalone SELECT INTO catalogs, row counts, typmods, collations, namespace and persistence for 15 creation cases, 7 native target errors, 3 stored-view refusals and 3 misplaced targets, original and canonical SQL."
+      ]
+    },
+    {
+      "checker": "scripts/check_sequence_ddl_cli.py",
+      "checker_sha256": "cde08444165c39a7da3b734ef8f7eace34cb8fa8983ded5cbc2594b8ea3205a7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4b52a6541a2f582aed5a7299264233638d410be000fd94056ca0ad5ab76839e0",
+      "summary": [
+        "PASS: 35 sequence forms, 70 original/canonical PostgreSQL 160015 counter, catalog and SQLSTATE comparisons plus two default-ACL controls"
+      ]
+    },
+    {
+      "checker": "scripts/check_sequence_persistence_cli.py",
+      "checker_sha256": "9dd8fc8c724aec9774c30813fdaa0901b0fa0e6ac394799c9551caf4aa618951",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "52902353d1db4e0f7d6ff7195143abba406352fb6456ee331e26097df355e931",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_session_guc_cli.py",
+      "checker_sha256": "14412b0bd2d2260a29b8ba8b01d7c794a1b1e67d29473d26f39baf235baef530",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bf696e410db8fefc7a222911b03c7a3a5026041add21962019c130bb0318960d",
+      "summary": [
+        "PASS: 122 concrete and 46 production-generated SET/RESET/SHOW canonical round trips",
+        "PASS: 103 valid and 19 SQLSTATE rejections across all 122 upstream setting statements",
+        "PASS: 122 PostgreSQL setting source/canonical calls, including SHOW ALL, privilege failures and commit/rollback images"
+      ]
+    },
+    {
+      "checker": "scripts/check_set_operation_structure.py",
+      "checker_sha256": "685aaef3bcb9c3784153b00cc4dba79c529ae89c61f0382b34610fa141686848",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "fef8bf4f578dea203e68adb30f2d6a6e209e4994d380b969b93750e9c8ac6d76",
+      "summary": [
+        "PASS: 126 authored PostgreSQL tree roundtrips; 4 explicit typed-parser wrapper gaps",
+        "PASS: SQLite 3.45.1: 32 source/canonical observations; 5 exclusions",
+        "PASS: native PostgreSQL 16: 4 accepted wrapper gaps; 4 dialect-specific source/canonical value observations"
+      ]
+    },
+    {
+      "checker": "scripts/check_set_operations_cli.py",
+      "checker_sha256": "de07d0c383e640149a4200e15ac30fefe16e84300e8fb1a5224c7d17d5bb57ff",
+      "extra_args": [
+        "--source-registry"
+      ],
+      "exit_code": 0,
+      "log_sha256": "194a5be88e33f14c5cecfd6276b6cc7db3e33c012e42ed3c20213075f850a526",
+      "summary": [
+        "PASS: 150 authored and 62 fixed source certificates; 150 original source renderings",
+        "PASS: 92 static boundaries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 1200 typed row observations, 324 descriptor positions, 360 analysis/planning observations",
+        "PASS: SQLite 3.45.1: 620 row/label observations, 4 expected analysis errors, 72 input/render exclusions"
+      ]
+    },
+    {
+      "checker": "scripts/check_set_order_sequences.py",
+      "checker_sha256": "c3749c5bb6ceadc9a11a211385883ac55c1de6db9d46c6aa10bf75dbc57df64e",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bc77a6f751db3d1d62850437b5df21f117980fd4da26e305922d56785cb2d29f",
+      "summary": [
+        "PASS: 80 authored sort sequences: 60 exact static outputs, 20 rejected ambiguities; both renderer profiles",
+        "PASS: PostgreSQL 16: 160 source/canonical PREPARE outcomes; 120 prepared result descriptions"
+      ]
+    },
+    {
+      "checker": "scripts/check_set_returning_cli.py",
+      "checker_sha256": "eada9b28e48114c6031bdb0af831d759c65a94aff23db4a9e372c4ef0031744a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "bc4e8bf14445887d97750daecc881c6e2468a074544d4d79767d21f2f4f0c9cb",
+      "summary": [
+        "PASS: 11 UNNEST cases, 22 original/canonical checks on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_signed_literals_cli.py",
+      "checker_sha256": "a87e1392d4d55094de2cec0aee77e641dd7c122162e62c62150c9bf430de89bd",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "49e2783c82cd4fe8362ae1615c93b1bd3388fd4e1055a36fb5d05274dec87ea6",
+      "summary": [
+        "PASS: 70 authored signed-integer cases; source/canonical certificates; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+        "PASS: 140 exact descriptors and execution outcomes; 9 excluded evaluation failures per form remain statically valid"
+      ]
+    },
+    {
+      "checker": "scripts/check_statistics_cli.py",
+      "checker_sha256": "7a5c31524fb28f9e98cb76786330108f8a6df6957ef16d7634b98c0e3dd1b9d9",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "d5ccbe5708ae655f8b716e4f8c670a6740ff4436c0c29f121278e45b178a5999",
+      "summary": [
+        "PASS: 53/53 original statistics sources round-trip, 52 native catalog and SQLSTATE comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_structured_types_cli.py",
+      "checker_sha256": "b72e2735c782401a45f00adfb93e79bac55b4b9fd0992b79354e8f957be2fdf8",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "b8caa7b30b836de7524849424a4943083dd523d5759b87669cc1173ffb250f28",
+      "summary": [
+        "PASS: 2 upstream and 1 generated round trips, 54 native range/composite SQLSTATE and catalog comparisons in both assurance tiers"
+      ]
+    },
+    {
+      "checker": "scripts/check_subqueries_cli.py",
+      "checker_sha256": "1d4830e1eb94679f4f980ed1774e02dc35bdd0f9554feebb0677607aa7883871",
+      "extra_args": [
+        "--source-registry"
+      ],
+      "exit_code": 0,
+      "log_sha256": "27edbbeb54cc516ecef6746f6380098701d421130de59b0839ab8b8fd576ad4e",
+      "summary": [
+        "PASS: 150 authored subqueries; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 1200 typed row captures, 1200 collation captures, 318 descriptor positions, 76 three-stage boundaries, 8 operator input-collation checks, 26 recursive SubLink and 18 IN-normalization PREPARE checks",
+        "PASS: 78 fixed authentic certificates; 150 unchanged sources rendered, none executed",
+        "PASS: SQLite 3.45.1: 176 authored row/label observations; 20 portable cases plus two registered scalar-cardinality differences"
+      ]
+    },
+    {
+      "checker": "scripts/check_substring_cli.py",
+      "checker_sha256": "740d8cbc32dbe9a788d9e25e46abce6dc7dc28eed17b4a23068beae69b46dc47",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4b4ef067df39d94e2a3e9bfa51cfb45bc6196b99466c869ca1dbb32d87327cc3",
+      "summary": [
+        "PASS: 50 synthetic and 50 unchanged source SUBSTRING certificates/renderings",
+        "PASS: 23 boundaries, 4 NULL short-circuits and 50 SQLite exclusions",
+        "PASS: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1): 108 values/OIDs, 108 SQL-NULL observations, 124 exact prepared descriptors",
+        "PASS: 16 expected errors and 6 native declarations"
+      ]
+    },
+    {
+      "checker": "scripts/check_system_config_cli.py",
+      "checker_sha256": "5ee7ba4e2ddcc77fc038f91f3ba2634cd218bba0b0b682e4904ed53e437e1eb2",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "958044ee07b4938668378e66a792ee32df53a667192684ee060c5b3356b7cbb5",
+      "summary": [
+        "PASS: 33 upstream ALTER SYSTEM round trips and 44 native configuration and SQLSTATE comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_system_views_cli.py",
+      "checker_sha256": "9b71839ec5a21a2792700f883bcc847663e4f76bc063e99ed287e681ed679491",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "7eeb9d202266918ecf52df913a649f1cbc7abf51ed581fe4ab3a66ac82f99c3b",
+      "summary": [
+        "PASS: all 63 information_schema attributes, four domains, three unmodified application queries; 14 native wire descriptions and 9 snapshot boundaries on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_table_ddl_cli.py",
+      "checker_sha256": "1d90076acf1835b5e188973ae0482ac153b3c3ae8e7fdbacba92c1bb41007170",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "2092e044b92e444b4d0983f74db9e59132933185e6bdacb52f6081371d3a2b1b",
+      "summary": [
+        "PASS: 26 table DDL contract/SQLSTATE comparisons and catalog snapshots on PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+      ]
+    },
+    {
+      "checker": "scripts/check_tablespaces_cli.py",
+      "checker_sha256": "bb87f06e88076406a8317f969f93e05aba46a6b71bec67aa98dbb5e647198f4b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4cd9e990eb234b798ce76b3487af7303e89279ba1ed8d3106595f4679d58fa03",
+      "summary": [
+        "PASS: 35 tablespace forms, 70 original/canonical committed catalog, ACL, storage or SQLSTATE comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_text_search_cli.py",
+      "checker_sha256": "36432235cde31b58de4ee07c2bd22b9addda6ad5909c830ae616c0217b696271",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "2b8aea63eb010f62d3b62cae55247660d77d07088cfde128b7a0949b9b605cbe",
+      "summary": [
+        "PASS: 31 upstream text search statements round-trip; 58 original/canonical native catalog, dependency and SQLSTATE comparisons"
+      ]
+    },
+    {
+      "checker": "scripts/check_transaction_cli.py",
+      "checker_sha256": "99bf94439c5b3efc4bd324551d307213066cd0abbb99376dbc4e894d0702e3e8",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4488463a58df47cae6eb2f95e6c3bcd0abad68837447bd64ab770348c68b86dd",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_transaction_control_cli.py",
+      "checker_sha256": "1614fdf6f3f11349c2937d744a4b078e4d883401b086410bb87fee17540b7cb9",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f33dfbe3edb2eaa3230c3afa60ac90adc0932deabb189d6f8ab446a868948128",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_trigger_cli.py",
+      "checker_sha256": "e57fe8743b6101dc3da630ea7cc25120c44559ce8c6479a267ded6cc79733563",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f075a48db3600aa9d3db0d2a385c5d518d9f2635ba88106284aec2c1ae87ddc7",
+      "summary": [
+        "PASS: 50 pinned trigger declarations round-trip; 74 native trigger catalog/SQLSTATE comparisons and two actual row, statement and deferred firing sequences"
+      ]
+    },
+    {
+      "checker": "scripts/check_truncate_cli.py",
+      "checker_sha256": "6a0ed49603185df6d045c1ab6e276f92a546d236995a8013937bf0496d10c19b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "f07a4389bd6424a1567d665af022c726ac8ddcda8a1d94dc292d5803b702b46d",
+      "summary": [
+        "PASS: 28 typed TRUNCATE cases, 7 native row and owned-sequence observations across four tables, PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_two_phase_transactions_cli.py",
+      "checker_sha256": "e648cb77b9f4db5692c9cc32034598d6a6ca990f8f606fba4f2d490995dd223f",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "5059a04f7cbaa8e0c85bbbc64a92704640bed4b9f352bcf519180194a4281f71",
+      "summary": [
+        "Checked 48 native two-phase transaction outcomes, all six fixed witnesses, both assurance tiers, GID ownership and capacity, UTF-8 length, transaction restrictions, and committed or rolled-back data."
+      ]
+    },
+    {
+      "checker": "scripts/check_type_definitions_cli.py",
+      "checker_sha256": "865ec84d79a0c4f834a1457a8395db69e3b7fe07902280ce6b13b67cd8865f30",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "673a2927294ee4b2f9dd4e98646e101e286331227b9452a9adb540ec219b9171",
+      "summary": [
+        "PASS: 55 domain/composite/base-type forms, 110 original/canonical stored definitions, data validation, physical slots, ownership, storage and SQLSTATE comparisons on PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_utility_cli.py",
+      "checker_sha256": "d9d5763b779cc4ae383ba48f28a82ac75fd5585d10995ceb1d615818c9ebe214",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "fe483d5af0533486c5b61c3bad006026cf0c7e0fbb52c6e2167a2eb0f88410b1",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_values_queries_cli.py",
+      "checker_sha256": "4995e016ce699dfe72b05f08a5000caf2a81b5b938aca962842d7b0b34a4c8e7",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "c5661765b7505f357fae59ca5606960f91c15435f52bb214996f7d10ab88d114",
+      "summary": [
+        "PASS:50 VALUES fixtures; source/canonical contracts; PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+        "PASS:100 row captures,100 metadata captures,116 exact descriptor positions,24 separate stage controls"
+      ]
+    },
+    {
+      "checker": "scripts/check_variadic_routine_cli.py",
+      "checker_sha256": "6e2cc0fd4b4c414bc2196aae48bb97f329ba8c04e7109e0cc8fa26aaac08070b",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "4d8873679fcbf08c7ed5ecaac35fa33be1bedfb07c0adbf5f23322fb894968a8",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_view_cli.py",
+      "checker_sha256": "258c8f74fcde12e38e2de31fd247cc38e6e266c33ad24985ea7264937f5688b9",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "519030d96396adfb6d045698edf838e79290ccd453ca1566ed742dad87c61824",
+      "summary": []
+    },
+    {
+      "checker": "scripts/check_view_definitions_cli.py",
+      "checker_sha256": "34a6755273d8bfb54375816982ae24f793428c5d31214eeca14da557cd770548",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "78ec820475ff9b394564b5c9b90956980ec2b70d221870a207c31266ee27b16f",
+      "summary": [
+        "PASS: PostgreSQL 16 view catalog descriptors and options for 55 definition cases {'valid': 25, '0A000': 16, '22023': 9, '42P16': 1, '42601': 2, '42P02': 1, '42701': 1}, replacement prefix/typmod/collation, temporary sources, recursive rows, check-option writes and unchanged regression inputs, original and canonical SQL."
+      ]
+    },
+    {
+      "checker": "scripts/check_window_cli.py",
+      "checker_sha256": "93c81a44602929495835b169f5382dc2265a0fcfb013cae12d20b03d688d642a",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "088069b92eccec0a1bccaa0c31ba68c8adc90f6b04848151adcabfd227c6ef79",
+      "summary": [
+        "PASS: 24 ROW_NUMBER cases, 33 native SQLSTATEs, 18 result descriptions, PostgreSQL 160015"
+      ]
+    },
+    {
+      "checker": "scripts/check_window_frames_cli.py",
+      "checker_sha256": "a3d2b00b30b04533cb33626109e36fbbdc06bd1ef9e12efa8b592d689ad26c66",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "0b647043bafe6f7df974b30d885f20eb8ccf95bea7a8066f47111417fdc273fe",
+      "summary": [
+        "PASS: 65 source/canonical PostgreSQL window-frame comparisons, both stored upstream routines, their declared row descriptors and all ordered results, routine shadowing, four bound parameters, and 204 key/offset combinations ({'valid': 49, 'invalid': 149, 'unsupported': 6})."
+      ]
+    },
+    {
+      "checker": "scripts/check_writable_with_cli.py",
+      "checker_sha256": "08c8748a4b0b5b6153ca008c87174da77f37af1e73d5058d5aa8f7f4cb281de3",
+      "extra_args": [],
+      "exit_code": 0,
+      "log_sha256": "da93c29e3dae81dffa63b392a3cff99c8f1a72479c42d7b9bc8e2dc2f9f33b28",
+      "summary": []
+    }
+  ],
+  "compiled_trust": {
+    "input_sha256": "dc3dec38b31802eb29c762cd50670671facc31db82aedf13894f13405e2057f0",
+    "foundations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_version": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "summary": "PASS: trust audit checked 82098 project declarations, including 31091 theorems and 866 generated executable recursion helpers; allowed foundations: propext, Classical.choice, Quot.sound"
+  }
+}

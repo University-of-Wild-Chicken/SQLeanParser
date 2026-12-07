@@ -20,7 +20,7 @@ private instance (profile : Profile) (items : List Advanced.SelectItem) (output 
 /-- PostgreSQL warns and clamps excess SECOND precision. This profile keeps
 only canonical 0..6 declarations, so that boundary is missing coverage. -/
 def intervalPrecisionGap (type : DataType) : Bool :=
-  match type.name.scalarBase, type.modifiers with
+  match type.name.inStockCatalog.scalarBase, type.modifiers with
   | .intervalRange fields, [precision] => fields.allowsPrecision && precision > 6
   | _, _ => false
 
@@ -70,7 +70,7 @@ def binaryFailure (op : BinOp) (a b : Advanced.Expr) (ta tb : ExprType) : Failur
   else if uncontextualizedString a || uncontextualizedString b then
     missingSignature true "" ""
   else match op with
-    | .add | .sub | .mul | .div =>
+    | .add | .sub | .mul | .div | .mod =>
         if hasUncoveredArithmetic ta || hasUncoveredArithmetic tb then
           unsupported "operator_signature" "This temporal/JSONB overload is outside the explicit signature table"
         else invalid "operator_signature" "Binary operands have no applicable PostgreSQL scalar signature"
@@ -85,7 +85,7 @@ structure SubqueryCertificate (subqueries : SubqueryJudgment) (env : CTEEnv) (qu
   valid : subqueries env query output uses
 
 abbrev SubqueryChecker (subqueries : SubqueryJudgment) (env : CTEEnv) :=
-  (query : Advanced.Query) → Except Failure (SubqueryCertificate subqueries env query)
+  (query : Advanced.Query) → Except Failure (SubqueryCertificate subqueries (CTEEnv.nested env) query)
 
 def noSubqueryChecker : SubqueryChecker NoSubqueries env := fun _ =>
   .error (unsupported "subquery" "This entry point has no certified query context")
@@ -180,6 +180,9 @@ def checkNamespace (scope : Scope) (qualifier : Option Name)
       else .error (invalid "relation_reference" "No visible relation has this qualified name")
     | _ => .error (invalid "ambiguous_relation_reference" "The relation qualifier identifies multiple visible namespaces")
 
+def pgDiagnostic (_witness : PgFormRefuted subqueries params env scope form es code) : Failure :=
+  invalid ("postgresql." ++ code) "PostgreSQL rejects the operand type or Boolean input for this expression"
+
 def checkSubstringArguments (form : Advanced.SubstringForm) (args : List ScalarInput) :
     Except Failure {callInputs // SubstringArguments form args callInputs} :=
   match form, args with
@@ -270,7 +273,10 @@ mutual
           else .ok ⟨some ⟨.numeric [], false⟩, [], .numericInt (by omega)⟩
       | .literal (.text _) => .ok ⟨some ⟨.text, false⟩, [], .text⟩
       | .literal (.bool _) => .ok ⟨some ⟨.bool, false⟩, [], .bool⟩
+      | .setToDefault => .error (invalid "postgresql.42601" "DEFAULT is not allowed in this expression")
       | .null => .ok ⟨none, [], .null⟩
+      | .fieldSelect .. => .error (unsupported "composite_field" "Field selection requires a registered composite type")
+      | .rowNumber _ => .error (unsupported "window_context" "This expression requires a window projection contract")
       | .contextValue value => .ok ⟨some (contextValueType value), [], .contextValue⟩
       | .decimal lexeme =>
           if lexical : decimalLexeme lexeme = true then
@@ -306,7 +312,7 @@ mutual
                 | [] => .error (invalid "column_binding" s!"Column '{name}' has no visible binding")
                 | _ => .error (invalid "ambiguous_relation_reference"
                     "A whole-row reference identifies multiple visible relation namespaces")
-          | _ => .error (invalid "column_binding" s!"Column '{name}' must resolve to exactly one visible binding")
+          | _ => .error (invalid (if scope.relations.any (fun r => match r.origin with | .traversalCTE _ => true | _ => false) then "postgresql.42702" else "column_binding") s!"Column '{name}' must resolve to exactly one visible binding")
       | .binary op (.row left) (.row right) =>
           match op with
           | .eq => checkRowComparisonCore subqueries env checkSubquery fuel params scope .eq left right
@@ -505,6 +511,14 @@ mutual
                     let args ← checkArrayCore subqueries env checkSubquery fuel params scope base elements
                     .ok ⟨some ⟨base, false⟩, args.uses,
                       by simpa only [shape] using ExprValid.castArray args.valid supported declaration⟩
+                  | .literal (.text _) => .error (if (match base with | .catalogAtom a => a.geometry | _ => false) then
+                      unsupported "geometric_input" "The supplied geometric literal needs its native type input grammar"
+                    else if base == .catalogAtom .tid then
+                      unsupported "tid_input" "This spelling requires additional PostgreSQL tuple identifier input rules"
+                    else if target.name.scalarBase == .named (some "pg_catalog") "xml" then
+                      unsupported "xml_input" "XML content requires a checked XML input"
+                    else if target.name.isArray then unsupported "bit_array_input" "Array text requires the PostgreSQL array input parser"
+                    else invalid "bit_literal" "Invalid bit string input")
                   | _ => .error (invalid "cast_category" "Unclassified contextual cast")
           else .error (invalid "type_declaration" "Cast target has invalid type modifiers")
       | .array elements => do
@@ -515,6 +529,14 @@ mutual
           | some result => .ok ⟨some result, args.uses, .array args.valid signature⟩
       | .row _ => .error (unsupported "record_value"
           "Standalone and nested record values require a separate composite-type contract")
+      | .pgScalar form es => do
+          let typed ← checkExprListCore subqueries env checkSubquery fuel params scope es
+          match selected : pgFormSelection form (scalarInputs es typed.types) (es.map pgStringLiteral) (es.map pgColumnName) with
+          | .ok result => .ok ⟨some result.result,typed.uses,.pgScalar typed.valid selected⟩
+          | .error reason =>
+            match status : reason.sqlstate with
+            | some code => .error (pgDiagnostic (PgFormRefuted.mk ⟨_,_,_,typed.valid,selected,status⟩))
+            | none => .error (unsupported "pg_scalar_operands" "Additional PostgreSQL type or literal conversion evidence is required")
       | .substring form args => do
           if args.length != form.arity then
             throw (invalid "substring_arity" "SUBSTRING special syntax has the wrong number of arguments")
@@ -537,8 +559,10 @@ mutual
                 .defaultCall argsTyped.valid callee binding.property signature⟩
           else
             match signature : callSignature name (scalarInputs args argsTyped.types) with
-            | none => .error (if knownFunction name then
+            | none => .error (if (builtinName name).any functionNames.contains then
                 invalid "function_signature" "Built-in function has no unique applicable overload for these arguments"
+              else if knownFunction name then unsupported "function_signature"
+                "These arguments require inference outside the exact built-in signature profile"
               else unsupported "function_signature"
                 "User-defined functions and other built-ins require a separate signature profile")
             | some result => .ok ⟨some result, argsTyped.uses, .call argsTyped.valid signature⟩
@@ -650,6 +674,12 @@ mutual
           | [column] => .ok ⟨some ⟨column.type.base, true⟩, checked.uses,
               .scalarQuery (width ▸ checked.valid)⟩
           | _ => .error (invalid "scalar_subquery_arity" "A scalar subquery must expose exactly one column")
+      | .arrayQuery child => do
+          let checked ← checkSubquery child
+          match width : checked.output with
+          | [column] => .ok ⟨some ⟨column.type.base.asArray, false⟩, checked.uses,
+              .arrayQuery (width ▸ checked.valid)⟩
+          | _ => .error (invalid "array_subquery_arity" "An ARRAY subquery must expose exactly one column")
       | .quantifiedQuery op quantifier (.row fields) child => do
           if nonempty : fields ≠ [] then
             let left ← checkExprListCore subqueries env checkSubquery fuel params scope fields
@@ -746,6 +776,8 @@ mutual
       let args ← checkArrayElementsCore subqueries env checkSubquery fuel params scope target exprs
       if signature : arrayCastSignature target (scalarInputs exprs args.types) = true then
         .ok ⟨args.uses, .targeted args.valid signature⟩
+      else if target.arrayElement.isBitString && exprs.any uncontextualizedString then
+        .error (unsupported "bit_array_input" "Raw string elements require bit array input rules")
       else .error (invalid "array_constructor_cast"
         "Array constructor elements cannot be explicitly coerced to the direct cast target")
 

@@ -1,0 +1,293 @@
+{
+  "tables": [],
+  "operatorObjectState": {
+    "catalog": {
+      "superuser": true,
+      "searchPath": [
+        "pg_catalog",
+        "app"
+      ],
+      "usableSchemas": [
+        "app",
+        "information_schema",
+        "pg_catalog",
+        "pg_toast",
+        "public"
+      ],
+      "closedTypes": [
+        "int4",
+        "int8",
+        "bool",
+        "text",
+        "internal",
+        "oid",
+        "int2",
+        "float8"
+      ],
+      "closedFunctions": [
+        "eqsel",
+        "eqjoinsel",
+        "total"
+      ],
+      "casts": [],
+      "transforms": [],
+      "languages": [],
+      "types": [
+        {
+          "oid": 16,
+          "schema": "pg_catalog",
+          "name": "bool",
+          "kind": "b",
+          "owned": true,
+          "usage": true,
+          "defined": true,
+          "pinned": true,
+          "arrayOid": 1000,
+          "isArray": false,
+          "length": 1,
+          "byValue": true,
+          "alignment": "c"
+        },
+        {
+          "oid": 20,
+          "schema": "pg_catalog",
+          "name": "int8",
+          "kind": "b",
+          "owned": true,
+          "usage": true,
+          "defined": true,
+          "pinned": true,
+          "arrayOid": 1016,
+          "isArray": false,
+          "length": 8,
+          "byValue": true,
+          "alignment": "d"
+        },
+        {
+          "oid": 21,
+          "schema": "pg_catalog",
+          "name": "int2",
+          "kind": "b",
+          "owned": true,
+          "usage": true,
+          "defined": true,
+          "pinned": true,
+          "arrayOid": 1005,
+          "isArray": false,
+          "length": 2,
+          "byValue": true,
+          "alignment": "s"
+        },
+        {
+          "oid": 23,
+          "schema": "pg_catalog",
+          "name": "int4",
+          "kind": "b",
+          "owned": true,
+          "usage": true,
+          "defined": true,
+          "pinned": true,
+          "arrayOid": 1007,
+          "isArray": false,
+          "length": 4,
+          "byValue": true,
+          "alignment": "i"
+        },
+        {
+          "oid": 25,
+          "schema": "pg_catalog",
+          "name": "text",
+          "kind": "b",
+          "owned": true,
+          "usage": true,
+          "defined": true,
+          "pinned": true,
+          "arrayOid": 1009,
+          "isArray": false,
+          "length": -1,
+          "byValue": false,
+          "alignment": "i"
+        },
+        {
+          "oid": 26,
+          "schema": "pg_catalog",
+          "name": "oid",
+          "kind": "b",
+          "owned": true,
+          "usage": true,
+          "defined": true,
+          "pinned": true,
+          "arrayOid": 1028,
+          "isArray": false,
+          "length": 4,
+          "byValue": true,
+          "alignment": "i"
+        },
+        {
+          "oid": 701,
+          "schema": "pg_catalog",
+          "name": "float8",
+          "kind": "b",
+          "owned": true,
+          "usage": true,
+          "defined": true,
+          "pinned": true,
+          "arrayOid": 1022,
+          "isArray": false,
+          "length": 8,
+          "byValue": true,
+          "alignment": "d"
+        },
+        {
+          "oid": 2281,
+          "schema": "pg_catalog",
+          "name": "internal",
+          "kind": "p",
+          "owned": true,
+          "usage": true,
+          "defined": true,
+          "pinned": true,
+          "arrayOid": null,
+          "isArray": false,
+          "length": 8,
+          "byValue": true,
+          "alignment": "d"
+        }
+      ],
+      "functions": [
+        {
+          "oid": 101,
+          "schema": "pg_catalog",
+          "name": "eqsel",
+          "args": [
+            2281,
+            26,
+            2281,
+            23
+          ],
+          "result": 701,
+          "kind": "f",
+          "setResult": false,
+          "volatility": "s",
+          "owned": true,
+          "executable": true,
+          "pinned": true
+        },
+        {
+          "oid": 105,
+          "schema": "pg_catalog",
+          "name": "eqjoinsel",
+          "args": [
+            2281,
+            26,
+            2281,
+            21,
+            2281
+          ],
+          "result": 701,
+          "kind": "f",
+          "setResult": false,
+          "volatility": "s",
+          "owned": true,
+          "executable": true,
+          "pinned": true
+        },
+        {
+          "oid": 16391,
+          "schema": "app",
+          "name": "total",
+          "args": [
+            23
+          ],
+          "result": 23,
+          "kind": "a",
+          "setResult": false,
+          "volatility": "i",
+          "owned": true,
+          "executable": true,
+          "pinned": false
+        },
+        {
+          "oid": 16392,
+          "schema": "app",
+          "name": "total",
+          "args": [
+            20
+          ],
+          "result": 20,
+          "kind": "a",
+          "setResult": false,
+          "volatility": "i",
+          "owned": true,
+          "executable": true,
+          "pinned": false
+        }
+      ]
+    },
+    "closedOperators": [
+      "===",
+      "!=="
+    ],
+    "ownedSchemas": [
+      "app",
+      "information_schema",
+      "pg_catalog",
+      "pg_toast",
+      "public"
+    ],
+    "operators": [
+      {
+        "oid": 16387,
+        "schema": "app",
+        "name": "!==",
+        "left": 23,
+        "right": 23,
+        "result": 16,
+        "implementation": 144,
+        "commutator": 16387,
+        "negator": 16388,
+        "restriction": 0,
+        "joinEstimator": 0,
+        "canHash": false,
+        "canMerge": false,
+        "owned": true,
+        "dependents": false,
+        "protectedObject": false
+      },
+      {
+        "oid": 16388,
+        "schema": "app",
+        "name": "===",
+        "left": 23,
+        "right": 23,
+        "result": 16,
+        "implementation": 65,
+        "commutator": 16388,
+        "negator": 16387,
+        "restriction": 0,
+        "joinEstimator": 0,
+        "canHash": false,
+        "canMerge": false,
+        "owned": true,
+        "dependents": false,
+        "protectedObject": false
+      }
+    ],
+    "aggregates": [
+      {
+        "oid": 16391,
+        "kind": "n",
+        "directCount": 0,
+        "dependents": false,
+        "protectedObject": false
+      },
+      {
+        "oid": 16392,
+        "kind": "n",
+        "directCount": 0,
+        "dependents": false,
+        "protectedObject": false
+      }
+    ]
+  }
+}

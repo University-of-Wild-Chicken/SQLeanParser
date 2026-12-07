@@ -22,6 +22,10 @@ open Advanced SelectContract
       | some arg =>
           simp only [translateExpr_case, outputLabel, Option.map_some,
             output_label_translated arg]
+  | pgScalar form args =>
+      cases form with
+      | normalized f n => cases n <;> simp only [translateExpr, outputLabel]
+      | _ => simp only [translateExpr, outputLabel]
   | _ => simp only [translateExpr, outputLabel]
 termination_by sizeOf expr
 decreasing_by all_goals (simp_all <;> omega)

@@ -52,7 +52,7 @@ private def positives : List (String × Advanced.Query × List Parameter) := [
     [.anonymous 1, .anonymous 2, .anonymous 3, .anonymous 4, .anonymous 5]),
   ("CTE and nested bound query preserve statement-wide parameter identity",
     {scalar (anon 2) with
-      ctes := [⟨"c", scalar (anon 1), []⟩]
+      ctes := [⟨"c", scalar (anon 1), [], {}⟩]
       limit := some (.binary .add (anon 3) (.scalarQuery (scalar (anon 4))))
       offset := some (anon 5)},
     [.anonymous 1, .anonymous 2, .anonymous 3, .anonymous 4, .anonymous 5]),
@@ -127,6 +127,21 @@ private def invalidRepresentations : List (String × Advanced.Query × String) :
 
 def paginationRenderingTests : IO Nat := do
   let mut count := 0
+  let withOffset := {scalar (anon 1) with limit := some .null, offset := some (anon 2)}
+  let limitAll : List (String × Advanced.Query × List Parameter) := [
+      ("SELECT 1 LIMIT ALL", {scalar with limit := some .null}, []),
+      ("SELECT ? LIMIT all OFFSET ?", withOffset, [.anonymous 1, .anonymous 2]),
+      ("SELECT ? OFFSET ? LIMIT /* unbounded */ ALL", {withOffset with offsetFirst := true},
+        [.anonymous 1, .anonymous 2])]
+  for (source, expected, parameters) in limitAll do
+    let query ← expectOk source (Advanced.parseQuery source)
+    SQLean.Tests.assert (decide (query = expected)) s!"incorrect LIMIT ALL interpretation: {source}"
+    for profile in [RenderContract.Profile.identityV01, .postgres16V01] do
+      checked profile source query parameters
+    count := count + 1
+  SQLean.Tests.assert (Advanced.parseSQLiteQuery "SELECT 1 LIMIT ALL").toOption.isNone
+    "SQLite accepted PostgreSQL LIMIT ALL"
+  count := count + 1
   for profile in [RenderContract.Profile.identityV01, .postgres16V01, .sqliteV01] do
     for (label, query, uses) in positives do
       checked profile label query uses

@@ -61,6 +61,32 @@ mutual
                   (recursive_append_congr defs
                     (congrArg (fun inputs => inputs.foldl RecursiveReferences.append ⟨0, true⟩) selected))
                   ordering) limiting) offsetting
+      | namedWindows select ds es =>
+        have selected := recursive_select_references_translated target
+          (hidden || (ctes.map Advanced.CTE.name).contains target) false select
+        have exprs := recursive_exprs_references_translated target
+          (hidden || (ctes.map Advanced.CTE.name).contains target) es
+        rw [translate_window_body]
+        conv => lhs; rw [recursiveReferences.eq_def]
+        conv => rhs; rw [recursiveReferences.eq_def]
+        cases limit <;> cases offset <;>
+          simpa only [recursive_cte_names_translated, Option.map_none, Option.map_some] using
+            recursive_append_congr
+              (recursive_append_congr
+                (recursive_append_congr
+                  (recursive_append_congr defs (recursive_append_congr selected exprs)) ordering) limiting) offsetting
+      | fetchWithTies q =>
+        have selected := recursive_references_translated target
+          (hidden || (ctes.map Advanced.CTE.name).contains target) false q
+        simp only [translateQueryBody]
+        conv => lhs; rw [recursiveReferences.eq_def]
+        conv => rhs; rw [recursiveReferences.eq_def]
+        cases limit <;> cases offset <;>
+          simpa only [recursive_cte_names_translated, Option.map_none, Option.map_some] using
+            recursive_append_congr
+              (recursive_append_congr
+                (recursive_append_congr
+                  (recursive_append_congr defs selected) ordering) limiting) offsetting
       | select select =>
         have selected := recursive_select_references_translated target
           (hidden || (ctes.map Advanced.CTE.name).contains target) allowed select
@@ -134,7 +160,14 @@ mutual
       recursiveSourceReferences target hidden allowed (translateSource source) =
         recursiveSourceReferences target hidden allowed source := by
     cases source with
+    | decorated base _ es => simp only [translateSource, List.attach_map_val, recursiveSourceReferences, recursive_exprs_references_translated target hidden es, recursive_source_references_translated target hidden allowed base]
     | table name alias columns schema => simp only [translateSource]
+    | functionTable spec args =>
+      simp only [translateSource, List.attach_map_val, recursiveSourceReferences, recursive_exprs_references_translated target hidden args]
+    | xmlTable spec args alias cols lateral =>
+      simp only [translateSource, List.attach_map_val, recursiveSourceReferences, recursive_exprs_references_translated target hidden args]
+    | rangeFunction call alias cols lateral ord =>
+      simp only [translateSource, recursiveSourceReferences, recursive_expr_references_translated target hidden call]
     | derivedAnonymous query lateral =>
       simp only [translateSource, recursiveSourceReferences,
         recursive_references_translated target hidden allowed query]
@@ -164,7 +197,7 @@ mutual
     | nil => rfl
     | cons head tail =>
       cases head with
-      | mk name query columns =>
+      | mk name query columns options =>
         simp only [List.map_cons, translateCTE, recursiveCTEReferences,
           recursive_references_translated target hidden allowed query,
           recursive_cte_references_translated target (hidden || name == target) allowed tail]
@@ -220,17 +253,20 @@ mutual
       recursiveExprReferences target hidden (translateExpr expr) = recursiveExprReferences target hidden expr := by
     cases expr with
     | literal value => simp only [translateExpr, recursiveExprReferences]
+    | setToDefault => simp only [translateExpr, recursiveExprReferences]
     | null => simp only [translateExpr, recursiveExprReferences]
     | contextValue value => simp only [translateExpr, recursiveExprReferences]
     | decimal raw => simp only [translateExpr, recursiveExprReferences]
     | parameter parameter => simp only [translateExpr, recursiveExprReferences]
     | column qualifier name schema => simp only [translateExpr, recursiveExprReferences]
     | countAll => simp only [translateExpr, recursiveExprReferences]
+    | rowNumber window => simp only [translateExpr, recursiveExprReferences]
     | collate arg name => simp only [translateExpr, recursiveExprReferences, recursive_expr_references_translated target hidden arg]
     | quantifiedQuery op quantifier arg query => simp only [translateExpr, recursiveExprReferences, recursive_expr_references_translated target hidden arg, recursive_references_translated target hidden false query]
     | inQuery arg query => simp only [translateExpr, recursiveExprReferences, recursive_expr_references_translated target hidden arg, recursive_references_translated target hidden false query]
     | «exists» query => simp only [translateExpr, recursiveExprReferences, recursive_references_translated target hidden false query]
     | scalarQuery query => simp only [translateExpr, recursiveExprReferences, recursive_references_translated target hidden false query]
+    | arrayQuery query => simp only [translateExpr, recursiveExprReferences, recursive_references_translated target hidden false query]
     | binary op left right =>
       simp only [translateExpr, recursiveExprReferences, recursive_expr_references_translated target hidden left, recursive_expr_references_translated target hidden right]
     | concat left right =>
@@ -259,6 +295,8 @@ mutual
       simp only [translateExpr, recursiveExprReferences, recursive_expr_references_translated target hidden arg]
     | aggregate fn arg distinct =>
       simp only [translateExpr, recursiveExprReferences, recursive_expr_references_translated target hidden arg]
+    | fieldSelect arg fieldName =>
+      simp only [translateExpr, recursiveExprReferences, recursive_expr_references_translated target hidden arg]
     | isNull arg negated =>
       simp only [translateExpr, recursiveExprReferences, recursive_expr_references_translated target hidden arg]
     | extract field arg =>
@@ -272,6 +310,8 @@ mutual
     | row elements =>
       simp only [translateExpr, List.attach_map_val, recursiveExprReferences, recursive_exprs_references_translated target hidden elements]
     | substring form args =>
+      simp only [translateExpr, List.attach_map_val, recursiveExprReferences, recursive_exprs_references_translated target hidden args]
+    | pgScalar form args =>
       simp only [translateExpr, List.attach_map_val, recursiveExprReferences, recursive_exprs_references_translated target hidden args]
     | call name args =>
       simp only [translateExpr, List.attach_map_val, recursiveExprReferences, recursive_exprs_references_translated target hidden args]
@@ -392,17 +432,20 @@ mutual
       uniformDefaultExpr (translateExpr expr) = uniformDefaultExpr expr := by
     cases expr with
     | literal value => simp only [translateExpr, uniformDefaultExpr]
+    | setToDefault => simp only [translateExpr, uniformDefaultExpr]
     | null => simp only [translateExpr, uniformDefaultExpr]
     | contextValue value => simp only [translateExpr, uniformDefaultExpr]
     | decimal raw => simp only [translateExpr, uniformDefaultExpr]
     | parameter parameter => simp only [translateExpr, uniformDefaultExpr]
     | column qualifier name schema => simp only [translateExpr, uniformDefaultExpr]
     | countAll => simp only [translateExpr, uniformDefaultExpr]
+    | rowNumber window => simp only [translateExpr, uniformDefaultExpr]
     | collate arg name => simp only [translateExpr, uniformDefaultExpr]
     | quantifiedQuery op quantifier arg query => simp only [translateExpr, uniformDefaultExpr]
     | inQuery arg query => simp only [translateExpr, uniformDefaultExpr]
     | «exists» query => simp only [translateExpr, uniformDefaultExpr]
     | scalarQuery query => simp only [translateExpr, uniformDefaultExpr]
+    | arrayQuery query => simp only [translateExpr, uniformDefaultExpr]
     | binary op left right =>
       simp only [translateExpr, uniformDefaultExpr, uniform_default_expr_translated left, uniform_default_expr_translated right]
     | concat left right =>
@@ -431,6 +474,8 @@ mutual
       simp only [translateExpr, uniformDefaultExpr, uniform_default_expr_translated arg]
     | aggregate fn arg distinct =>
       simp only [translateExpr, uniformDefaultExpr, uniform_default_expr_translated arg]
+    | fieldSelect arg fieldName =>
+      simp only [translateExpr, uniformDefaultExpr, uniform_default_expr_translated arg]
     | isNull arg negated =>
       simp only [translateExpr, uniformDefaultExpr, uniform_default_expr_translated arg]
     | extract field arg =>
@@ -444,6 +489,8 @@ mutual
     | row elements =>
       simp only [translateExpr, List.attach_map_val, uniformDefaultExpr, uniform_default_exprs_translated elements]
     | substring form args =>
+      simp only [translateExpr, List.attach_map_val, uniformDefaultExpr, uniform_default_exprs_translated args]
+    | pgScalar form args =>
       simp only [translateExpr, List.attach_map_val, uniformDefaultExpr, uniform_default_exprs_translated args]
     | call name args =>
       simp only [translateExpr, List.attach_map_val, uniformDefaultExpr, uniform_default_exprs_translated args]
@@ -577,6 +624,23 @@ mutual
       have definitions := uniform_default_ctes_translated catalog env target
         (if recursive then ctes.map Advanced.CTE.name ++ locals else locals) ctes
       cases body with
+      | namedWindows select ds es =>
+        cases limit <;> cases offset <;> rw [translateParameters] <;>
+          simp only [translate_window_body, List.attach_map_val]
+        all_goals conv => lhs; rw [uniformDefaultQuery.eq_def]
+        all_goals conv => rhs; rw [uniformDefaultQuery.eq_def]
+        all_goals simp only [recursive_cte_names_translated, definitions,
+          List.all_map, Function.comp_def, uniform_default_order_translated,
+          Option.all, uniform_default_expr_translated]
+      | fetchWithTies child =>
+        cases limit <;> cases offset <;> rw [translateParameters] <;>
+          simp only [translateQueryBody, List.attach_map_val]
+        all_goals conv => lhs; rw [uniformDefaultQuery.eq_def]
+        all_goals conv => rhs; rw [uniformDefaultQuery.eq_def]
+        all_goals simp only [recursive_cte_names_translated, definitions,
+          uniform_default_query_translated catalog env target _ child,
+          List.all_map, Function.comp_def, uniform_default_order_translated,
+          Option.all, uniform_default_expr_translated]
       | values rows =>
         cases limit <;> cases offset <;> rw [translateParameters] <;>
           simp only [translate_values_body, List.attach_map_val]
@@ -628,7 +692,14 @@ mutual
       uniformDefaultSource catalog env target locals (translateSource source) =
         uniformDefaultSource catalog env target locals source := by
     cases source with
+    | decorated base _ es => simp only [translateSource, uniformDefaultSource]
     | table name alias columns schema => simp only [translateSource]
+    | functionTable spec args =>
+      simp only [translateSource, List.attach_map_val, uniformDefaultSource, uniform_default_exprs_translated args]
+    | xmlTable spec args alias cols lateral =>
+      simp only [translateSource, List.attach_map_val, uniformDefaultSource, uniform_default_exprs_translated args]
+    | rangeFunction call alias cols lateral ord =>
+      simp only [translateSource, uniformDefaultSource, uniform_default_expr_translated call]
     | derivedAnonymous query lateral =>
       simp only [translateSource, uniformDefaultSource, uniform_default_query_translated catalog env target locals query]
     | derived query alias columns lateral =>
@@ -650,7 +721,7 @@ mutual
     | nil => rfl
     | cons head tail =>
       cases head with
-      | mk name query columns =>
+      | mk name query columns options =>
         simp only [List.map_cons, translateCTE, uniformDefaultCTEs,
           uniform_default_query_translated catalog env target locals query,
           uniform_default_ctes_translated catalog env target (name :: locals) tail]

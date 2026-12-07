@@ -26,7 +26,7 @@ class ObservedToken:
 
 _OP_CHARS = frozenset("~!@#^&|`?+-*/%<>=")
 _SPECIAL = frozenset("~!@#^&|`?%")
-_SUPPORTED = ("->>", "#>>", "!~*", "=>", "<=", ">=", "<>", "!=", "||", "&&", "~*", "!~",
+_SUPPORTED = ("->>", "#>>", "!~*", "=>", "<=", ">=", "<>", "!=", "||", "&&", "~*", "!~", "^",
               "->", "#>", "@>", "<@", "?|", "?&", "+", "-", "*", "/", "=", "<", ">", "~", "?")
 _START_WORDS = frozenset("SELECT WHERE ON HAVING LIMIT OFFSET RETURNING WHEN THEN ELSE CASE "
                         "AND OR NOT IS IN BETWEEN LIKE ILIKE AS FROM FOR BY VALUES SET USING "
@@ -155,7 +155,10 @@ def observe_sql(source, mode="postgres"):
     depth, ordinal = 0, 0
     operand, after_dot, collation_name = True, False, False
     groups, select_prefix = [], {}
+    previous = before_previous = None
     for kind, value, start, end in _lex(source, mode):
+        prior_words = (before_previous, previous)
+        before_previous, previous = previous, value if kind == "word" else None
         if kind == "punct":
             if value == "(":
                 special = select_prefix.get(depth) == "on"
@@ -194,7 +197,9 @@ def observe_sql(source, mode="postgres"):
                 operand = True
             else:
                 select_prefix.pop(depth, None)
-                operand = value in _START_WORDS
+                operand = (value in _START_WORDS or
+                           (mode != "sqlite" and ((value == "ZONE" and prior_words == ("AT", "TIME")) or
+                                                  (value == "TO" and prior_words[1] == "SIMILAR"))))
             tokens.append(ObservedToken("word", value, depth, start, end))
             after_dot = False
             continue

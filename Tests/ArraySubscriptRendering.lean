@@ -164,9 +164,13 @@ def arraySubscriptRenderingTests : IO Nat := do
     let parsed ← expectOk source (Advanced.parseExpression source)
     SQLean.Tests.assert (decide (parsed = expected)) "parser changed contiguous bracket ownership"
     count := count + 1
+  let typed ← expectOk "declared array bounds" (Advanced.parseExpression "'{1,2}'::INTEGER[][1]")
+  SQLean.Tests.assert (typed == .cast (.literal (.text "{1,2}")) ⟨.declaredArray .int false [none,some 1],[]⟩)
+    "adjacent bounds on a cast must belong to its target type"
+  count := count + 1
   for source in ["(ARRAY[1])[]", "(ARRAY[1])[::]", "(ARRAY[1])[1,2]",
       "ARRAY[1][1]", "CAST(ARRAY[1] AS INTEGER[])[1]",
-      "COALESCE(ARRAY[1], ARRAY[2])[1]", "'{1,2}'::INTEGER[][1]"] do
+      "COALESCE(ARRAY[1], ARRAY[2])[1]"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1
   for profile in [RenderContract.Profile.identityV01, .postgres16V01, .sqliteV01] do

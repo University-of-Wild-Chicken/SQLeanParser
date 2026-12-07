@@ -104,10 +104,12 @@ def namedArgumentsRenderingTests : IO Nat := do
       count := count + (← roundTrip expr (Advanced.expressionParameters 256 expr))
   for source in ["f(=>1)", "f(:=1)", "f(x=>)", "f(x:=)", "f(x=>1,)", "f(,x=>1)",
       "f(x=>1 y=>2)", "f(x=>1,,y=>2)", "f(x.y=>1)", "f('x'=>1)",
-      "f(select=>1)", "f(between=>1)", "f(x= >1)", "f(x: =1)", "f(x=>>1)",
+      "f(select=>1)", "f(between=>1)", "f(x= >1)", "f(x: =1)", "f(x=>>)",
       "f(x=>-?)", "f(x=>?!)", "COALESCE(x=>1)", "CAST(x=>1 AS INTEGER)"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1
+  let _ ← expectOk "maximal positional operator" (Advanced.parseExpression "f(x=>>1)")
+  count := count + 1
   rejectedRepresentation (.namedCall ["f"] []) "representation.named-call"
   rejectedRepresentation (.namedCall ["f"] [.positional 1]) "representation.named-call"
   rejectedRepresentation (.namedCall [] [named "x" 1]) "representation.function-name"

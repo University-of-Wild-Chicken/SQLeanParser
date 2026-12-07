@@ -73,7 +73,7 @@ private def readQuoted (delimiter : Char) (opening : SourcePos) (description : S
 
 private def isSingleSymbol (c : Char) : Bool :=
   c == '(' || c == ')' || c == ',' || c == ';' || c == '*' || c == '.' ||
-  c == '/' || c == '+' || c == '-' || c == '=' || c == '<' || c == '>'
+  c == '/' || c == '%' || c == '+' || c == '-' || c == '=' || c == '<' || c == '>'
 
 private def isDoubleSymbol (c d : Char) : Bool :=
   (c == '<' && (d == '=' || d == '>')) ||

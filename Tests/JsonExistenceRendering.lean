@@ -147,8 +147,13 @@ def jsonExistenceRenderingTests : IO Nat := do
     let query ← expectOk sql (Advanced.parseQuery sql)
     let uses := (List.range n).map fun i => Parameter.anonymous (i + 1)
     count := count + (← checkQuery query uses false)
-  for source in ["a?-b", "a?+b", "a?!b", "a|?b", "a?||b", "a?&&b", "a?|-b",
-      "a||-b", "a&&-b", "?|a", "?&a", "SELECT ?1", "SELECT ?0",
+  for (source, symbol) in [("a?-b","?-"),("a?+b","?+"),("a?!b","?!"),("a|?b","|?"),
+      ("a?||b","?||"),("a?&&b","?&&"),("a?|-b","?|-"),("a||-b","||-"),("a&&-b","&&-"),("?|a","?|"),("?&a","?&")] do
+    let parsed ← expectOk source (Advanced.parseExpression source)
+    let .pgScalar (.operatorCall op _) _ := parsed | throw (IO.userError source)
+    SQLean.Tests.assert (op.symbol == symbol) "a native operator must consume no anonymous slot"
+    count := count + 1
+  for source in ["SELECT ?1", "SELECT ?0",
       "SELECT ?::jsonb ? $1", "SELECT $1::jsonb ? ?", "SELECT ?1, ?"] do
     expectError source (if source.startsWith "SELECT" then Advanced.parseQuery source |>.map fun _ => ()
       else Advanced.parseExpression source |>.map fun _ => ())

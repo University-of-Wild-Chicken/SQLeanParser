@@ -15,14 +15,14 @@ private def scalar (expr : Advanced.Expr) : Advanced.Query :=
 private def occurrenceWitness : Advanced.Query := {
   body := .select {items := [.expression (.parameter (.anonymous 3))]}
   recursive := true
-  ctes := [⟨"r", {body := .set .union true (scalar (.parameter (.anonymous 1))) (scalar (.parameter (.anonymous 2)))}, []⟩] }
+  ctes := [⟨"r", {body := .set .union true (scalar (.parameter (.anonymous 1))) (scalar (.parameter (.anonymous 2)))}, [], {}⟩] }
 
 /-- A recursive marker does not duplicate or unroll lexical occurrences. -/
 example :
     translateParameters occurrenceWitness = {
       body := .select {items := [.expression (.parameter (.numbered 3))]}
       recursive := true
-      ctes := [⟨"r", {body := .set .union true (scalar (.parameter (.numbered 1))) (scalar (.parameter (.numbered 2)))}, []⟩] } := by
+      ctes := [⟨"r", {body := .set .union true (scalar (.parameter (.numbered 1))) (scalar (.parameter (.numbered 2)))}, [], {}⟩] } := by
   unfold occurrenceWitness scalar
   unfold translateParameters
   dsimp
@@ -77,7 +77,7 @@ private def nested : Nat → Advanced.Query
   | n + 1 => {
       body := .select {items := [.expression 1]}
       recursive := true
-      ctes := [⟨"r", nested n, []⟩]}
+      ctes := [⟨"r", nested n, [], {}⟩]}
 
 def recursiveContractRenderingTests : IO Nat := do
   let mut count := 0
@@ -133,11 +133,11 @@ def recursiveContractRenderingTests : IO Nat := do
   let malformed := {occurrenceWitness with ctes := []}
   boundary .identityV01 malformed "invalid" "representation.recursive"
   boundary .identityV01 {occurrenceWitness with ctes := [
-    ⟨"", scalar (.parameter (.anonymous 1)), []⟩]} "invalid" "representation.empty-name"
+    ⟨"", scalar (.parameter (.anonymous 1)), [], {}⟩]} "invalid" "representation.empty-name"
   boundary .identityV01 {occurrenceWitness with ctes := [
-    ⟨"r", scalar (.parameter (.anonymous 2)), []⟩]} "invalid" "representation.parameters"
+    ⟨"r", scalar (.parameter (.anonymous 2)), [], {}⟩]} "invalid" "representation.parameters"
   boundary .postgres16V01 {occurrenceWitness with ctes := [
-    ⟨"r", scalar (.parameter (.numbered 1)), []⟩]} "unsupported" "coverage.mixed-parameters"
+    ⟨"r", scalar (.parameter (.numbered 1)), [], {}⟩]} "unsupported" "coverage.mixed-parameters"
   count := count + 4
   for profile in [RenderContract.Profile.identityV01,.postgres16V01,.sqliteV01] do
     boundary profile (nested 12) "inconclusive" "resource.depth" 8

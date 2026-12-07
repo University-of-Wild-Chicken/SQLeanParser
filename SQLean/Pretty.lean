@@ -56,6 +56,7 @@ instance : ToSql BinOp where
     | .sub => "-"
     | .mul => "*"
     | .div => "/"
+    | .mod => "%"
 
 def Expr.toSql : Expr → String
   | .literal value => SQLean.toSql value

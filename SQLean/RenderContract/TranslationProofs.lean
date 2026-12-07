@@ -15,11 +15,13 @@ private theorem map_twice (f : α → α) (xs : List α)
     translateParameter (translateParameter parameter) = translateParameter parameter := by
   cases parameter <;> rfl
 
+set_option maxHeartbeats 600000 in
 mutual
   theorem translateExpr_idempotent (expr : Advanced.Expr) :
       translateExpr (translateExpr expr) = translateExpr expr := by
     cases expr with
     | literal value => simp only [translateExpr]
+    | setToDefault => simp only [translateExpr]
     | null => simp only [translateExpr]
     | contextValue value => simp only [translateExpr]
     | decimal raw => simp only [translateExpr]
@@ -31,7 +33,9 @@ mutual
         simp only [translateExpr, translateExpr_idempotent left, translateExpr_idempotent right]
     | unary op arg => simp only [translateExpr, translateExpr_idempotent arg]
     | countAll => simp only [translateExpr]
+    | rowNumber window => simp only [translateExpr]
     | aggregate fn arg distinct => simp only [translateExpr, translateExpr_idempotent arg]
+    | fieldSelect arg fieldName => simp only [translateExpr, translateExpr_idempotent arg]
     | isNull arg negated => simp only [translateExpr, translateExpr_idempotent arg]
     | pattern arg pattern insensitive => simp only [translateExpr, translateExpr_idempotent arg, translateExpr_idempotent pattern]
     | regex arg pattern insensitive negated =>
@@ -68,6 +72,12 @@ mutual
           have : sizeOf element < sizeOf elements := List.sizeOf_lt_of_mem member
           translateExpr_idempotent element
     | substring form args =>
+        simp only [translateExpr, List.attach_map_val]
+        congr 1
+        exact map_twice translateExpr args fun arg member =>
+          have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+          translateExpr_idempotent arg
+    | pgScalar form args =>
         simp only [translateExpr, List.attach_map_val]
         congr 1
         exact map_twice translateExpr args fun arg member =>
@@ -138,6 +148,7 @@ mutual
     | inQuery arg query => simp only [translateExpr, translateExpr_idempotent arg, translateParameters_idempotent query]
     | «exists» query => simp only [translateExpr, translateParameters_idempotent query]
     | scalarQuery query => simp only [translateExpr, translateParameters_idempotent query]
+    | arrayQuery query => simp only [translateExpr, translateParameters_idempotent query]
   termination_by sizeOf expr
   decreasing_by all_goals (simp_all <;> omega)
 
@@ -196,6 +207,25 @@ mutual
       translateSource (translateSource source) = translateSource source := by
     cases source with
     | table name alias columns schema => simp only [translateSource]
+    | decorated base _ args =>
+        simp only [translateSource_idempotent base, translateSource, List.attach_map_val]
+        congr 1
+        exact map_twice translateExpr args fun arg member =>
+          have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+          translateExpr_idempotent arg
+    | functionTable spec args =>
+        simp only [translateSource, List.attach_map_val]
+        congr 1
+        exact map_twice translateExpr args fun arg member =>
+          have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+          translateExpr_idempotent arg
+    | xmlTable spec args alias cols lateral =>
+        simp only [translateSource, List.attach_map_val]
+        congr 1
+        exact map_twice translateExpr args fun arg member =>
+          have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+          translateExpr_idempotent arg
+    | rangeFunction call alias cols lateral ord => simp only [translateSource, translateExpr_idempotent call]
     | derivedAnonymous query lateral => simp only [translateSource, translateParameters_idempotent query]
     | derived query alias columns lateral => simp only [translateSource, translateParameters_idempotent query]
     | join kind left right condition =>
@@ -234,6 +264,13 @@ mutual
   theorem translateQueryBody_idempotent (body : Advanced.QueryBody) :
       translateQueryBody (translateQueryBody body) = translateQueryBody body := by
     cases body with
+    | namedWindows select defs es =>
+        rw [translate_window_body,translate_window_body,translateSelect_idempotent select]
+        congr 1
+        exact map_twice translateExpr es fun e member =>
+          have := List.sizeOf_lt_of_mem member
+          translateExpr_idempotent e
+    | fetchWithTies q => simp only [translateQueryBody, translateParameters_idempotent q]
     | values rows =>
         simp only [translateQueryBody, List.attach_map_val]
         congr 1
@@ -273,7 +310,7 @@ mutual
   theorem translateCTE_idempotent (cte : Advanced.CTE) :
       translateCTE (translateCTE cte) = translateCTE cte := by
     cases cte with
-    | mk name query columns => simp only [translateCTE, translateParameters_idempotent query]
+    | mk name query columns options => simp only [translateCTE, translateParameters_idempotent query]
   termination_by sizeOf cte
   decreasing_by all_goals (simp_all <;> omega)
 end

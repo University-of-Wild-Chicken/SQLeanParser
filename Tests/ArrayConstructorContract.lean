@@ -130,7 +130,6 @@ def arrayConstructorContractTests : IO Nat := do
   let unsupported := [
     "SELECT ARRAY[NULL::JSON] = ARRAY[NULL::JSON]",
     "SELECT DISTINCT ARRAY[NULL::JSON]",
-    "SELECT array_length(ARRAY[1],1)",
     "SELECT ARRAY[COUNT(*)]"]
   for sql in unsupported do
     let query ← expectOk sql (Advanced.parseQuery sql)
@@ -138,6 +137,10 @@ def arrayConstructorContractTests : IO Nat := do
     | .error (.unsupported _) => pure ()
     | _ => throw (IO.userError s!"expected Unsupported constructor boundary: {sql}")
     count := count + 1
+  let length ← constructorOutput "SELECT array_length(ARRAY[1],1)"
+  SQLean.Tests.assert (sameOutputTypes length [{name := "array_length", type := ⟨.int32, true⟩}])
+    "array_length result must allow a missing dimension"
+  count := count + 1
   let paramsCases : List (String × String × SelectContract.ScalarType) := [
     ("SELECT ARRAY[?,NULL] AS v", "int?", .array .int32),
     ("SELECT ARRAY[[$1,$2],[$2,$1]] AS v", "int,bigint", .array .int64),

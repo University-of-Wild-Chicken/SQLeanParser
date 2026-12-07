@@ -188,7 +188,10 @@ def concatenationRenderingTests : IO Nat := do
   for type in [TypeName.jsonb, .bytea] do
     let expr := Advanced.Expr.concat (.cast (anon 1) ⟨type, []⟩) (.cast (anon 2) ⟨type, []⟩)
     count := count + (← checkQuery (queryOf expr) [.anonymous 1, .anonymous 2] false)
-  for source in ["|| 1", "1 ||", "1 ||| 2", "1 | 2", "1 || || 2"] do
+  for source in ["|| 1", "1 ||| 2", "1 | 2", "1 || || 2"] do
+    let _ ← expectOk source (Advanced.parseExpression source)
+    count := count + 1
+  for source in ["1 ||", "1 |||", "1 |"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1
   for expr in [

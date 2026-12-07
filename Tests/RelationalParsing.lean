@@ -56,6 +56,10 @@ private def accepted : List String := [
 ]
 
 private def extendedAccepted : List String := [
+  "SELECT u.* alias FROM users u", "SELECT u.* + 1 FROM users u",
+  "SELECT COUNT() FROM users", "SELECT COUNT(id, age) FROM users",
+  "SELECT SUM(*) FROM users", "SELECT AVG(*) FROM users", "SELECT COUNT(ALL id) FROM users",
+  "SELECT id IS TRUE FROM users", "SELECT id IS NOT FALSE FROM users",
   "SELECT a.b.c FROM users",
   "SELECT id AS where FROM users",
   "SELECT unknown(id) FROM users",
@@ -71,12 +75,12 @@ private def extendedAccepted : List String := [
   "SELECT u.id FROM users u LIMIT 1.5",
   "SELECT q.id FROM ((SELECT id FROM users)) q",
   "SELECT id IS NULL IS NULL FROM users", "SELECT id = 1 IS NULL FROM users",
-  "SELECT id IS NULL = TRUE FROM users"
+  "SELECT id IS NULL = TRUE FROM users",
+  "WITH a AS (DELETE FROM users) SELECT * FROM a"
 ]
 
 private def rejected : List String := [
-  "SELECT * AS all_users FROM users", "SELECT u.* alias FROM users u",
-  "SELECT u.* + 1 FROM users u", "SELECT u. FROM users u",
+  "SELECT * AS all_users FROM users", "SELECT u. FROM users u",
   "SELECT u..id FROM users u", "SELECT db.a.b.c FROM users",
   "SELECT .id FROM users", "SELECT id AS FROM users", "SELECT id AS where AS label FROM users",
   "SELECT id FROM users AS", "SELECT id FROM users AS where",
@@ -91,11 +95,10 @@ private def rejected : List String := [
   "SELECT id FROM users HAVING", "SELECT id FROM users HAVING TRUE GROUP BY id",
   "SELECT id FROM users ORDER BY id GROUP BY id",
   "SELECT id FROM users GROUP BY id WHERE TRUE",
-  "SELECT COUNT() FROM users", "SELECT COUNT(id, age) FROM users",
-  "SELECT COUNT(DISTINCT *) FROM users", "SELECT SUM(*) FROM users",
-  "SELECT AVG(*) FROM users", "SELECT COUNT(ALL id) FROM users",
+
+  "SELECT COUNT(DISTINCT *) FROM users",
+
   "SELECT COUNT(DISTINCT) FROM users",
-  "SELECT id IS TRUE FROM users", "SELECT id IS NOT FALSE FROM users",
   "SELECT id IS FROM users", "SELECT id IS DISTINCT FROM 1 IS NULL FROM users",
   "SELECT id < age < 100 FROM users",
   "SELECT * FROM users;;", "SELECT * FROM users; SELECT * FROM orders",
@@ -112,7 +115,7 @@ private def rejected : List String := [
   "WITH a AS (SELECT id FROM users), SELECT id FROM a",
   "WITH a () AS (SELECT id FROM users) SELECT id FROM a",
   "WITH a (id,) AS (SELECT id FROM users) SELECT id FROM a",
-  "WITH a AS (DELETE FROM users) SELECT * FROM a"
+  "WITH a AS (DELETE FROM) SELECT * FROM a"
 ]
 
 private def col (qualifier name : String) : RelExpr := .column (some qualifier) name

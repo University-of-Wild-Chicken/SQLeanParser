@@ -171,6 +171,7 @@ def patternMatchingRenderingTests : IO Nat := do
       ("a + b ~ c", .regex (.binary .add a b) c),
       ("a !~* b::TEXT", .regex a (.cast b ⟨.text, []⟩) true true),
       ("a NOT ILIKE b", .unary .not (.pattern a b true)),
+      ("~ a", .pgScalar .complement [a]),
       ("NOT a ILIKE b", .unary .not (.pattern a b true)),
       ("a ~ 'a!~*b||c'", .regex a (text "a!~*b||c"))] do
     let parsed ← expectOk source (Advanced.parseExpression source)
@@ -185,14 +186,17 @@ def patternMatchingRenderingTests : IO Nat := do
   -- Regex compilation is a value obligation: malformed pattern content is
   -- still a well-represented string, not malformed SQL or an AST token.
   count := count + (← checkQuery (queryOf (.regex (text "x") (text "["))) [] "coverage.sqlite.regex")
-  for source in ["a ~", "~ a", "a !~", "a ~** b", "a !~~ b", "a ILIKE", "a ~* * b"] do
+  for source in ["a ~", "a !~", "a ILIKE", "a ~* * b"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1
   -- PostgreSQL maximal operator tokens must not become a supported prefix
   -- followed by an invented unary sign. SQLite retains its native split.
-  for source in ["'x'||-1", "'x'||+1", "a~-b", "a~+b", "a~*-b",
-      "a!~-b", "a!~*+b", "a!=+1", "a||~b", "a<=>b", "a~**b"] do
-    expectError source (Advanced.parseExpression source)
+  for (source, symbol) in [("'x'||-1","||-"),("'x'||+1","||+"),("a~-b","~-"),("a~+b","~+"),
+      ("a~*-b","~*-"),("a!~-b","!~-"),("a!~*+b","!~*+"),("a!=+1","!=+"),("a||~b","||~"),
+      ("a<=>b","<=>"),("a~**b","~**"),("a !~~ b","!~~")] do
+    let parsed ← expectOk source (Advanced.parseExpression source)
+    let .pgScalar (.operatorCall op false) [_,_] := parsed | throw (IO.userError source)
+    SQLean.Tests.assert (op.symbol == symbol) s!"maximal native operator token in {source}"
     count := count + 1
   for (source, expected) in [
       ("'x' || -1", Advanced.Expr.concat (text "x") (.unary .neg 1)),
@@ -219,13 +223,9 @@ def patternMatchingRenderingTests : IO Nat := do
     (Advanced.parseSQLiteQuery "SELECT 'x'||-1")
   SQLean.Tests.assert (decide (sqliteSigned = queryOf (.concat (text "x") (.unary .neg 1))))
     "PostgreSQL operator scanning changed SQLite concatenation"
-  match Advanced.parseQuery "SELECT 1 +\n  'x'||-1" with
-  | .ok _ => throw (IO.userError "unsupported operator unexpectedly parsed")
-  | .error failure =>
-    SQLean.Tests.assert
-      (failure.position.line == 2 && failure.position.column == 6 &&
-        failure.message == "unsupported PostgreSQL operator '||-'")
-      "maximal operator error lost its original source position"
+  let multiline ← expectOk "operator precedence" (Advanced.parseExpression "1 +\n  'x'||-1")
+  let .pgScalar (.operatorCall op false) [.binary .add _ _,_] := multiline | throw (IO.userError "operator precedence")
+  SQLean.Tests.assert (op.symbol == "||-") "maximal native operator spans after arithmetic"
   count := count + 2
   for expr in [
       Advanced.Expr.regex (.decimal "bad") (anon 1),

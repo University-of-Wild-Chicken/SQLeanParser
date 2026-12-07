@@ -97,6 +97,33 @@ private theorem collation_ordinary_distinct_translated (expr : Advanced.Expr) :
     OrdinaryDistinctOperand (translateExpr expr) ↔ OrdinaryDistinctOperand expr := by
   cases expr <;> simp only [translateExpr, collation_translate_case, OrdinaryDistinctOperand]
 
+@[simp] theorem text_intermediate_translated (e : Advanced.Expr) :
+    textIntermediate (translateExpr e) = textIntermediate e := by
+  cases e <;> simp only [translateExpr, collation_translate_case, textIntermediate]
+
+@[simp] theorem json_constructor_application_translated (e : Advanced.Expr) :
+    jsonConstructorApplication (translateExpr e) = jsonConstructorApplication e := by
+  cases e <;> simp only [translateExpr, collation_translate_case, jsonConstructorApplication]
+
+@[simp] theorem application_result_collation_translated (e : Advanced.Expr) (t : ExprType) (d : CollationDerivation) :
+    applicationResultCollation (translateExpr e) t d = applicationResultCollation e t d := by
+  simp only [applicationResultCollation, text_intermediate_translated, json_constructor_application_translated]
+
+@[simp] theorem pg_string_literal_translated (e : Advanced.Expr) : pgStringLiteral (translateExpr e) = pgStringLiteral e := by
+  cases e <;> simp only [translateExpr, collation_translate_case, pgStringLiteral]
+
+@[simp] theorem pg_string_literals_translated (es : List Advanced.Expr) :
+    (es.map translateExpr).map pgStringLiteral = es.map pgStringLiteral := by
+  simp only [List.map_map,Function.comp_def,pg_string_literal_translated]
+
+@[simp] theorem pg_column_name_translated (e : Advanced.Expr) :
+    pgColumnName (translateExpr e) = pgColumnName e := by
+  cases e <;> simp only [translateExpr, collation_translate_case, pgColumnName]
+
+@[simp] theorem pg_column_names_translated (es : List Advanced.Expr) :
+    (es.map translateExpr).map pgColumnName = es.map pgColumnName := by
+  simp only [List.map_map,Function.comp_def,pg_column_name_translated]
+
 theorem collation_application_translated
     (application : CollationApplication expr exprs types targets) :
     CollationApplication (translateExpr expr) (exprs.map translateExpr) types targets := by
@@ -128,6 +155,10 @@ theorem collation_application_translated
   | unary selected =>
       simp only [translateExpr, List.map_cons, List.map_nil]
       exact .unary selected
+  | pgScalar selected =>
+      simp only [translateExpr,List.attach_map_val]
+      apply CollationApplication.pgScalar
+      simpa only [collation_scalar_inputs_translated,pg_string_literals_translated,pg_column_names_translated] using selected
   | pattern selected =>
       simp only [translateExpr, List.map_cons, List.map_nil]
       apply CollationApplication.pattern
@@ -268,17 +299,20 @@ mutual
       collationNoVarExpr (translateExpr expr) = collationNoVarExpr expr := by
     cases expr with
     | literal value => simp only [translateExpr, collationNoVarExpr]
+    | setToDefault => simp only [translateExpr, collationNoVarExpr]
     | null => simp only [translateExpr, collationNoVarExpr]
     | contextValue value => simp only [translateExpr, collationNoVarExpr]
     | decimal raw => simp only [translateExpr, collationNoVarExpr]
     | parameter parameter => simp only [translateExpr, collationNoVarExpr]
     | column qualifier name schema => simp only [translateExpr, collationNoVarExpr]
     | countAll => simp only [translateExpr, collationNoVarExpr]
+    | rowNumber window => simp only [translateExpr, collationNoVarExpr]
     | collate arg name => simp only [translateExpr, collationNoVarExpr, collation_no_var_expr_translated arg]
     | quantifiedQuery op quantifier arg query => simp only [translateExpr, collationNoVarExpr, collation_no_var_expr_translated arg]
     | inQuery arg query => simp only [translateExpr, collationNoVarExpr, collation_no_var_expr_translated arg]
     | «exists» query => simp only [translateExpr, collationNoVarExpr]
     | scalarQuery query => simp only [translateExpr, collationNoVarExpr]
+    | arrayQuery query => simp only [translateExpr, collationNoVarExpr]
     | binary op left right =>
       simp only [translateExpr, collationNoVarExpr, collation_no_var_expr_translated left, collation_no_var_expr_translated right]
     | concat left right =>
@@ -307,6 +341,8 @@ mutual
       simp only [translateExpr, collationNoVarExpr, collation_no_var_expr_translated arg]
     | aggregate fn arg distinct =>
       simp only [translateExpr, collationNoVarExpr, collation_no_var_expr_translated arg]
+    | fieldSelect arg fieldName =>
+      simp only [translateExpr, collationNoVarExpr, collation_no_var_expr_translated arg]
     | isNull arg negated =>
       simp only [translateExpr, collationNoVarExpr, collation_no_var_expr_translated arg]
     | extract field arg =>
@@ -320,6 +356,8 @@ mutual
     | row elements =>
       simp only [translateExpr, List.attach_map_val, collationNoVarExpr, collation_no_var_exprs_translated elements]
     | substring form args =>
+      simp only [translateExpr, List.attach_map_val, collationNoVarExpr, collation_no_var_exprs_translated args]
+    | pgScalar form args =>
       simp only [translateExpr, List.attach_map_val, collationNoVarExpr, collation_no_var_exprs_translated args]
     | call name args =>
       simp only [translateExpr, List.attach_map_val, collationNoVarExpr, collation_no_var_exprs_translated args]

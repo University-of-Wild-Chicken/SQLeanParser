@@ -21,6 +21,25 @@ private def field (label : String) (record : Lean.Json) (name : String) : IO Str
   expectOk s!"{label}: {name}" ((record.getObjVal? name) >>= Lean.Json.getStr?)
 
 private def signatureFixtureTests : IO Unit := do
+  for typeName in [Advanced.TypeName.bit, .varbit] do
+    for n in [1, 4, 83886080] do
+      discard <| expectOk "supported bit typmod" ((RenderContract.checkTypeName typeName [n]).mapError reprStr)
+    for n in [0, 83886081] do
+      SQLean.Tests.assert ((RenderContract.checkTypeName typeName [n]).isOk == false)
+        "bit typmod exceeded PostgreSQL's valid range"
+  let t : SelectContract.ScalarInput := .known ⟨.text, false⟩
+  let b : SelectContract.ScalarInput := .known ⟨.bool, false⟩
+  let n : SelectContract.ScalarInput := .known ⟨.numeric [8, 2], true⟩
+  SQLean.Tests.assert (
+    ((SelectContract.resolveExactBuiltin "current_setting" [t]).map (·.oid)) == some 2077 &&
+    ((SelectContract.resolveExactBuiltin "current_setting" [t, b]).map (·.oid)) == some 3294 &&
+    (SelectContract.resolveExactBuiltin "current_setting" [.unknown false]).isNone &&
+    ((SelectContract.resolveSoleTextBuiltin "current_setting" [.unknown false]).map (·.oid)) == some 2077 &&
+    (SelectContract.resolveSoleTextBuiltin "quote_literal" [.unknown false]).isNone &&
+    SelectContract.callSignature ["pg_catalog", "trim_scale"] [n] == some ⟨.numeric [], true⟩ &&
+    SelectContract.callSignature ["regexp_substr"] [t, t] == some ⟨.text, true⟩ &&
+    (SelectContract.callSignature ["other", "version"] []).isNone)
+    "exact built-in identity, typmod erasure, nullability or namespace mismatch"
   let source ← IO.FS.readFile "fixtures/functions/signatures.json"
   let json ← expectOk "function signature JSON" (Lean.Json.parse source)
   let records ← expectOk "function signature array" json.getArr?
@@ -34,7 +53,7 @@ private def signatureFixtureTests : IO Unit := do
   let expected := SelectContract.functionNames.flatMap fun name =>
     (SelectContract.functionCatalog name).map fun signature =>
       (name, signature.inputs.map label, label signature.output)
-  SQLean.Tests.assert (actual.length == 94 && actual == expected)
+  SQLean.Tests.assert (actual.length == 96 && actual == expected)
     "native signature fixture differs from the normative function inventory"
 
 private def scalarFormCategoryTests (category : String) : IO Nat := do
@@ -102,15 +121,14 @@ example : SelectContract.ExprValid [] .empty
 
 def scalarFormBoundaryTests : IO Nat := do
   let rejected := [
-    "SELECT CURRENT_DATE", "SELECT CURRENT_TIME", "SELECT CURRENT_TIMESTAMP",
-    "SELECT LOCALTIME", "SELECT LOCALTIMESTAMP",
-    "SELECT * FROM ONLY t",
-    "UPDATE ONLY t SET x = 1", "DELETE FROM ONLY t",
+    "SELECT CURRENT_DATE(2)", "SELECT CURRENT_TIME(-1)", "SELECT LOCALTIME(1.5)",
     "SELECT CASE END", "SELECT CASE WHEN TRUE THEN END", "SELECT CASE WHEN TRUE THEN 1",
     "SELECT COALESCE()", "SELECT GREATEST()", "SELECT LEAST()", "SELECT NULLIF(1)",
     "SELECT NULLIF(1, 2, 3)", "SELECT lower(,1)", "SELECT lower(1,)" ]
   for sql in rejected do
     expectError sql (Advanced.parse sql)
+  for sql in ["SELECT * FROM ONLY t", "UPDATE ONLY t SET x = 1", "DELETE FROM ONLY t"] do
+    let _ ← expectOk sql (Advanced.parse sql)
   for (spelling, negated) in [("ISNULL", false), ("NOTNULL", true)] do
     let query ← expectOk spelling (Advanced.parseQuery s!"SELECT 1 {spelling}")
     SQLean.Tests.assert (query.body ==
@@ -124,7 +142,10 @@ def scalarFormBoundaryTests : IO Nat := do
     ("CURRENT_USER", .currentUser, .name, false), ("SESSION_USER", .sessionUser, .name, false),
     ("SYSTEM_USER", .systemUser, .text, true), ("CURRENT_ROLE", .currentRole, .name, false),
     ("CURRENT_CATALOG", .currentCatalog, .name, false), ("CURRENT_SCHEMA", .currentSchema, .name, true),
-    ("USER", .user, .name, false)]
+    ("USER", .user, .name, false), ("CURRENT_DATE", .currentDate, .date, false),
+    ("CURRENT_TIME", .currentTime none, .timeTZ [], false),
+    ("CURRENT_TIMESTAMP", .currentTimestamp none, .timestampTZ [], false),
+    ("LOCALTIME", .localTime none, .time [], false), ("LOCALTIMESTAMP", .localTimestamp none, .timestamp [], false)]
   for (keyword, value, type, nullable) in contexts do
     let query ← expectOk keyword (Advanced.parseQuery s!"SELECT {keyword}")
     SQLean.Tests.assert (query.body == .select {items := [.expression (.contextValue value)]})

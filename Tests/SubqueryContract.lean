@@ -54,7 +54,7 @@ private theorem existsOne_valid : QueryValid .basicV33 [] [] [] existsOne
 private def inOneExpr : Advanced.Expr := .inQuery (.literal (.int 1)) oneQuery
 private theorem inOne_typed : ExprValidCore (QueryValid .basicV33 [] []) [] [] .empty
     inOneExpr (some ⟨.bool, false⟩) [] :=
-  .inQuery (selected := ⟨[.int32, .int32], .bool⟩) (.int (by decide)) oneQuery_valid (by decide)
+  .inQuery (a := .literal (.int 1)) (column := oneColumn) (env := []) (selected := ⟨[.int32, .int32], .bool⟩) (.int (by decide)) oneQuery_valid (by decide)
 
 private theorem inOne_collation : ExprCollationValidCore (QueryValid .basicV33 [] []) .basicV33 [] [] .empty
     inOneExpr (some ⟨.bool, false⟩) .none :=

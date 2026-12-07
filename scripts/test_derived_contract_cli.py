@@ -101,7 +101,10 @@ class DerivedContractTests(unittest.TestCase):
             self.assertEqual(checker.boundaries(), 18)
         calls = check.call_args_list
         self.assertEqual([sum(call.args[1] == status for call in calls)
-                          for status in ("invalid", "unsupported", "valid")], [8, 5, 5])
+                          for status in ("invalid", "unsupported", "valid")], [8, 4, 6])
+        count = next(call for call in calls if call.args[0][-1] == checker.COUNT_DERIVED)
+        self.assertEqual(count.args[1:], ("valid", "contract", (("n", "bigint", False),)))
+        self.assertEqual(count.kwargs["profile"], "sqlean-pg16-nested-aggregates-v0.1")
         union = [call for call in calls if " UNION " in call.args[0][-1]]
         self.assertEqual(len(union), 1)
         self.assertEqual(union[0].args, (
@@ -120,7 +123,7 @@ class DerivedContractTests(unittest.TestCase):
         def check_only_union(args, *rest, **kwargs):
             if " UNION " in args[-1]:
                 return assurance.assert_report(args, *rest, **kwargs)
-            return {}
+            return {"outputCollations": [None]} if args[-1] == checker.COUNT_DERIVED else {}
 
         def exercise(report, exit_code=0):
             result = subprocess.CompletedProcess([], exit_code, json.dumps(report), "")

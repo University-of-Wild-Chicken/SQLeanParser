@@ -21,7 +21,7 @@ private def numbered (index : Nat) : Advanced.Expr := .parameter (.numbered inde
 
 private def occurrenceWitness : Advanced.Query := {
   body := .select {items := [.expression (anon 2)]}
-  ctes := [⟨"c", scalar (anon 1), []⟩] }
+  ctes := [⟨"c", scalar (anon 1), [], {}⟩] }
 
 private theorem inspectParameterQuery (index : Nat) :
     inspectQuery (scalar (anon index)) =
@@ -58,7 +58,7 @@ example : Admissible occurrenceWitness := by
 example :
     translateParameters occurrenceWitness =
       {body := .select {items := [.expression (numbered 2)]},
-       ctes := [⟨"c", scalar (numbered 1), []⟩]} := by
+       ctes := [⟨"c", scalar (numbered 1), [], {}⟩]} := by
   unfold occurrenceWitness scalar anon numbered
   unfold translateParameters
   dsimp
@@ -113,7 +113,7 @@ private def rejected (profile : RenderContract.Profile) (query : Advanced.Query)
 
 private def nested : Nat → Advanced.Query
   | 0 => scalar 1
-  | n + 1 => {body := .select {items := [.expression 1]}, ctes := [⟨"unused", nested n, []⟩]}
+  | n + 1 => {body := .select {items := [.expression 1]}, ctes := [⟨"unused", nested n, [], {}⟩]}
 
 def cteRenderingTests : IO Nat := do
   let mut count := 0
@@ -206,19 +206,19 @@ def cteRenderingTests : IO Nat := do
     expectError sql (Advanced.parseQuery sql)
     count := count + 1
   for (query, code) in [
-      ({body := .select {items := [.expression 1]}, ctes := [⟨"", scalar 1, []⟩]},
+      ({body := .select {items := [.expression 1]}, ctes := [⟨"", scalar 1, [], {}⟩]},
         "representation.empty-name"),
-      ({body := .select {items := [.expression 1]}, ctes := [⟨"unused", scalar 1, [""]⟩]},
+      ({body := .select {items := [.expression 1]}, ctes := [⟨"unused", scalar 1, [""], {}⟩]},
         "representation.empty-name"),
-      ({body := .select {items := [.expression 1]}, ctes := [⟨"unused", scalar (.column none "x\x00y"), []⟩]},
+      ({body := .select {items := [.expression 1]}, ctes := [⟨"unused", scalar (.column none "x\x00y"), [], {}⟩]},
         "representation.name-nul")] do
     rejected .identityV01 query "invalid" code
     count := count + 1
   rejected .identityV01 {occurrenceWitness with
-    ctes := [⟨"unused", scalar (anon 2), []⟩], body := .select {items := [.expression (anon 1)]}}
+    ctes := [⟨"unused", scalar (anon 2), [], {}⟩], body := .select {items := [.expression (anon 1)]}}
     "invalid" "representation.parameters"
   rejected .identityV01 {occurrenceWitness with
-    ctes := [⟨"unused", scalar (numbered 1), []⟩]}
+    ctes := [⟨"unused", scalar (numbered 1), [], {}⟩]}
     "unsupported" "coverage.mixed-parameters"
   count := count + 2
   for profile in [RenderContract.Profile.identityV01, .postgres16V01, .sqliteV01] do

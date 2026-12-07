@@ -1,5 +1,5 @@
 import SQLean.SQLitePretty
-import SQLean.RenderContract.Translation
+import SQLean.RenderContract.SerializationProofs
 
 /-! General byte-preservation laws for SQLite's native numbered-slot renderer.
 They hold for every finite AST; they do not establish that unsupported query
@@ -18,6 +18,7 @@ mutual
       Advanced.SQLite.exprSql (translateExpr expr) = Advanced.SQLite.exprSql expr := by
     cases expr with
     | literal value => cases value <;> simp only [translateExpr, Advanced.SQLite.exprSql]
+    | setToDefault => simp only [translateExpr, Advanced.SQLite.exprSql]
     | null => simp only [translateExpr, Advanced.SQLite.exprSql]
     | contextValue value => simp only [translateExpr, Advanced.SQLite.exprSql]
     | decimal raw => simp only [translateExpr, Advanced.SQLite.exprSql]
@@ -29,7 +30,9 @@ mutual
         simp only [translateExpr, Advanced.SQLite.exprSql, exprSql_translated left, exprSql_translated right]
     | unary op arg => cases op <;> simp only [translateExpr, Advanced.SQLite.exprSql, exprSql_translated arg]
     | countAll => simp only [translateExpr, Advanced.SQLite.exprSql]
+    | rowNumber window => simp only [translateExpr, Advanced.SQLite.exprSql]
     | aggregate fn arg distinct => simp only [translateExpr, Advanced.SQLite.exprSql, exprSql_translated arg]
+    | fieldSelect arg fieldName => simp only [translateExpr, Advanced.SQLite.exprSql, exprSql_translated arg]
     | isNull arg negated => simp only [translateExpr, Advanced.SQLite.exprSql, exprSql_translated arg]
     | pattern arg pattern insensitive => simp only [translateExpr, Advanced.SQLite.exprSql, exprSql_translated arg, exprSql_translated pattern]
     | regex arg pattern insensitive negated =>
@@ -70,6 +73,12 @@ mutual
             exprSql_translated element
         simp only [translateExpr, Advanced.SQLite.exprSql, List.attach_map_val, List.map_map, Function.comp_def, mapped]
     | substring form args =>
+        have mapped : args.map (fun arg => Advanced.SQLite.exprSql (translateExpr arg)) = args.map (Advanced.SQLite.exprSql) :=
+          List.map_congr_left fun arg member =>
+            have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+            exprSql_translated arg
+        simp only [translateExpr, Advanced.SQLite.exprSql, List.attach_map_val, List.map_map, Function.comp_def, mapped]
+    | pgScalar form args =>
         have mapped : args.map (fun arg => Advanced.SQLite.exprSql (translateExpr arg)) = args.map (Advanced.SQLite.exprSql) :=
           List.map_congr_left fun arg member =>
             have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
@@ -156,6 +165,7 @@ mutual
     | inQuery arg query => simp only [translateExpr, Advanced.SQLite.exprSql, exprSql_translated arg, querySql_translated query]
     | «exists» query => simp only [translateExpr, Advanced.SQLite.exprSql, querySql_translated query]
     | scalarQuery query => simp only [translateExpr, Advanced.SQLite.exprSql, querySql_translated query]
+    | arrayQuery query => simp only [translateExpr, Advanced.SQLite.exprSql, querySql_translated query]
   termination_by sizeOf expr
   decreasing_by all_goals (simp_all <;> omega)
 
@@ -199,6 +209,34 @@ mutual
       Advanced.SQLite.sourceSql (translateSource source) = Advanced.SQLite.sourceSql source := by
     cases source with
     | table name alias columns schema => simp only [translateSource, Advanced.SQLite.sourceSql.eq_def]
+    | decorated base modif args =>
+        have mapped : args.map (fun arg => Advanced.SQLite.exprSql (translateExpr arg)) = args.map (Advanced.SQLite.exprSql) :=
+          List.map_congr_left fun arg member =>
+            have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+            exprSql_translated arg
+        rw [translateSource, Advanced.SQLite.sourceSql.eq_def]
+        conv => rhs; rw [Advanced.SQLite.sourceSql.eq_def]
+        simp only [sourceSql_translated base, List.attach_map_val, List.map_map, Function.comp_def, mapped]
+    | functionTable spec args =>
+        have mapped : args.map (fun arg => Advanced.SQLite.exprSql (translateExpr arg)) = args.map (Advanced.SQLite.exprSql) :=
+          List.map_congr_left fun arg member =>
+            have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+            exprSql_translated arg
+        rw [translateSource, Advanced.SQLite.sourceSql.eq_def]
+        conv => rhs; rw [Advanced.SQLite.sourceSql.eq_def]
+        simp only [List.attach_map_val, List.map_map, Function.comp_def, mapped]
+    | xmlTable spec args alias cols lateral =>
+        have mapped : args.map (fun arg => Advanced.SQLite.exprSql (translateExpr arg)) = args.map (Advanced.SQLite.exprSql) :=
+          List.map_congr_left fun arg member =>
+            have : sizeOf arg < sizeOf args := List.sizeOf_lt_of_mem member
+            exprSql_translated arg
+        rw [translateSource, Advanced.SQLite.sourceSql.eq_def]
+        conv => rhs; rw [Advanced.SQLite.sourceSql.eq_def]
+        simp only [List.attach_map_val, List.map_map, Function.comp_def, mapped]
+    | rangeFunction call alias cols lateral ord =>
+      rw [translateSource, Advanced.SQLite.sourceSql.eq_def]
+      conv => rhs; rw [Advanced.SQLite.sourceSql.eq_def]
+      simp only [exprSql_translated call]
     | derivedAnonymous query lateral =>
       rw [translateSource, Advanced.SQLite.sourceSql.eq_def]
       conv => rhs; rw [Advanced.SQLite.sourceSql.eq_def]
@@ -306,6 +344,18 @@ mutual
           have : sizeOf cte.val.query < sizeOf cte.val := by cases cte.val; simp; omega
           simp only [querySql_translated cte.val.query]
       · cases body with
+        | namedWindows select defs es =>
+          have mapped : (es.map translateExpr).map (SQLite.exprSql) = es.map (SQLite.exprSql) := by
+            rw [List.map_map]
+            apply List.map_congr_left
+            intro e member
+            have := List.sizeOf_lt_of_mem member
+            exact exprSql_translated e
+          rw [translate_window_body]
+          simp only [List.attach_map_val, selectSql_translated select, mapped]
+        | fetchWithTies q =>
+          rw [translate_fetch_body]
+          exact congrArg (fun t => "(" ++ t ++ ")") (SQLean.RenderContract.querySql_translated true q true)
         | values rows =>
           rw [translate_values_body]
           change ("VALUES " ++ String.intercalate ", "
@@ -338,7 +388,7 @@ mutual
           intro order _member
           have : sizeOf order.val < sizeOf orderBy := List.sizeOf_lt_of_mem order.property
           have : sizeOf order.val.expr < sizeOf order.val := by cases order.val; simp; omega
-          simp only [exprSql_translated order.val.expr]
+          simp only [exprSql_translated order.val.expr, Advanced.OrderBy.descending] <;> rfl
       · cases offsetFirst with
         | false => exact append_congr limitEq offsetEq
         | true => exact append_congr offsetEq limitEq

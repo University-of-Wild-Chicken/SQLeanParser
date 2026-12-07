@@ -58,6 +58,12 @@ private theorem literalQuery_valid :
     · rfl
   · decide
 
+/-- The projected DISTINCT ON premises can be inhabited directly, without
+running the query checker or translating an existing certificate. -/
+example : SelectContract.DistinctOnValid false []
+    [{ name := "key", input := .known ⟨.int32, false⟩ }]
+    [⟨.column none "key", true, some false⟩] [1, .column none "key"] := by decide
+
 private def literalCertificate :
     SelectContract.Certificate .basicV32 [] [] literalQuery :=
   ⟨[{name := "seven", type := ⟨.int32, false⟩}], literalQuery_valid⟩
@@ -254,8 +260,29 @@ private def scalarContractTests : IO Nat := do
 
 def selectContractTests : IO Nat := do
   let raw : List RawCase := [
-    { label := "manual empty projection", expected := "invalid",
+    { label := "PostgreSQL empty projection", expected := "valid",
       query := { body := .select { items := [] } } },
+    { label := "DISTINCT ON rejects conflicting AST flags", expected := "invalid",
+      query := {body := .select {items := [.expression 1], distinct := true, distinctOn := [1]}} },
+    { label := "DISTINCT ON cannot sort JSON", expected := "invalid",
+      query := {body := .select {
+        items := [.expression (.cast (.literal (.text "{}")) ⟨.json, []⟩)]
+        distinctOn := [1]}} },
+    { label := "DISTINCT ON JSON arrays require runtime element operators", expected := "unsupported",
+      query := {body := .select {
+        items := [.expression (.cast .null ⟨.array .json, []⟩)]
+        distinctOn := [1]}} },
+    { label := "DISTINCT ON unresolved unknown key", expected := "unsupported",
+      query := {body := .select {items := [.expression .null], distinctOn := [1]}} },
+    { label := "DISTINCT ON uses the parameter in the projection once", expected := "valid",
+      params := [⟨1, ⟨.int, []⟩, false⟩],
+      query := {
+        body := .select {items := [.expression (.parameter (.anonymous 1)) (some "k")], distinctOn := [.column none "k"]}
+        orderBy := [⟨1, false, none⟩]} },
+    { label := "DISTINCT ON wildcard ordinal", expected := "valid",
+      query := {
+        body := .select {items := [.all], source := some (.table "t"), distinctOn := [2]}
+        orderBy := [⟨.column none "label", true, none⟩, ⟨1, false, none⟩]} },
     { label := "manual source-free wildcard", expected := "invalid",
       query := { body := .select { items := [.all] } } },
     { label := "manual absent source", expected := "invalid", query := tableQuery "missing" },
@@ -289,7 +316,7 @@ def selectContractTests : IO Nat := do
     { label := "duplicate column metadata", expected := "invalid",
       catalog := [{ name := "t", columns := [
         { name := "id", type := ⟨.int, []⟩ }, { name := "id", type := ⟨.text, []⟩ }] }] },
-    { label := "empty relation metadata", expected := "invalid",
+    { label := "zero-column relation metadata", expected := "valid",
       catalog := [{ name := "t", columns := [] }] },
     { label := "malformed catalog datatype", expected := "invalid",
       catalog := [{ name := "t", columns := [{ name := "id", type := ⟨.int, [4]⟩ }] }] },

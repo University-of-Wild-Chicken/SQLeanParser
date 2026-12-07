@@ -10,7 +10,7 @@ inductive CollationApplication :
     Advanced.Expr → List Advanced.Expr → List ExprType → List (Option ScalarType) → Prop where
   | boolean (op : BinOp) (ordinary : op = .and ∨ op = .or) :
       CollationApplication (.binary op a b) [a, b] [ta, tb] [some .bool, some .bool]
-  | arithmetic (op : BinOp) (ordinary : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .div)
+  | arithmetic (op : BinOp) (ordinary : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .div ∨ op = .mod)
       (selected : binarySignature op ta tb = some (some result)) :
       CollationApplication (.binary op a b) [a, b] [ta, tb]
         [some ((ta.map ExactType.base).getD result.base), some ((tb.map ExactType.base).getD result.base)]
@@ -31,6 +31,8 @@ inductive CollationApplication :
   | unary (selected : unarySignature op ta = some (some result)) :
       CollationApplication (.unary op a) [a] [ta]
         [some ((ta.map ExactType.base).getD result.base)]
+  | pgScalar (selected : pgFormSelection form (scalarInputs es ts) (es.map pgStringLiteral) (es.map pgColumnName) = .ok signature) :
+      CollationApplication (.pgScalar form es) es ts (concreteCollationTargets signature.inputs)
   | pattern (selected : stringMatchSignature (scalarInput a ta) (scalarInput b tb) = some signature) :
       CollationApplication (.pattern a b false) [a, b] [ta, tb]
         (concreteCollationTargets signature.inputs)
@@ -60,12 +62,13 @@ inductive CollationApplication :
   | array (common : conditionalBase (scalarInputs es ts) = some base) :
       CollationApplication (.array es) es ts (List.replicate es.length (some base))
   | call (callee : builtinName name = some functionName)
-      (selected : resolveOverload (functionCatalog functionName) (scalarInputs es ts) = some signature) :
+      (selected : scalarCallOverload functionName (scalarInputs es ts) = some signature) :
       CollationApplication (.call name es) es ts (concreteCollationTargets signature.inputs)
   /-- Polymorphic ANY arguments are not converted to TEXT merely because the
   result is TEXT. Their input collation can remain absent. -/
   | variadicCall (callee : builtinName name = some functionName)
-      (kind : functionName = "concat" ∨ functionName = "num_nulls" ∨ functionName = "num_nonnulls") :
+      (kind : functionName = "concat" ∨ functionName = "num_nulls" ∨ functionName = "num_nonnulls" ∨
+        functionName = "json_build_object" ∨ functionName = "jsonb_build_object") :
       CollationApplication (.call name es) es ts (List.replicate es.length none)
   | concatWS (callee : builtinName name = some "concat_ws") :
       CollationApplication (.call name (separator :: es)) (separator :: es) (separatorType :: ts)

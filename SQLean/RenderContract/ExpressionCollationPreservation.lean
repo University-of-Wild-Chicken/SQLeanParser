@@ -125,6 +125,10 @@ private theorem expr_collation_transport
     intro bound preserved small
     simpa only [translateExpr] using
       ExprCollationValidCore.scalarQuery (preserved _ _ _ _ (by simp_all; omega) query) reentry
+  case arrayQuery query reentry =>
+    intro bound preserved small
+    simpa only [translateExpr] using
+      ExprCollationValidCore.arrayQuery (preserved _ _ _ _ (by simp_all; omega) query) reentry
   case quantifiedRowQuery typed left query selected pairs ihLeft =>
     intro bound preserved small
     simpa only [translateExpr, List.attach_map_val] using
@@ -174,7 +178,8 @@ private theorem expr_collation_transport
   case application typed children application coercions merge ihChildren =>
     intro bound preserved small
     have childrenSmall : ∀ e ∈ _, sizeOf e ≤ bound := fun e h => Nat.le_trans (Nat.le_of_lt (application_children_size application e h)) small
-    exact .application (expr_valid_translated_core preserved typed (by collation_small))
+    simpa only [application_result_collation_translated] using
+      ExprCollationValidCore.application (expr_valid_translated_core preserved typed (by collation_small))
       (ihChildren bound preserved (by collation_small))
       (collation_application_translated application)
       (by simpa only [contextual_collations_translated] using coercions) merge

@@ -1,0 +1,127 @@
+{
+  "binarySha256": "7e2ab544851cd526244d0c196d965dbca52fa755b50c1417597488bb01dc0a4e",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "witnessManifestSha256": "ef37852443f6f4bf023e1950f1c37647a1253f8bf729e389ac278573ad8dd61f",
+  "driverSha256": "f863a025a4665709ea8efdb7954f81a129e345f1c4861c8d63b10efa2c772c89",
+  "fullReportSha256": "f5013aced41d68bb5694ec337ac2a4d7f09d287827f3bf756575ecb281cc95ca",
+  "witnesses": 1276,
+  "controls": 23,
+  "outcomesIncludingControls": {
+    "typed": 1275,
+    "action-rejected": 22,
+    "grammar-rejected": 2
+  },
+  "equalTypedTrees": 1264,
+  "normalizedTypedForms": [
+    {
+      "mode": "plpgsql-expr",
+      "sql": "ORDER BY DEFAULT",
+      "canonical": " ORDER BY DEFAULT ASC",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "ORDER BY DEFAULT NULLS FIRST",
+      "canonical": " ORDER BY DEFAULT ASC NULLS FIRST",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "ORDER BY DEFAULT NULLS LAST",
+      "canonical": " ORDER BY DEFAULT ASC NULLS LAST",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "ORDER BY DEFAULT , DEFAULT",
+      "canonical": " ORDER BY DEFAULT ASC, DEFAULT ASC",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "FROM witness_1 , witness_1",
+      "canonical": " FROM (\"witness_1\" CROSS JOIN \"witness_1\")",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "DEFAULT NOT LIKE DEFAULT",
+      "canonical": "(NOT (DEFAULT LIKE DEFAULT))",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "DEFAULT NOT ILIKE DEFAULT",
+      "canonical": "(NOT (DEFAULT ILIKE DEFAULT))",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "DEFAULT NOT IN ( DEFAULT )",
+      "canonical": "(NOT (DEFAULT IN (DEFAULT)))",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "witness_1 ( ) WITHIN GROUP ( ORDER BY DEFAULT )",
+      "canonical": "\"witness_1\"() WITHIN GROUP (ORDER BY DEFAULT ASC)",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "JSON_ARRAYAGG ( DEFAULT ORDER BY DEFAULT )",
+      "canonical": "JSON_ARRAYAGG(DEFAULT ORDER BY DEFAULT ASC)",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    },
+    {
+      "mode": "plpgsql-expr",
+      "sql": "DISTINCT ON (1) ORDER BY 1",
+      "canonical": "DISTINCT ON (1)  ORDER BY 1 ASC",
+      "status": "typed",
+      "sourceNode": "SelectStmt",
+      "renderedNode": "SelectStmt",
+      "equal": "false",
+      "matched": true
+    }
+  ]
+}

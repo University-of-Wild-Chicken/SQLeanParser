@@ -56,13 +56,13 @@ private def subscriptOutput (sql : String) (parameterTypes : String := "") :
 
 private def subscriptLabelTests : IO Nat := do
   -- Authored names independently observed through PostgreSQL result descriptors.
-  -- FLOAT is an explicit pre-existing syntax exclusion; FLOAT4/FLOAT8 are covered.
+  -- PostgreSQL chooses REAL or DOUBLE PRECISION from the declared FLOAT precision.
   let types := [
     ("SMALLINT", "int2"), ("INT2", "int2"), ("INT", "int4"), ("INTEGER", "int4"),
     ("INT4", "int4"), ("BIGINT", "int8"), ("INT8", "int8"), ("TEXT", "text"),
     ("VARCHAR(5)", "varchar"), ("CHARACTER VARYING(5)", "varchar"),
     ("CHAR(5)", "bpchar"), ("CHARACTER(5)", "bpchar"), ("BOOL", "bool"), ("BOOLEAN", "bool"),
-    ("REAL", "float4"), ("FLOAT4", "float4"), ("DOUBLE PRECISION", "float8"), ("FLOAT8", "float8"),
+    ("REAL", "float4"), ("FLOAT(24)", "float4"), ("FLOAT", "float8"), ("FLOAT4", "float4"), ("DOUBLE PRECISION", "float8"), ("FLOAT8", "float8"),
     ("NUMERIC(6,2)", "numeric"), ("DECIMAL(6,2)", "numeric"), ("DATE", "date"),
     ("TIME(2)", "time"), ("TIME(2) WITHOUT TIME ZONE", "time"), ("TIME(2) WITH TIME ZONE", "timetz"),
     ("TIMETZ(2)", "timetz"), ("TIMESTAMP(3)", "timestamp"),

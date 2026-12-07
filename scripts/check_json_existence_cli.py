@@ -195,19 +195,22 @@ def boundaries():
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
     for sql in unsupported:
         assert_report(["--assurance", "contract", sql], "unsupported", "contract")
-    malformed = [
-        "SELECT '{}'::JSONB ?", "SELECT ?| ARRAY['a']", "SELECT ?& ARRAY['a']",
+    native_operators = [
+        "SELECT ?| ARRAY['a']", "SELECT ?& ARRAY['a']",
         "SELECT '{}'::JSONB ?- 'a'", "SELECT '{}'::JSONB ?! 'a'",
         "SELECT '{}'::JSONB ?|| 'a'", "SELECT '{}'::JSONB ?&& ARRAY['a']",
-        "SELECT ?1", "SELECT ?::JSONB ? $1", "SELECT $1 ? ?",
     ]
+    for sql in native_operators:
+        result = invoke(["--render-assurance", "identity"], stdin=sql)
+        assert result.returncode == 0, (sql, result.stdout)
+    malformed = ["SELECT '{}'::JSONB ?", "SELECT ?1", "SELECT ?::JSONB ? $1", "SELECT $1 ? ?"]
     for sql in malformed:
         result = invoke(["--render-assurance", "identity"], stdin=sql)
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), (sql, report)
     assert_report(["--assurance", "checked", "SELECT '{}'::JSONB ? 'a'"], "rejected", "checked")
-    return len(analysis_boundaries()) + len(unsupported) + len(malformed) + 1 + len(promoted)
+    return len(analysis_boundaries()) + len(unsupported) + len(malformed) + len(native_operators) + 1 + len(promoted)
 
 
 def main():

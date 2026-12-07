@@ -13,11 +13,11 @@ private def recAnchor : Advanced.Query :=
 private def recAnchorColumns : List OutputColumn := [{name := "x", type := ⟨.int32, false⟩}]
 private def recInputs : List PendingColumn := [{name := "x", input := .known ⟨.int32, false⟩}]
 private def recColumns : List OutputColumn := [{name := "x", type := ⟨.int32, true⟩}]
-private def recEnv : CTEEnv := [⟨"r", recColumns⟩]
+private def recEnv : CTEEnv := [⟨"r", recColumns, .ordinary⟩]
 private def recScope : Scope := .ofCTE "r" none recColumns
 private def recStep : Advanced.Query :=
   {body := .select {items := [.expression (.literal (.int 1)) (some "x")], source := some (.table "r")}}
-private def recDefinition : Advanced.CTE := ⟨"r", {body := .set .union true recAnchor recStep}, []⟩
+private def recDefinition : Advanced.CTE := ⟨"r", {body := .set .union true recAnchor recStep}, [], {}⟩
 
 private theorem recAnchor_valid : QueryValid .basicV32 [] [] [] recAnchor recAnchorColumns [] := by
   apply QueryValid.basic (cteUses := []) (visible := []) (by decide) .nil
@@ -65,7 +65,7 @@ private theorem recStep_inputs : SetOperandValid .basicV32 [] [] recEnv recStep 
     (scope := recScope) (sourceUses := []) (selectUses := []) (whereUses := [])
     (orderUses := []) (limitUses := []) (offsetUses := [])
     (output := recAnchorColumns) (pending := recInputs)
-  · exact .cte (binding := ⟨"r", recColumns⟩) rfl (by simp) (by decide) (Or.inl rfl)
+  · exact .cte (binding := ⟨"r", recColumns, .ordinary⟩) rfl (by simp) (by decide) (Or.inl rfl)
   · exact .expression (.int (by decide)) (.atom (.int (by decide)) .int) (.ordinary rfl) (by simp) .nil
   · exact .expression (.int (by decide)) (.atom (.int (by decide)) .int) (.ordinary rfl) (by simp) .nil
   · decide
@@ -110,6 +110,8 @@ private theorem recDefinition_valid :
       (right := {name := "x", input := .known ⟨.int32, false⟩})
       (base := .int32) (derivation := .none)
       (by decide) (by decide) (by decide) (by decide) rfl (Or.inl ⟨rfl, rfl⟩) .nil
+  · rfl
+  · rfl
   · rfl
   · rfl
 

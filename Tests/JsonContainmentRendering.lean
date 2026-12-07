@@ -169,7 +169,10 @@ def jsonContainmentRenderingTests : IO Nat := do
     SQLean.Tests.assert (decide (parsed = expected)) s!"containment precedence/grouping: {source}"
     count := count + 1
   -- @ prevents PostgreSQL's special trailing +/- split for ordinary operators.
-  for source in ["a@>", "<@a", "a@>>b", "a<<@b", "a@>-1", "a<@+1", "a@>~b"] do
+  for source in ["<@a", "a@>>b", "a<<@b", "a@>-1", "a<@+1", "a@>~b"] do
+    let _ ← expectOk source (Advanced.parseExpression source)
+    count := count + 1
+  for source in ["a@>", "a@>>", "a<<@"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1
   for expr in [

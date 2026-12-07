@@ -369,10 +369,9 @@ class ArrayConcatenationCliTests(unittest.TestCase):
             checker.parse_results(text + text)
 
     def test_boundaries_separate_type_failures_unknowns_lexing_and_checked_tier(self):
-        good = subprocess.CompletedProcess([], 1, json.dumps({
-            "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
+        rendered = subprocess.CompletedProcess([], 0, json.dumps({"status": "rendered"}), "")
         with patch.object(checker, "assert_report") as reports, \
-                patch.object(checker, "invoke", return_value=good) as invoke:
+                patch.object(checker, "invoke", return_value=rendered) as invoke:
             self.assertEqual(checker.boundaries(), 15)
         self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 5)
         self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 2)
@@ -382,7 +381,7 @@ class ArrayConcatenationCliTests(unittest.TestCase):
         valid_columns = [call.args[3] for call in reports.call_args_list if call.args[1] == "valid"]
         self.assertEqual(valid_columns, [(("?column?", "integer[]", False),), (("v", "text", False),), (("v", "text", True),),
                                          (("v", "integer[]", False),)])
-        for code, status, diagnostic in ((0, "rendered", "input.parse"),
+        for code, status, diagnostic in ((1, "rendered", "input.parse"),
                                          (1, "invalid", "coverage.concat"),
                                          (3, "unsupported", "input.parse")):
             result = subprocess.CompletedProcess([], code, json.dumps({

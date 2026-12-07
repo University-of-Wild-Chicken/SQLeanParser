@@ -248,6 +248,10 @@ mutual
     | call args signature =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.call (expr_list_valid_translated_core preserved args) (by simpa using signature)
+    | pgScalar args signature =>
+        simpa only [translateExpr,List.attach_map_val] using
+          ExprValid.pgScalar (expr_list_valid_translated_core preserved args)
+            (by simpa only [scalar_inputs_translated,pg_string_literals_translated,pg_column_names_translated] using signature)
     | substring args arguments signature =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.substring (expr_list_valid_translated_core preserved args)
@@ -295,6 +299,9 @@ mutual
     | scalarQuery child =>
         simpa only [translateExpr] using
           ExprValid.scalarQuery (preserved _ _ _ _ (by simp_all; omega) child)
+    | arrayQuery child =>
+        simpa only [translateExpr] using
+          ExprValid.arrayQuery (preserved _ _ _ _ (by simp_all; omega) child)
     | quantifiedRowQuery args child nonempty arity signature =>
         simpa only [translateExpr, List.attach_map_val, List.map_append] using
           ExprValid.quantifiedRowQuery (expr_list_valid_translated_core preserved args)

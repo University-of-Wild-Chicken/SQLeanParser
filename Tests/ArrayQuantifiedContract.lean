@@ -89,10 +89,10 @@ private def quantifiedOperatorInventoryTests : IO Nat := do
       s!"operator inventory selected a different quantified overload: {operator} {reprStr expected}"
     observed := (op, expected) :: observed
   let expected := [Advanced.ComparisonOp.eq, .ne, .lt, .le, .gt, .ge] |>.flatMap fun op =>
-    (SelectContract.equalityCatalog.filter (fun signature => !signature.inputs.contains .name)).map fun signature => (op, signature)
+    (SelectContract.equalityCatalog.filter (fun signature => !signature.inputs.any (fun t => t == .name || t.isBitString))).map fun signature => (op, signature)
   SQLean.Tests.assert (decide observed.Nodup &&
       expected.all observed.contains && observed.all expected.contains)
-    "operator fixture differs from the closed normative inventory"
+    "operator fixture differs from the original 192-signature inventory"
   pure records.size
 
 def arrayQuantifiedContractTests : IO Nat := do
@@ -100,8 +100,8 @@ def arrayQuantifiedContractTests : IO Nat := do
   let mut count ← quantifiedOperatorInventoryTests
   -- Each of the independently native-audited 192 scalar signatures obtains a
   -- full query certificate with an array element of the declared right type.
-  SQLean.Tests.assert (SelectContract.equalityCatalog.length == 35)
-    "quantified scalar operator inventory must contain the original 32 and three exact NAME input pairs"
+  SQLean.Tests.assert (SelectContract.equalityCatalog.length == 37)
+    "quantified scalar operator inventory must contain the original 32, three NAME pairs and two bit-string pairs"
   for signature in SelectContract.equalityCatalog do
     let (leftType, rightType) ← match signature.inputs with
       | [left, right] => pure (left, right)

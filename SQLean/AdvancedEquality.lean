@@ -16,6 +16,7 @@ mutual
                     | skip
     case literal.literal a0 b0 =>
       exact decidable_of_iff (a0 = b0) (by simp only [Expr.literal.injEq])
+    case setToDefault.setToDefault => exact isTrue rfl
     case null.null =>
       exact isTrue rfl
     case contextValue.contextValue a0 b0 =>
@@ -33,11 +34,16 @@ mutual
     case unary.unary a0 a1 b0 b1 =>
       letI : Decidable (a1 = b1) := exactExprDecEq a1 b1
       exact decidable_of_iff (a0 = b0 ∧ a1 = b1) (by simp only [Expr.unary.injEq])
+    case rowNumber.rowNumber a b =>
+      exact decidable_of_iff (a = b) (by simp only [Expr.rowNumber.injEq])
     case countAll.countAll =>
       exact isTrue rfl
     case aggregate.aggregate a0 a1 a2 b0 b1 b2 =>
       letI : Decidable (a1 = b1) := exactExprDecEq a1 b1
       exact decidable_of_iff (a0 = b0 ∧ a1 = b1 ∧ a2 = b2) (by simp only [Expr.aggregate.injEq])
+    case fieldSelect.fieldSelect a0 a1 b0 b1 =>
+      letI : Decidable (a0 = b0) := exactExprDecEq a0 b0
+      exact decidable_of_iff (a0 = b0 ∧ a1 = b1) (by simp only [Expr.fieldSelect.injEq])
     case isNull.isNull a0 a1 b0 b1 =>
       letI : Decidable (a0 = b0) := exactExprDecEq a0 b0
       exact decidable_of_iff (a0 = b0 ∧ a1 = b1) (by simp only [Expr.isNull.injEq])
@@ -63,6 +69,9 @@ mutual
     case substring.substring a0 a1 b0 b1 =>
       letI : Decidable (a1 = b1) := exactListExprDecEq a1 b1
       exact decidable_of_iff (a0 = b0 ∧ a1 = b1) (by simp only [Expr.substring.injEq])
+    case pgScalar.pgScalar a0 a1 b0 b1 =>
+      letI : Decidable (a1 = b1) := exactListExprDecEq a1 b1
+      exact decidable_of_iff (a0 = b0 ∧ a1 = b1) (by simp only [Expr.pgScalar.injEq])
     case caseExpr.caseExpr a0 a1 a2 b0 b1 b2 =>
       letI : Decidable (a0 = b0) := exactOptionExprDecEq a0 b0
       letI : Decidable (a1 = b1) := exactBranchesDecEq a1 b1
@@ -157,6 +166,9 @@ mutual
     case scalarQuery.scalarQuery a0 b0 =>
       letI : Decidable (a0 = b0) := exactQueryDecEq a0 b0
       exact decidable_of_iff (a0 = b0) (by simp only [Expr.scalarQuery.injEq])
+    case arrayQuery.arrayQuery a0 b0 =>
+      letI : Decidable (a0 = b0) := exactQueryDecEq a0 b0
+      exact decidable_of_iff (a0 = b0) (by simp only [Expr.arrayQuery.injEq])
   termination_by sizeOf a
   decreasing_by all_goals (simp_all <;> omega)
 
@@ -253,8 +265,21 @@ mutual
     cases a <;> cases b
     all_goals first | solve | apply isFalse; intro h; cases h
                     | skip
+    case decorated.decorated base modif args other m es =>
+      letI : Decidable (base = other) := exactFromDecEq base other
+      letI : Decidable (args = es) := exactListExprDecEq args es
+      exact decidable_of_iff (base = other ∧ modif = m ∧ args = es) (by simp only [From.decorated.injEq])
     case table.table a0 a1 a2 a3 b0 b1 b2 b3 =>
       exact decidable_of_iff (a0 = b0 ∧ a1 = b1 ∧ a2 = b2 ∧ a3 = b3) (by simp only [From.table.injEq])
+    case xmlTable.xmlTable a b c d e x y z u v =>
+      letI : Decidable (b = y) := exactListExprDecEq b y
+      exact decidable_of_iff (a = x ∧ b = y ∧ c = z ∧ d = u ∧ e = v) (by simp only [From.xmlTable.injEq])
+    case functionTable.functionTable spec calls other es =>
+      letI : Decidable (calls = es) := exactListExprDecEq calls es
+      exact decidable_of_iff (spec = other ∧ calls = es) (by simp only [From.functionTable.injEq])
+    case rangeFunction.rangeFunction a b c d e x y z u v =>
+      letI : Decidable (a = x) := exactExprDecEq a x
+      exact decidable_of_iff (a = x ∧ b = y ∧ c = z ∧ d = u ∧ e = v) (by simp only [From.rangeFunction.injEq])
     case derivedAnonymous.derivedAnonymous a0 a1 b0 b1 =>
       letI : Decidable (a0 = b0) := exactQueryDecEq a0 b0
       exact decidable_of_iff (a0 = b0 ∧ a1 = b1) (by simp only [From.derivedAnonymous.injEq])
@@ -288,6 +313,13 @@ mutual
     cases a <;> cases b
     all_goals first | solve | apply isFalse; intro h; cases h
                     | skip
+    case namedWindows.namedWindows s ds es t ts fs =>
+      letI : Decidable (s = t) := exactSelectDecEq s t
+      letI : Decidable (es = fs) := exactListExprDecEq es fs
+      exact decidable_of_iff (s = t ∧ ds = ts ∧ es = fs) (by simp only [QueryBody.namedWindows.injEq])
+    case fetchWithTies.fetchWithTies q r =>
+      letI : Decidable (q = r) := exactQueryDecEq q r
+      exact decidable_of_iff (q = r) (by simp only [QueryBody.fetchWithTies.injEq])
     case values.values a0 b0 =>
       letI : Decidable (a0 = b0) := exactListListExprDecEq a0 b0
       exact decidable_of_iff (a0 = b0) (by simp only [QueryBody.values.injEq])
@@ -321,9 +353,9 @@ mutual
     cases a <;> cases b
     all_goals first | solve | apply isFalse; intro h; cases h
                     | skip
-    case mk.mk a0 a1 a2 b0 b1 b2 =>
+    case mk.mk a0 a1 a2 a3 b0 b1 b2 b3 =>
       letI : Decidable (a1 = b1) := exactQueryDecEq a1 b1
-      exact decidable_of_iff (a0 = b0 ∧ a1 = b1 ∧ a2 = b2) (by simp only [CTE.mk.injEq])
+      exact decidable_of_iff (a0 = b0 ∧ a1 = b1 ∧ a2 = b2 ∧ a3 = b3) (by simp only [CTE.mk.injEq])
   termination_by sizeOf a
   decreasing_by all_goals (simp_all <;> omega)
 

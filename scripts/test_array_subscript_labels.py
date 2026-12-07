@@ -91,14 +91,11 @@ class ArraySubscriptLabelProtocolTests(unittest.TestCase):
         (directory / "labels.json").write_text(json.dumps(rows))
         return directory
 
-    def test_exact_two_named_gaps_leave_85_unmodified_label_observations(self):
+    def test_all_87_unmodified_label_observations_are_registered(self):
         rows = json.loads(LABELS.read_text())
         supported = checker.label_cases()
-        gaps = {"SELECT NULL::FLOAT", "SELECT (NULL::FLOAT[])[1]"}
-        self.assertEqual(checker.LABEL_SYNTAX_GAPS, gaps)
-        expected = [row for row in rows if row["sql"] not in gaps]
-        self.assertEqual(len(supported), 85)
-        for case, row in zip(supported, expected):
+        self.assertEqual(len(supported), 87)
+        for case, row in zip(supported, rows):
             self.assertEqual(case["sql"], row["sql"])
             self.assertEqual(case["output_columns"], [{"name": row["name"]}])
             self.assertEqual(case["postgres_display_type"], row["type"])
@@ -106,13 +103,11 @@ class ArraySubscriptLabelProtocolTests(unittest.TestCase):
             self.assertEqual(case["parameter_values"], [])
             self.assertNotIn("expected_value", case)
 
-    def test_fixture_loader_rejects_lost_duplicates_fields_and_named_gaps(self):
+    def test_fixture_loader_rejects_lost_duplicates_and_fields(self):
         rows = json.loads(LABELS.read_text())
         missing_name = deepcopy(rows)
         missing_name[0].pop("name")
-        absent_gap = deepcopy(rows)
-        next(row for row in absent_gap if row["sql"] == "SELECT NULL::FLOAT")["sql"] = "SELECT NULL::REAL AS renamed"
-        for changed in (rows[:-1], rows + rows[:1], rows[:-1] + rows[:1], missing_name, absent_gap):
+        for changed in (rows[:-1], rows + rows[:1], rows[:-1] + rows[:1], missing_name):
             with self.subTest(count=len(changed)), \
                     patch.object(checker, "FIXTURES", self.temporary_labels(changed)), \
                     self.assertRaises(AssertionError):
@@ -133,13 +128,13 @@ class ArraySubscriptLabelProtocolTests(unittest.TestCase):
                     self.assertRaises((AssertionError, KeyError)):
                 checker.label_validity(case)
 
-    def test_all_270_native_descriptors_include_source_and_rendered_names_and_modifiers(self):
+    def test_all_274_native_descriptors_include_source_and_rendered_names_and_modifiers(self):
         rows, _ = checker.load_cases()
         labels = checker.label_cases()
         cases = rows + labels
         script, expected = checker.describe_script(cases, [case["sql"] for case in cases])
-        self.assertEqual(len(expected), 270)
-        self.assertEqual(script.count("\\gdesc"), 270)
+        self.assertEqual(len(expected), 274)
+        self.assertEqual(script.count("\\gdesc"), 274)
         self.assertEqual(expected[100:], [
             f"{case['output_columns'][0]['name']}|{case['postgres_display_type']}"
             for case in labels for _ in range(2)
@@ -165,21 +160,17 @@ class ArraySubscriptLabelProtocolTests(unittest.TestCase):
             with self.subTest(actual=actual), self.assertRaises(AssertionError):
                 checker.validate_descriptors(actual, expected)
 
-    def test_float_gaps_require_named_parse_failure_and_cannot_silently_skip(self):
-        with patch.object(checker, "assert_report"), patch.object(checker, "parse_failure") as parse:
+    def test_float_aliases_retain_both_native_descriptors(self):
+        floats = {case["sql"]: case for case in checker.label_cases()
+                  if case["sql"] in {"SELECT NULL::FLOAT", "SELECT (NULL::FLOAT[])[1]"}}
+        self.assertEqual(len(floats), 2)
+        for case in floats.values():
+            self.assertEqual(case["output_columns"], [{"name": "float8"}])
+            self.assertEqual(case["postgres_display_type"], "double precision")
+        with patch.object(checker, "assert_report"), patch.object(checker, "replay", return_value={"sql": "INTEGER[][1]"}), \
+                patch.object(checker, "parse_failure") as parse:
             checker.boundaries()
-        tested = {call.args[0] for call in parse.call_args_list}
-        self.assertTrue({"SELECT NULL::FLOAT", "SELECT (NULL::FLOAT[])[1]"} <= tested)
-        good = {"status": "invalid", "diagnostic": {"code": "input.parse"}}
-        process = subprocess.CompletedProcess([], 1, json.dumps(good), "")
-        with patch.object(checker, "invoke", return_value=process):
-            checker.parse_failure("SELECT NULL::FLOAT")
-        for code, report in ((0, good), (3, {"status": "unsupported", "diagnostic": {"code": "input.parse"}}),
-                             (1, {"status": "invalid", "diagnostic": {"code": "other"}})):
-            process = subprocess.CompletedProcess([], code, json.dumps(report), "")
-            with self.subTest(code=code, report=report), \
-                    patch.object(checker, "invoke", return_value=process), self.assertRaises(AssertionError):
-                checker.parse_failure("SELECT NULL::FLOAT")
+        self.assertTrue(floats.keys().isdisjoint(call.args[0] for call in parse.call_args_list))
 
     def exercise_main(self, metadata):
         rows, _ = checker.load_cases()
@@ -193,7 +184,7 @@ class ArraySubscriptLabelProtocolTests(unittest.TestCase):
                 ",".join(map(field, [row["expected_value"], row["postgres_type"]]))
             )) + "\n"
         responses = [subprocess.CompletedProcess([], 0, text, "")
-                     for text in (values, metadata, "", "16.15\n")]
+                     for text in ("integer[]|{1,2}|1\n", "integer[]|{1,2}|1\n", values, metadata, "", "16.15\n")]
         with patch.object(checker, "load_cases", return_value=([row], [])), \
                 patch.object(checker, "label_cases", return_value=[label]), \
                 patch.object(checker, "runtime_cases", return_value=[]), \
@@ -205,8 +196,8 @@ class ArraySubscriptLabelProtocolTests(unittest.TestCase):
                 patch("sys.argv", ["checker", "--dsn", "postgresql://unused"]), redirect_stdout(io.StringIO()):
             checker.main()
         labels.assert_called_once_with(label)
-        self.assertEqual(len(native.call_args_list), 4)
-        for call in native.call_args_list[:3]:
+        self.assertEqual(len(native.call_args_list), 6)
+        for call in native.call_args_list[2:5]:
             self.assertIn("ON_ERROR_STOP=1", call.args[0])
             self.assertEqual(call.kwargs["timeout"], 120)
 

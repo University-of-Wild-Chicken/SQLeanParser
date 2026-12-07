@@ -1,4 +1,5 @@
 import SQLean.AdvancedDDL
+import SQLean.UtilityContract
 
 /-! Statement checks compose query typing, target-column checks, conflict-key
 metadata, and catalog transitions. Certificates attest these executable static
@@ -35,8 +36,9 @@ private def checkAssignments (schema : Schema) (params : ParameterEnv) (table : 
     "assignments must be nonempty with distinct target columns"
   for assignment in assignments do
     let target ← targetColumn table assignment.column
-    let source ← inferExpr 1024 schema params [scope] false assignment.value
-    requireCheck (assignmentCompatible source target.type) s!"assignment type mismatch for '{target.name}'"
+    unless assignment.value matches .setToDefault do
+      let source ← inferExpr 1024 schema params [scope] false assignment.value
+      requireCheck (assignmentCompatible source target.type) s!"assignment type mismatch for '{target.name}'"
 
 private def returningTypes (schema : Schema) (params : ParameterEnv) (table : TableDef)
     (alias : Option Name) (items : List SelectItem) : Except ValidationError (List SqlType) := do
@@ -56,6 +58,7 @@ private def returningTypes (schema : Schema) (params : ParameterEnv) (table : Ta
 
 private def checkConflict (schema : Schema) (params : ParameterEnv) (table : CatalogTable)
     (alias : Option Name) (conflict : OnConflict) : Except ValidationError Unit := do
+  requireCheck conflict.inferencePredicate.isNone "Index inference predicates require the independent mutation contract"
   if let some target := conflict.target then
     let names ← match target with
       | .columns names => pure names
@@ -104,6 +107,14 @@ private def checkInsert (catalog : Catalog) (params : ParameterEnv) (query : Ins
           let type ← inferExpr 1024 schema params [] false expr
           requireCheck (assignmentCompatible type column.type)
             s!"INSERT value type mismatch for '{column.name}'"
+  | .valuesWithDefaults rows =>
+      requireCheck (!rows.isEmpty) "INSERT VALUES needs rows"
+      for row in rows do
+        requireCheck (row.length == targets.length) "INSERT row arity mismatch"
+        for (value, column) in row.zip targets do
+          if let some expr := value then
+            let type ← inferExpr 1024 schema params [] false expr
+            requireCheck (assignmentCompatible type column.type) s!"INSERT value type mismatch for '{column.name}'"
   | .query source => checkQueryAgainst schema params source (targets.map ColumnDef.type)
   | .defaultValues =>
       requireCheck query.columns.isEmpty "DEFAULT VALUES cannot specify target columns in this subset"
@@ -122,34 +133,92 @@ private def assignmentsParameters (items : List Assignment) : List Parameter :=
   items.flatMap fun item => expressionParameters 1024 item.value
 
 private def statementParameters : Statement → List Parameter
-  | .query query => queryParameters 1024 query
+  | .explain _ query | .query query => queryParameters 1024 query
   | .insert query =>
     (match query.source with
+     | .valuesWithDefaults rows => rows.flatten.reduceOption.flatMap (expressionParameters 1024)
      | .values rows => rows.flatten.flatMap (expressionParameters 1024)
      | .query source => queryParameters 1024 source
      | .defaultValues => []) ++
-    query.onConflict.toList.flatMap (fun conflict => match conflict.action with
+    query.onConflict.toList.flatMap (fun conflict => conflict.inferencePredicate.toList.flatMap (expressionParameters 1024) ++ match conflict.action with
       | .nothing => []
       | .update assignments predicate => assignmentsParameters assignments ++
           predicate.toList.flatMap (expressionParameters 1024)) ++ itemParameters query.returning
   | .update query => assignmentsParameters query.assignments ++
+      query.fromSource.toList.flatMap (sourceParameters 1024) ++
       query.whereClause.toList.flatMap (expressionParameters 1024) ++ itemParameters query.returning
-  | .delete query => query.whereClause.toList.flatMap (expressionParameters 1024) ++ itemParameters query.returning
+  | .delete query => query.usingSource.toList.flatMap (sourceParameters 1024) ++
+      query.whereClause.toList.flatMap (expressionParameters 1024) ++ itemParameters query.returning
   | _ => []
 
 /-- Execute static checks and compute a catalog transition without executing SQL. -/
 def checkStatementDetailed (catalog : Catalog) (params : ParameterEnv) (statement : Statement) :
     Except ValidationError StatementResult := do
   checkCatalogDefaults catalog
-  requireCheck (!catalog.schemaAware) "schema-aware catalogs require the independent SELECT contract"
+  unless statement matches .utility _ do
+    requireCheck (!catalog.schemaAware) "schema-aware catalogs require the independent SELECT contract"
   checkParameterEnv params
   checkParameterUses (statementParameters statement)
   match statement with
+  | .sequenceDDL _ => invalid "Sequence DDL requires a sequence and relation catalog"
+  | .databaseDDL _ => invalid "Database DDL requires a database and role catalog"
+  | .securityLabel _ => invalid "Security labels require registered providers and object addresses"
+  | .rule _ => invalid "A rewrite rule requires its target and action contexts"
+  | .relationSettings _ => invalid "Relation options require catalog settings"
+  | .schemaMove _ => invalid "Schema relocation requires resolved catalog addresses and namespace privileges"
+  | .queryInto _ => invalid "Query materialization requires a destination catalog"
+  | .executeInto _ => invalid "CREATE TABLE AS EXECUTE requires the prepared registry and destination catalog"
+  | .catalogObject _ => invalid "Catalog object operations require the resolved address and effective privileges"
+  | .objectRename _ => invalid "Renaming an object requires its catalog identity and privileges"
+  | .objectOwner _ => invalid "Ownership transfer requires current roles and object addresses"
+  | .createTrigger _ => invalid "Trigger definitions require the target catalog and handler signature"
+  | .handlerDDL _ => invalid "Handler declarations require registered function signatures"
+  | .textSearch _ => invalid "Text search DDL requires parser and dictionary metadata"
+  | .copyCommand _ => invalid "COPY requires its transfer catalog"
+  | .callableDefinition _ => invalid "Aggregate and operator creation require PostgreSQL catalogs"
+  | .createCollation _ | .searchDefinition _ => invalid "Object creation requires a catalog and its installed providers"
+  | .structuredType _ => invalid "Structured PostgreSQL types require type, collation and namespace catalogs"
+  | .baseType _ => invalid "PostgreSQL base types require type and support-function catalogs"
+  | .mutationTree _ => invalid "Written mutations require a writable relation catalog"
+  | .relationAlteration _ => invalid "Relation alterations require relation and dependency catalogs"
+  | .writtenDomain _ | .typeDefinition _ => invalid "Type definitions require type and dependency catalogs"
+  | .routineDeclaration _ | .quotedRoutine .. | .doOptions _ => invalid "Routine declarations and anonymous execution require the procedural language catalog"
+  | .selectInto .. | .materialization _ => invalid "Query-created relations require a materialization catalog"
+  | .conversionDDL _ => invalid "Cast or transform DDL requires a catalog"
+  | .extensionDDL _ => invalid "Extension DDL requires extension package and catalog metadata"
+  | .tablespaceDDL _ => invalid "Tablespace DDL requires cluster catalog metadata"
+  | .commentOn _ => invalid "Object comments require catalog address metadata"
+  | .defaultPrivileges _ => invalid "Default privileges require a template and role catalog"
+  | .systemConfig _ => invalid "ALTER SYSTEM requires configuration file metadata"
+  | .statistics _ => invalid "Extended statistics require a statistics catalog"
+  | .rowPolicy _ => invalid "Row security policies require a role and table policy catalog"
+  | .eventTrigger _ => invalid "Event trigger DDL requires registration metadata"
+  | .replicationDDL _ => invalid "Replication DDL requires publication or subscription metadata"
+  | .operatorObject _ => invalid "Operator and aggregate DDL requires catalog metadata"
+  | .writtenOpFamily _ | .opFamily _ => invalid "Operator classes and families require an access-method catalog"
+  | .foreignTable _ => invalid "Foreign table DDL requires namespace and foreign-server metadata"
+  | .foreignDDL _ => invalid "Foreign DDL requires a foreign-object catalog"
+  | .indexMaintenance _ => invalid "Index maintenance requires an index inventory"
+  | .maintenance _ => invalid "Maintenance commands require their option and transaction contract"
+  | .extendedPrivileges _ | .objectPrivileges _ => invalid "Object privileges require a role and ACL snapshot"
+  | .refreshCollation _ => invalid "Collation refresh needs provider version metadata"
+  | .loadLibrary _ => invalid "LOAD needs a backend library snapshot"
+  | .routineProperties _ => invalid "ALTER routine properties need routine identity and attribute catalogs"
+  | .alterObject _ => invalid "ALTER object needs a namespace and dependency inventory"
+  | .ownedCommand _ => invalid "Bulk ownership commands require an ownership snapshot"
+  | .roleDDL _ => invalid "Role DDL requires a role and privilege catalog"
+  | .enumDDL _ => invalid "Enum DDL requires a type catalog"
+  | .routine _ => invalid "Routine bodies require the independent routine contract"
+  | .explain _ _ | .explainCommand .. => invalid "EXPLAIN requires the independent EXPLAIN contract"
   | .query query =>
       let columns ← checkQuery catalog.toSchema params query
       pure ⟨columns.map ColumnDef.type, catalog⟩
-  | .insert query => pure ⟨← checkInsert catalog params query, catalog⟩
+  | .insert query =>
+      requireCheck query.schema.isNone "qualified targets require the independent mutation contract"
+      pure ⟨← checkInsert catalog params query, catalog⟩
   | .update query =>
+      requireCheck query.fromSource.isNone "joined mutation sources require the independent mutation contract"
+      requireCheck query.schema.isNone "qualified targets require the independent mutation contract"
       let table ← findTarget catalog query.table
       requireCheck (query.alias != some "") "empty target alias"
       let target := table.toTableDef
@@ -158,11 +227,37 @@ def checkStatementDetailed (catalog : Catalog) (params : ParameterEnv) (statemen
       checkPredicate catalog.toSchema params scope query.whereClause
       pure ⟨← returningTypes catalog.toSchema params target query.alias query.returning, catalog⟩
   | .delete query =>
+      requireCheck query.usingSource.isNone "joined mutation sources require the independent mutation contract"
+      requireCheck query.schema.isNone "qualified targets require the independent mutation contract"
       let table ← findTarget catalog query.table
       requireCheck (query.alias != some "") "empty target alias"
       let target := table.toTableDef
       checkPredicate catalog.toSchema params (Scope.ofTable target query.alias) query.whereClause
       pure ⟨← returningTypes catalog.toSchema params target query.alias query.returning, catalog⟩
+  | .guc _ => invalid "Session settings require the independent GUC contract"
+  | .prepared _ => invalid "Prepared statements require a session registry and the independent prepared-statement contract"
+  | .truncate _ => invalid "TRUNCATE requires the independent table target contract"
+  | .withStatement _ => invalid "data-modifying WITH statements require the independent WITH contract"
+  | .transactionControl _ => invalid "LOCK and SET CONSTRAINTS require the independent transaction-control session contract"
+  | .cursor _ => invalid "Cursor validation requires a session cursor registry in CursorContract.check"
+  | .indexDefinition _ | .createIndex _ => invalid "Index creation requires index names and operator-class evidence in IndexContract.check"
+  | .objectRemoval _ => invalid "Object deletion needs a closed PostgreSQL dependency inventory"
+  | .dropRoutine _ | .routineRemoval _ => invalid "Routine removal requires a routine registry in CallContract.checkDrop"
+  | .procedureCall _ => invalid "CALL requires a procedure registry in CallContract.check"
+  | .schemaElements .. | .createSchema _ => invalid "CREATE SCHEMA requires a role and namespace environment in SchemaContract.check"
+  | .view _ => invalid "view validation requires the separate regular-view inventory in ViewContract.check"
+  | .twoPhase _ => invalid "two-phase validation requires the transaction and prepared-transaction state"
+  | .transaction _ => invalid "transaction validation requires TransactionContract.check with a declared session state"
+  | .utility command =>
+      let _ ← (UtilityContract.check command).mapError (fun message => ⟨message⟩)
+      -- A session reset may drop temporary relations. This API promises a
+      -- concrete next catalog; its snapshots do not identify persistence.
+      if command == .discard .all || command == .discard .temp then
+        requireCheck catalog.isEmpty "DISCARD of temporary objects requires a fresh session catalog snapshot"
+      pure ⟨[], catalog⟩
+  | .createAssertion _ => invalid "PostgreSQL 16 does not implement CREATE ASSERTION"
+  | .doBlock _ => invalid "PL/pgSQL blocks require the independent body contract"
+  | .merge _ => invalid "MERGE requires the independent mutation contract"
   | .createTable query => pure ⟨[], ← createTableCatalog catalog query⟩
   | .alterTable name actions => pure ⟨[], ← alterTableCatalog catalog name actions⟩
   | .dropTable name ifExists _cascade => pure ⟨[], ← dropTableCatalog catalog name ifExists⟩

@@ -115,7 +115,7 @@ def lockingRenderingTests : IO Nat := do
   rejected .sqliteV01 offsetFirst "unsupported" "coverage.sqlite.OFFSET-first"
   count := count + 1
   let nested : List Advanced.Query := [
-    {scalar with ctes := [⟨"c", locked, []⟩]},
+    {scalar with ctes := [⟨"c", locked, [], {}⟩]},
     {body := .select {items := [.expression 1], source := some (.derived locked "d")}},
     {body := .select {items := [.expression (.scalarQuery locked)]}},
     {body := .select {items := [.expression (.exists locked)]}},

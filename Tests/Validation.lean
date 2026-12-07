@@ -42,7 +42,6 @@ private def invalidSources : List String := [
 
 private def invalidSchemas : List Schema := [
   [⟨"", [⟨"id", .int⟩]⟩],
-  [⟨"users", []⟩],
   [⟨"users", [⟨"", .int⟩]⟩],
   [⟨"users", [⟨"id", .int⟩, ⟨"id", .text⟩]⟩],
   [⟨"users", [⟨"id", .int⟩]⟩, ⟨"users", [⟨"name", .text⟩]⟩]
@@ -57,6 +56,7 @@ def validationTests : IO Nat := do
   for source in invalidSources do
     let query ← expectOk s!"invalid typing but valid syntax: {source}" (parseQuery source)
     expectError source (certifyQuery corpusSchema query)
+  let _ ← expectOk "zero-column relation" (checkSchema [⟨"users", []⟩])
   for schema in invalidSchemas do
     expectError "invalid schema" (checkSchema schema)
     expectError "certification rejects invalid schema" (certifyQuery schema ⟨"users", [.column "id"], none⟩)
@@ -75,10 +75,10 @@ def validationTests : IO Nat := do
   let schemaText ← IO.FS.readFile "fixtures/schema.json"
   let decoded ← expectOk "schema JSON" (parseSchemaJson schemaText)
   SQLean.Tests.assert (decoded == corpusSchema) "JSON fixture differs from Lean corpus schema"
+  let _ ← expectOk "zero-column table JSON" (parseSchemaJson "{\"tables\":[{\"name\":\"t\",\"columns\":[]}]}")
   for source in ["{", "[]", "{}", "{\"tables\": 1}",
-    "{\"tables\":[{\"name\":\"t\",\"columns\":[]}]}",
     "{\"tables\":[{\"name\":\"t\",\"columns\":[{\"name\":\"c\",\"type\":\"float\"}]}]}"] do
     expectError "bad schema JSON" (parseSchemaJson source)
-  pure (validSources.length + invalidSources.length + invalidSchemas.length + 12)
+  pure (validSources.length + invalidSources.length + invalidSchemas.length + 13)
 
 end SQLean.Tests

@@ -63,7 +63,7 @@ def sql_literal(value) -> str:
 
 
 @contextmanager
-def connection(args):
+def connection(args, *, max_prepared_transactions=None):
     if args.local_bin:
         binaries = Path(args.local_bin).resolve()
         for name in ('initdb', 'pg_ctl', 'psql'):
@@ -77,8 +77,11 @@ def connection(args):
                  '--auth=trust', '--username=sqlean_test'])
             started = False
             try:
+                options = f"-k {sockets} -c listen_addresses='' -c fsync=off"
+                if max_prepared_transactions is not None:
+                    options += f" -c max_prepared_transactions={int(max_prepared_transactions)}"
                 run([str(binaries / 'pg_ctl'), '-D', str(data), '-l', str(root / 'server.log'),
-                     '-o', f"-k {sockets} -c listen_addresses='' -c fsync=off", '-w', 'start'])
+                     '-o', options, '-w', 'start'])
                 started = True
                 yield [str(binaries / 'psql'), '-h', str(sockets), '-U', 'sqlean_test', '-d', 'postgres']
             finally:

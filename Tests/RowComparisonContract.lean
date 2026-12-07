@@ -93,10 +93,10 @@ private def rowOperatorInventoryTests : IO Nat := do
       s!"row operator full certificate: {operator} {reprStr selected}"
     observed := (op, selected) :: observed
   let expected := [Advanced.ComparisonOp.eq, .ne, .lt, .le, .gt, .ge] |>.flatMap fun op =>
-    (SelectContract.equalityCatalog.filter (fun signature => !signature.inputs.contains .name)).map fun signature => (op, signature)
+    (SelectContract.equalityCatalog.filter (fun signature => !signature.inputs.any (fun t => t == .name || t.isBitString))).map fun signature => (op, signature)
   SQLean.Tests.assert (decide observed.Nodup &&
       expected.all observed.contains && observed.all expected.contains)
-    "row operator fixture differs from the complete closed inventory"
+    "row operator fixture differs from the original 192-signature inventory"
   pure records.size
 
 def rowComparisonContractTests : IO Nat := do

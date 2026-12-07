@@ -57,6 +57,7 @@ private def positiveQueries : List (String × Advanced.Query) :=
   [
     ("source-free integer", q),
     ("NULL versus text", projection [.expression .null, .expression (.literal (.text "NULL"))]),
+    ("empty projection", projection []),
     ("Boolean values", projection [.expression truth, .expression (.literal (.bool false))]),
     ("empty text", queryOf (.literal (.text ""))),
     ("text lexical containment", queryOf (.literal (.text "'; SELECT 99; --\\\n\t\r界"))),
@@ -88,7 +89,7 @@ private def positiveQueries : List (String × Advanced.Query) :=
     ("grouped join of compound derived queries",
       withSource (.join .cross
         (.derived {body := .set .union true left right} "a")
-        (.derived {q with ctes := [⟨"inner_cte", right, []⟩]} "b") .none)),
+        (.derived {q with ctes := [⟨"inner_cte", right, [], {}⟩]} "b") .none)),
     ("nested subtraction", queryOf (.binary .sub one (.binary .sub two one))),
     ("nested division", queryOf (.binary .div one (.binary .div two one))),
     ("negated conjunction", queryOf (.unary .not (.binary .and truth truth))),
@@ -129,19 +130,19 @@ private def positiveQueries : List (String × Advanced.Query) :=
         orderBy := [⟨one, false, some true⟩, ⟨two, true, some false⟩] }),
     ("zero pagination and order ordinal",
       {q with orderBy := [⟨one, false, none⟩], limit := some 0, offset := some 0}),
-    ("CTE binding order", {q with ctes := [⟨"first", q, ["x"]⟩, ⟨"second", q, []⟩]}),
+    ("CTE binding order", {q with ctes := [⟨"first", q, ["x"], {}⟩, ⟨"second", q, [], {}⟩]}),
     ("recursive CTE marker",
       { body := .select {items := [.expression (column "n")], source := some (.table "r")}
         ctes := [⟨"r", {body := .set .union true q {body := .select {
           items := [.expression (.binary .add (column "n") one)]
           source := some (.table "r")
-          whereClause := some (.binary .lt (column "n") (number 4))}}}, ["n"]⟩]
+          whereClause := some (.binary .lt (column "n") (number 4))}}}, ["n"], {}⟩]
         recursive := true }),
     ("right-associated EXCEPT with operand limits",
       {body := .set .except false left {body := .set .except false q right}}),
     ("compound owns CTE and pagination",
       { body := .set .intersect false left right
-        ctes := [⟨"outer", q, []⟩]
+        ctes := [⟨"outer", q, [], {}⟩]
         orderBy := [⟨one, false, none⟩]
         limit := some 1
         offset := some 0 }),
@@ -160,7 +161,7 @@ private def positiveQueries : List (String × Advanced.Query) :=
           items := [.expression (.parameter (.anonymous 2)),
             .expression (.scalarQuery (queryOf (.parameter (.anonymous 3))))]
           source := some (.derived (queryOf (.parameter (.anonymous 4))) "d")}
-        ctes := [⟨"c", queryOf (.parameter (.anonymous 1)), ["x"]⟩]
+        ctes := [⟨"c", queryOf (.parameter (.anonymous 1)), ["x"], {}⟩]
         orderBy := [⟨.parameter (.anonymous 5), false, none⟩] }),
     ("anonymous traversal through every clause",
       { body := .select {
@@ -175,7 +176,7 @@ private def positiveQueries : List (String × Advanced.Query) :=
           groupBy := [anonymous 12]
           having := some (anonymous 13)
           distinctOn := [anonymous 2] }
-        ctes := [⟨"c", queryOf (anonymous 1), []⟩]
+        ctes := [⟨"c", queryOf (anonymous 1), [], {}⟩]
         orderBy := [⟨anonymous 14, false, none⟩] }),
     ("deep expression retains every node", queryOf (nestedNegation 200))
   ] ++
@@ -205,7 +206,7 @@ private def invalidQueries : List (String × Advanced.Query) :=
     ("recursive marker without CTE", {q with recursive := true}),
     ("contradictory DISTINCT flags", {body := .select {
       items := [.expression one], distinct := true, distinctOn := [one]}}),
-    ("empty projection", projection []),
+    ("DISTINCT without targets", {body := .select {items := [],distinct := true}}),
     ("empty table name", withSource (table "")),
     ("empty qualifier", queryOf (.column (some "") "x")),
     ("empty column name", queryOf (.column none "")),
@@ -216,8 +217,8 @@ private def invalidQueries : List (String × Advanced.Query) :=
     ("empty table column alias", withSource (.table "t" (some "alias") [""])),
     ("empty derived alias", withSource (.derived q "")),
     ("empty derived column alias", withSource (.derived q "d" [""])),
-    ("empty CTE name", {q with ctes := [⟨"", q, []⟩]}),
-    ("empty CTE column alias", {q with ctes := [⟨"c", q, [""]⟩]}),
+    ("empty CTE name", {q with ctes := [⟨"", q, [], {}⟩]}),
+    ("empty CTE column alias", {q with ctes := [⟨"c", q, [""], {}⟩]}),
     ("64 ASCII identifier bytes", withSource (table (repeated 64 "x"))),
     ("66 UTF8 identifier bytes", withSource (table (repeated 22 "界"))),
     ("identifier NUL", withSource (table ("before" ++ zero ++ "after"))),
@@ -242,7 +243,7 @@ private def invalidQueries : List (String × Advanced.Query) :=
       .expression (.scalarQuery (queryOf (.parameter (.anonymous 1))))]),
     ("anonymous CTE traversal reversal",
       { body := .select {items := [.expression (.parameter (.anonymous 1))]}
-        ctes := [⟨"c", queryOf (.parameter (.anonymous 2)), []⟩] }),
+        ctes := [⟨"c", queryOf (.parameter (.anonymous 2)), [], {}⟩] }),
     ("integer type modifiers", queryOf (.cast one ⟨.int, [1]⟩)),
     ("VARCHAR zero", queryOf (.cast one ⟨.varchar, [0]⟩)),
     ("VARCHAR oversized", queryOf (.cast one ⟨.varchar, [10485761]⟩)),

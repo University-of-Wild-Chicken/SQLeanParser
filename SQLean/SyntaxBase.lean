@@ -12,9 +12,13 @@ abbrev Name := String
 
 inductive OpaqueType where
   | date | time | timeTZ | timestamp | timestampTZ | interval | uuid | json | jsonb | bytea | pgName
+  | bit | varbit
+  | nominal (schema : Option String) (identifier : String)
   deriving Repr, BEq, DecidableEq, Inhabited
 
 def OpaqueType.name : OpaqueType → String
+  | .bit => "bit" | .varbit => "varbit"
+  | .nominal schema identifier => String.intercalate "." ((schema.toList ++ [identifier]).map (fun s => "\"" ++ s.replace "\"" "\"\"" ++ "\""))
   | .date => "date" | .time => "time" | .timeTZ => "timetz"
   | .timestamp => "timestamp" | .timestampTZ => "timestamptz"
   | .interval => "interval" | .uuid => "uuid" | .json => "json"
@@ -44,7 +48,7 @@ def Value.type : Value → SqlType
 inductive BinOp where
   | eq | ne | lt | le | gt | ge
   | and | or
-  | add | sub | mul | div
+  | add | sub | mul | div | mod
   deriving Repr, BEq, DecidableEq, Inhabited
 
 inductive UnOp where

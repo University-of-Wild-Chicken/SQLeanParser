@@ -121,7 +121,10 @@ def arrayQuantifiedRenderingTests : IO Nat := do
   for profile in [RenderContract.Profile.identityV01, .postgres16V01, .sqliteV01] do
     rejected profile ambiguous "unsupported" "coverage.quantified-subquery"
     count := count + 1
-  for source in ["1 + ANY(ARRAY[1])",
+  let arithmetic ← expectOk "general quantified operator" (Advanced.parseExpression "1 + ANY(ARRAY[1])")
+  let .pgScalar (.quantifiedOperator op .any false) _ := arithmetic | throw (IO.userError "general quantified operator")
+  SQLean.Tests.assert (op.symbol == "+") "arithmetic quantified operator spelling"
+  for source in [
       "1 = ANY()", "1 = ANY(ARRAY[1], ARRAY[2])"] do
     expectError source (Advanced.parseExpression source)
     count := count + 1

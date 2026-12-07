@@ -114,7 +114,13 @@ def arrayTypeRenderingTests : IO Nat := do
     [(⟨.array .int, []⟩, true), (⟨.array (.array .numeric), [8, 2]⟩, false),
       (⟨.array .varchar, [3]⟩, true)]) "array parameter declarations lost modifiers or nullable flags"
   count := count + 1
-  for source in ["INTEGER[3]", "INTEGER ARRAY", "INTEGER[][2]", "INTEGER[", "INTEGER[]junk"] do
+  for (source,keyword,bounds) in [("INTEGER[3]",false,[some 3]), ("INTEGER ARRAY",true,[]),
+      ("INTEGER ARRAY[4]",true,[some 4]), ("INTEGER[][2]",false,[none,some 2])] do
+    let t ← expectOk source (Advanced.parseDataType source)
+    SQLean.Tests.assert (t.name == .declaredArray .int keyword bounds && t.toSql == source)
+      s!"array declaration lost written bounds: {source}"
+    count := count + 1
+  for source in ["INTEGER[", "INTEGER[]junk", "INTEGER ARRAY[]", "INTEGER ARRAY[2][3]"] do
     expectError source (Advanced.parseDataType source)
     count := count + 1
   -- Array suffix depth must not evade the structural resource boundary.

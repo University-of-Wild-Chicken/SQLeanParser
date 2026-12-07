@@ -619,6 +619,28 @@
     "output": "integer"
   },
   {
+    "defaulted_inputs": [
+      "boolean"
+    ],
+    "inputs": [
+      "jsonb",
+      "text[]",
+      "jsonb"
+    ],
+    "name": "jsonb_set",
+    "output": "jsonb"
+  },
+  {
+    "inputs": [
+      "jsonb",
+      "text[]",
+      "jsonb",
+      "boolean"
+    ],
+    "name": "jsonb_set",
+    "output": "jsonb"
+  },
+  {
     "inputs": [],
     "name": "current_schema",
     "output": "name"

@@ -177,8 +177,7 @@ def boundaries():
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
     result = invoke(["--render-assurance", "identity", "SELECT ARRAY[1]||-2"])
     report = json.loads(result.stdout)
-    assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
-        1, "invalid", "input.parse"), report
+    assert result.returncode == 0 and report["status"] == "rendered", report
     for sql in ("SELECT ARRAY[1] || ARRAY[2]", "SELECT ARRAY[1] || 2", "SELECT 1 || ARRAY[2]"):
         assert_report(["--assurance", "checked", sql], "rejected", "checked")
     return len(invalid) + len(unsupported) + 7 + len(promoted)

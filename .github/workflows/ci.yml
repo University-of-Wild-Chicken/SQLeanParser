@@ -47,6 +47,7 @@ jobs:
         run: |
           python3 scripts/inventory_postgresql_grammar.py --check
           python3 scripts/generate_postgresql_grammar.py --check
+          python3 scripts/generate_postgresql_production_witnesses.py --check
 
       - name: Reject Lean proof placeholders and bypasses
         run: python3 scripts/check_lean_trust.py --source-only
@@ -108,7 +109,7 @@ jobs:
   integration:
     name: Lean and database integration
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -120,10 +121,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install PostgreSQL 16
+      - name: Install PostgreSQL 16.15 and matching server headers
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends postgresql-16 postgresql-client-16
+          pg_version=16.15-0ubuntu0.24.04.1
+          pg_snapshot=20260901T000000Z
+          pg_packages=$(mktemp -d)
+          cd "$pg_packages"
+          # Use Ubuntu's signed snapshot for the four matching PostgreSQL packages.
+          # Resolve system dependencies against the runner's current Noble packages.
+          cat > ubuntu.sources <<'EOF'
+          Types: deb
+          URIs: https://archive.ubuntu.com/ubuntu
+          Suites: noble noble-updates noble-security
+          Components: main universe
+          Architectures: amd64
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          Snapshot: yes
+          EOF
+          ubuntu_sources=(-o "Dir::Etc::sourcelist=$pg_packages/ubuntu.sources"
+            -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=false)
+          sudo apt-get "${ubuntu_sources[@]}" --snapshot "$pg_snapshot" update
+          apt-get "${ubuntu_sources[@]}" --snapshot "$pg_snapshot" download "postgresql-16=$pg_version" "postgresql-client-16=$pg_version" \
+            "postgresql-plpython3-16=$pg_version" "postgresql-server-dev-16=$pg_version"
+          sudo apt-get "${ubuntu_sources[@]}" install --yes --allow-downgrades --no-install-recommends ./*.deb bison
 
       - name: Build Lean library, CLI, and tests
         uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6 # v1
@@ -149,7 +169,22 @@ jobs:
         run: python3 scripts/check_assurance_cli.py
 
       - name: Check full PostgreSQL grammar and exact source certificates
-        run: python3 scripts/check_postgresql_grammar_cli.py
+        run: |
+          python3 scripts/check_postgresql_grammar_cli.py
+          python3 scripts/check_postgresql_grammar_modes_cli.py
+          python3 scripts/check_typed_raw_modes_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_vendored_postgresql_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/postgresql-vendored-statements.json --require-complete
+          python3 scripts/check_create_table_vendored_contract_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/create-table-vendored-contracts.json
+          python3 scripts/check_typed_production_incidence_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/typed-production-incidence.json
+          python3 scripts/check_recursive_traversal_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_sql_source_bodies.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_postgresql_typed_script_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_postgresql_raw_actions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_raw_action_refutations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_alter_productions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_partition_elements_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_table_constraint_indexes_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_postgresql_production_coverage.py --report-json .lake/postgresql-production-coverage.json
 
       - name: Check renderer profiles across the SELECT syntax corpus
         run: python3 scripts/check_renderer_corpus.py
@@ -174,9 +209,21 @@ jobs:
 
       - name: Check expression pagination contracts and bound execution
         run: python3 scripts/check_pagination_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare FETCH peer groups and OFFSET row counts with PostgreSQL 16
+        run: python3 scripts/check_fetch_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check transaction state transitions against PostgreSQL 16
+        run: |
+          python3 scripts/check_transaction_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_two_phase_transactions_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check notification, CHECKPOINT and DISCARD contracts against PostgreSQL 16
+        run: python3 scripts/check_utility_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Check scalar functions and conditional contracts
-        run: python3 scripts/check_scalar_forms_cli.py --local-bin /usr/lib/postgresql/16/bin
+        run: |
+          python3 scripts/check_scalar_forms_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_exact_builtins_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Check row-locking contracts and native lock observations
         run: python3 scripts/check_locking_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -190,11 +237,100 @@ jobs:
       - name: Check nested derived-source contracts and parameter order
         run: python3 scripts/check_derived_contract_cli.py --local-bin /usr/lib/postgresql/16/bin
 
+      - name: Check CALL signatures, search paths and effective procedure selection
+        run: |
+          python3 scripts/check_procedure_call_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_named_procedure_calls_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare DROP routine signatures, object addresses and dependency closures
+        run: python3 scripts/check_routine_drop_catalog_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify PostgreSQL object DROP catalog transitions
+        run: python3 scripts/check_object_drop_catalog_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check PostgreSQL table lock and constraint timing transitions
+        run: python3 scripts/check_transaction_control_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check named cursor registration, movement, result descriptors and lifetime
+        run: python3 scripts/check_cursor_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check standalone index namespace, B-tree and unique arbiter transitions
+        run: |
+          python3 scripts/check_create_index_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_index_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check PL/pgSQL embedded queries, row loops and table assignments
+        run: |
+          python3 scripts/check_plpgsql_query_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_generate_series_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_function_attributes_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_subscript_store_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_perform_rows_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_variadic_routine_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_query_value_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_cte_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_return_into_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_routine_comment_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_foreach_rows_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_do_corpus_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_rejections_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_positioned_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_type_refs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_routine_type_refs_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check PL/pgSQL cursor descriptors and native portals
+        run: |
+          python3 scripts/check_plpgsql_cursor_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_refcursor_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check PL/pgSQL composite variables and routine returns
+        run: python3 scripts/check_plpgsql_record_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check function bindings inside SQL and PL/pgSQL routines
+        run: python3 scripts/check_routine_function_bindings_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check polymorphic SQL and PL/pgSQL routine invocations
+        run: python3 scripts/check_polymorphic_routine_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check PL/pgSQL composite type descriptors and returned rows
+        run: python3 scripts/check_plpgsql_composite_types_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check PL/pgSQL diagnostic fields, static mutations and upstream corpus
+        run: |
+          python3 scripts/check_plpgsql_raise_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_trigger_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_calls_case_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_directives_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_labels_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_postgresql_text_literals_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_mutations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_body_corpus.py
+          python3 scripts/check_plpgsql_source_bodies.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_source_queries_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_relation_statements_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_grammar_inventory.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_grammar_actions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_reductions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/plpgsql-reductions.json
+
+      - name: Check SQL routine command sequences and stored-body rules
+        run: python3 scripts/check_routine_commands_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check routine output parameters and declared table results
+        run: python3 scripts/check_routine_outputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check PL/pgSQL dynamic SQL template arguments and results
+        run: python3 scripts/check_plpgsql_dynamic_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check PL/pgSQL exception condition matching, rethrow and scope
+        run: python3 scripts/check_pl_handlers_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check CREATE SCHEMA ownership, ACL and namespace transitions
+        run: python3 scripts/check_create_schema_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check embedded CREATE SCHEMA declarations
+        run: python3 scripts/check_schema_elements_cli.py --local-bin /usr/lib/postgresql/16/bin
+
       - name: Check array types and exact prepared result descriptors
         run: python3 scripts/check_array_types_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Check ARRAY constructors, contextual casts, and runtime boundaries
-        run: python3 scripts/check_array_constructors_cli.py --local-bin /usr/lib/postgresql/16/bin
+        run: |
+          python3 scripts/check_array_constructors_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_array_subquery_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Check ANY, SOME, ALL and exact scalar operator signatures
         run: python3 scripts/check_array_quantified_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -210,6 +346,18 @@ jobs:
 
       - name: Check ILIKE and regular-expression contracts and native observations
         run: python3 scripts/check_pattern_matching_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: PostgreSQL predicate and operator expressions
+        run: python3 scripts/check_pg_expression_forms_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: XML, JSON, and normalization predicates
+        run: python3 scripts/check_pg_is_predicates_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: SQL/XML constructors and regression views
+        run: python3 scripts/check_pg_xml_constructors_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: SQL/JSON constructor type, collation and execution results
+        run: python3 scripts/check_pg_json_constructors_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: XMLTABLE projection, scopes and native regression views
+        run: python3 scripts/check_pg_xmltable_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Check JSON extraction contracts and native result descriptors
         run: python3 scripts/check_json_extraction_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -250,6 +398,218 @@ jobs:
         run: python3 scripts/check_cte_contract_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Verify ordering constants against native PostgreSQL analysis
         run: python3 scripts/check_ordering_constants_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify DISTINCT ON output references and native PostgreSQL ordering
+        run: python3 scripts/check_distinct_on_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check zero-column PostgreSQL query descriptors and cardinalities
+        run: python3 scripts/check_empty_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify PostgreSQL table DDL catalog transitions
+        run: |
+          python3 scripts/check_table_ddl_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_view_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_view_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_select_into_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify mutation contracts and PostgreSQL RETURNING metadata
+        run: |
+          python3 scripts/check_mutation_contract_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_writable_with_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_mutation_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_mutation_wrappers_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify built-in PL/pgSQL block contracts against PostgreSQL
+        run: |
+          python3 scripts/check_plpgsql_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_locals_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify PostgreSQL CREATE ASSERTION rejection rules
+        run: python3 scripts/check_assertion_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify typed contracts against the upstream statement-family inventory
+        run: python3 scripts/check_postgresql_typed_families.py --report-json .lake/postgresql-typed-families.json
+      - name: Verify prepared table creation and EXPLAIN outcomes on PostgreSQL 16
+        run: python3 scripts/check_prepared_materialization_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify table and materialized view query destinations on PostgreSQL 16
+        run: python3 scripts/check_query_materialization_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify prepared statement registry transitions on PostgreSQL 16
+        run: python3 scripts/check_prepared_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify TRUNCATE target binding and sequence modes on PostgreSQL 16
+        run: python3 scripts/check_truncate_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify ordered enum DDL transitions and generated array types
+        run: python3 scripts/check_enum_ddl_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Replay role catalog transitions and privileges on PostgreSQL 16
+        run: python3 scripts/check_role_ddl_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check role declaration attributes and membership lists
+        run: python3 scripts/check_role_declarations_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Replay membership grants, effective privileges and cascading revokes on PostgreSQL 16
+        run: python3 scripts/check_membership_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Replay persistent role settings and new login defaults
+        run: python3 scripts/check_role_settings_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare persistent role GUC syntax, placeholder state and SQLSTATEs
+        run: python3 scripts/check_role_parameter_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare cast and transform signatures and dependencies with PostgreSQL
+        run: python3 scripts/check_conversion_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check cast and transform type identities and source refutations
+        run: python3 scripts/check_conversion_identities_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Replay query materialization, resulting rows and concurrent refresh on PostgreSQL 16
+        run: python3 scripts/check_materialization_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify PostgreSQL domain validation, composite attributes and base-type storage
+        run: |
+          python3 scripts/check_type_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_domain_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_relation_alterations_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare PostgreSQL base type definitions, shell OIDs and recursive ALTER TYPE
+        run: python3 scripts/check_base_types_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare range and composite type catalogs with PostgreSQL
+        run: python3 scripts/check_structured_types_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare composite type alteration passes with PostgreSQL 16
+        run: python3 scripts/check_composite_alterations_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare collation and text search definitions with PostgreSQL
+        run: python3 scripts/check_collation_search_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare aggregate and operator creation catalogs with PostgreSQL
+        run: python3 scripts/check_callable_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Replay postgres_fdw foreign table definitions and imports over a private loopback
+        run: |
+          python3 scripts/check_foreign_tables_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_foreign_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare operator family strategies, support functions and dependencies with PostgreSQL
+        run: python3 scripts/check_operator_families_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare operator attributes and operator/aggregate deletion with PostgreSQL
+        run: |
+          python3 scripts/check_operator_objects_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_operator_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare nested grouped and correlated subqueries with PostgreSQL
+        run: python3 scripts/check_nested_aggregate_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check application row and partial-index contracts
+        run: python3 scripts/check_application_rows_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare extension version, membership and initial privilege transitions
+        run: python3 scripts/check_extensions_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare tablespace ownership, storage options and database dependencies
+        run: python3 scripts/check_tablespaces_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare local and cluster-wide object and column comment addresses
+        run: python3 scripts/check_comments_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check object addresses and extension membership on PostgreSQL 16
+        run: python3 scripts/check_catalog_objects_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare external routine and anonymous block declarations with PostgreSQL
+        run: |
+          python3 scripts/check_language_routines_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_routine_declaration_options_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_routine_defaults_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_routine_signature_types_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare global and per-schema default privileges and their downstream grants
+        run: python3 scripts/check_default_privileges_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare sequence parameter, counter and column ownership transitions
+        run: |
+          python3 scripts/check_sequence_ddl_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_sequence_persistence_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare schema-aware table creation with PostgreSQL 16
+        run: python3 scripts/check_schema_table_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Replay all 100 pinned CREATE TABLE sources and storage transitions
+        run: python3 scripts/check_create_population_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare text search dictionaries and mappings with PostgreSQL 16
+        run: python3 scripts/check_text_search_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify language, access method and encoding conversion handlers on PostgreSQL 16
+        run: python3 scripts/check_handler_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check security labels against the PostgreSQL regression provider
+        run: python3 scripts/check_security_label_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare catalog and runtime rewrite rules with PostgreSQL 16
+        run: python3 scripts/check_rule_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare transition-row and CTE rewrite actions with PostgreSQL 16
+        run: python3 scripts/check_rule_actions_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare ALTER relation settings and index attributes with PostgreSQL 16
+        run: python3 scripts/check_relation_settings_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify PostgreSQL catalog namespace moves and dependencies
+        run: python3 scripts/check_schema_moves_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify PostgreSQL rename catalogs and original grammar cohorts
+        run: python3 scripts/check_rename_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify object owner changes against PostgreSQL 16
+        run: python3 scripts/check_object_owner_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare trigger definitions, row scopes and catalog entries with PostgreSQL 16
+        run: python3 scripts/check_trigger_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare COPY bytes and access rules with PostgreSQL 16
+        run: python3 scripts/check_copy_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare ALTER SYSTEM file state with PostgreSQL 16
+        run: python3 scripts/check_system_config_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare extended statistics definitions with PostgreSQL 16
+        run: python3 scripts/check_statistics_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare PostgreSQL remainder signatures and dialect operator precedence
+        run: python3 scripts/check_remainder_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare row policy definitions with PostgreSQL 16
+        run: python3 scripts/check_row_policy_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare all event trigger command tags with PostgreSQL 16
+        run: python3 scripts/check_event_trigger_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare local publication and disconnected subscription catalogs with PostgreSQL 16
+        run: python3 scripts/check_replication_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare foreign data DDL with PostgreSQL 16
+        run: python3 scripts/check_foreign_catalog_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare CLUSTER and REINDEX contracts with PostgreSQL 16
+        run: python3 scripts/check_index_maintenance_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare VACUUM and ANALYZE contracts with PostgreSQL 16
+        run: python3 scripts/check_maintenance_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare collation versions with PostgreSQL 16 and ICU
+        run: python3 scripts/check_collation_version_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare packaged library loads with PostgreSQL 16
+        run: python3 scripts/check_library_load_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare routine attributes and support functions with PostgreSQL 16
+        run: python3 scripts/check_routine_properties_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare object namespace and auto-extension entries with PostgreSQL 16
+        run: python3 scripts/check_alter_object_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare bulk ownership and dependency transitions with PostgreSQL 16
+        run: python3 scripts/check_ownership_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare object and column privileges against PostgreSQL 16
+        run: |
+          python3 scripts/check_object_privileges_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_extended_privileges_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_operator_family_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_statistics_sources_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_written_aggregate_drops_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Replay committed database DDL and role setting transitions
+        run: python3 scripts/check_database_ddl_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify catalog-backed enum/regclass and bit casts against PostgreSQL
+        run: python3 scripts/check_catalog_casts_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check PostgreSQL expression type modifiers and native input functions
+        run: python3 scripts/check_written_type_modifiers_cli.py --local-bin /usr/lib/postgresql/16/bin --binary .lake/build/bin/sqlean
+      - name: Verify CREATE OR REPLACE routine transitions and stable PostgreSQL identities
+        run: python3 scripts/check_routine_creation_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify built-in routine signatures, SQL body checking and calls on PostgreSQL 16
+        run: python3 scripts/check_routine_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify Boolean GUC session state, RESET defaults and SHOW results
+        run: python3 scripts/check_guc_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Verify session settings, role privileges, SHOW ALL and transactional SET images
+        run: python3 scripts/check_session_guc_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify stock information_schema domains and field descriptions on PostgreSQL 16
+        run: |
+          python3 scripts/check_system_views_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_pg_system_catalog_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify aggregate signatures, FILTER scope and PostgreSQL result metadata
+        run: python3 scripts/check_aggregate_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare ordered aggregates and grouping sets with PostgreSQL 16
+        run: python3 scripts/check_aggregate_decorations_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check correlated EXISTS scopes and complete TPC-H Q4 and Q21
+        run: python3 scripts/check_correlated_exists_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify UNNEST target descriptors, padding and placement on PostgreSQL 16
+        run: python3 scripts/check_set_returning_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify ROW_NUMBER projections, window key binding and native rankings
+        run: python3 scripts/check_window_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check PostgreSQL window frames, offsets and SQL routine arguments
+        run: python3 scripts/check_window_frames_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check named windows, inheritance and nested query parsing against PostgreSQL 16
+        run: python3 scripts/check_named_windows_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check PostgreSQL table-function descriptors and ROWS FROM
+        run: python3 scripts/check_table_functions_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check PostgreSQL operator expressions and sort directions
+        run: python3 scripts/check_operator_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify EXPLAIN options and PostgreSQL result descriptors
+        run: python3 scripts/check_explain_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check EXPLAIN child descriptors and effects
+        run: python3 scripts/check_explain_children_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Verify set-operation contracts and native observations
         run: python3 scripts/check_set_operations_cli.py --local-bin /usr/lib/postgresql/16/bin --source-registry
       - name: Verify set-operation structure and dialect boundaries

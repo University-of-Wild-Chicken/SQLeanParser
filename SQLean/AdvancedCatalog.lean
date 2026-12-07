@@ -22,6 +22,8 @@ def DataType.ofSqlType : SqlType → DataType
       { type with name := .array type.name }
   | type => ⟨match type with
    | .opaque name => match name with
+     | .bit => .bit | .varbit => .varbit
+     | .nominal schema id => .named schema id
      | .date => .date | .time => .time | .timeTZ => .timeTZ
      | .timestamp => .timestamp | .timestampTZ => .timestampTZ
      | .interval => .interval | .uuid => .uuid | .json => .json
@@ -43,13 +45,10 @@ def Catalog.putTable (catalog : Catalog) (table : CatalogTable) : Catalog :=
     catalog.map (fun old => if old.identity == table.identity then table else old)
   else catalog ++ [table]
 
-def CatalogTable.keys (table : CatalogTable) : List (List Name) :=
-  table.uniqueKeys ++ (if table.primaryKey.isEmpty then [] else [table.primaryKey]) ++
-  table.namedKeys.map Prod.snd ++
-  (table.columns.filter (fun col => col.primaryKey || col.unique)).map (fun col => [col.name])
-
 def validDataType (type : DataType) : Bool :=
   match type.name.scalarBase, type.modifiers with
+  | .bit, [width] | .varbit, [width] => width > 0 && width ≤ 83886080
+  | .named .., _ => false
   | .varchar, [] | .char, [] | .numeric, [] => true
   | .varchar, [length] | .char, [length] => length > 0 && length ≤ 10485760
   | .numeric, [precision] => precision > 0 && precision ≤ 1000

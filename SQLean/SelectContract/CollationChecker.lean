@@ -42,7 +42,7 @@ private def applicationCertificate (typed : ExprCertificateCore subqueries env p
   | some coerced =>
     match merge : CollationDerivation.mergeList coerced with
     | none => .error conflict
-    | some input => .ok ⟨typed, resultCollation typed.type input,
+    | some input => .ok ⟨typed, applicationResultCollation expr typed.type input,
         .application typed.valid children.valid application coercions merge⟩
 
 private def pairCertificate (left : CompleteExprCertificateCore subqueries env profile params scope a)
@@ -304,8 +304,8 @@ mutual
         match opEq : op with
         | .and => applicationCertificate typed children (by simpa only [opEq, children, pairCertificate] using (CollationApplication.boolean .and (Or.inl rfl)))
         | .or => applicationCertificate typed children (by simpa only [opEq, children, pairCertificate] using (CollationApplication.boolean .or (Or.inr rfl)))
-        | .add | .sub | .mul | .div =>
-          if ordinary : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .div then
+        | .add | .sub | .mul | .div | .mod =>
+          if ordinary : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .div ∨ op = .mod then
             match selected : binarySignature op left.type right.type with
             | some (some _) => applicationCertificate typed children (.arithmetic op ordinary selected)
             | _ => .error collationShape
@@ -437,7 +437,8 @@ mutual
             let arguments ← checkArguments makeIntervalParameters
               (es.map fun _ => none) (scalarInputs es children.types)
             .ok ⟨typed, .none, .defaultCall typed.valid children.valid (interval ▸ callee) arguments.property⟩
-          else if variadic : functionName = "concat" ∨ functionName = "num_nulls" ∨ functionName = "num_nonnulls" then
+          else if variadic : functionName = "concat" ∨ functionName = "num_nulls" ∨ functionName = "num_nonnulls" ∨
+        functionName = "json_build_object" ∨ functionName = "jsonb_build_object" then
             applicationCertificate typed children (.variadicCall callee variadic)
           else if separated : functionName = "concat_ws" then
             match esEq : es, children with
@@ -446,7 +447,7 @@ mutual
                 (by simpa only [esEq] using (CollationApplication.concatWS (separated ▸ callee)))
             | _, _ => .error collationShape
           else
-            match selected : resolveOverload (functionCatalog functionName) (scalarInputs es children.types) with
+            match selected : scalarCallOverload functionName (scalarInputs es children.types) with
             | none => .error collationShape
             | some _ => applicationCertificate typed children (.call callee selected)
       | .namedCall name args => do
@@ -457,6 +458,12 @@ mutual
             (scalarInputs (args.map CallArgument.expression) children.types)
           .ok ⟨typed, .none, .namedCall typed.valid children.valid callee arguments.property⟩
         else .error collationShape
+      | .pgScalar form es => do
+        let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.pgScalar form es)
+        let children ← checkCollationListCore subqueries env checkSubquery fuel profile params scope es
+        match selected : pgFormSelection form (scalarInputs es children.types) (es.map pgStringLiteral) (es.map pgColumnName) with
+        | .ok _ => applicationCertificate typed children (.pgScalar selected)
+        | .error _ => .error collationShape
       | .substring form es => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.substring form es)
         let children ← checkCollationListCore subqueries env checkSubquery fuel profile params scope es
@@ -621,6 +628,17 @@ mutual
           else .error (unsupported "scalar_subquery_collation"
             "A scalar subquery's indeterminate collatable output requires implicit-invalid collation provenance")
         | _ => .error (invalid "scalar_subquery_arity" "A scalar subquery must expose exactly one column")
+      | .arrayQuery child => do
+        let checked ← checkSubquery child
+        match width : checked.output with
+        | [column] =>
+          if reentry : column.type.base.collatable = false ∨ column.collation.isSome = true then
+            .ok ⟨⟨some ⟨column.type.base.asArray, false⟩, checked.uses,
+              .arrayQuery (width ▸ checked.valid)⟩,
+              .stored column.collation, .arrayQuery (width ▸ checked.valid) reentry⟩
+          else .error (unsupported "array_subquery_collation"
+            "An ARRAY subquery's indeterminate collatable output requires implicit-invalid collation provenance")
+        | _ => .error (invalid "array_subquery_arity" "An ARRAY subquery must expose exactly one column")
       | .quantifiedQuery op quantifier (.row fields) child => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope
           (.quantifiedQuery op quantifier (.row fields) child)

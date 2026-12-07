@@ -1,0 +1,21 @@
+# Aggregate projections and GROUP BY
+
+The `sqlean-pg16-aggregate-v0.1` profile certifies a plain PostgreSQL 16 SELECT with built-in aggregate projection items and optional GROUP BY input columns. It resolves the input source and types the SELECT's WHERE predicate and each aggregate's FILTER predicate in the input namespace. A direct argument may be a scalar expression with a certificate from the SELECT expression checker. The certificate accounts for parameter occurrences in projection, FROM and WHERE order.
+
+COUNT(*) and COUNT(expression) return non-null bigint. SUM of smallint or integer returns bigint, SUM of bigint returns numeric, and AVG of any of these integer types returns numeric. The finite signature table also covers numeric, floating-point and interval SUM/AVG, and scalar MIN/MAX on the registered integer, floating-point, decimal, temporal and string types. Aggregate result types discard declaration modifiers as PostgreSQL does. MIN and MAX on varchar or name return text. The contract preserves the resolved input collation on collatable extrema. The nullable flag conservatively permits NULL for every aggregate except COUNT, including when group membership or input constraints could sharpen it. Empty ungrouped input and all-null aggregate arguments return NULL for SUM, AVG, MIN and MAX. DISTINCT arguments additionally require a registered sorting operation and a determinate collation where applicable.
+
+GROUP BY accepts a list of concrete, comparable input column references. A projected column must use the same column, table qualifier and schema spelling as a checked group key. The grouped projection keeps its input type, declaration modifiers, nullability and collation. Unqualified keys bind against the input namespace before any output label. The checker declines keys that would require target-list aliases, ordinals, functional dependencies or equivalence between qualified and unqualified spellings.
+
+ORDER BY accepts a unique output label, a one-based target position, a grouped input column or a directly checked aggregate. Each sort target needs a registered comparison and a determinate collation where applicable. Numeric HAVING comparisons check both operands as aggregate results, grouped input columns or scalar expressions in an empty outer scope. AND and OR combine these comparisons. LIMIT and OFFSET use the existing pagination judgment and preserve their source parameter order.
+
+The rules assume the aggregate names resolve to the built-ins. Unregistered signatures, outer DISTINCT and mixing ungrouped scalar projections with aggregates have separate validity obligations. The dedicated checker runs at the outer query boundary. Grouped scalar expressions, aggregate queries used as nested children and row locking are outside its certified fragment. Aggregate calls remain unavailable in WHERE, FILTER predicates and the general expression judgment.
+
+Aggregate results may enter nested numeric arithmetic with literals and declared parameters. A derived table may itself be an aggregate query. The inner derivation exports its ordered column names, types, collations and parameter occurrences to the enclosing query. This covers the original TPC-H Q8, Q13 and Q14 descriptor checks.
+
+The independent judgment is in `SQLean/AggregateContract/Spec.lean`. The native regression gate compares original and rendered PostgreSQL commands, prepared result descriptors, SQLSTATEs and actual query results. Native view attributes check result type OIDs, type modifiers and collations on parameter-free accepted examples. Five pinned application statements exercise the Temporal task-queue count, BenchBase TPC-C stock count and delivery sum, and TPC-H queries Q3 and Q12 with grouping, ordering, arithmetic and CASE arguments. The checks use the application column declarations and compare results under populated inputs.
+
+```sh
+python3 scripts/check_aggregate_cli.py --local-bin /usr/lib/postgresql/16/bin
+```
+
+WHERE may correlate an EXISTS or NOT EXISTS subquery with the current input row before grouping. The independent condition judgment and the full-schema BenchBase TPC-H Q4 and Q21 controls are documented in [Correlated EXISTS in PostgreSQL 16](correlated-exists-contract.md).

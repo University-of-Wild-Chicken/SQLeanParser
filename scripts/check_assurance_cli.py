@@ -26,7 +26,7 @@ EXIT_CODES = {
 }
 ASSURANCE = {"contract": "declarative", "checked": "executable", "syntax": "syntax"}
 PROFILES = {
-    "contract": "sqlean-basic-select-v0.36",
+    "contract": "sqlean-basic-select-v0.37",
     "checked": "sqlean-expanded-v0",
     "syntax": "sqlean-syntax-v0",
 }
@@ -43,6 +43,7 @@ class Case:
     parameters: str | None = None
     depth: int | None = None
     schema: Path | None = BASIC_SCHEMA
+    profile: str | None = None
 
 
 CASES = [
@@ -103,8 +104,9 @@ CASES = [
     Case("base-table ON join has independent validity",
          "SELECT u.id FROM users AS u JOIN flags AS f ON u.id = f.id",
          columns=(("id", "int32", False),)),
-    Case("grouping is an acknowledged contract gap",
-         "SELECT city, COUNT(*) AS n FROM users GROUP BY city", "unsupported"),
+    Case("grouped input column and typed aggregate",
+         "SELECT city, COUNT(*) AS n FROM users GROUP BY city", columns=(("city","text",False),("n","bigint",False)),
+         profile="sqlean-pg16-aggregate-v0.1"),
     Case("scalar subquery has independent child validity",
          "SELECT (SELECT 1) AS n", columns=(("n", "int32", True),), schema=None),
     Case("CTE preserves certified output",
@@ -121,7 +123,9 @@ CASES = [
          columns=(("n", "numeric", False),), schema=None),
     Case("bigint cast is not collapsed to int32", "SELECT 1::BIGINT AS n",
          columns=(("n", "bigint", False),), schema=None),
-    Case("mutation is outside the SELECT contract", "UPDATE users SET age = age + 1", "unsupported"),
+    Case("ALTER COLUMN defaults require another catalog rule",
+         "ALTER TABLE users ALTER COLUMN id SET DEFAULT 1", "unsupported",
+         profile="sqlean-pg16-table-ddl-v0.1"),
     Case("expanded checker retains joins",
          "SELECT u.id FROM users AS u JOIN orders AS o ON o.user_id = u.id",
          "checked", "checked", schema=ADVANCED_SCHEMA),
@@ -151,7 +155,7 @@ def invoke(args: list[str], *, stdin: str | None = None) -> subprocess.Completed
 
 def assert_report(
     args: list[str], status: str, tier: str, columns: tuple[Column, ...] | None = None,
-    *, stdin: str | None = None,
+    *, stdin: str | None = None, profile: str | None = None,
 ) -> dict:
     result = invoke(args, stdin=stdin)
     assert result.returncode == EXIT_CODES[status], (args, result.returncode, result.stdout, result.stderr)
@@ -162,7 +166,7 @@ def assert_report(
     assert isinstance(report, dict), (args, report)
     assert report.get("status") == status, (args, report)
     assert report.get("assurance") == ASSURANCE[tier], (args, report)
-    assert report.get("profile") == PROFILES[tier], (args, report)
+    assert report.get("profile") == (profile or PROFILES[tier]), (args, report)
     evidence = {
         "valid": "declarative-derivation",
         "checked": "checker-acceptance",
@@ -198,7 +202,7 @@ def check_case(case: Case) -> None:
         args += ["--param-types", case.parameters]
     if case.depth is not None:
         args += ["--max-depth", str(case.depth)]
-    assert_report([*args, case.sql], case.status, case.tier, case.columns)
+    assert_report([*args, case.sql], case.status, case.tier, case.columns, profile=case.profile)
 
 
 def main() -> None:

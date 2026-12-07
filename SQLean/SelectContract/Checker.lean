@@ -83,14 +83,14 @@ private def checkItemsCore (subqueries : SubqueryJudgment) (env : CTEEnv)
         else .error (invalid "empty_alias" "A projection alias must be nonempty")
     | .all qualifier schema :: items => do
         checkNamespace scope qualifier schema
-        let selected := scope.columns qualifier schema
-        if nonempty : selected ≠ [] then
+        let selected := scope.starColumns qualifier schema
+        if bound : wildcardBound scope qualifier schema = true then
           let tail ← checkItemsCore subqueries env checkSubquery fuel profile params scope items
-          .ok ⟨⟨selected ++ tail.output, tail.uses, .all rfl nonempty tail.valid⟩,
-            knownColumns selected ++ tail.inputs, .all rfl nonempty tail.inputValid⟩
-        else .error (invalid "wildcard_binding" "Wildcard must identify a nonempty visible input scope")
+          .ok ⟨⟨selected ++ tail.output, tail.uses, .all rfl bound tail.valid⟩,
+            knownColumns selected ++ tail.inputs, .all rfl bound tail.inputValid⟩
+        else .error (invalid "wildcard_binding" "Wildcard requires a visible FROM relation")
 
-private def checkPredicateCore (subqueries : SubqueryJudgment) (env : CTEEnv)
+def checkPredicateCore (subqueries : SubqueryJudgment) (env : CTEEnv)
     (checkSubquery : SubqueryChecker subqueries env) (fuel : Nat) (profile : Profile) (params : ParameterEnv) (scope : Scope) (expr : Option Advanced.Expr) :
     Except Failure {uses : List Parameter // PredicateValidCore subqueries profile params env scope expr uses} :=
   match expr with
@@ -103,6 +103,27 @@ private def checkPredicateCore (subqueries : SubqueryJudgment) (env : CTEEnv)
       if boolean : acceptsBase .bool arg.type = true then
         .ok ⟨arg.uses, .present arg.valid arg.collationValid boolean⟩
       else .error (invalid "predicate_type" "WHERE requires a Boolean expression")
+
+private def checkDistinctOn (distinct : Bool) (locking : List Advanced.LockingClause)
+    (pending : List PendingColumn) (orders : List Advanced.OrderBy) (keys : List Advanced.Expr) :
+    Except Failure (PLift (DistinctOnValid distinct locking pending orders keys)) := do
+  if valid : DistinctOnValid distinct locking pending orders keys then return ⟨valid⟩
+  if distinct then throw (invalid "distinct_on_distinct" "DISTINCT and DISTINCT ON cannot be combined")
+  if !locking.isEmpty then throw (invalid "locking_distinct" "Row locking cannot be combined with DISTINCT ON")
+  let some keyTargets := distinctOnTargets pending keys
+    | throw (unsupported "distinct_on" "DISTINCT ON keys require a unique output name or an in-range ordinal")
+  let some orderTargets := distinctOnTargets pending (orders.map Advanced.OrderBy.expr)
+    | throw (unsupported "distinct_on_order" "DISTINCT ON ordering requires a unique output name or an in-range ordinal")
+  for index in keyTargets do
+    let some column := pending[index]? | throw (invalid "distinct_on_position" "Missing DISTINCT ON target")
+    let .known type := column.input
+      | throw (unsupported "distinct_on_unknown" "DISTINCT ON coercion of an unknown target requires a separate rule")
+    if !type.base.orderable then throw (operatorFailure [some type] false
+      "distinct_on_type" "DISTINCT ON requires a sortable target type")
+    if !column.derivation.determinate then throw (invalid "collation_conflict" "DISTINCT ON requires a determinate target collation")
+  if !decide (distinctOnPrefix keyTargets orderTargets) then
+    throw (invalid "distinct_on_order" "DISTINCT ON keys must precede ORDER BY tie-breakers")
+  throw (unsupported "distinct_on" "The DISTINCT ON target references are outside the supported profile")
 
 private def checkSortCore (subqueries : SubqueryJudgment) (env : CTEEnv)
     (checkSubquery : SubqueryChecker subqueries env) (fuel : Nat) (profile : Profile) (params : ParameterEnv) (scope : Scope) (projection : List Advanced.SelectItem) (output : List OutputColumn)
@@ -164,7 +185,9 @@ private def checkSortListCore (subqueries : SubqueryJudgment) (env : CTEEnv)
     | item :: items => do
         let head ← checkSortCore subqueries env checkSubquery fuel profile params scope projection output distinct item.expr
         let tail ← checkSortListCore subqueries env checkSubquery fuel profile params scope projection output distinct items
-        .ok ⟨head.val ++ tail.val, .cons head.property tail.property⟩
+        if direction : item.direction.stock = true then
+          .ok ⟨head.val ++ tail.val, .cons direction head.property tail.property⟩
+        else .error (unsupported "sort_operator" "The ordering operator needs resolved btree family membership")
 
 private def checkOrdersCore (subqueries : SubqueryJudgment) (env : CTEEnv)
     (checkSubquery : SubqueryChecker subqueries env) (fuel : Nat) (profile : Profile) (params : ParameterEnv) (scope : Scope)
@@ -286,7 +309,8 @@ private def checkSetOrders (fuel : Nat) (output : List OutputColumn) (items : Li
     | item :: items => do
       let head ← checkSetSort output item.expr
       let tail ← checkSetOrders fuel output items
-      .ok ⟨(), .cons head.property tail.property⟩
+      if direction : item.direction.stock = true then .ok ⟨(), .cons direction head.property tail.property⟩
+      else .error (unsupported "sort_operator" "The ordering operator needs resolved btree family membership")
 
 /-- Check one pagination expression in an empty local scope. This proves a
 static coercion to a row count, not nonnegativity of its eventual runtime value. -/
@@ -360,6 +384,8 @@ def checkLocking (scope : Scope) (distinct : Bool)
     if ordinary : distinct = false then
       let selected := if clause.targets.isEmpty then scope.relations else
         clause.targets.filterMap (fun target => scope.relations.find? (fun relation => relation.visible && relation.name == target))
+      if !clause.targets.isEmpty && selected.any (fun relation => relation.origin == .tableFunction) then
+        throw (invalid "postgresql.0A000" "A locking clause cannot target a FROM function")
       if !clause.targets.isEmpty && selected.any (fun relation => relation.origin == .cte) then
         throw (invalid "locking_cte" "An explicit OF target cannot name a WITH query")
       if selected.any (fun relation => relation.origin == .derived) then
@@ -389,7 +415,7 @@ private def currentAggregate : Nat → Advanced.Expr → Except Failure Bool
         | .unary _ a | .cast a _ | .collate a _ | .extract _ a | .isNull a _ | .inQuery a _ | .quantifiedQuery _ _ a _ => [a]
         | .subscript base indices => base :: indices.flatMap Advanced.Subscript.expressions
         | .namedCall _ args => args.map CallArgument.expression
-        | .array args | .row args | .call _ args | .substring _ args
+        | .array args | .row args | .call _ args | .pgScalar _ args | .substring _ args
         | .coalesce args | .greatest args | .least args => args
         | .caseExpr operand branches otherwise =>
           operand.toList ++ branches.flatMap (fun (branch : Advanced.Expr × Advanced.Expr) =>
@@ -404,6 +430,8 @@ private def currentAggregate : Nat → Advanced.Expr → Except Failure Bool
 private def checkLockingShape (fuel : Nat) (query : Advanced.Query) : Except Failure Unit := do
   if query.locking.isEmpty then pure () else
   match query.body with
+  | .namedWindows _ _ _ => pure ()
+  | .fetchWithTies _ => .error (unsupported "fetch_ties.outer_lock" "An outer row lock needs query-level propagation")
   | .values _ => .error (invalid "locking_values" "Row locking cannot apply to a VALUES result")
   | .set .. => .error (invalid "locking_set_operation" "Row locking cannot apply to a set-operation result")
   | .select select =>
@@ -428,7 +456,7 @@ structure QueryCertificate (profile : Profile) (catalog : Catalog) (params : Par
   uses : List Parameter
   valid : QueryValid profile catalog params env query output uses
 
-private structure QueryAnalysis (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
+structure QueryAnalysis (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
     (env : CTEEnv) (query : Advanced.Query) extends QueryCertificate profile catalog params env query where
   inputs : List PendingColumn
   operandValid : SetOperandValid profile catalog params env query inputs uses
@@ -470,14 +498,76 @@ private def expressionSubqueryResult
   | .error failure => .error failure
 
 
+private def xmlTableDiagnostic (_witness : XmlTableRefuted params outerScope spec args alias names state) : Failure :=
+  invalid ("postgresql." ++ state) "XMLTABLE column, namespace or input does not satisfy PostgreSQL's descriptor rules"
+
+private def checkXmlTable (fuel : Nat) (profile : Profile) (params : ParameterEnv) (outerScope : Scope)
+    (spec : XmlTableSpec) (args : List Advanced.Expr) (alias : Option Name) (names : List Name) :
+    Except Failure {result : Scope × List Parameter //
+      XmlTableValid profile params outerScope spec args alias names result.1 result.2} := do
+  let typed ← checkExprList fuel params outerScope args
+  let cs ← checkCollationList fuel profile params outerScope args
+  match shape : xmlTableScope spec (scalarInputs args typed.types) (args.map pgStringLiteral) alias names with
+  | .error e => match status : e.sqlstate with
+    | some _ => throw (xmlTableDiagnostic (XmlTableRefuted.mk ⟨_,_,_,typed.valid,shape,status⟩))
+    | none => throw (unsupported "xmltable_input" "XMLTABLE requires a resolved document, column type and contextual expression conversions")
+  | .ok scope => return ⟨(scope,typed.uses),⟨⟨_,_,_,typed.valid,cs.valid,shape⟩⟩⟩
+
+private def checkTableCalls (fuel : Nat) (profile : Profile) (params : ParameterEnv) (outerScope : Scope) :
+    (es : List Advanced.Expr) → Except Failure {pair : List TableCallInput × List Parameter //
+        TableCallsValid profile params outerScope es pair.1 pair.2}
+  | [] => .ok ⟨([],[]),.nil⟩
+  | .call path args :: es => do
+    let typed ← (checkExprList fuel params outerScope args).mapError fun
+      | .invalid d => if d.code == "column_binding" || d.code == "relation_reference" then
+          unsupported "table_function_outer_scope" "This function argument needs a preceding FROM namespace"
+        else .invalid d
+      | other => other
+    let cs ← checkCollationList fuel profile params outerScope args
+    let tail ← checkTableCalls fuel profile params outerScope es
+    return ⟨(.positional path typed.types cs.derivations :: tail.val.1, typed.uses ++ tail.val.2),
+      .cons typed.valid cs.valid tail.property⟩
+  | expr :: es => do
+    match name : rangeScalarName? expr with
+    | none => throw (unsupported "table_function_call" "Require a resolved function signature or a scalar SQL function expression")
+    | some label =>
+      let item ← (checkCompleteExpr fuel profile params outerScope expr).mapError fun
+        | .invalid d => if d.code == "column_binding" || d.code == "relation_reference" then
+            unsupported "table_function_outer_scope" "This expression needs a preceding FROM namespace"
+          else .invalid d
+        | other => other
+      let tail ← checkTableCalls fuel profile params outerScope es
+      return ⟨(.scalar ⟨label, projectedType item.type, projectedCollation expr item.type item.derivation⟩ :: tail.val.1,
+        item.uses ++ tail.val.2), .scalar name item.valid item.collationValid tail.property⟩
+
+private def checkFunctionTable (fuel : Nat) (profile : Profile) (params : ParameterEnv)
+    (outerScope : Scope) (spec : FunctionTable) (es : List Advanced.Expr) : Except Failure
+    {pair : Scope × List Parameter // ∃ inputs, TableCallsValid profile params outerScope es inputs pair.2 ∧
+      functionTableScope profile spec inputs = .ok pair.1} := do
+  let calls ← checkTableCalls fuel profile params outerScope es
+  match shape : functionTableScope profile spec calls.val.1 with
+  | .error reason =>
+    match reason.sqlstate with
+    | none => throw (unsupported "table_function_descriptor" "Require a resolved positional table function and concrete result descriptor")
+    | some state => throw (invalid ("postgresql." ++ state) s!"Incompatible FROM function descriptor: {reprStr reason}")
+  | .ok scope => return ⟨(scope,calls.val.2),⟨_,calls.property,shape⟩⟩
 mutual
-  private def checkSource (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
+  def checkSource (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
       (env : CTEEnv) (source : Option Advanced.From) :
       Except Failure (SourceCertificate profile catalog params env source) :=
     match fuel with
     | 0 => .error exhausted
     | fuel + 1 => match source with
     | none => .ok ⟨.empty, [], .empty⟩
+    | some (.decorated (.join kind left right (.using keys)) (.usingAlias name) []) => do
+      let child ← checkSource fuel profile catalog params env (some (.join kind left right (.using keys)))
+      if fresh : usingAliasFree child.scope name then
+        return ⟨usingAliasScope child.scope keys name,child.uses,.usingAlias child.valid fresh⟩
+      else throw (invalid "postgresql.42712" "JOIN USING alias duplicates a relation name")
+    | some (.decorated (.table n a cols ns) (.inheritance _) []) => do
+      let inner ← checkSource fuel profile catalog params env (some (.table n a cols ns))
+      return ⟨inner.scope,inner.uses,.inheritance inner.valid⟩
+    | some (.decorated ..) => throw (unsupported "relation_source" "A derived alias or sampling method needs its source descriptor")
     | some (.table name alias columns schema) => do
         if schema == some "pg_temp" then
           throw (unsupported "namespace_alias" "The pg_temp schema alias requires explicit schema-alias resolution")
@@ -511,23 +601,56 @@ mutual
             match found : env.lookup name with
             | none => False.elim (unshadowed (Or.inr found))
             | some binding =>
-                if columnsValid : ColumnAliasesValid columns binding.output then
+                if columnsValid : ColumnAliasesValid columns (binding.output.take binding.ordinaryWidth) then
                   if aliasRequired : columns = [] ∨ alias.isSome = true then
-                    .ok ⟨Scope.ofCTE name alias (renameOutput columns binding.output), [], by
+                    .ok ⟨binding.scope name alias columns, [], by
                       rw [schemaNone]
                       exact .cte found goodAlias columnsValid aliasRequired⟩
                   else .error (invalid "cte_reference_aliases" "A CTE reference column alias list requires a relation alias")
                 else .error (invalid "cte_reference_aliases" "CTE reference aliases cannot exceed its width or contain empty names")
         else .error (invalid "empty_alias" "A relation alias must be nonempty")
+    | some (.xmlTable spec args alias names _) => do
+      let result ← (checkXmlTable fuel profile params .empty spec args alias names).mapError fun
+        | .invalid d => if d.code == "column_binding" || d.code == "relation_reference" then
+            unsupported "xmltable_outer_scope" "XMLTABLE may refer to columns in a preceding FROM item"
+          else .invalid d
+        | f => f
+      return ⟨result.val.1,result.val.2,.xmlTable result.property⟩
+    | some (.functionTable spec es) => do
+      let result ← checkFunctionTable fuel profile params .empty spec es
+      return ⟨result.val.1,result.val.2,by
+        obtain ⟨_, calls, shape⟩ := result.property
+        exact .functionTable calls shape⟩
+    | some (.rangeFunction call alias names lateral ord) => do
+      match h : call with
+      | .call path args =>
+        if builtin : path = ["generate_series"] ∨ path = ["pg_catalog","generate_series"] then
+          let typed ← (checkExprList fuel params .empty args).mapError fun
+            | .invalid d => if d.code == "column_binding" || d.code == "relation_reference" then
+                unsupported "lateral_function_scope" "Correlated FROM function arguments require an enclosing relation scope"
+              else .invalid d
+            | f => f
+          let cs ← checkCollationList fuel profile params .empty args
+          match overload : seriesElement? typed.types with
+          | none => throw (unsupported "generate_series_overload" "The argument types do not select a registered generate_series overload")
+          | some base =>
+            match shape : seriesScope? base alias names ord with
+            | none => throw (invalid "postgresql.42P10" "Function column aliases exceed its descriptor or require a relation alias")
+            | some scope => return ⟨scope,typed.uses, h ▸ .series builtin typed.valid cs.valid overload shape⟩
+      | _ => pure ()
+      let result ← checkFunctionTable fuel profile params .empty (plainFunctionTable alias names lateral ord) [call]
+      return ⟨result.val.1,result.val.2,by
+        obtain ⟨_, calls, shape⟩ := result.property
+        exact .functionSingle calls shape⟩
     | some (.derivedAnonymous query lateral) => do
         if nonLateral : lateral = false then
-          let child ← checkQueryCore fuel profile catalog params env query
+          let child ← checkQueryCore fuel profile catalog params (CTEEnv.nested env) query
           .ok ⟨Scope.ofAnonymousOutput child.output, child.uses, .derivedAnonymous child.valid nonLateral⟩
         else .error (unsupported "lateral_source" "Independent correlated LATERAL source rules are not implemented yet")
     | some (.derived query alias columns lateral) => do
         if nonLateral : lateral = false then
           if aliasValid : alias ≠ "" then
-            let child ← checkQueryCore fuel profile catalog params env query
+            let child ← checkQueryCore fuel profile catalog params (CTEEnv.nested env) query
             if columnsValid : ColumnAliasesValid columns child.output then
               .ok ⟨Scope.ofOutput alias (renameOutput columns child.output), child.uses,
                 .derived child.valid aliasValid columnsValid nonLateral⟩
@@ -535,6 +658,9 @@ mutual
           else .error (invalid "empty_alias" "A derived relation alias must be nonempty")
         else .error (unsupported "lateral_source" "Independent correlated LATERAL source rules are not implemented yet")
     | some (.join kind left right condition) => do
+        let independent : PLift (independentJoinRight right = true) ←
+          if h : independentJoinRight right = true then pure ⟨h⟩
+          else throw (unsupported "xmltable_outer_scope" "A nested right-hand join containing XMLTABLE requires all preceding FROM namespaces")
         match conditionEq : condition with
         | .using keys =>
           if kindValid : kind ≠ .cross then
@@ -547,7 +673,7 @@ mutual
                   .ok ⟨mergedJoinScope kind leftValid.scope rightValid.scope keys merged.val,
                     leftValid.uses ++ rightValid.uses, by
                       rw [conditionEq]
-                      exact .using leftValid.valid rightValid.valid aliases kindValid nonempty unique merged.property⟩
+                      exact .using leftValid.valid rightValid.valid ⟨aliases,independent.down⟩ kindValid nonempty unique merged.property⟩
                 else .error (invalid "duplicate_relation_alias" "Visible relation aliases must be distinct")
               else .error (invalid "duplicate_join_key" "JOIN USING keys must be distinct")
             else .error (invalid "empty_join_keys" "JOIN USING requires at least one key")
@@ -563,17 +689,43 @@ mutual
                 .ok ⟨mergedJoinScope kind leftValid.scope rightValid.scope keys merged.val,
                   leftValid.uses ++ rightValid.uses, by
                     rw [conditionEq]
-                    exact .natural leftValid.valid rightValid.valid aliases kindValid unique merged.property⟩
+                    exact .natural leftValid.valid rightValid.valid ⟨aliases,independent.down⟩ kindValid unique merged.property⟩
               else .error (invalid "duplicate_join_key" "NATURAL JOIN finds repeated exposed key names")
             else .error (invalid "duplicate_relation_alias" "Visible relation aliases must be distinct")
           else .error (invalid "join_condition" "CROSS JOIN cannot be NATURAL")
         | .none =>
           if cross : kind = .cross then
             let leftValid ← checkSource fuel profile catalog params env (some left)
+            match er : right with
+              | .functionTable spec es =>
+                let child ← checkFunctionTable fuel profile params leftValid.scope spec es
+                if aliases : JoinAliasesDistinct leftValid.scope child.val.1 then
+                  return ⟨leftValid.scope ++ child.val.1,leftValid.uses ++ child.val.2,by
+                    rw [conditionEq,cross,er]
+                    obtain ⟨_,calls,shape⟩ := child.property
+                    exact .functionTableCross leftValid.valid calls shape aliases⟩
+                else throw (invalid "duplicate_relation_alias" "Visible relation aliases must be distinct")
+              | .rangeFunction call alias cols lat ord =>
+                let child ← checkFunctionTable fuel profile params leftValid.scope
+                  (plainFunctionTable alias cols lat ord) [call]
+                if aliases : JoinAliasesDistinct leftValid.scope child.val.1 then
+                  return ⟨leftValid.scope ++ child.val.1,leftValid.uses ++ child.val.2,by
+                    rw [conditionEq,cross,er]
+                    obtain ⟨_,calls,shape⟩ := child.property
+                    exact .functionSingleCross leftValid.valid calls shape aliases⟩
+                else throw (invalid "duplicate_relation_alias" "Visible relation aliases must be distinct")
+              | .xmlTable spec args alias names lateral =>
+                let child ← checkXmlTable fuel profile params leftValid.scope spec args alias names
+                if aliases : JoinAliasesDistinct leftValid.scope child.val.1 then
+                  return ⟨leftValid.scope ++ child.val.1,leftValid.uses ++ child.val.2,by
+                    rw [conditionEq,cross,er]
+                    exact .xmlTableCross leftValid.valid child.property aliases⟩
+                else throw (invalid "duplicate_relation_alias" "Visible relation aliases must be distinct")
+              | _ => pure ()
             let rightValid ← checkSource fuel profile catalog params env (some right)
             if aliases : JoinAliasesDistinct leftValid.scope rightValid.scope then
               .ok ⟨leftValid.scope ++ rightValid.scope, leftValid.uses ++ rightValid.uses,
-                by rw [conditionEq, cross]; exact .cross leftValid.valid rightValid.valid aliases⟩
+                by rw [conditionEq, cross]; exact .cross leftValid.valid rightValid.valid ⟨aliases,independent.down⟩⟩
             else .error (invalid "duplicate_relation_alias" "Visible relation aliases must be distinct")
           else .error (invalid "join_condition" "An ordinary join requires an ON condition")
         | .on expr =>
@@ -585,14 +737,14 @@ mutual
             let rightValid ← checkSource fuel profile catalog params env (some right)
             if aliases : JoinAliasesDistinct leftValid.scope rightValid.scope then
               let predicate ← checkCompleteExprCore (QueryValid profile catalog params) env
-                (fun child => expressionSubqueryResult (checkQueryCore fuel profile catalog params env child))
+                (fun child => expressionSubqueryResult (checkQueryCore fuel profile catalog params (CTEEnv.nested env) child))
                 fuel profile params (leftValid.scope ++ rightValid.scope) expr
               if boolean : acceptsBase .bool predicate.type = true then
                 .ok ⟨joinScope kind leftValid.scope rightValid.scope,
                   leftValid.uses ++ rightValid.uses ++ predicate.uses,
                   by
                     rw [conditionEq]
-                    exact .on leftValid.valid rightValid.valid aliases kindValid
+                    exact .on leftValid.valid rightValid.valid ⟨aliases,independent.down⟩ kindValid
                       (.present predicate.valid predicate.collationValid boolean)⟩
               else .error (invalid "join_predicate_type" "JOIN ON requires a Boolean expression")
             else .error (invalid "duplicate_relation_alias" "Visible relation aliases must be distinct")
@@ -612,8 +764,29 @@ mutual
           if namesValid : CTENamesValid ctes then
             let definitions ← checkCTEs fuel profile catalog params env ctes
             let checkSubquery : SubqueryChecker (QueryValid profile catalog params) definitions.visible :=
-              fun child => expressionSubqueryResult (checkQueryCore fuel profile catalog params definitions.visible child)
+              fun child => expressionSubqueryResult (checkQueryCore fuel profile catalog params (CTEEnv.nested definitions.visible) child)
             match bodyEq : body with
+            | .namedWindows s ds es =>
+              if let some code := NamedWindow.nameError ds then throw (invalid ("postgresql." ++ code) "Invalid WINDOW name or inheritance")
+              if inert : NamedWindow.inert ds = true then
+                if noArgs : es = [] then
+                  let inner ← checkQueryCore fuel profile catalog params env ⟨.select s,ctes,recursive,orderBy,limit,offset,locking,offsetFirst⟩
+                  have same : query = ⟨.namedWindows s ds [],ctes,recursive,orderBy,limit,offset,locking,offsetFirst⟩ := by
+                    rw [queryEq,bodyEq,noArgs]
+                  return ⟨⟨inner.output,inner.uses,same ▸ .inertWindows inert inner.valid⟩,
+                    inner.inputs,same ▸ .inertWindows inert inner.operandValid⟩
+              throw (unsupported "window.declarations" "The window declarations require expression binding")
+            | .fetchWithTies q =>
+              if shape : ctes = [] ∧ orderBy = [] ∧ limit = none ∧ offset = none ∧ locking = [] ∧ offsetFirst = false then
+                if ties : q.orderBy ≠ [] ∧ q.limit.isSome = true ∧ q.locking.all (fun l => l.waitPolicy != .skipLocked) = true then
+                  let inner ← checkQueryCore fuel profile catalog params env q
+                  have same : query = {body := .fetchWithTies q} := by
+                    rcases shape with ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+                    simp [queryEq,bodyEq,noRecursive]
+                  return ⟨⟨inner.output,inner.uses,same ▸ .fetchTies ties.1 ties.2.1 ties.2.2 inner.valid⟩,
+                    inner.inputs,same ▸ .fetchTies ties.1 ties.2.1 ties.2.2 inner.operandValid⟩
+                throw (invalid "postgresql.42601" "WITH TIES requires ORDER BY and a count, and precludes SKIP LOCKED")
+              throw (unsupported "fetch_ties.nesting" "Additional modifiers on a parenthesized FETCH WITH TIES")
             | .values rows =>
               if unlocked : locking = [] then
                 if shape : valuesShape rows = true then
@@ -641,61 +814,58 @@ mutual
               if unlocked : locking = [] then
                 if leftUnlocked : left.locking = [] then
                   if rightUnlocked : right.locking = [] then
-                    let l ← checkQueryCore fuel profile catalog params definitions.visible left
-                    let r ← checkQueryCore fuel profile catalog params definitions.visible right
+                    let l ← checkQueryCore fuel profile catalog params (CTEEnv.nested definitions.visible) left
+                    let r ← checkQueryCore fuel profile catalog params (CTEEnv.nested definitions.visible) right
                     let columns ← checkSetColumns fuel op all l.inputs r.inputs
-                    if nonempty : columns.val ≠ [] then
-                      let orders ← checkSetOrders fuel columns.val orderBy
-                      let checkedLimit ← checkPaginationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params limit
-                      let checkedOffset ← checkPaginationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params offset
-                      let uses := definitions.uses ++ l.uses ++ r.uses ++
-                        if offsetFirst then checkedOffset.val ++ checkedLimit.val else checkedLimit.val ++ checkedOffset.val
-                      have complete : QueryValid profile catalog params env query columns.val uses := by
-                        rw [queryEq, bodyEq, noRecursive, unlocked]
-                        exact .set namesValid definitions.valid l.operandValid r.operandValid
-                          leftUnlocked rightUnlocked columns.property nonempty orders.property
-                          checkedLimit.property checkedOffset.property
-                      .ok ⟨⟨columns.val, uses, complete⟩, knownColumns columns.val, by
-                        dsimp only
-                        rw [queryEq, bodyEq]
-                        exact .set (by simpa only [queryEq, bodyEq] using complete)⟩
-                    else .error (invalid "empty_projection" "Set operands must produce output columns")
+                    let orders ← checkSetOrders fuel columns.val orderBy
+                    let checkedLimit ← checkPaginationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params limit
+                    let checkedOffset ← checkPaginationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params offset
+                    let uses := definitions.uses ++ l.uses ++ r.uses ++
+                      if offsetFirst then checkedOffset.val ++ checkedLimit.val else checkedLimit.val ++ checkedOffset.val
+                    have complete : QueryValid profile catalog params env query columns.val uses := by
+                      rw [queryEq, bodyEq, noRecursive, unlocked]
+                      exact .set namesValid definitions.valid l.operandValid r.operandValid
+                        leftUnlocked rightUnlocked columns.property orders.property
+                        checkedLimit.property checkedOffset.property
+                    .ok ⟨⟨columns.val, uses, complete⟩, knownColumns columns.val, by
+                      dsimp only
+                      rw [queryEq, bodyEq]
+                      exact .set (by simpa only [queryEq, bodyEq] using complete)⟩
                   else .error (invalid "locking_set_operand" "A direct set operand cannot have row-locking clauses")
                 else .error (invalid "locking_set_operand" "A direct set operand cannot have row-locking clauses")
               else .error (invalid "locking_set_operation" "Row locking cannot apply to a set-operation result")
             | .select select =>
               if noGrouping : select.groupBy = [] then
                 if noHaving : select.having = none then
-                  if noDistinctOn : select.distinctOn = [] then
-                    let source ← checkSource fuel profile catalog params definitions.visible select.source
-                    let items ← checkItemsCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params source.scope select.items
-                    if nonempty : items.output ≠ [] then
-                      if distinctComparable : DistinctAllowed select.distinct items.output then
-                        if distinctCollations : DistinctCollations select.distinct items.inputs then
-                          let predicate ← checkPredicateCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params source.scope select.whereClause
-                          let orders ← checkOrdersCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params source.scope select.items items.output select.distinct orderBy
-                          let orderCollations ← checkOrdersCollationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params source.scope items.inputs orderBy
-                          let checkedLimit ← checkPaginationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params limit
-                          let checkedOffset ← checkPaginationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params offset
-                          let checkedLocking ← checkLocking source.scope select.distinct locking
-                          .ok ⟨⟨items.output,
-                            (definitions.uses ++ if offsetFirst then items.uses ++ source.uses ++ predicate.val ++ orders.val ++ checkedOffset.val ++ checkedLimit.val
-                             else items.uses ++ source.uses ++ predicate.val ++ orders.val ++ checkedLimit.val ++ checkedOffset.val), by
+                  let source ← checkSource fuel profile catalog params definitions.visible select.source
+                  let items ← checkItemsCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params source.scope select.items
+                  let distinctOn ← checkDistinctOn select.distinct locking items.inputs orderBy select.distinctOn
+                  if targetShape : items.output ≠ [] ∨ (select.distinct = false ∧ (select.distinctOn = [] ∨ select.items ≠ [])) then
+                    if distinctComparable : DistinctAllowed select.distinct items.output then
+                      if distinctCollations : DistinctCollations select.distinct items.inputs then
+                        let predicate ← checkPredicateCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params source.scope select.whereClause
+                        let orders ← checkOrdersCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params source.scope select.items items.output select.distinct orderBy
+                        let orderCollations ← checkOrdersCollationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params source.scope items.inputs orderBy
+                        let checkedLimit ← checkPaginationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params limit
+                        let checkedOffset ← checkPaginationCore (QueryValid profile catalog params) definitions.visible checkSubquery fuel profile params offset
+                        let checkedLocking ← checkLocking source.scope select.distinct locking
+                        .ok ⟨⟨items.output,
+                          (definitions.uses ++ if offsetFirst then items.uses ++ source.uses ++ predicate.val ++ orders.val ++ checkedOffset.val ++ checkedLimit.val
+                           else items.uses ++ source.uses ++ predicate.val ++ orders.val ++ checkedLimit.val ++ checkedOffset.val), by
+                          rw [queryEq, bodyEq, noRecursive]
+                          exact .basic namesValid definitions.valid source.valid items.valid items.inputValid targetShape distinctComparable distinctCollations predicate.property
+                            orders.property orderCollations.property checkedLimit.property checkedOffset.property checkedLocking.valid
+                            noGrouping noHaving distinctOn.down⟩,
+                          resolveLeafInputs profile select.distinct orderBy items.inputs, by
+                            dsimp only
                             rw [queryEq, bodyEq, noRecursive]
-                            exact .basic namesValid definitions.valid source.valid items.valid items.inputValid nonempty distinctComparable distinctCollations predicate.property
-                              orders.property orderCollations.property checkedLimit.property checkedOffset.property checkedLocking.valid
-                              noGrouping noHaving noDistinctOn⟩,
-                            resolveLeafInputs profile select.distinct orderBy items.inputs, by
-                              dsimp only
-                              rw [queryEq, bodyEq, noRecursive]
-                              exact .basic namesValid definitions.valid source.valid items.valid items.inputValid
-                                nonempty distinctComparable distinctCollations predicate.property orders.property orderCollations.property checkedLimit.property
-                                checkedOffset.property checkedLocking.valid noGrouping noHaving noDistinctOn⟩
-                        else .error (invalid "collation_conflict" "DISTINCT requires determinate output collations")
-                      else .error (operatorFailure (items.output.map (fun column => some column.type)) false
-                        "distinct_type" "DISTINCT output type has no PostgreSQL equality operator")
-                    else .error (invalid "empty_projection" "SELECT must produce at least one output column")
-                  else .error (unsupported "distinct_on" "DISTINCT ON requires a separate dialect extension")
+                            exact .basic namesValid definitions.valid source.valid items.valid items.inputValid
+                              targetShape distinctComparable distinctCollations predicate.property orders.property orderCollations.property checkedLimit.property
+                              checkedOffset.property checkedLocking.valid noGrouping noHaving distinctOn.down⟩
+                      else .error (invalid "collation_conflict" "DISTINCT requires determinate output collations")
+                    else .error (operatorFailure (items.output.map (fun column => some column.type)) false
+                      "distinct_type" "DISTINCT output type has no PostgreSQL equality operator")
+                  else .error (invalid "empty_projection" "DISTINCT requires a target list and plain DISTINCT requires at least one output column")
                 else .error (unsupported "having" "Independent HAVING and grouped-query rules are not implemented yet")
               else .error (unsupported "group_by" "Independent grouping rules are not implemented yet")
           else .error (invalid "cte_names" "WITH names must be nonempty and unique within the local definition list")
@@ -731,7 +901,8 @@ mutual
     | fuel + 1 => match ctes with
       | [] => .ok ⟨env, [], .nil⟩
       | head :: remaining => do
-        let child ← match checkQueryCore fuel profile catalog params env head.query with
+        unless cycleMarksKnown head.options do throw (unsupported "cycle_mark" "The CYCLE constants need a resolved common type")
+        let child ← match checkQueryCore fuel profile catalog params (CTEEnv.nested env) head.query with
           | .ok child => .ok child
           | .error (.invalid diagnostic) =>
               if diagnostic.code == "locking_nullable" then
@@ -740,9 +911,11 @@ mutual
               else .error (.invalid diagnostic)
           | .error failure => .error failure
         if aliases : ColumnAliasesValid head.columns child.output then
-          let tail ← checkCTEs fuel profile catalog params
-            (⟨head.name, renameOutput head.columns child.output⟩ :: env) remaining
-          .ok ⟨tail.visible, child.uses ++ tail.uses, .cons child.valid aliases tail.valid⟩
+          if ordinary : head.options.traversal = false then
+            let tail ← checkCTEs fuel profile catalog params
+              (⟨head.name, renameOutput head.columns child.output, .ordinary⟩ :: env) remaining
+            .ok ⟨tail.visible, child.uses ++ tail.uses, .cons ordinary child.valid aliases tail.valid⟩
+          else .error (invalid "postgresql.42601" "SEARCH and CYCLE require a recursive WITH item")
         else .error (invalid "cte_column_aliases"
           "WITH column aliases must be nonempty and cannot exceed the certified output width")
 
@@ -753,7 +926,7 @@ mutual
     | 0 => .error exhausted
     | fuel + 1 => do
       match headEq : head with
-      | ⟨name, query, aliases⟩ =>
+      | ⟨name, query, aliases, opts⟩ =>
         match queryEq : query with
         | ⟨body, ctes, recursive, orderBy, limit, offset, locking, offsetFirst⟩ =>
           if noRecursive : recursive = false then
@@ -762,7 +935,7 @@ mutual
                 if noOffset : offset = none then
                   if noLocks : locking = [] then
                     match bodyEq : body with
-                    | .values _ => .error (invalid "recursive_shape" "A recursive definition must have root UNION or UNION ALL")
+                    | .namedWindows .. | .fetchWithTies _ | .values _ => .error (invalid "recursive_shape" "A recursive definition must have root UNION or UNION ALL")
                     | .select _ => .error (invalid "recursive_shape" "A recursive definition must have root UNION or UNION ALL")
                     | .set op all left right =>
                       if unionOp : op = .union then
@@ -774,18 +947,26 @@ mutual
                                   if leftUnlocked : left.locking = [] then
                                     if rightUnlocked : right.locking = [] then
                                       let definitions ← checkCTEs fuel profile catalog params env ctes
-                                      let anchor ← checkQueryCore fuel profile catalog params definitions.visible left
+                                      let anchor ← checkQueryCore fuel profile catalog params (CTEEnv.nested definitions.visible) left
                                       if columnAliases : ColumnAliasesValid aliases anchor.output then
-                                        let binding : CTEBinding := ⟨name, recursiveOutput (renameOutput aliases anchor.output)⟩
-                                        let step ← checkQueryCore fuel profile catalog params (binding :: definitions.visible) right
+                                        let ordinary := recursiveOutput (renameOutput aliases anchor.output)
+                                        let binding := recursiveStepBinding name ordinary opts
+                                        let step ← checkQueryCore fuel profile catalog params (binding :: (CTEEnv.nested definitions.visible)) right
                                         let merged ← checkSetColumns fuel .union all anchor.inputs step.inputs
                                         if sameTypes : merged.val.map (fun column => column.type.base) = anchor.output.map (fun column => column.type.base) then
                                           if collation : merged.val.map OutputColumn.collation = anchor.output.map OutputColumn.collation then
-                                            .ok ⟨binding.output, definitions.uses ++ anchor.uses ++ step.uses, by
-                                              rw [headEq, queryEq, bodyEq, unionOp, noRecursive, noOrder, noLimit, noOffset, noLocks]
-                                              exact .union names notShadowed prefixFree definitions.valid anchorFree stepReference
-                                                anchor.valid anchor.operandValid columnAliases step.operandValid leftUnlocked rightUnlocked
-                                                merged.property sameTypes collation⟩
+                                            if operands : traversalOperands opts name left right = true then
+                                              match generated : traversalColumns opts ordinary with
+                                              | .ok output =>
+                                                .ok ⟨output, definitions.uses ++ anchor.uses ++ step.uses, by
+                                                  rw [headEq, queryEq, bodyEq, unionOp, noRecursive, noOrder, noLimit, noOffset, noLocks]
+                                                  exact .union names notShadowed prefixFree definitions.valid anchorFree stepReference
+                                                    anchor.valid anchor.operandValid columnAliases step.operandValid leftUnlocked rightUnlocked
+                                                    merged.property sameTypes collation operands generated⟩
+                                              | .error .duplicate => throw (invalid "postgresql.42701" "A SEARCH or CYCLE key appears twice")
+                                              | .error .badName => throw (invalid "postgresql.42601" "A traversal key is missing or a generated column name conflicts")
+                                              | .error .unsupported => throw (unsupported "recursive_traversal_columns" "Require unambiguous traversal keys and resolved cycle mark constants")
+                                            else .error (unsupported "recursive_search_operand" "SEARCH and CYCLE require expandable UNION operands with a direct recursive range")
                                           else .error (invalid "recursive_collation" "Recursive result collation must equal the complete anchor collation in every position")
                                         else .error (invalid "recursive_type" "Recursive result type and typmod must equal the complete anchor type in every position")
                                       else .error (invalid "cte_column_aliases" "WITH aliases cannot exceed the anchor output width")
@@ -811,18 +992,21 @@ mutual
     | fuel + 1 => match ctes with
       | [] => .ok ⟨env, [], .nil⟩
       | head :: remaining => do
+        unless cycleMarksKnown head.options do throw (unsupported "cycle_mark" "The CYCLE constants need a resolved common type")
         if forwardFree : NoForwardCTEReferences remaining head.query then
           if noSelf : (recursiveReferences head.name false true head.query).count = 0 then
-            let child ← match checkQueryCore fuel profile catalog params env head.query with
+            let child ← match checkQueryCore fuel profile catalog params (CTEEnv.nested env) head.query with
               | .error (.invalid diagnostic) =>
                 if diagnostic.code == "locking_nullable" then
                   .error (unsupported "cte_planning_lock" "Unused WITH definitions may avoid nullable-side locking planning checks")
                 else .error (.invalid diagnostic)
               | result => result
             if aliases : ColumnAliasesValid head.columns child.output then
-              let tail ← checkRecursiveCTEs fuel profile catalog params
-                (⟨head.name, renameOutput head.columns child.output⟩ :: env) remaining
-              .ok ⟨tail.visible, child.uses ++ tail.uses, .ordinary forwardFree noSelf child.valid aliases tail.valid⟩
+              if ordinary : head.options.traversal = false then
+                let tail ← checkRecursiveCTEs fuel profile catalog params
+                  (⟨head.name, renameOutput head.columns child.output, .ordinary⟩ :: env) remaining
+                .ok ⟨tail.visible, child.uses ++ tail.uses, .ordinary ordinary forwardFree noSelf child.valid aliases tail.valid⟩
+              else .error (invalid "postgresql.42601" "SEARCH and CYCLE require an actual recursive reference")
             else .error (invalid "cte_column_aliases" "WITH column aliases cannot exceed the certified output width")
           else
             let child ← match checkRecursiveCTE fuel profile catalog params env head with
@@ -831,32 +1015,78 @@ mutual
                   .error (unsupported "cte_planning_lock" "Unused recursive WITH definitions may avoid nullable-side locking planning checks")
                 else .error (.invalid diagnostic)
               | result => result
-            let tail ← checkRecursiveCTEs fuel profile catalog params (⟨head.name, child.output⟩ :: env) remaining
+            let tail ← checkRecursiveCTEs fuel profile catalog params (⟨head.name, child.output, traversalScope head.options false⟩ :: env) remaining
             .ok ⟨tail.visible, child.uses ++ tail.uses, .recursive forwardFree child.valid tail.valid⟩
         else .error (unsupported "recursive_dependency" "Forward and mutually dependent WITH definitions require a dependency-order extension")
 
 end
+
+/-- Shared metadata conditions for queries and data modification statements. -/
+structure EnvironmentEvidence (profile : Profile) (catalog : Catalog) (params : ParameterEnv) : Prop where
+  wellFormed : WellFormedEnvironment catalog params
+  collations : CollationEnvironment profile catalog
+  supported : SupportedEnvironment catalog params
+
+def checkEnvironment (profile : Profile) (catalog : Catalog) (params : ParameterEnv) :
+    Except Failure (PLift (EnvironmentEvidence profile catalog params)) := do
+  if environment : WellFormedEnvironment catalog params then
+    if catalog.any (fun table => table.schema == some "pg_temp") then
+      throw (unsupported "namespace_alias" "Catalog metadata cannot treat pg_temp as a distinct physical schema")
+    if supported : SupportedEnvironment catalog params then
+      if collations : CollationEnvironment profile catalog then
+        return ⟨⟨environment, collations, supported⟩⟩
+      else throw (invalid "invalid_collation_environment" "Collation metadata must identify eligible objects and unique collatable columns")
+    else throw (unsupported "environment_type" "A catalog or parameter type is outside the concrete PostgreSQL scalar inventory")
+  else if WellFormedEnvironment (precisionDiagnosticCatalog catalog)
+      (precisionDiagnosticParameters params) then
+    throw intervalPrecisionFailure
+  else throw (invalid "invalid_environment" "Catalog or parameter metadata violates uniqueness, naming, type-declaration or key rules")
+
+def checkTargetScope (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
+    (name : Name) (alias schema : Option Name) :=
+  checkSource fuel profile catalog params [] (some (.table name alias [] schema))
+
+/-- Check a query in a caller's already established WITH namespace. -/
+def checkQueryIn (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
+    (env : CTEEnv) (query : Advanced.Query) : Except Failure (QueryAnalysis profile catalog params env query) :=
+  checkQueryCore fuel profile catalog params env query
+
+def checkExpressionSubquery (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
+    (env : CTEEnv := []) : SubqueryChecker (QueryValid profile catalog params) env := fun child =>
+  expressionSubqueryResult (checkQueryCore fuel profile catalog params (CTEEnv.nested env) child)
+
+/-- Typecheck stored scalar expression lists whose context prohibits subqueries. -/
+def checkStoredItems (fuel : Nat) (profile : Profile) (scope : Scope) (items : List Advanced.SelectItem) :
+    Except Failure (ItemsCertificateCore NoSubqueries [] profile [] scope items) := do
+  let result ← checkItemsCore _ [] noSubqueryChecker fuel profile [] scope items
+  return result.toItemsCertificateCore
+
+def checkReturningIn (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
+    (env : CTEEnv) (scope : Scope) (items : List Advanced.SelectItem) :
+    Except Failure (ItemsCertificateCore (QueryValid profile catalog params) env profile params scope items) := do
+  let result ← checkItemsCore _ env (checkExpressionSubquery fuel profile catalog params env) fuel profile params scope items
+  return result.toItemsCertificateCore
+
+def checkReturningItems (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
+    (scope : Scope) (items : List Advanced.SelectItem) :=
+  checkReturningIn fuel profile catalog params [] scope items
+
+/-- A top-level query has no enclosing row for unresolved names. Keep its actual
+parameter occurrences for SQL prepared headers and ordinary SELECT checking. -/
+def checkTopLevelQuery (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
+    (query : Advanced.Query) : Except Failure (QueryCertificate profile catalog params [] query) :=
+  (checkQueryCore fuel profile catalog params [] query).map QueryAnalysis.toQueryCertificate
 
 /-- Validate exact metadata and complete statement parameter notation once.
 Nested query checks collect occurrences without restarting anonymous indices. -/
 def checkQuery (profile : Profile) (catalog : Catalog) (params : ParameterEnv) (query : Advanced.Query)
     (fuel : Nat := 1024) : Except Failure (Certificate profile catalog params query) := do
   if fuel = 0 then throw exhausted
-  if environment : WellFormedEnvironment catalog params then
-    if catalog.any (fun table => table.schema == some "pg_temp") then
-      throw (unsupported "namespace_alias" "Catalog metadata cannot treat pg_temp as a distinct physical schema")
-    if supported : SupportedEnvironment catalog params then
-      if collations : CollationEnvironment profile catalog then
-        let checked ← checkQueryCore fuel profile catalog params [] query
-        if parameterOrder : ParameterOrder checked.uses then
-          .ok ⟨checked.output, .certified environment collations supported checked.valid parameterOrder⟩
-        else .error (invalid "parameter_notation" "Use positive numbered parameters or consecutive anonymous parameters, without mixing styles")
-      else .error (invalid "invalid_collation_environment" "Collation metadata must identify eligible objects and unique collatable columns")
-    else .error (unsupported "environment_type" "A catalog or parameter type is outside the concrete PostgreSQL scalar inventory")
-  else if WellFormedEnvironment (precisionDiagnosticCatalog catalog)
-      (precisionDiagnosticParameters params) then
-    .error intervalPrecisionFailure
-  else .error (invalid "invalid_environment" "Catalog or parameter metadata violates uniqueness, naming, type-declaration or key rules")
+  let ⟨environment⟩ ← checkEnvironment profile catalog params
+  let checked ← checkTopLevelQuery fuel profile catalog params query
+  if parameterOrder : ParameterOrder checked.uses then
+    return ⟨checked.output, .certified environment.wellFormed environment.collations environment.supported checked.valid parameterOrder⟩
+  else throw (invalid "parameter_notation" "Use positive numbered parameters or consecutive anonymous parameters, without mixing styles")
 
 /-- Soundness is against Spec.SelectValid, not an abbreviation for checker
 success. The theorem needs no operational fuel premise beyond success. -/

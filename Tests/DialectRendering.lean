@@ -47,10 +47,10 @@ private def sqliteUnsupported : List (String × Advanced.Query) :=
     ("right operand LIMIT", {body := .set .union true q {q with limit := some 1}}),
     ("left operand ORDER BY", {body := .set .union true {q with orderBy := [⟨integer 1, false, none⟩]} q}),
     ("right operand ORDER BY", {body := .set .union true q {q with orderBy := [⟨integer 1, false, none⟩]}}),
-    ("left operand CTE", {body := .set .union true {q with ctes := [⟨"c", q, []⟩]} q}),
-    ("right operand CTE", {body := .set .union true q {q with ctes := [⟨"c", q, []⟩]}}),
+    ("left operand CTE", {body := .set .union true {q with ctes := [⟨"c", q, [], {}⟩]} q}),
+    ("right operand CTE", {body := .set .union true q {q with ctes := [⟨"c", q, [], {}⟩]}}),
     ("nested unsupported predicate", {q with ctes := [⟨"c", {body := .select {
-      items := [.expression (.pattern (.literal (.text "a")) (.literal (.text "A")) true)]}}, []⟩]}),
+      items := [.expression (.pattern (.literal (.text "a")) (.literal (.text "A")) true)]}}, [], {}⟩]}),
     ("nested unsupported set", sourceQuery (.derived {body := .set .intersect true q q} "d"))
   ]
 
@@ -117,7 +117,7 @@ def dialectRenderingTests : IO Nat := do
   let mixedCte ← reconstruct .sqliteV01
     "WiTh Camel(ColName) AS (sElEcT 1) SeLeCt ColName FROM Camel"
   match mixedCte.ctes, mixedCte.body with
-  | [⟨"Camel", _, ["ColName"]⟩], .select {
+  | [⟨"Camel", _, ["ColName"], _⟩], .select {
       items := [.expression (.column none "ColName") none],
       source := some (.table "Camel" none []), ..} => pure ()
   | _, _ => throw (IO.userError "SQLite must preserve CTE and column spelling")

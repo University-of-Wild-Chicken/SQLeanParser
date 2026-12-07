@@ -1,0 +1,13 @@
+# PostgreSQL 16 operator classes and families
+
+The `sqlean-pg16-operator-classes-v0.1` contract covers CREATE and DROP OPERATOR CLASS and CREATE, ALTER and DROP OPERATOR FAMILY for the stock btree and hash access methods. Supply `operatorFamilyState` with the schema input. A successful check returns `outputOperatorFamilyState` and a Lean derivation of the transition between the two states.
+
+A class name is scoped by its schema and access method. The checker resolves an explicit family along the effective search path. Omitting FAMILY selects or creates the same-name family in the class's own schema. Default-class uniqueness spans schemas and is indexed by access method and input type. Creation and family alteration require superuser authority. Drop checks effective ownership of the class, family or namespace.
+
+The supported integer class definitions bind the PostgreSQL 16 smallint, integer and bigint strategies to their actual operator OIDs. Hash classes require equality and a standard hash function. Btree classes require all five ordered strategies and a comparator. All 69 stock integer comparison, equality and standard/extended hash identities are pinned in the independent catalog. The checker validates their signatures, strategy numbers, result types and associated types. STORAGE, ordering operators, other access methods and arbitrary support routines require further rules.
+
+Same-type search operators and mandatory support functions acquire an internal dependency on the uniquely matching class, when present at installation time. Cross-type members and optional support functions attach to the family. DROP CLASS removes its internally dependent entries. DROP FAMILY also removes its auto-dependent classes and loose entries. RESTRICT checks external dependents, including indexes. CASCADE with unmodeled dependents and protected objects returns unsupported.
+
+The profile assumes complete inventories for the indicated names in the relevant namespaces, the effective search path and privileges, stock method handlers, and complete dependency information. The native comparison reads these facts from catalogs before and after each statement. It checks qualified references, overloads across operand types, implicit family creation, index dependencies, guarded drops, default conflicts and the survival of loose members. The fixtures run in two disposable PostgreSQL clusters, once with original SQL and once with the renderer's spelling.
+
+See [PostgreSQL 16 operator class creation](https://www.postgresql.org/docs/16/sql-createopclass.html) and [operator family alteration](https://www.postgresql.org/docs/16/sql-alteropfamily.html).

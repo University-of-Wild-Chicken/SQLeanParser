@@ -11,6 +11,79 @@ open Advanced
 def recursiveOutput (columns : List OutputColumn) : List OutputColumn :=
   columns.map fun column => {column with type := {column.type with nullable := true}}
 
+/-- PostgreSQL diagnoses traversal keys after analysis of the recursive step. -/
+inductive TraversalError where
+  | badName | duplicate | unsupported
+  deriving Repr, BEq
+
+private def markType : Option (CycleConstant × CycleConstant) → Option ExactType
+  | none | some (.literal (.bool _), .literal (.bool _)) => some ⟨.bool,false⟩
+  | some (.literal (.text _), .literal (.text _)) => some ⟨.text,false⟩
+  | some (.null,.null) | some (.literal (.text _),.null) | some (.null,.literal (.text _)) => some ⟨.text,true⟩
+  | some (.literal (.bool _),.null) | some (.null,.literal (.bool _)) => some ⟨.bool,true⟩
+  | some (.literal (.int a),.literal (.int b)) =>
+    some ⟨if max a b ≤ 2147483647 then .int32 else if max a b ≤ 9223372036854775807 then .int64 else .numeric [], false⟩
+  | _ => none
+
+def cycleMarksKnown (opts : CTEOptions) := opts.cycle.all (fun c => (markType c.values).isSome)
+
+private def traversalKeys (output : List OutputColumn) (keys : List Name) : Except TraversalError Unit := do
+  if keys.isEmpty then throw .badName
+  let mut seen := []
+  for key in keys do
+    match output.filter (·.name == key) with
+    | [] => throw .badName
+    | [_] => if seen.contains key then throw .duplicate
+    | _ => throw .unsupported
+    seen := key :: seen
+
+def traversalExtras (options : CTEOptions) : List OutputColumn := Id.run do
+  let record := ScalarType.catalogAtom .anonymousRecord
+  let mut cols := []
+  if let some s := options.search then
+    cols := [⟨s.sequenceName, ⟨if s.depthFirst then record.asArray else record, false⟩, none⟩]
+  if let some c := options.cycle then
+    if let some t := markType c.values then
+      cols := cols ++ [⟨c.mark,t,t.base.defaultCollation⟩,⟨c.path,⟨record.asArray,false⟩,none⟩]
+  return cols
+
+def traversalScope (opts : CTEOptions) (nested : Bool) : TraversalScope :=
+  if opts.traversal then .generated (traversalExtras opts).length nested else .ordinary
+
+def recursiveStepBinding (name : Name) (ordinary : List OutputColumn) (opts : CTEOptions) : CTEBinding :=
+  ⟨name,ordinary ++ traversalExtras opts,traversalScope opts true⟩
+
+def traversalColumns (options : CTEOptions) (output : List OutputColumn) : Except TraversalError (List OutputColumn) := do
+  unless options.traversal do return output
+  unless cycleMarksKnown options do throw .unsupported
+  if let some s := options.search then
+    traversalKeys output s.keys
+    if output.any (·.name == s.sequenceName) then throw .badName
+  if let some c := options.cycle then
+    traversalKeys output c.keys
+    if c.mark == c.path || output.any (fun col => col.name == c.mark || col.name == c.path) ||
+       options.search.any (fun s => s.sequenceName == c.mark || s.sequenceName == c.path) then throw .badName
+  return output ++ traversalExtras options
+
+/-- A recursive SEARCH/CYCLE operand that is itself a set operation can be
+flattened or retained as a subquery by PostgreSQL. The direct SELECT/VALUES
+operands have a single RangeTblRef on both sides of the top-level UNION. -/
+def traversalLeaf (q : Advanced.Query) := match q.body with
+  | .select _ | .values _ => true
+  | _ => false
+
+def traversalRange (name : Name) : Advanced.From → Bool
+  | .table n _ _ schema => schema.isNone && n == name
+  | .join _ a b _ => traversalRange name a || traversalRange name b
+  | _ => false
+
+def traversalDirectSelf (name : Name) (q : Advanced.Query) := match q.body with
+  | .select s => s.source.any (traversalRange name)
+  | _ => false
+
+def traversalOperands (opts : CTEOptions) (name : Name) (left right : Advanced.Query) :=
+  !opts.traversal || (traversalLeaf left && traversalLeaf right && traversalDirectSelf name right)
+
 /-- Local RECURSIVE names hide inherited bindings before any definition is
 analyzed. Forward dependencies are a separate explicit coverage boundary. -/
 def recursiveOuterEnv (env : CTEEnv) (ctes : List Advanced.CTE) : CTEEnv :=
@@ -29,6 +102,8 @@ mutual
     let localHidden := hidden || (query.ctes.map Advanced.CTE.name).contains target
     let definitions := recursiveCTEReferences target (if query.recursive then localHidden else hidden) allowed query.ctes
     let body := match _bodyEq : query.body with
+      | .namedWindows s _ es => (recursiveSelectReferences target localHidden false s).append (recursiveExprsReferences target localHidden es)
+      | .fetchWithTies q => recursiveReferences target localHidden false q
       | .values rows => (rows.attach.map fun (row : {r : List Advanced.Expr // r ∈ rows}) =>
           have : sizeOf row.val < sizeOf rows := List.sizeOf_lt_of_mem row.property
           recursiveExprsReferences target localHidden row.val).foldl RecursiveReferences.append ⟨0, true⟩
@@ -58,8 +133,12 @@ mutual
 
   def recursiveSourceReferences (target : Name) (hidden allowed : Bool) (source : Advanced.From) : RecursiveReferences :=
     match source with
+    | .decorated base _ es => (recursiveSourceReferences target hidden allowed base).append (recursiveExprsReferences target hidden es)
     | .table name _ _ schema =>
       if !hidden && schema.isNone && name == target then ⟨1, allowed⟩ else ⟨0, true⟩
+    | .xmlTable _ args .. => recursiveExprsReferences target hidden args
+    | .functionTable _ calls => recursiveExprsReferences target hidden calls
+    | .rangeFunction call .. => recursiveExprReferences target hidden call
     | .derivedAnonymous query _ => recursiveReferences target hidden allowed query
     | .derived query _ _ _ => recursiveReferences target hidden allowed query
     | .join kind left right condition =>
@@ -82,17 +161,17 @@ mutual
   expressions retain ordinary traversal, and nested WITH scopes still shadow. -/
   def recursiveExprReferences (target : Name) (hidden : Bool) (expr : Advanced.Expr) : RecursiveReferences :=
     match expr with
-    | .literal _ | .null | .decimal _ | .parameter _ | .column .. | .contextValue _ | .countAll => ⟨0, true⟩
-    | .exists child | .scalarQuery child => recursiveReferences target hidden false child
+    | .literal _ | .null | .setToDefault | .decimal _ | .parameter _ | .column .. | .contextValue _ | .rowNumber _ | .countAll => ⟨0, true⟩
+    | .exists child | .scalarQuery child | .arrayQuery child => recursiveReferences target hidden false child
     | .inQuery arg child | .quantifiedQuery _ _ arg child => (recursiveExprReferences target hidden arg).append (recursiveReferences target hidden false child)
-    | .cast arg _ | .collate arg _ | .unary _ arg | .aggregate _ arg _ | .isNull arg _ | .extract _ arg =>
+    | .cast arg _ | .collate arg _ | .unary _ arg | .aggregate _ arg _ | .fieldSelect arg _ | .isNull arg _ | .extract _ arg =>
       recursiveExprReferences target hidden arg
     | .binary _ left right | .concat left right | .distinctFrom left right _
     | .pattern left right _ | .regex left right _ _ | .jsonAccess _ left right
     | .jsonExistence _ left right | .containment left right _ | .overlap left right
     | .quantifiedComparison _ _ left right | .nullIf left right | .filteredAggregate left right =>
       (recursiveExprReferences target hidden left).append (recursiveExprReferences target hidden right)
-    | .array args | .row args | .substring _ args | .coalesce args | .greatest args | .least args | .call _ args =>
+    | .array args | .row args | .pgScalar _ args | .substring _ args | .coalesce args | .greatest args | .least args | .call _ args =>
       recursiveExprsReferences target hidden args
     | .namedCall _ args => recursiveArgumentReferences target hidden args
     | .subscript base indices =>
@@ -180,6 +259,7 @@ mutual
   def uniformDefaultExpr (expr : Advanced.Expr) : Bool :=
     match expr with
     | .literal _ | .null | .decimal _ | .parameter _ | .column .. => true
+    | .setToDefault => false
     | .contextValue value => value == .systemUser
     | .collate .. => false
     | .cast arg target => target.name.scalarBase != .name && uniformDefaultExpr arg
@@ -188,8 +268,8 @@ mutual
     | .jsonExistence _ left right | .containment left right _ | .overlap left right
     | .quantifiedComparison _ _ left right | .nullIf left right
     | .filteredAggregate left right => uniformDefaultExpr left && uniformDefaultExpr right
-    | .unary _ arg | .aggregate _ arg _ | .isNull arg _ | .extract _ arg => uniformDefaultExpr arg
-    | .array args | .row args | .substring _ args | .coalesce args | .greatest args | .least args =>
+    | .unary _ arg | .aggregate _ arg _ | .fieldSelect arg _ | .isNull arg _ | .extract _ arg => uniformDefaultExpr arg
+    | .array args | .row args | .pgScalar _ args | .substring _ args | .coalesce args | .greatest args | .least args =>
       uniformDefaultExprs args
     | .call name args => defaultCollationFunction name && uniformDefaultExprs args
     | .namedCall name args => defaultCollationFunction name && uniformDefaultArguments args
@@ -200,8 +280,9 @@ mutual
       (match otherwise with | none => true | some value => uniformDefaultExpr value)
     | .inList arg values => uniformDefaultExpr arg && uniformDefaultExprs values
     | .between arg lower upper _ => uniformDefaultExpr arg && uniformDefaultExpr lower && uniformDefaultExpr upper
+    | .rowNumber _ => false
     | .countAll => true
-    | .inQuery .. | .quantifiedQuery .. | .exists _ | .scalarQuery _ => false
+    | .inQuery .. | .quantifiedQuery .. | .exists _ | .scalarQuery _ | .arrayQuery _ => false
   termination_by sizeOf expr
   decreasing_by all_goals (simp_all <;> omega)
 
@@ -256,6 +337,8 @@ mutual
     let visible := query.ctes.map Advanced.CTE.name ++ locals
     uniformDefaultCTEs catalog env target (if query.recursive then visible else locals) query.ctes &&
     (match _bodyEq : query.body with
+      | .namedWindows .. => false
+      | .fetchWithTies q => uniformDefaultQuery catalog env target visible q
       | .values rows => (rows.attach.map fun (row : {r : List Advanced.Expr // r ∈ rows}) =>
           have : sizeOf row.val < sizeOf rows := List.sizeOf_lt_of_mem row.property
           uniformDefaultExprs row.val).all id
@@ -273,7 +356,11 @@ mutual
   def uniformDefaultSource (catalog : Catalog) (env : CTEEnv) (target : Name)
       (locals : List Name) (source : Advanced.From) : Bool :=
     match source with
+    | .decorated .. => false
     | .table name _ _ schema => uniformDefaultRelation catalog env target locals name schema
+    | .xmlTable _ args .. => uniformDefaultExprs args
+    | .functionTable _ calls => uniformDefaultExprs calls
+    | .rangeFunction call .. => uniformDefaultExpr call
     | .derivedAnonymous query _ => uniformDefaultQuery catalog env target locals query
     | .derived query _ _ _ => uniformDefaultQuery catalog env target locals query
     | .join _ left right condition =>

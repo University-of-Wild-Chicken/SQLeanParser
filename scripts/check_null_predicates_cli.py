@@ -209,6 +209,9 @@ def label_cases():
             )]
 
 
+RECORD_PREDICATE = "SELECT ROW(1) IS DISTINCT FROM NULL::RECORD"
+
+
 def boundaries():
     for sql, status, _ in analysis_boundaries():
         assert_report(["--assurance", "contract", sql], status, "contract")
@@ -219,6 +222,7 @@ def boundaries():
         'SELECT unknown_fn() ISNULL',
         'SELECT isnull(1)',
         'SELECT notnull(1)',
+        RECORD_PREDICATE,
     ]
     promoted = [
         ('SELECT (SELECT 1) IS DISTINCT FROM 1', (('?column?', 'bool', False),)),
@@ -232,9 +236,7 @@ def boundaries():
         assert_report(["--assurance", "contract", sql], "invalid", "contract")
     parse_boundaries = ["SELECT 1 IS DISTINCT 2", "SELECT 1 IS DISTINCT FROM",
                  "SELECT 1 IS NOT DISTINCT 2", "SELECT ISNULL", "SELECT 1 IS NOTNULL",
-                 "SELECT 1 IS DISTINCT FROM 1 ISNULL", "SELECT 1 IS DISTINCT FROM 2 IS DISTINCT FROM 3",
-                 # Valid PostgreSQL syntax; RECORD is outside the typed parser's coverage.
-                 "SELECT ROW(1) IS DISTINCT FROM NULL::RECORD"]
+                 "SELECT 1 IS DISTINCT FROM 1 ISNULL", "SELECT 1 IS DISTINCT FROM 2 IS DISTINCT FROM 3"]
     for sql in parse_boundaries:
         result = invoke(["--render-assurance", "identity"], stdin=sql)
         report = json.loads(result.stdout)
@@ -315,6 +317,10 @@ def main():
     errors_sql, error_states = error_script(errors, error_rendered)
     boundary_sql, states = analysis_script()
     with connection(args) as psql:
+        for query in (RECORD_PREDICATE, replay("postgres", RECORD_PREDICATE)["sql"].removesuffix(";")):
+            observed = run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"],
+                           input=query + ";\n" + query + "\n\\gdesc")
+            assert observed.stdout.splitlines() == ["t", "?column?|boolean"], (query, observed)
         for script, expected in ((values_sql, values), (null_sql, nulls), (errors_sql, error_states)):
             result = run([*psql, "-X", "-q", "-v", "ON_ERROR_STOP=1"], input=script, timeout=120)
             validate_results(parse_results(result.stdout), expected)

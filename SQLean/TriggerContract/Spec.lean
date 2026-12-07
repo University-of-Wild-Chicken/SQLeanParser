@@ -1,0 +1,197 @@
+import SQLean.ConstraintActions
+import SQLean.ConversionContract.Spec
+import SQLean.SelectContract.Spec
+
+namespace SQLean.TriggerContract
+open Advanced SelectContract
+
+def profileName := "sqlean-pg16-create-trigger-v0.1"
+
+structure Target where
+  schema : Name
+  name : Name
+  kind : String
+  privilege : Bool
+  systemProtected : Bool
+  child : Bool
+  hasPartitions : Bool
+  /-- Positive physical attnums in order, including placeholders for dropped columns. -/
+  attributes : List (Option Name)
+  generated : List Name
+  constraints : List Name
+  deriving Repr, BEq, Inhabited
+
+structure Existing where
+  schema : Name
+  relation : Name
+  name : Name
+  internal : Bool
+  clone : Bool
+  constraint : Bool
+  deriving Repr, BEq, Inhabited
+
+structure State where
+  database : Name
+  searchPath : List Name
+  usableSchemas : List Name
+  targets : List Target
+  closedFunctions : List Name
+  functions : List ConversionContract.Proc
+  triggers : List Existing
+  deriving Repr, BEq, Inhabited
+
+def legal (ts : Catalog) (s : State) : Bool :=
+  !s.database.isEmpty && s.searchPath.Nodup && s.searchPath.all s.usableSchemas.contains &&
+  (s.targets.map fun t => (t.schema,t.name)).Nodup && s.targets.all (fun t =>
+    t.generated.Nodup && t.generated.all (t.attributes.contains ∘ some) && t.constraints.Nodup &&
+    ts.any fun r => r.name == t.name && r.schema == some t.schema && r.columns.map Column.name == t.attributes.reduceOption) &&
+  s.closedFunctions.Nodup && (s.functions.map fun f => (f.schema,f.name,f.args)).Nodup &&
+  (s.functions.map (·.oid)).Nodup && s.functions.all (fun f => f.oid > 0 && s.closedFunctions.contains f.name) &&
+  (s.triggers.map fun x => (x.schema,x.relation,x.name)).Nodup
+
+inductive Error where
+  | syntax | privilege | feature | kind | definition | unknownFunction | duplicate | column | duplicateColumn | args | outside
+  deriving Repr, BEq
+
+def resolve (s : State) (r : ConstraintRef) : Except Error Target := do
+  unless r.database.all (· == s.database) && r.schema.all s.usableSchemas.contains do throw .outside
+  let path := (r.schema.map List.singleton).getD s.searchPath
+  let some t := path.findSome? (fun ns => s.targets.find? fun t => t.schema == ns && t.name == r.name) | throw .outside
+  return t
+
+def eventBit : TriggerEvent → Nat
+  | .insert => 4 | .delete => 8 | .update _ => 16 | .truncate => 32
+
+def columnNames (c : TriggerDefinition) := c.events.flatMap fun e => match e with
+  | .update ns => ns | _ => []
+
+def syntactic (c : TriggerDefinition) : Except Error Unit := do
+  unless !c.events.isEmpty && (c.events.map eventBit).Nodup do throw .syntax
+  let a := c.attributes
+  if ConstraintActions.conflicts a then throw .syntax
+  if c.constraint then
+    if c.replace then throw .feature
+    unless c.timing == .after && c.rowLevel && c.transitions.isEmpty do throw .syntax
+  else unless c.fromRelation.isNone && c.attributes.isEmpty do throw .syntax
+  if a.contains .notValid || a.contains .noInherit then throw .feature
+
+def actionError (c : TriggerDefinition) : Option String :=
+  match syntactic c with
+  | .error .syntax => some "42601"
+  | .error .feature => some "0A000"
+  | _ => none
+
+def targets (s : State) (c : TriggerDefinition) : Except Error (Target × Option Target) := do
+  let t ← resolve s c.relation
+  let instead := c.timing == .insteadOf
+  let trunc := c.events.contains .truncate
+  match t.kind with
+  | "r" | "p" | "f" =>
+    if instead || (t.kind == "f" && c.constraint) then throw .kind
+    if t.kind == "p" && c.rowLevel && !c.transitions.isEmpty then throw .feature
+  | "v" => if (c.rowLevel && !instead) || trunc then throw .kind
+  | _ => throw .kind
+  if t.systemProtected then throw .privilege
+  let ref ← c.fromRelation.mapM (resolve s)
+  unless t.privilege && ref.all (·.privilege) do throw .privilege
+  if (trunc && c.rowLevel) || (instead && (!c.rowLevel || c.condition.isSome || !(columnNames c).isEmpty)) then throw .feature
+  for x in c.transitions do
+    unless x.table do throw .feature
+    if ["v","f"].contains t.kind then throw .kind
+    if t.child && c.rowLevel then throw .feature
+    unless c.timing == .after do throw .definition
+    if trunc || c.events.length != 1 || !(columnNames c).isEmpty then throw .feature
+    if x.old && c.events.contains .insert || !x.old && c.events.contains .delete then throw .definition
+  unless (c.transitions.map (·.name)).Nodup && (c.transitions.map (·.old)).Nodup do throw .definition
+  if t.hasPartitions && c.rowLevel then throw .outside
+  return (t,ref)
+
+def qualifiedRows (cols : List OutputColumn) := (Scope.ofOutput "old" cols).append (Scope.ofOutput "new" cols)
+
+def permittedRows (c : TriggerDefinition) (t : Target) (cols : List OutputColumn) : Scope := Id.run do
+  let old := if c.rowLevel && !c.events.contains .insert then Scope.ofOutput "old" cols else Scope.empty
+  let newCols := if c.timing == .before then cols.filter (fun x => !t.generated.contains x.name) else cols
+  let newScope := if c.rowLevel && !c.events.contains .delete then Scope.ofOutput "new" newCols else Scope.empty
+  return old.append newScope
+
+def wholeRowsAllowed (c : TriggerDefinition) (t : Target) :=
+  c.rowLevel && !c.events.contains .insert && !c.events.contains .delete &&
+  (c.timing != .before || t.generated.isEmpty)
+
+def wholeRowAllowed (c : TriggerDefinition) (t : Target) (old : Bool) := c.rowLevel &&
+  (if old then !c.events.contains .insert else !c.events.contains .delete && (c.timing != .before || t.generated.isEmpty))
+
+inductive WhenValid (p : Profile) (c : TriggerDefinition) (t : Target) (cols : List OutputColumn) : Option TriggerWhen → Prop where
+  | absent : WhenValid p c t cols none
+  | expression (full : PredicateValidCore NoSubqueries p [] [] (qualifiedRows cols) (some e) [])
+      (allowed : PredicateValidCore NoSubqueries p [] [] (permittedRows c t cols) (some e) []) :
+      WhenValid p c t cols (some (.expression e))
+  | rowNull (allowed : wholeRowAllowed c t old = true) : WhenValid p c t cols (some (.rowNull old neg))
+  | rows (allowed : wholeRowsAllowed c t = true) : WhenValid p c t cols (some (.compareRows order neg))
+
+/-- The projected pg_trigger row and referenced identities. Replacement retains the
+    existing trigger identity. The condition is independently certified on the AST. -/
+structure Descriptor where
+  schema : Name
+  relation : Name
+  name : Name
+  handler : Nat
+  mask : Nat
+  attributes : List Nat
+  arguments : List String
+  oldTable : Option Name
+  newTable : Option Name
+  fromRelation : Option (Name × Name)
+  constraint : Bool
+  deferrable : Bool
+  initiallyDeferred : Bool
+  hasCondition : Bool
+  replaced : Bool
+  deriving Repr, BEq, Inhabited
+
+def install (s : State) (c : TriggerDefinition) (t : Target) (ref : Option Target) : Except Error Descriptor := do
+  let r := c.function
+  unless s.closedFunctions.contains r.name && r.database.all (· == s.database) && r.schema.all s.usableSchemas.contains do throw .outside
+  let path := (r.schema.map List.singleton).getD s.searchPath
+  let some f := path.findSome? (fun ns => s.functions.find? fun f => f.schema == ns && f.name == r.name && f.args.isEmpty)
+    | throw .unknownFunction
+  unless f.kind == "f" && !f.setResult do throw .outside
+  unless f.executable do throw .privilege
+  unless f.result == 2279 do throw .definition
+  let prior := s.triggers.find? (fun x => x.schema == t.schema && x.relation == t.name && x.name == c.name)
+  if let some x := prior then
+    if !c.replace || x.internal || x.clone || x.constraint then throw .duplicate
+  if c.constraint && t.constraints.contains c.name then throw .outside
+  if c.arguments.length > 32767 then throw .args
+  let ns := columnNames c
+  let cols ← ns.mapM (fun n => do
+    let some i := t.attributes.idxOf? (some n) | throw Error.column
+    return i+1)
+  unless cols.Nodup do throw .duplicateColumn
+  let timing := match c.timing with | .before => 2 | .after => 0 | .insteadOf => 64
+  let deferred := c.attributes.contains (.initiallyDeferred true)
+  return ⟨t.schema,t.name,c.name,f.oid,(c.events.map eventBit).sum + timing + c.rowLevel.toNat,cols,c.arguments,
+    (c.transitions.find? (·.old)).map (·.name),(c.transitions.find? (!·.old)).map (·.name),
+    ref.map (fun x => (x.schema,x.name)),c.constraint,deferred || c.attributes.contains (.deferrable true),deferred,
+    c.condition.isSome,prior.isSome⟩
+
+structure Certificate (p : Profile) (ts : Catalog) (state : Option State) (c : TriggerDefinition) where
+  inventory : State
+  target : Target
+  referenced : Option Target
+  scope : Scope
+  descriptor : Descriptor
+  supplied : state = some inventory
+  environment : WellFormedEnvironment ts [] ∧ SupportedEnvironment ts [] ∧ CollationEnvironment p ts
+  consistent : legal ts inventory = true
+  parserRules : syntactic c = .ok ()
+  checkedTargets : targets inventory c = .ok (target,referenced)
+  source : SourceValid p ts [] [] (some (.table target.name none [] (some target.schema))) scope []
+  predicate : WhenValid p c target scope.output c.condition
+  installed : install inventory c target referenced = .ok descriptor
+
+theorem not_certified_of_actionError (err : actionError c = some code) : ¬ Nonempty (Certificate p ts s c) := by
+  rintro ⟨cert⟩
+  simp [actionError,cert.parserRules] at err
+
+end SQLean.TriggerContract

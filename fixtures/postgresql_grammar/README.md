@@ -120,7 +120,7 @@ membership, child symbols, and ordered token concatenation, while acceptance
 checks the exact full input. Completeness, the intended precedence tree, and
 equivalence to PostgreSQL's parser remain separate obligations.
 
-The 45 Lean regressions include a constructive derivation independent of the
+The token-stream regressions include a constructive derivation independent of the
 interpreter, malformed-table and token rejection, exhausted fuel, 30 varied
 PostgreSQL token streams, and five malformed streams. The generator suite
 compares every XML shift, goto, enabled reduction, explicit error, and default
@@ -150,6 +150,36 @@ Several additional boundaries are essential:
 PostgreSQL itself separates raw parsing from semantic transformation; see the
 [PostgreSQL 16 parser-stage documentation](https://www.postgresql.org/docs/16/parser-stage.html).
 
+### Source entry modes
+
+`SQLean.PostgresGrammar.parseMode mode source` exposes all six
+`parse_toplevel` alternatives. The default accepts a statement list. The five
+fragment modes accept the following source forms.
+
+- `type-name` parses a `Typename`, for example `numeric(10,2)[]`.
+- `plpgsql-expr` parses a `PLpgSQL_Expr`, for example `a + 1 FROM t WHERE b`.
+  PostgreSQL defines this fragment as the clauses following a SELECT keyword.
+- `plpgsql-assign1`, `plpgsql-assign2` and `plpgsql-assign3` parse a
+  `PLAssignStmt`. Each selects its own entry production. PostgreSQL's C
+  action sets the target name count for that entry mode. The shared grammar
+  alone imposes no mode-specific name count.
+
+```sh
+lake exe sqlean_pg_grammar --mode type-name 'numeric(10,2)[]'
+lake exe sqlean --postgres-grammar --mode plpgsql-expr 'a + 1'
+lake exe sqlean_pg_grammar --mode plpgsql-assign2 'rec.amount := 3'
+python3 scripts/check_postgresql_grammar_modes_cli.py
+```
+
+For a fragment, the parser prepends the private control token designated in
+PostgreSQL's `parser.c`. The returned Lean value proves both the outer
+derivation with that marker and the derivation of its exact child subtree
+over the original source tokens. Reported token spellings and offsets refer
+to the input, and the renderer reproduces it exactly. Successful fragment reports include `parseMode`
+and `fragmentRoot` and have an empty `statementFamilies` list. A JSONL batch
+uses the selected mode for every record. PostgreSQL C actions, PL/pgSQL name
+resolution and execution remain outside this certificate.
+
 ## Synthetic witnesses and CLI corpus checks
 
 `synthetic.json` contains **6,156** deterministic grammar-derived statements
@@ -177,16 +207,16 @@ python3 scripts/check_postgresql_grammar_cli.py \
   --report-json .lake/postgresql-grammar-cli.json
 ```
 
-The CLI runner uses `.lake/build/bin/sqlean_pg_grammar --jsonl`. It replays
+The CLI runner uses `.lake/build/bin/sqlean_pg_grammar --jsonl`. An earlier checkpoint replayed
 **10,609 corpus records**: the 6,156 synthetic examples, all 276 earlier external
 audit statements, 50 unchanged examples each for functions, conditionals,
 pagination, extended types, and row locking, and the statement corpus's 3,924 unchanged
 positive examples plus three PostgreSQL-version boundary negatives.
-There are **10,606 accepted records and three expected rejections**; repeated
+That checkpoint had **10,606 accepted records and three expected rejections**; repeated
 SQL across corpora remains separate provenance evidence and the report also
 records the distinct-SQL count.
 
-All 125 outer families and **2,371 distinct reduction productions** are observed.
+That run observed all 125 outer families and **2,371 distinct reduction productions**.
 That production count is finite test coverage, not a proof that every production,
 combination, or PostgreSQL semantic action is covered. The
 [statement-family corpus inventory](../statement_families/inventory.json)
@@ -209,3 +239,38 @@ an in-process Lean certificate construction, not a portable serialized proof.
 The optional report records input hashes and the executable hash; C semantic
 actions, SQL catalog/type validity, and execution-preserving rendering remain
 separate obligations.
+
+
+## Production and statement coverage
+
+The current default-mode corpus exercises 12,978 inputs, with 12,975 grammar
+acceptances, three expected rejections and 2,398 observed productions.
+The separate production suite searches for a witness for each individual
+production in each relevant parser context. Across six raw entry modes, its
+2,581 source inputs exercise 3,283 distinct productions and all 125 statement
+families. The remaining production, number 148 (`opt_with → WITH_LA`), has an
+accepted token-stream witness. Its grammar FOLLOW set cannot supply either
+lookahead that the source lexer requires to emit `WITH_LA` there. Each count
+comes from the reductions of a public Lean parse of the witness. PostgreSQL C
+actions and typed SQL validity have their own coverage checks.
+[Witness generator](../../scripts/generate_postgresql_production_witnesses.py) ·
+[Production gate](../../scripts/check_postgresql_production_coverage.py) ·
+[Default corpus replay](../../docs/corpus/typed-coverage-v0.37/README.md)
+
+```sh
+python3 scripts/check_postgresql_production_coverage.py --report-json .lake/postgresql-production-coverage.json
+python3 scripts/check_postgresql_typed_families.py --report-json .lake/postgresql-typed-families.json
+```
+
+With `sqlean_pg_grammar --prove-rejection`, a short syntax failure can carry `context-free-exclusion` evidence. The independent checker verifies closure of a candidate chart under every pinned context-free production, and proves that the root cannot derive the complete lexed token sequence. `Rejected.scanned` binds the certificate to the source lexer, including the selected raw-mode marker. The optional CLI search considers at most 16 parser tokens and 64 derivation depths. Lexical errors and an exhausted search carry no exclusion proof. The upstream PL/pgSQL diagnostics in `scripts/check_plpgsql_rejections_cli.py` exercise two SQL islands in unchanged malformed function bodies.
+
+
+## Typed parser entry modes
+
+`sqlean --postgres-typed --mode type-name 'SETOF int[3][]'` returns a typed declaration and its static result. `plpgsql-expr` accepts the target list and trailing clauses of a PL/pgSQL expression. The `plpgsql-assign1`, `plpgsql-assign2` and `plpgsql-assign3` entries preserve the assignment target, field and array steps, operator spelling, source query and PostgreSQL's requested name-component count. PostgreSQL's standalone type-name entry rejects `relation.column%TYPE`. It accepts anchored types in routine declarations through a different grammar production.
+
+Each successful fragment carries a complete grammar derivation, exact source reconstruction, and its typed projection. The JSON report includes the exact source and a normalized SQL rendering. The decoder distinguishes grammar rejection, a modeled native raw-action SQLSTATE, a missing typed projection, and a transition-budget limit.
+
+The static checker accepts an explicit relation catalog through `--schema`. Add `"rawModeVariables": []` for a closed empty procedural scope. A variable declaration supplies a `name` path, SQL `type`, optional numbered `position`, `writable` flag and named composite `fields`. A declaration such as `{"name":["blk","arr"],"type":"integer[]"}` supports checking `blk.arr[1] := 3` in assignment mode 2. Static validation reports the specific environment evidence required when a type, target, variable binding or assignment conversion falls outside the derivable cases.
+
+The public `TypedModes.parse` and `TypedModes.check` APIs expose separate syntax and static certificates. The native mode gate invokes PostgreSQL's `raw_parser` for all 1,276 non-default production witnesses, compares accepted node tags and assignment counts, checks the emitted SQL, and counts native structural equality. [Typed syntax](../../SQLean/PostgresGrammar/TypedModes/Syntax.lean) · [Static judgment](../../SQLean/PostgresGrammar/TypedModes/Spec.lean) · [PostgreSQL comparisons](../../scripts/check_typed_raw_modes_cli.py)

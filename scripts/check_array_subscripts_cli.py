@@ -11,7 +11,6 @@ from check_postgresql_cli import connection, marker, parse_results, run
 from check_renderer_corpus import parameters
 
 FIXTURES = ROOT / "fixtures/array_subscripts"
-LABEL_SYNTAX_GAPS = {"SELECT NULL::FLOAT", "SELECT (NULL::FLOAT[])[1]"}
 
 
 def load_cases():
@@ -30,20 +29,17 @@ def load_cases():
 
 
 def label_cases():
-    """Keep every native observation, with two explicit parser exclusions."""
+    """Check every pinned native output-label observation."""
     rows = json.loads((FIXTURES / "labels.json").read_text())
     assert len(rows) == len({row["sql"] for row in rows}) == 87
     assert all(set(row) == {"sql", "name", "type"} for row in rows)
-    assert {row["sql"] for row in rows if row["sql"] in LABEL_SYNTAX_GAPS} == LABEL_SYNTAX_GAPS
-    supported = [{
+    return [{
         "sql": row["sql"], "parameter_types": "", "parameter_values": [],
         # Only the name is asserted here; full type/nullability checks use the
         # independently authored 50-case population, not fabricated metadata.
         "output_columns": [{"name": row["name"]}],
         "postgres_display_type": row["type"],
-    } for row in rows if row["sql"] not in LABEL_SYNTAX_GAPS]
-    assert len(supported) == 85
-    return supported
+    } for row in rows]
 
 
 def label_validity(case):
@@ -110,16 +106,16 @@ def boundaries():
         "SELECT (ARRAY[1])[]", "SELECT (ARRAY[1])[1:2:3]",
         "SELECT ARRAY[1,2][1]", "SELECT CAST('{1,2}' AS INTEGER[])[1]",
         "SELECT COALESCE(ARRAY[1],ARRAY[2])[1]",
-        "SELECT '{1,2}'::INTEGER[][1]",
-        *sorted(LABEL_SYNTAX_GAPS),
     ]
     for status, queries in (("invalid", invalid), ("unsupported", unsupported)):
         for sql in queries:
             assert_report(["--assurance", "contract", sql], status, "contract")
+    bounded_cast = replay("postgres", "SELECT '{1,2}'::INTEGER[][1]")["sql"]
+    assert "INTEGER[][1]" in bounded_cast, bounded_cast
     for sql in syntax:
         parse_failure(sql)
     assert_report(["--assurance", "checked", "SELECT (ARRAY[1])[1]"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(syntax) + 1
+    return len(invalid) + len(unsupported) + len(syntax) + 2
 
 
 def main():
@@ -153,6 +149,10 @@ def main():
     metadata_sql, metadata = describe_script(rows + labels, canonical + label_canonical)
     errors_sql, expected_errors = error_script(errors, error_canonical)
     with connection(args) as psql:
+        bounded = "SELECT '{1,2}'::integer[][1] AS a"
+        for source_sql in (bounded,replay("postgres",bounded)["sql"]):
+            query = "SELECT pg_typeof(a),a::text,a[1] FROM (" + source_sql.rstrip().removesuffix(";") + ") AS v;"
+            assert run([*psql,"-XqAt","-v","ON_ERROR_STOP=1"],input=query).stdout.strip() == "integer[]|{1,2}|1"
         result = run([*psql, "-X", "-q", "-v", "ON_ERROR_STOP=1"], input=values_sql, timeout=120)
         validate_results(parse_results(result.stdout), values)
         result = run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"], input=metadata_sql, timeout=120)
@@ -162,7 +162,7 @@ def main():
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
     print("PASS: 50 subscript/slice certificates, 50 unchanged source renderings and 50 SQLite rejections")
     print(f"PASS: {count} boundaries; PostgreSQL {version}: {len(values)} value/OID observations")
-    print(f"PASS: {len(metadata)} descriptors, 85 output-label certificates and {len(expected_errors)} expected errors")
+    print(f"PASS: {len(metadata)} descriptors, {len(labels)} output-label certificates and {len(expected_errors)} expected errors")
     print("Scope: exact static types and finite native observations; source corpus SQL is never executed.")
 
 

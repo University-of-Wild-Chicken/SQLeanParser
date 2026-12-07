@@ -54,6 +54,17 @@ RUNTIME_CASES = [
      "int", [2147483647], "22003"),
 ]
 
+# PostgreSQL's LIMIT ALL is an explicit NULL limit. These rows also exercise
+# the written position of a parameterized offset on either side of that bound.
+LIMIT_ALL_CASES = [
+    {"sql": "SELECT id FROM page_rows ORDER BY id LIMIT ALL;", "parameter_types": "",
+     "parameter_values": [], "expected_rows": [[1], [2], [3], [4], [5], [6]]},
+    {"sql": "SELECT id FROM page_rows ORDER BY id LIMIT ALL OFFSET $1;", "parameter_types": "int",
+     "parameter_values": [2], "expected_rows": [[3], [4], [5], [6]]},
+    {"sql": "SELECT id FROM page_rows ORDER BY id OFFSET $1 LIMIT ALL;", "parameter_types": "int",
+     "parameter_values": [4], "expected_rows": [[5], [6]]},
+]
+
 
 def load_cases():
     synthetic = json.loads((FIXTURES / "synthetic.json").read_text())
@@ -89,9 +100,10 @@ def boundary_checks():
     ]
     for sql, types, status in checks:
         validity(sql, types, status)
-    # Deliberately retain the narrower comma spelling: expression pagination
-    # would reverse anonymous lexical slot identity when normalized to OFFSET.
-    for sql in ("SELECT 1 LIMIT ?, ?", "SELECT 1 LIMIT $1, 2", "SELECT 1 LIMIT ALL"):
+    # Comma syntax is SQLite-specific. ALL is a complete PostgreSQL limit value.
+    rejected = ("SELECT 1 LIMIT ?, ?", "SELECT 1 LIMIT $1, 2", "SELECT 1 OFFSET ALL",
+                "SELECT 1 LIMIT (ALL)", "SELECT 1 LIMIT ALL + 1", "SELECT 1 LIMIT ALL LIMIT 1")
+    for sql in rejected:
         result = subprocess.run([str(EXE), "--assurance", "syntax", sql], cwd=ROOT,
                                 capture_output=True, text=True, timeout=30)
         assert result.returncode != 0, (sql, result.stdout)
@@ -100,7 +112,7 @@ def boundary_checks():
     replay("sqlite", "SELECT 1 LIMIT 1, 2")
     for sql, types, _, _ in RUNTIME_CASES:
         validity(sql, types)
-    return len(checks) + 5 + len(RUNTIME_CASES)
+    return len(checks) + len(rejected) + 2 + len(RUNTIME_CASES)
 
 
 def prepare_capture(sql, types, values, *, error=False):
@@ -228,7 +240,13 @@ def main():
     boundaries = boundary_checks()
     errors = [replay("postgres", sql)["sql"] for sql, _, _, _ in RUNTIME_CASES]
     sqlite_count = sqlite_check(synthetic, rendered)
-    script, expected = postgres_script(synthetic, rendered, errors)
+    all_rendered = []
+    for case in LIMIT_ALL_CASES:
+        validity(case["sql"], case["parameter_types"])
+        canonical = replay("postgres", case["sql"])["sql"]
+        validity(canonical, case["parameter_types"])
+        all_rendered.append({"postgres": canonical})
+    script, expected = postgres_script(synthetic + LIMIT_ALL_CASES, rendered + all_rendered, errors)
     with connection(args) as psql:
         result = run([*psql, "-X", "-q", "-v", "ON_ERROR_STOP=1"], input=script, timeout=120)
         actual = parse_results(result.stdout)
@@ -239,6 +257,7 @@ def main():
     print("PASS: 50 full-validity synthetic SELECTs in 3 rendering profiles; "
           "50 unchanged concrete SELECTs in identity/PostgreSQL profiles; "
           "exact parameter maps and canonical rechecks")
+    print("PASS: LIMIT ALL and both OFFSET orders in 3 PostgreSQL source/canonical pairs")
     print(f"PASS: {boundaries} static/grammar boundaries; SQLite {sqlite3.sqlite_version}: "
           f"{sqlite_count} bound executions; PostgreSQL {version}: {len(expected)} real EXECUTE observations")
     print("Scope: full-query static validity for synthetic cases; external query bodies are not "
