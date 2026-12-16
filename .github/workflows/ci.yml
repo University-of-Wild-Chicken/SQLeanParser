@@ -143,7 +143,24 @@ jobs:
           sudo apt-get "${ubuntu_sources[@]}" --snapshot "$pg_snapshot" update
           apt-get "${ubuntu_sources[@]}" --snapshot "$pg_snapshot" download "postgresql-16=$pg_version" "postgresql-client-16=$pg_version" \
             "postgresql-plpython3-16=$pg_version" "postgresql-server-dev-16=$pg_version"
-          sudo apt-get "${ubuntu_sources[@]}" install --yes --allow-downgrades --no-install-recommends ./*.deb bison
+          sudo apt-get "${ubuntu_sources[@]}" install --yes --allow-downgrades --no-install-recommends ./*.deb bison locales
+          python3 -m pip install 'psycopg[binary]==3.2.13'
+
+      - name: Prepare and verify the PostgreSQL bootstrap catalog
+        run: |
+          # Even with --no-locale, initdb imports the libc locales listed by locale -a.
+          # Generate the UTF-8 entries in SQLean/InitialCatalog/Collations.lean.
+          for name in en_{AG,AU,BW,CA,DK,GB,HK,IE,IL,IN,NG,NZ,PH,SG,US,ZA,ZM,ZW} \
+                      fr_{BE,CA,CH,FR,LU} zh_{CN,HK,SG,TW}; do
+            sudo localedef -i "$name" -f UTF-8 "$name.UTF-8"
+          done
+          PYTHONPATH=scripts python3 - <<'PY'
+          from check_initial_database_transitions_cli import local_cluster
+          from check_initial_objects_cli import check_initial
+
+          with local_cluster("/usr/lib/postgresql/16/bin") as conn:
+              check_initial(conn)
+          PY
 
       - name: Build Lean library, CLI, and tests
         uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6 # v1
@@ -308,7 +325,6 @@ jobs:
           python3 scripts/check_polymorphic_source_calls.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/polymorphic-source-calls.json
       - name: Compare new static decisions to native analysis and compilation
         run: |
-          python3 -m pip install 'psycopg[binary]==3.2.13'
           python3 scripts/check_sql_additional_invocations_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/sql-additional-invocations.json
           python3 scripts/check_sql_polymorphic_families_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/sql-polymorphic-families.json
           python3 scripts/check_plpgsql_catalog_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/plpgsql-catalog-bodies.json

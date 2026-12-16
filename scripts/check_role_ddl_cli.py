@@ -15,7 +15,7 @@ FLAGS = [("SUPERUSER","rolsuper"), ("CREATEDB","rolcreatedb"), ("CREATEROLE","ro
 FLAG_SQL = "array_remove(ARRAY[" + ",".join(f"CASE WHEN {col} THEN '{f}' END" for f,col in FLAGS) + "],NULL)"
 # All fixture roles are password-free. Only free and renamed have no cluster
 # dependencies or memberships. Recognize newly created independently owned roles.
-ROWS = f"""SELECT json_build_object('bootstrap',pg_get_userbyid(10),'entries',(
+ROWS = rf"""SELECT json_build_object('bootstrap',pg_get_userbyid(10),'entries',(
   SELECT json_agg(json_build_object('name',rolname, 'flags',{FLAG_SQL},
       'admin', pg_has_role(current_user, oid, 'USAGE WITH ADMIN OPTION'),
       'dropClear',rolname IN ('r_free','r_renamed','new_role','Case Name'),

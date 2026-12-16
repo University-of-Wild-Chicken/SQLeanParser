@@ -439,8 +439,11 @@ the generated corpora. A second job builds the library, CLI, and test executable
 from scratch using `lean-toolchain`, runs the Lean and SQLite suites, then runs
 both PostgreSQL corpora and the actual parameter-execution check against
 PostgreSQL 16, including the rendering and dialect checks. Both jobs use Ubuntu
-24.04 and Python 3.12. PostgreSQL checks use
-temporary private clusters; no database secrets are required. New runs cancel
+24.04 and Python 3.12. Before building Lean, the integration job generates the
+27 libc UTF-8 locales in the [bootstrap profile](SQLean/InitialCatalog/Collations.lean)
+and checks the initial PostgreSQL catalog in a temporary private cluster.
+Even with `--no-locale`, `initdb` imports available system collations.
+PostgreSQL checks use temporary private clusters and require no database secrets. New runs cancel
 superseded runs for the same branch or pull request.
 
 The renderer CI replay sends **1,237 SELECT queries from the compatibility
