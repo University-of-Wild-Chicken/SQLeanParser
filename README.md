@@ -443,7 +443,10 @@ PostgreSQL 16, including the rendering and dialect checks. Both jobs use Ubuntu
 27 libc UTF-8 locales in the [bootstrap profile](SQLean/InitialCatalog/Collations.lean)
 and checks the initial PostgreSQL catalog in a temporary private cluster.
 Even with `--no-locale`, `initdb` imports available system collations.
-PostgreSQL checks use temporary private clusters and require no database secrets. New runs cancel
+The database option and setting domain checks run in a separate Bash step
+with `ulimit -Ss 8192` before starting PostgreSQL. This sets the 8 MiB soft
+stack limit assumed by the `max_stack_depth` checks. PostgreSQL checks use
+temporary private clusters and require no database secrets. New runs cancel
 superseded runs for the same branch or pull request.
 
 The renderer CI replay sends **1,237 SELECT queries from the compatibility

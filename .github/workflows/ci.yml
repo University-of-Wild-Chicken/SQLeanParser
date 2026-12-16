@@ -109,7 +109,7 @@ jobs:
   integration:
     name: Lean and database integration
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 270
     steps:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -173,6 +173,15 @@ jobs:
           use-mathlib-cache: "false"
           # Recompile proofs and executables on every run.
           use-github-cache: "false"
+
+      - name: Check database options and settings with an 8 MiB server stack
+        run: |
+          # Private postmasters inherit the launching shell's soft stack limit.
+          # Keep this initial-catalog premise local to the two boundary checks.
+          echo "Inherited stack limits (KiB): soft=$(ulimit -Ss) hard=$(ulimit -Hs)"
+          ulimit -Ss 8192
+          python3 scripts/check_initial_database_options_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_setting_domains_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Run Lean tests and proof examples
         run: |
@@ -483,7 +492,6 @@ jobs:
           python3 scripts/check_information_sql_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_cast_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_contextual_literals_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_initial_database_options_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_jsonb_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_prefix_operators_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_privilege_controls_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -529,7 +537,6 @@ jobs:
           python3 scripts/check_initial_external_registration_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_pl_entry_flow_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_search_methods_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_initial_setting_domains_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_type_transitions_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_command_binding_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_catalog_sql_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin

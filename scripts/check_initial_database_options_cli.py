@@ -144,8 +144,10 @@ def missing_path(conn, text):
 
 def stack_limit(conn, text):
     import psycopg
-    require(resource.getrlimit(resource.RLIMIT_STACK)[0] == 8 * 1024**2 and
-            conn.execute(CATALOG).fetchone() == ([],), "expected 8 MiB stack and empty postgresql.auto.conf")
+    soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
+    require(soft == 8 * 1024**2,
+            ("expected 8 MiB soft stack before starting PostgreSQL", text, {"soft": soft, "hard": hard}))
+    require(conn.execute(CATALOG).fetchone() == ([],), ("expected empty postgresql.auto.conf", text))
     try:
         conn.execute(text, prepare=False)
     except psycopg.Error as exc:
