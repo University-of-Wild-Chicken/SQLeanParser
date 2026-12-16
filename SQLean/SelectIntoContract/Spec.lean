@@ -14,6 +14,31 @@ def hasSelect (q : Advanced.Query) : Bool := match _h : q.body with
 termination_by sizeOf q
 decreasing_by all_goals (cases q; simp_all; omega)
 
+/-- An INTO inside a scalar subquery is not a top-level destination.
+In a set operation the left input is processed before the right input.
+Discharge that prerequisite for a literal SELECT, leaving relation and
+expression failures in other left inputs to the ordinary analyzer. -/
+def misplaced : IntoPlacement → Bool
+  | .scalar _ => true
+  | .right l _ _ =>
+    match l.body with
+    | .select s => l == {body := .select {items := s.items}} && s.items.length ≤ 1664 &&
+        s.items.all (fun
+          | .expression (.literal (.int n)) _ => n ≤ 2147483647
+          | .expression (.literal (.bool _)) _ => true
+          | _ => false)
+    | _ => false
+
+inductive RejectedInto : Advanced.Statement → Prop where
+  | placement (misplacedSite : misplaced site = true) (destination : hasSelect child = true) :
+      RejectedInto (.misplacedInto site target child)
+
+def reject? (site : IntoPlacement) (target : SelectIntoTarget) (child : Advanced.Query) :
+    Option (PLift (RejectedInto (.misplacedInto site target child))) := do
+  if h : misplaced site then
+    if k : hasSelect child then return ⟨.placement h k⟩
+  none
+
 def targetNamespace (ns : TableNamespace.State) (temp : Name) (t : SelectIntoTarget) :=
   if t.relation.schema == some "pg_temp" then temp else
     t.relation.schema.getD (if t.persistence == .temporary then temp else ns.creationSchema)

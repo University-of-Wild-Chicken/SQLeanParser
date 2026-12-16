@@ -5,6 +5,33 @@ import Tests.Support
 namespace SQLean.Tests
 open Advanced PLpgSQL
 
+example (ordinary : ∀ s, expr ≠ Advanced.Expr.literal (.text s)) :
+    conditionFits false expr type = SelectContract.acceptsBase .bool type := by
+  cases expr <;> simp [conditionFits]
+
+example : conditionFits false (.literal (.text raw)) (some ⟨.text, false⟩) =
+    SelectContract.LiteralInput.boolean raw := by
+  change (false || false || SelectContract.LiteralInput.boolean raw) = _
+  simp
+
+example : conditionFits false (.cast (.literal (.text "t")) ⟨.text, []⟩)
+    (some ⟨.text, false⟩) = false := by decide
+
+example (assigned : valueAssignable expr type .bool = true) :
+    conditionFits true expr type = true := by simp [conditionFits, assigned]
+
+example : conditionFits true (.literal (.int 1)) (some ⟨.int32, false⟩) = true := by decide
+example : conditionFits false (.literal (.int 1)) (some ⟨.int32, false⟩) = false := by decide
+
+example : scalarBinding {} (.parameter (.numbered 1)) initialLocals = .error .missingParameter := by
+  simp [scalarBinding, imageComparison, bindExpr, Context.special, initialLocals]
+  <;> rfl
+
+example : scalarSQL {} (.parameter (.numbered 1)) [⟨"$1", ⟨.int32, false⟩, false, none⟩] =
+    some (.column none "$1") := by
+  simp [scalarSQL, scalarBinding, imageComparison, bindExpr, Context.special]
+  <;> rfl
+
 example : Reaches (.caseStmt (some .null) (.whenArm [.null] (.returnVoid .done) .missing) .done) .raised :=
   .caseMiss rfl
 

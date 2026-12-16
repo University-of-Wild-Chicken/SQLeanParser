@@ -287,4 +287,23 @@ inductive Selects (state : String) : PLHandlers → PLProgram → Prop where
   | later (miss : conditions.any (conditionMatches state) = false) (selected : Selects state tail a) :
       Selects state (.more conditions action tail) a
 
+namespace Initial
+
+/-- PostgreSQL chooses the first matching arm. The witness records both
+the selected action and the non-matching earlier conditions. -/
+structure Choice (state : String) (handlers : PLHandlers) where
+  action : PLProgram
+  selected : Selects state handlers action
+
+def choose (state : String) : (hs : PLHandlers) → Option (Choice state hs)
+  | .last cs arm =>
+    if h : cs.any (conditionMatches state) then some ⟨arm,.last h⟩ else none
+  | .more cs arm tail => do
+    if h : cs.any (conditionMatches state) then return ⟨arm,.first h⟩
+    else
+      let rest ← choose state tail
+      return ⟨rest.action,.later (by simpa using h) rest.selected⟩
+
+end Initial
+
 end SQLean.PLpgSQL

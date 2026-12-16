@@ -1,4 +1,5 @@
 import SQLean.PostgresGrammar
+import SQLean.PostgresGrammar.ReductionErrors
 import SQLean.PostgresGrammar.TypedModes.Syntax
 import SQLean.AdvancedParser
 
@@ -98,7 +99,7 @@ private def localAction (tree : GrammarTree) : Option String := Id.run do
   if isRule tree "limit_clause" && cs.any (fun x => word x == ",") then return some "42601"
   if isRule tree "PLpgSQL_Expr" then
     if (fragmentTokens (cs[7]?.getD (.rule 0 []))).isEmpty &&
-        (words (cs[8]?.getD (.rule 0 []))).reverse.take 2 == ["ties","with"] then return some "42601"
+        cs[8]?.any ReductionErrors.withTies then return some "42601"
   if isRule tree "frame_extent" then
     let bounds := (cs.filter (isRule · "frame_bound")).map boundOrder
     let lo := bounds.headD 2

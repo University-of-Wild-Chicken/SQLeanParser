@@ -50,7 +50,7 @@ private theorem quantifiedOne_typed (quantifier : Advanced.ArrayQuantifier) :
     ExprValidCore (QueryValid .basicV35 [] []) [] [] .empty
       (quantifiedOneExpr quantifier) (some ⟨.bool, false⟩) [] :=
   .quantifiedQuery (a := .literal (.int 1)) (column := quantifiedOneColumn) (env := []) (selected := ⟨[.int32, .int32], .bool⟩)
-    (.int (by decide)) quantifiedOne_valid rfl
+    (.int (by decide)) quantifiedOne_valid rfl rfl
 
 private theorem quantifiedOne_collation (quantifier : Advanced.ArrayQuantifier) :
     ExprCollationValidCore (QueryValid .basicV35 [] []) .basicV35 [] [] .empty
@@ -82,7 +82,7 @@ private def quantifiedRowOneExpr : Advanced.Expr :=
 private theorem quantifiedRowOne_typed : ExprValidCore (QueryValid .basicV35 [] []) [] [] .empty
     quantifiedRowOneExpr (some ⟨.bool, true⟩) [] :=
   .quantifiedRowQuery (selected := [⟨[.int32, .int32], .bool⟩])
-    (.cons (.int (by decide)) .nil) quantifiedOne_valid (by decide) rfl rfl
+    (.cons (.int (by decide)) .nil) quantifiedOne_valid (by decide) rfl rfl rfl
 
 private theorem quantifiedRowOne_collation : ExprCollationValidCore (QueryValid .basicV35 [] [])
     .basicV35 [] [] .empty quantifiedRowOneExpr (some ⟨.bool, true⟩) .none :=
@@ -108,7 +108,7 @@ example : SelectValid .basicV35 [] []
 example (quantifier : Advanced.ArrayQuantifier) :
     ExprValidCore (QueryValid .basicV35 [] []) [] [] .empty
       (.quantifiedQuery .le quantifier .null quantifiedOne) (some ⟨.bool, true⟩) [] :=
-  .quantifiedQuery (a := .null) (column := quantifiedOneColumn) (env := []) (selected := ⟨[.int32, .int32], .bool⟩) .null quantifiedOne_valid rfl
+  .quantifiedQuery (a := .null) (column := quantifiedOneColumn) (env := []) (selected := ⟨[.int32, .int32], .bool⟩) .null quantifiedOne_valid rfl rfl
 
 /-- Child TEXT is finalized, whereas an array-expression quantifier selects
 against the array element type. The two overload obligations differ. -/
@@ -225,7 +225,8 @@ def quantifiedSubqueryContractTests : IO Nat := do
     quantifiedRejected sql "invalid" "quantified_row_subquery_arity"
     count := count + 1
   quantifiedRejected "SELECT (1,2) < ANY(SELECT '1',2)" "invalid" "quantified_row_subquery_signature"
-  quantifiedRejected "SELECT (ROW(1,2),3) = ANY(SELECT ROW(1,2),3)" "unsupported" "record_value"
+  SQLean.Tests.assert ((← quantifiedOutput "SELECT (ROW(1,2),3) = ANY(SELECT ROW(1,2),3)") ==
+    [⟨"?column?",⟨.bool,true⟩,none⟩]) "nested record equality resolves the record operator"
   for sql in ["SELECT ('a' COLLATE \"C\",'b' COLLATE \"POSIX\") < ANY(SELECT 'a','b')",
       "SELECT ROW(1) = ANY(SELECT 1)", "SELECT (1,NULL) <> ALL(SELECT 2,NULL::INTEGER)"] do
     discard <| quantifiedOutput sql

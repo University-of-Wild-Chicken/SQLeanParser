@@ -4,6 +4,7 @@ import argparse
 import json
 
 from check_array_types_cli import describe_script, reject_sqlite, validate_results, validity
+from initial_catalog_calls import check_call_context
 from check_assurance_cli import assert_report
 from check_extended_types_cli import database_script
 from check_pagination_cli import ROOT, replay, prepare_capture
@@ -101,8 +102,8 @@ def boundaries():
     ]
     for sql in invalid:
         assert_report(["--assurance", "contract", sql], "invalid", "contract")
-    for sql in ("SELECT ARRAY[JSON '{}'] = ARRAY[JSON '{}']", "SELECT DISTINCT ARRAY[JSON '{}']"):
-        assert_report(["--assurance", "contract", sql], "unsupported", "contract")
+    check_call_context(assert_report, "SELECT ARRAY[JSON '{}'] = ARRAY[JSON '{}']", "00000")
+    check_call_context(assert_report, "SELECT DISTINCT ARRAY[JSON '{}']", "42883")
     # Coarse types are deliberately insufficient for contextual element rules.
     assert_report(["--assurance", "checked", "SELECT ARRAY[1]"], "rejected", "checked")
     return len(invalid) + 3

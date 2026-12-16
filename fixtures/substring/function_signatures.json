@@ -35,6 +35,23 @@
   },
   {
     "inputs": [
+      "bit",
+      "integer"
+    ],
+    "name": "substring",
+    "output": "bit"
+  },
+  {
+    "inputs": [
+      "bit",
+      "integer",
+      "integer"
+    ],
+    "name": "substring",
+    "output": "bit"
+  },
+  {
+    "inputs": [
       "text",
       "text"
     ],

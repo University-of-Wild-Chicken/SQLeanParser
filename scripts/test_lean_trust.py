@@ -115,6 +115,16 @@ class LeanTrustSourceTests(unittest.TestCase):
         self.assertEqual(audit_import_groups(["ScopeContractMain", "Tests.ProjectTrust"]),
                          [("ScopeContractMain", ["Tests.ProjectTrust", "ScopeContractMain"])])
 
+    def test_closure_observes_same_size_edit_in_transitive_import(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "A.lean").write_text("import B")
+            module = root / "B.lean"
+            module.write_text("import C")
+            self.assertEqual(local_import_closure(root, "A"), {"A", "B", "C"})
+            module.write_text("import D")
+            self.assertEqual(local_import_closure(root, "A"), {"A", "B", "D"})
+
     def test_import_closure_ignores_comment_and_string_lookalikes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -160,7 +170,7 @@ class LeanTrustSourceTests(unittest.TestCase):
             "SQLean.SelectContract.Spec", "SQLean.SelectContract.Profile",
             "SQLean.SelectContract.ScalarSignatures", "SQLean.SelectContract.PgScalarSignatures", "SQLean.SelectContract.ExactBuiltinCatalog", "SQLean.SelectContract.StockOperators",
             "SQLean.SelectContract.Recursion",
-            "SQLean.SelectContract.ExpressionSpec", "SQLean.SelectContract.Collation",
+            "SQLean.SelectContract.ExpressionSpec", "SQLean.SelectContract.LiteralInput", "SQLean.SelectContract.JsonPathInput", "SQLean.SelectContract.Collation",
             "SQLean.SelectContract.CollationApplications", "SQLean.SelectContract.CollationRules",
             "SQLean.SelectContract.Values",
             "SQLean.CollationSyntax", "SQLean.CatalogSyntax",

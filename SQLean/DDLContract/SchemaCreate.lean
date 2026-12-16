@@ -15,6 +15,10 @@ def decode (source : String) : Except String (Option TableNamespace.State) := do
   return some st
 
 private def failure : Error → Failure
+  | .missingParent => invalid "postgresql.42P01" "No source relation in the registered search path"
+  | .missingType => invalid "postgresql.42704" "The declared OF type does not exist"
+  | .tableRowType => invalid "postgresql.42809" "A table row type cannot define a typed table"
+  | .permanentCommit => invalid "postgresql.42P16" "ON COMMIT requires a temporary table"
   | .lookup => unsupported "ddl.namespace_lookup" "Creation schema is outside the registered namespaces"
   | .privilege => invalid "postgresql.42501" "CREATE privilege is required in the target namespace"
   | .duplicate => invalid "postgresql.42P07" "A relation with this name already exists"

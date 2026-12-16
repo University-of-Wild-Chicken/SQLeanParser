@@ -33,7 +33,10 @@ private def checkBare (profile : Profile) (catalog : Catalog) (params : SelectCo
       if ha : ac.types = a.types then
         if hs : sc.types = sort.types then
           match hres : decoratedResult call (a.types ++ sort.types) (ac.derivations ++ sc.derivations) with
-          | .ok out => return ⟨out,_,.decorated written a.valid (ha ▸ ac.valid) sort.valid (hs ▸ sc.valid) hres⟩
+          | .ok out =>
+            if pairs : hypotheticalCollations call ac.derivations sc.derivations then
+              return ⟨out,_,.decorated written a.valid (ha ▸ ac.valid) sort.valid (hs ▸ sc.valid) hres pairs⟩
+            throw (invalid "postgresql.42P21" "Hypothetical argument and ordering key have conflicting collations")
           | .error issue =>
             if let some code := issue.sqlstate then throw (invalid ("postgresql." ++ code) "Aggregate result or argument type is invalid")
       throw (unsupported "aggregate_signature" "This decorated aggregate needs additional signature or ordering evidence")
@@ -44,17 +47,64 @@ def checkValue (profile : Profile) (catalog : Catalog) (params : SelectContract.
   | 0, _ => throw exhausted
   | fuel+1, e => do
   let gap := unsupported "aggregate_arithmetic" "Aggregate arithmetic requires registered numeric operands"
+  if wrapper : (arrayJsonInput e).isSome then
+    let arg := (arrayJsonInput e).get wrapper
+    let ⟨a,_,input⟩ ← checkBare profile catalog params scope keys fuel arg
+    if array : a.type.base.isArray then
+      return ⟨_,_,.arrayJson (Option.some_get wrapper).symm input array⟩
+    throw (unsupported "aggregate_array" "array_to_json needs an array-valued aggregate")
   match h : e with
+  | .row fields =>
+    let row ← checkCompleteExprCore NoSubqueries [] noSubqueryChecker fuel profile params .empty (.row fields)
+    match ht : row.type with
+    | some t => return ⟨⟨"row",t,none⟩,row.uses,by
+        rw [h]
+        exact ValueValid.constantRow (d := row.derivation)
+          (by rw [← ht]; exact row.valid) (by rw [← ht]; exact row.collationValid)⟩
+    | none => throw gap
+  | .concat l r =>
+    let ⟨a,_,left⟩ ← checkValue profile catalog params scope keys fuel l
+    let ⟨b,_,right⟩ ← checkValue profile catalog params scope keys fuel r
+    if let some _ := a.type.base.defaultCollation then throw gap
+    if let some _ := b.type.base.defaultCollation then throw gap
+    match sig : arrayConcatSignature (.known a.type) (.known b.type) with
+    | some selected =>
+      if ordinary : selected.output.collatable = false then
+        return ⟨_,_,h.symm ▸ ValueValid.arrayConcat left right sig ordinary⟩
+      throw gap
+    | none => throw gap
   | .binary op l r =>
-    if operation : arithmetic op then
+    if operation : numericOperation op then
       let ⟨a, _, left⟩ ← checkValue profile catalog params scope keys fuel l
       let ⟨b, _, right⟩ ← checkValue profile catalog params scope keys fuel r
       if num : a.type.base.numericRank.isSome && b.type.base.numericRank.isSome then
         match found : binarySignature op (some a.type) (some b.type) with
-        | some (some _) => return ⟨_, _, h.symm ▸ ValueValid.arithmeticExpr operation left right num found⟩
+        | some (some _) => return ⟨_, _, h.symm ▸ ValueValid.numericExpr operation left right num found⟩
         | _ => throw gap
       else throw gap
     else throw gap
+  | .least [l,r] =>
+    let ⟨a, _, left⟩ ← checkValue profile catalog params scope keys fuel l
+    let ⟨b, _, right⟩ ← checkValue profile catalog params scope keys fuel r
+    match found : extremumSignature [.known a.type,.known b.type] with
+    | some _ =>
+      if num : a.type.base.numericRank.isSome && b.type.base.numericRank.isSome then
+        return ⟨_, _, h.symm ▸ ValueValid.leastExpr left right num found⟩
+      if same : sameExtremum a b then
+        return ⟨_, _, h.symm ▸ ValueValid.sameLeast left right same found⟩
+      throw gap
+    | _ => throw gap
+  | .greatest [l,r] =>
+    let ⟨a, _, left⟩ ← checkValue profile catalog params scope keys fuel l
+    let ⟨b, _, right⟩ ← checkValue profile catalog params scope keys fuel r
+    match found : extremumSignature [.known a.type,.known b.type] with
+    | some _ =>
+      if num : a.type.base.numericRank.isSome && b.type.base.numericRank.isSome then
+        return ⟨_, _, h.symm ▸ ValueValid.greatestExpr left right num found⟩
+      if same : sameExtremum a b then
+        return ⟨_, _, h.symm ▸ ValueValid.sameGreatest left right same found⟩
+      throw gap
+    | _ => throw gap
   | .filteredAggregate agg f =>
     let ⟨c, uses, value⟩ ← checkBare profile catalog params scope keys fuel agg
     let pred ← checkPredicateCore _ [] (checkExpressionSubquery fuel profile catalog params [])
@@ -67,7 +117,14 @@ def checkValue (profile : Profile) (catalog : Catalog) (params : SelectContract.
       | some t =>
         if num : t.base.numericRank.isSome then
           return ⟨_, _, .constant leaf (ht ▸ x.valid) num⟩
-        else throw gap
+        if supported : extremumParameter t.base then
+          match pe : e with
+          | .parameter par =>
+            return ⟨_, x.uses, pe.symm ▸ ValueValid.boundParameter (p := par) (d := x.derivation)
+              (by rw [← pe, ← ht]; exact x.valid)
+              (by rw [← pe, ← ht]; exact x.collationValid) supported⟩
+          | _ => throw gap
+        throw gap
       | none => throw gap
     let ⟨c, uses, value⟩ ← checkBare profile catalog params scope keys (fuel+1) e
     return ⟨c, uses, .bare value⟩
@@ -136,7 +193,7 @@ def checkOrders (profile : Profile) (catalog : Catalog) (params : SelectContract
             return ⟨_, eq.symm ▸ OrdersValid.group stock mem input tail.property⟩
         throw (unsupported "aggregate_order_binding" "Sort label or grouped input reference is ambiguous or unregistered")
       | _ =>
-        if directExpr e then
+        if directExpr e || (e matches .binary ..) then
           let ⟨c, _, value⟩ ← checkValue profile catalog params scope keys (n+1) e
           if cmp : sortable c then return ⟨_, .aggregate stock value cmp tail.property⟩
           else throw (unsupported "aggregate_order_type" "Aggregate sort key requires a registered comparison")
@@ -182,6 +239,11 @@ def checkHaving (profile : Profile) (catalog : Catalog) (params : SelectContract
     Except Failure {uses // Having profile catalog params scope keys e uses}
   | _, none => .ok ⟨[],.absent⟩
   | 0, some _ => .error exhausted
+  | _+1, some (.literal (.bool _)) => .ok ⟨[],.boolean⟩
+  | _+1, some (.literal (.text raw)) =>
+      if h : LiteralInput.boolean raw = true then .ok ⟨[],.booleanInput h⟩
+      else .error (invalid "postgresql.22P02" "Invalid input syntax for type boolean")
+  | _+1, some .null => .ok ⟨[],.nullTest⟩
   | n+1, some (.binary op l r) => do
     if cmp : numericComparison op then
       let left ← checkNumeric profile catalog params scope keys (n+1) l
@@ -238,17 +300,18 @@ def analyze (profile : Profile) (catalog : Catalog) (params : SelectContract.Par
       let src ← input profile catalog params (analyze profile catalog params budget) fuel src
       match expanded : groupingShape groups with
       | none => throw (unsupported "aggregate_grouping_sets" "Grouping expansion exceeds the registered PostgreSQL bound")
-      | some shape =>
+      | some written =>
+      let shape := resolvedShape src.scope items written
       let keys ← checkGroups profile catalog params src.scope fuel shape.keys
       let ⟨out, _uses, projected⟩ ← checkItems profile catalog params src.scope keys.val fuel items
       let pred ← CorrelatedContract.checkCondition profile catalog params [src.scope] fuel whereClause
       let condition ← checkHaving profile catalog params src.scope keys.val fuel hav
       let sorting ← checkOrders profile catalog params src.scope keys.val out fuel orders
       let pagination := checkPaginationCore _ [] (checkExpressionSubquery fuel profile catalog params []) fuel profile params
-      let lim ← pagination limit
       let off ← pagination offset
+      let lim ← pagination limit
       return ⟨groupedOutputs shape items out, _, eq.symm ▸ Derivation.plain env.wellFormed env.collations env.supported present
-        src.valid expanded keys.property projected pred.property condition.property sorting.property lim.property off.property⟩
+        src.valid expanded rfl keys.property projected pred.property condition.property sorting.property lim.property off.property⟩
     else throw gap
   | _ => throw gap
 

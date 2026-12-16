@@ -66,16 +66,10 @@ The pinned parser implementations describe
 [namespace matching and conflicts](https://github.com/postgres/postgres/blob/f0595c3d839debdb140903621c1b44a4f4d86256/src/backend/parser/parse_relation.c)
 and [ordered locking-target selection](https://github.com/postgres/postgres/blob/f0595c3d839debdb140903621c1b44a4f4d86256/src/backend/parser/analyze.c).
 
-An absent qualified scalar column is not automatically a native SQL error:
-PostgreSQL may interpret it as a function applied to the relation's whole
-row. That notation, and bare relation-name whole-row projection, remain
-Unsupported because this profile has no composite-row typing environment.
-An unqualified `ctid`, `tableoid`, `xmin`, `xmax`, `cmin`, or `cmax` is also
-Unsupported when a visible base namespace would supply an implicit system
-column. Such a column can make a same-named derived output ambiguous;
-ordinary output metadata alone cannot settle the reference. Qualified
-declared columns, derived-only outputs, and table-column aliases that
-replace a system-column name within their namespace remain available.
+A missing qualified scalar column may be a function of the relation's
+whole row. Lookup of an arbitrary function in that position requires its
+own registry. A bare relation name has a separate rule when the table's
+schema is known. The base projection contract below covers that case.
 Undefined or ambiguous relation namespaces and duplicate actual column
 matches remain Invalid. A qualified reference requiring schema provenance
 that a legacy entry does not contain is Unsupported rather than guessed.
@@ -138,3 +132,65 @@ The verified input digest is
 at parent checkpoint `81ffa44e2b95c108f26f8a552853c2eef1adff7e`.
 This is an incremental development milestone. The full PostgreSQL release
 gate remains unmet.
+
+## Physical attributes and named composites
+
+The supplied `sqlean-pg16-base-projection-v0.1` contract handles direct
+projections from ordinary physical tables. The catalog contains `tables`
+and optionally `collations`. Separate relation-kind annotations, views,
+foreign tables and type lookup overrides need their own evidence. The
+assumed operators, casts and built-in types have their stock PostgreSQL 16
+identities. The scalar checker still exposes unresolved row and system
+references for callers that have no such table snapshot.
+
+The source, each ordinary projection item, subqueries and the WHERE
+predicate retain their original SELECT derivations. The additional
+projection rules leave the exposed columns unchanged. An ordinary
+column alias named `ctid` therefore takes precedence, and neither star
+expansion nor NATURAL JOIN acquires implicit fields. A direct projection
+of a hidden attribute records its one-based result position, physical
+table, attribute name and native type OID in `systemAttributes`. The
+four distinct types are `oid` (26) for `tableoid`, `tid` (27) for `ctid`,
+`xid` (28) for `xmin` and `xmax`, and `cid` (29) for `cmin` and `cmax`.
+Their nullability follows the range table entry through outer joins.
+
+In `SELECT u FROM qa.users AS u`, a bare `u` can denote the complete
+row after ordinary column lookup fails. The result column keeps the
+schema-qualified composite type `"qa"."users"` and its `typeIdentity`.
+Only a unique physical binding with an explicit schema provides this
+identity. Aliasing the table or its fields does not change the row type.
+
+The first unqualified hidden column missing from an explicit INNER or
+outer JOIN row yields SQLSTATE 42703. The current AST also represents a
+comma list as CROSS JOIN. In PostgreSQL the comma list in
+`SELECT ctid FROM qa.users, (SELECT 1 AS ctid) d` yields 42702. The
+rendered CROSS JOIN instead exposes the derived integer. The contract
+defers these unqualified references while their two namespaces share
+one tree. Qualified attributes of their component relations can still
+be checked independently.
+
+An SQL function with a single quoted or atomic SELECT can reuse this
+projection evidence. Simple integer, Boolean and text IN parameters keep
+their original numbered positions. A physical column takes precedence
+over a same-named argument. If an explicit JOIN hides that column, the
+argument can supply an unqualified reference in a one-item projection.
+Defaults, extra routine properties and more complex argument fallbacks
+remain outside this rule.
+
+A missing function argument used as a direct WHERE predicate has SQLSTATE
+42P02. The standalone query contract defers the same case because a caller
+may supply the parameter signature. A non-Boolean predicate yields 42804
+and malformed unknown Boolean input yields 22P02. Name resolution of the
+projection precedes predicate analysis.
+
+Scalar and SETOF result checks distinguish the four exact stock types, assignment
+of `oid` to integer or bigint, and text conversion by I/O. The named
+composite rule accepts an exact row identity and rejects a mismatched
+width. Other positional row coercions remain open. Invalid declared
+results have SQLSTATE 42P13 after successful body analysis. No function
+calls or data values are required by this rule.
+
+[The PostgreSQL 16.15 check](../scripts/check_system_attributes_cli.py)
+compares source and canonical forms by Parse and Describe, reads the
+native relation type identities, and validates SQL function creation in
+rolled-back transactions without invoking the functions.

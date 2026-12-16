@@ -147,6 +147,8 @@ structure FunctionResultColumn where
   name : Name
   type : ObjectTypeName
   collation : Option (List Name)
+  /-- Nonconstant type modifiers occupy this many expression slots in the enclosing range item. -/
+  modifierCount : Nat := 0
   deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- PostgreSQL RangeFunction. Each per-function descriptor belongs to one
@@ -160,6 +162,24 @@ structure FunctionTable where
   descriptors : List (List FunctionResultColumn)
   outerDescriptor : List FunctionResultColumn
   deriving Repr, BEq, DecidableEq, Inhabited
+
+def FunctionTable.hasModifiers (s : FunctionTable) : Bool :=
+  (s.descriptors.flatten ++ s.outerDescriptor).any (·.modifierCount != 0)
+
+/-- Each call precedes its own column modifiers in lexical order. The final
+AS clause, if present, contributes the remaining modifier expressions. -/
+def FunctionTable.operands (s : FunctionTable) (values : List α) :
+    Option (List (α × List α) × List α) := do
+  let mut remaining := values
+  let mut members := []
+  for cols in s.descriptors do
+    let call :: rest := remaining | none
+    let n := (cols.map FunctionResultColumn.modifierCount).sum
+    guard (n ≤ rest.length)
+    members := (call,rest.take n) :: members
+    remaining := rest.drop n
+  guard (remaining.length == (s.outerDescriptor.map FunctionResultColumn.modifierCount).sum)
+  return (members.reverse,remaining)
 
 inductive JsonFormat where
   | omitted | json (encoding : Option Name)
@@ -233,6 +253,7 @@ inductive XmlForm where
   | existsPath (beforeDoc afterDoc : Option XmlPassing)
   | parse (document : Bool) (preserveWhitespace : Option Bool)
   | serialize (document : Bool) (target : DataType) (indent : Option Bool)
+  | modifiedSerialize (document : Bool) (target : ObjectTypeName) (modifierCount : Nat) (indent : Option Bool)
   | element (name : Name) (attributes : List (Option Name)) (contentCount : Nat)
   | forest (labels : List (Option Name))
   | concat (count : Nat)
@@ -243,6 +264,7 @@ inductive XmlForm where
 def XmlForm.arity : XmlForm → Nat
   | .existsPath .. => 2
   | .parse .. | .serialize .. => 1
+  | .modifiedSerialize _ _ n _ => n + 1
   | .element _ attrs count => attrs.length + count
   | .forest labels => labels.length
   | .concat count => count
@@ -251,7 +273,7 @@ def XmlForm.arity : XmlForm → Nat
 
 def XmlForm.label : XmlForm → String
   | .existsPath .. => "xmlexists"
-  | .parse .. => "xmlparse" | .serialize .. => "xmlserialize"
+  | .parse .. => "xmlparse" | .serialize .. | .modifiedSerialize .. => "xmlserialize"
   | .element .. => "xmlelement" | .forest .. => "xmlforest" | .concat .. => "xmlconcat"
   | .pi .. => "xmlpi" | .root .. => "xmlroot"
 
@@ -437,6 +459,7 @@ inductive PgScalarForm where
   | modifiedCast (target : ObjectTypeName) (argumentCount : Nat)
   | modifiedTypeLiteral (head : TypeName) (modifiers : Nat) (literal : String)
   | treat (target : ObjectTypeName)
+  | modifiedTreat (target : ObjectTypeName) (modifierCount : Nat)
   | expressionStar
   | jsonArrayQuery (format : JsonFormat) (output : Option JsonReturning)
   | atTimeZone | exponent | complement | absolute | squareRoot | cubeRoot | periodOverlaps
@@ -445,7 +468,7 @@ inductive PgScalarForm where
 def PgScalarForm.arity : PgScalarForm → Nat
   | .groupingValue n => n
   | .symmetricBetween _ => 3
-  | .modifiedCast _ n => n+1
+  | .modifiedCast _ n | .modifiedTreat _ n => n+1
   | .modifiedTypeLiteral _ n _ => n
   | .treat _ | .expressionStar => 1
   | .jsonArrayQuery _ ret => 1 + JsonReturning.modifierCount ret
@@ -570,6 +593,9 @@ inductive RangeDecoration where
   | inheritance (only : Bool)
   | alias (name : Name) (columns : List Name)
   | sample (method : List Name) (repeatable : Bool)
+  /-- Database component of an explicitly schema-qualified range name.
+  Keep it separate from aliases and quoted identifiers containing dots. -/
+  | database (name : Name)
   deriving Repr, BEq, DecidableEq, Inhabited
 
 mutual
@@ -961,7 +987,7 @@ inductive DefinitionValue where
   | keyword (word : Name)
   | string (value : String)
   | numeric (spelling : String)
-  | operator (schema : Option Name) (symbol : String)
+  | operator (name : List Name)
   | typed (type : RoutineTargetType)
   | noneKeyword
   deriving Repr, BEq, Inhabited
@@ -1607,18 +1633,25 @@ def largeObjectOidValue (token : String) : Except String Nat := do
   unless -2147483648 ≤ n && n < 4294967296 do throw "22003"
   return (n % 4294967296).toNat
 
+structure RoutineTargetArg where
+  name : Option Name
+  mode : RenameArgumentMode
+  type : RoutineTargetType
+  deriving Repr, BEq, Inhabited
+
 inductive LabelTarget where
+  | writtenRoutine (kind : LabelRoutineKind) (path : List Name) (direct ordered : Option (List RoutineTargetArg))
   | named (kind : LabelNamedKind) (path : List Name)
   | routine (kind : LabelRoutineKind) (identity : ConversionFunction)
-  | typeName (domain : Bool) (type : DataType) | writtenType (domain : Bool) (type : ObjectTypeName)
+  | typeName (domain : Bool) (type : DataType) | writtenType (domain : Bool) (type : RoutineTargetType)
   | largeObject (oid : Nat) | writtenLargeObject (value : String)
-  deriving Repr, BEq, DecidableEq, Inhabited
+  deriving Repr, BEq, Inhabited
 
 structure SecurityLabel where
   provider : Option Name
   target : LabelTarget
   label : Option String
-  deriving Repr, BEq, DecidableEq, Inhabited
+  deriving Repr, BEq, Inhabited
 
 inductive OwnerTarget where
   | named (kind : LabelNamedKind) (path : List Name)
@@ -2001,6 +2034,7 @@ inductive RoutineClause where
   | source (value : RoutineSource)
   | property (value : RoutineProperty)
   | transforms (types : List DataType)
+  | writtenTransforms (types : List RoutineTargetType)
   | window
   deriving Repr, BEq, Inhabited
 
@@ -2193,18 +2227,13 @@ inductive RenameMember where
   deriving Repr, BEq, Inhabited
 
 inductive RenameTarget where
+  | writtenRoutine (kind : LabelRoutineKind) (path : List Name) (direct ordered : Option (List RoutineTargetArg))
   | catalog (target : OwnerTarget)
   | routine (kind : LabelRoutineKind) (names : List Name)
       (arguments ordered : Option (List RenameArgument))
   | relation (kind : RelationCommandKind) (ifExists : Bool) (target : TruncateTarget) (member : RenameMember)
   | attached (kind : RenameAttachment) (ifExists : Bool) (relation : List Name) (old : Name)
   | typeMember (domain : Bool) (type : List Name) (old : Name) (cascade : Bool)
-  deriving Repr, BEq, Inhabited
-
-structure RoutineTargetArg where
-  name : Option Name
-  mode : RenameArgumentMode
-  type : RoutineTargetType
   deriving Repr, BEq, Inhabited
 
 structure RoutineTarget where
@@ -2285,19 +2314,27 @@ def RoutineRemoval.legacy? (c : RoutineRemoval) : Option DropRoutine := do
     return {t.base with name := t.bounds.foldl (fun n _ => .array n) t.base.name}
   return ⟨c.kind,schema,name,types,c.ifExists,c.cascade⟩
 
+structure WrittenOperatorIdentity where
+  path : List Name
+  left : Option RoutineTargetType
+  right : Option RoutineTargetType
+  deriving Repr, BEq, Inhabited
+
 /-- Object identities shared by COMMENT and ALTER EXTENSION membership. -/
 inductive ObjectReference where
   | named (kind : LabelNamedKind) (path : List Name)
   | routine (kind : LabelRoutineKind) (path : List Name) (direct ordered : Option (List RenameArgument))
-  | typeName (domain : Bool) (type : ObjectTypeName)
+  | writtenRoutine (kind : LabelRoutineKind) (path : List Name) (direct ordered : Option (List RoutineTargetArg))
+  | typeName (domain : Bool) (type : RoutineTargetType)
+  | writtenOperator (id : WrittenOperatorIdentity)
   | operator (id : OperatorIdentity DataType)
   | shortOperator (ref : OpMemberRef) (onlyType : DataType)
   | operatorGroup (isClass : Bool) (ref : OpMemberRef) (method : Name)
   | attached (catalog : RenameAttachment) (parent : List Name) (name : Name)
   | constraint (domain : Bool) (parent : List Name) (name : Name)
   | largeObject (oid : String)
-  | cast (source target : ObjectTypeName)
-  | transform (type : ObjectTypeName) (language : Name)
+  | cast (source target : RoutineTargetType)
+  | transform (type : RoutineTargetType) (language : Name)
   deriving Repr, BEq, Inhabited
 
 /-- ALTER TYPE/DOMAIN uses any_name, whose final identifier is a catalog spelling. -/
@@ -2368,9 +2405,12 @@ structure WrittenAggregateIdentity where
   deriving Repr, BEq, Inhabited
 
 structure WrittenOperatorAlter where
-  target : OperatorIdentity RoutineTargetType
+  target : WrittenOperatorIdentity
   options : List DefinitionOption
   deriving Repr, BEq, Inhabited
+
+abbrev WrittenOperatorObjectDDL :=
+  OperatorObjectDDL DataType WrittenOperatorAlter WrittenAggregateIdentity WrittenOperatorIdentity
 
 inductive BaseTypeEdit where
   | shell
@@ -2390,7 +2430,7 @@ inductive AggregateDeclaration where
 
 inductive CallableDefinition where
   | aggregate (replace : Bool) (name : List Name) (arguments : AggregateDeclaration) (options : List DefinitionOption)
-  | operator (name : OpMemberRef) (options : List DefinitionOption)
+  | operator (name : List Name) (options : List DefinitionOption)
   deriving Repr, BEq, Inhabited
 
 /-- The six statement families allowed by gram.y's schema_stmt. -/
@@ -2456,7 +2496,7 @@ inductive WrittenDomainClause where
   | rule (value : TableRule)
   | key (name : Option Name) (primary : Bool) (nullsDistinct : Option Bool)
       (target : DomainKeyTarget) (attributes : List AssertionAttribute)
-      (includes : List Name := []) (tablespace : Option Name := none)
+      (includes : List Name := []) (tablespace : Option Name := none) (options : List RelationOption := [])
   deriving Repr, BEq, Inhabited
 
 inductive WrittenDomainEdit where
@@ -2474,6 +2514,8 @@ structure WrittenDomain where
 inductive ColumnIdentityEdit where
   | generated (always : Bool)
   | restart (value : Option Int) | numericRestart (literal : String)
+  | numericLiteral (kind : SequenceNumberKind) (literal : String)
+  | logged (enabled : Bool) | sequenceName (path : List Name)
   | increment (value : Int) | start (value : Int) | cache (value : Int)
   | minimum (value : Option Int) | maximum (value : Option Int) | cycle (value : Bool)
   deriving Repr, BEq, Inhabited
@@ -2550,9 +2592,24 @@ structure PLKeyConstraint where
   key : TableConstraint
   deriving Repr, BEq, Inhabited
 
+/-- SQL-language bodies embedded in a PL/pgSQL utility. Relational
+commands use RoutineCommand.ordinary, just as in mixed top-level bodies.
+A quoted body and SQL-standard RETURN have different binding times. -/
+inductive SQLRoutineBody where
+  | quoted (commands : List RoutineCommand)
+  | directReturn (value : Expr)
+  | atomic (commands : List RoutineCommand) (finalReturn : Option Expr)
+  deriving Repr, BEq, Inhabited
+
 inductive PLSQLStatement where
+  /-- An external routine carries its typed signature and ordered clauses.
+      Its AS strings denote link identities. No code is loaded by parsing. -/
+  | linkRoutine (header : PLRoutineHeader) (clauses : List RoutineClause)
+  | conversion (command : ConversionDDL)
   /-- The outer utility parses, but the embedded command has no PostgreSQL SQL derivation. -/
   | rejectedSQL (source : String)
+  | deallocate (name : Option Name)
+  | dropView (schema : Option Name) (name : Name) (ifExists cascade : Bool)
   | foreignTable (command : ForeignTableCommand DataType)
   | extension (command : ExtensionDDL)
   | callable (command : CallableDefinition)
@@ -2568,6 +2625,7 @@ inductive PLSQLStatement where
   | merge (command : Merge)
   | alterTable (name : Name) (actions : List AlterAction)
   | setting (command : GucCommand)
+  | sqlRoutine (header : PLRoutineHeader) (body : SQLRoutineBody)
   deriving Repr, BEq, Inhabited
 
 structure PLRoutineComment where
@@ -2592,6 +2650,8 @@ The parsed form stores its SQL AST as the single source for canonical SQL. -/
 inductive PLCommand where
   | template (body : WithBody)
   | runtime (expression : Expr)
+  /-- At least two commands. EXECUTE INTO observes only the last descriptor. -/
+  | batch (first : WithBody) (middle : List WithBody) (last : WithBody)
   deriving Repr, BEq, Inhabited
 
 inductive PLRowSource where
@@ -2724,6 +2784,14 @@ inductive RoutineBody where
   | plpgsql (block : PLProgram)
   deriving Repr, BEq, Inhabited
 
+def RoutineBody.sql? : RoutineBody → Option SQLRoutineBody
+  | .directReturn value => some (.directReturn value)
+  | .quoted cmds => some (.quoted (cmds.map RoutineCommand.ordinary))
+  | .quotedCommands cmds => some (.quoted cmds)
+  | .atomic cmds ret => some (.atomic (cmds.map RoutineCommand.ordinary) ret)
+  | .atomicCommands cmds ret => some (.atomic cmds ret)
+  | .plpgsql _ => none
+
 structure Routine where
   name : Name
   schema : Option Name
@@ -2777,7 +2845,19 @@ def missingPLBlock (source : String) : Bool :=
   let text := source.trimAscii.toString
   text.isEmpty || text.toList.all (fun c => c.isAlphanum || c == '_')
 
+/-- RETURN is local to an SQL-standard routine body. -/
+inductive AtomicStep (α : Type) where
+  | command (statement : α)
+  | returnValue (expression : Expr)
+  deriving Repr, BEq, Inhabited
+
+inductive IntoPlacement where
+  | scalar (alias : Option Name)
+  | right (left : Query) (op : SetOp) (all : Bool)
+  deriving Repr, BEq, Inhabited
+
 inductive Statement where
+  | misplacedInto (site : IntoPlacement) (target : SelectIntoTarget) (child : Query)
   | schemaMove (cmd : SchemaMove)
   | catalogObject (cmd : CatalogObjectCommand)
   | guc (command : GucCommand)
@@ -2796,6 +2876,7 @@ inductive Statement where
   | routineDeclaration (definition : RoutineDeclaration)
   /-- A quoted SQL body containing ordinary top-level utilities or nested routine declarations. -/
   | quotedRoutine (definition : RoutineDeclaration) (commands : List Statement)
+  | atomicRoutine (definition : RoutineDeclaration) (commands : List (AtomicStep Statement))
   | doOptions (options : List DoOption)
   | view (command : ViewStatement)
   | selectInto (target : SelectIntoTarget) (query : Query)
@@ -2832,7 +2913,7 @@ inductive Statement where
   | rowPolicy (command : PolicyDDL)
   | eventTrigger (command : EventTriggerDDL)
   | replicationDDL (command : ReplicationDDL)
-  | operatorObject (command : OperatorObjectDDL DataType WrittenOperatorAlter WrittenAggregateIdentity)
+  | operatorObject (command : WrittenOperatorObjectDDL)
   | writtenOpFamily (command : OperatorFamilyDefinition)
   | opFamily (command : OpFamilyDDL DataType)
   | foreignTable (command : ForeignTableCommand DataType)

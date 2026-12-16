@@ -313,7 +313,11 @@ class IntervalFieldsCliTests(unittest.TestCase):
         row, extra, error, label = (self.case(), checker.parameter_cases()[0],
                                     checker.runtime_cases()[0], checker.label_cases()[0])
         source = [{"sql": "SELECT INTERVAL '1' DAY /* never_execute_source */;",
-                   "observed_syntax": {"interval_fields": [{"fields": "day", "mask": 8, "precision": None}]}}]
+                   "source": "postgres", "statement_index": 95,
+                   "observed_syntax": {"interval_fields": [{"fields": "day", "mask": 8, "precision": None}]}},
+                  {"sql": "SELECT INTERVAL '1 2' DAY TO MINUTE /* never_execute_source */;",
+                   "source": "postgres", "statement_index": 108,
+                   "observed_syntax": {"interval_fields": [{"fields": "day to minute", "precision": None}]}}]
         values = (transcript("exact_types", ["1 year", "interval"]) +
                   transcript("exact_types", [extra["expected_value"], "interval"], 2)) if values is None else values
         nulls = (transcript("extract_null", ["false"]) +
@@ -328,7 +332,9 @@ class IntervalFieldsCliTests(unittest.TestCase):
                 patch.object(checker, "runtime_cases", return_value=[error]), \
                 patch.object(checker, "label_cases", return_value=[label]), \
                 patch.object(checker, "validity") as validity, \
-                patch.object(checker, "assert_report") as certificates, \
+                patch.object(checker, "assert_report", return_value={
+                    "diagnostic": {"code": "postgresql.22007"}}) as certificates, \
+                patch.object(checker, "prepare_inputs") as prepare, \
                 patch.object(checker, "replay", side_effect=lambda profile, sql: {"sql": sql}) as replay, \
                 patch.object(checker, "reject_sqlite"), patch.object(checker, "boundaries", return_value=0), \
                 patch.object(checker, "connection", return_value=nullcontext(["psql"])), \
@@ -336,6 +342,8 @@ class IntervalFieldsCliTests(unittest.TestCase):
                 patch("sys.argv", ["check_interval_fields_cli.py", "--dsn", "unused"]), \
                 redirect_stdout(io.StringIO()):
             checker.main()
+            prepare.assert_called_once_with(["psql"], [(source[0]["sql"], "00000")] * 2 +
+                                             [(source[1]["sql"], "22007")] * 2)
             return run.call_args_list, validity.call_args_list, certificates.call_args_list, replay.call_args_list
 
     def test_pipeline_certifies_sources_with_exact_modifiers_but_never_executes_them(self):
@@ -346,9 +354,12 @@ class IntervalFieldsCliTests(unittest.TestCase):
             self.assertEqual(call.kwargs["timeout"], 120)
             self.assertNotIn("never_execute_source", call.kwargs["input"])
         self.assertEqual(len(validity), 4)
-        self.assertEqual(len(certificates), 1)
-        self.assertEqual(certificates[0].args[1:], ("valid", "contract", (("interval", "interval day", False),)))
-        self.assertEqual(sum("never_execute_source" in call.args[1] for call in replays), 2)
+        self.assertEqual(len(certificates), 4)
+        for call in certificates[:2]:
+            self.assertEqual(call.args[1:], ("valid", "contract", (("interval", "interval day", False),)))
+        for call in certificates[2:]:
+            self.assertEqual(call.args[1:], ("invalid", "contract"))
+        self.assertEqual(sum("never_execute_source" in call.args[1] for call in replays), 4)
 
     def test_pipeline_rejects_missing_duplicate_wrong_values_oids_and_null_bits(self):
         extra = transcript("exact_types", [checker.parameter_cases()[0]["expected_value"], "interval"], 2)
@@ -402,19 +413,24 @@ class IntervalFieldsCliTests(unittest.TestCase):
             with self.subTest(errors=errors), self.assertRaises((AssertionError, ValueError)):
                 self.exercise_main(errors=errors)
 
-    def test_boundaries_keep_oversized_precision_unsupported_and_illegal_ranges_unparsed(self):
+    def test_boundaries_clamp_oversized_precision_and_illegal_ranges_unparsed(self):
         good = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
-        with patch.object(checker, "assert_report") as report, patch.object(checker, "invoke", return_value=good) as invoke:
-            self.assertEqual(checker.boundaries(), 20)
+        with patch.object(checker, "assert_report", return_value={"diagnostic": {"code": "postgresql.42883"}}) as report, \
+                patch.object(checker, "invoke", return_value=good) as invoke:
+            self.assertEqual(checker.boundaries(), 23)
         self.assertEqual([sum(call.args[1] == status for call in report.call_args_list)
-                          for status in ("invalid", "unsupported")], [3, 4])
+                          for status in ("invalid", "unsupported", "valid")], [4, 4, 3])
+        self.assertEqual([c.args[3][0][1] for c in report.call_args_list
+                          if "SECOND(7)" in c.args[0][-1] and c.args[1] == "valid"],
+                         ["interval second(6)", "interval day to second(6)[]"])
         self.assertEqual(len(invoke.call_args_list), 12)
         self.assertTrue(any("SECOND(7)" in call.args[0][-1] and call.args[1] == "unsupported"
                             for call in report.call_args_list))
         bad = subprocess.CompletedProcess([], 3, json.dumps({
             "status": "unsupported", "diagnostic": {"code": "input.parse"}}), "")
-        with patch.object(checker, "assert_report"), patch.object(checker, "invoke", return_value=bad), \
+        with patch.object(checker, "assert_report", return_value={"diagnostic": {"code": "postgresql.42883"}}), \
+                patch.object(checker, "invoke", return_value=bad), \
                 self.assertRaises(AssertionError):
             checker.boundaries()
 

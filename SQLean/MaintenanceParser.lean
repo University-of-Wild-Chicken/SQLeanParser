@@ -29,7 +29,10 @@ private def optValue (eof : Nat) : Parser MaintenanceValue := do
   return .text (← name true eof)
 
 private def options (eof : Nat) : Parser (List MaintenanceOption) := do
-  let option : Parser MaintenanceOption := do return ⟨← name true eof, ← optValue eof⟩
+  let option : Parser MaintenanceOption := do
+    -- utility_option_name accepts FORMAT_LA when the next token is JSON.
+    let optionName ← if ← takeKind "FORMAT_LA" then pure "format" else name true eof
+    return ⟨optionName, ← optValue eof⟩
   let opts ← listOf option
   expectKind "')'" eof
   return opts

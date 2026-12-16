@@ -45,3 +45,60 @@ The normative reference is PostgreSQL 16's
 [cast catalog](https://github.com/postgres/postgres/blob/REL_16_STABLE/src/include/catalog/pg_cast.dat),
 [operator catalog](https://github.com/postgres/postgres/blob/REL_16_STABLE/src/include/catalog/pg_operator.dat)
 and [operator type-resolution rules](https://www.postgresql.org/docs/16/typeconv-oper.html).
+
+## Current profile and unknown string input
+
+The current SELECT profile strengthens the frozen cast rule above.
+An ordinary cast of a string literal to a modeled scalar or array type
+requires an accepted [literal input judgment](../SQLean/SelectContract/LiteralInput.lean)
+on the decoded string. PostgreSQL calls the type input function while
+analyzing the literal. For example, `SELECT 'x'::integer` fails with
+`22P02` at PREPARE. In `SELECT 'x'::text::integer` the outer cast has a
+typed TEXT operand and can fail later. A discarded projection or an
+unreachable Boolean branch still has to pass analysis.
+
+The rules cover signed decimal and radix integers, Boolean abbreviations,
+UUIDs, decimal numbers, conservative floating-point ranges, Gregorian
+calendar and clock forms under `ISO, MDY`, selected interval forms, BYTEA,
+JSON and JSONB. Array text additionally checks nesting, rectangular extents,
+declared bounds, quoted fields, unquoted NULLs and element input.
+JSONB checks Unicode surrogate pairs and rejects escaped NUL. The JSON
+transition budget is 4,096 steps.
+
+Known input failures report `postgresql.<SQLSTATE>`. Other spellings,
+including unrepresented time zones, boundary floating-point rounding,
+and extended interval forms, can return `unsupported` with code
+`literal_input`. [Set operations](set-operations-contract-v0.30.md) apply the
+same input rules to raw constants after choosing a common type.
+Other implicit coercions, special catalog types, typmod
+rounding, parameter values and expression evaluation have separate rules or
+remain outside this guarantee. The [extended-type harness](../scripts/check_extended_types_cli.py)
+compares 56 examples in both source and canonical spelling against PostgreSQL
+16 PREPARE, without executing them.
+
+## Replay of previously certified SELECTs
+
+The [diagnostic driver](../scripts/check_select_literal_inputs_cli.py) uses
+the unchanged, distinct SQL slices from the 286 pinned PostgreSQL files.
+It selects lowercased strings starting with `select` that contain a single
+quote and at least one of `::`, `cast(`, `date `, `time `, `timestamp `,
+`interval `, `jsonb ` or `json `. The trailing ASCII spaces are significant.
+This lexical screen found 3,450 candidates. The
+[fixed registry](../fixtures/statement_families/select-literal-inputs.tsv)
+identifies the 971 that the prior CLI certified under `--assurance contract`
+without a supplied catalog or parameter declarations. The optional
+`--baseline-exe` argument rechecks that membership against a prior executable.
+
+```sh
+python3 scripts/check_select_literal_inputs_cli.py --local-bin /path/to/postgresql/16/bin
+```
+
+The driver rechecks every SQLSTATE with PREPARE on an isolated PostgreSQL
+16.15 instance. It never executes the prepared queries. The reference run
+certified 719 native successes and rejected 91 native failures with exact
+SQLSTATEs. It deferred 31 native successes and 130 native failures. The check
+allows these deferred cases to gain a correct classification and fails if a
+previously classified case loses coverage. The sample also exposed a
+hypothetical-set aggregate error. Direct arguments of `rank`, `dense_rank`,
+`percent_rank` and `cume_dist` must have compatible collations with their
+corresponding ordering keys. A conflicting pair fails with `42P21`.

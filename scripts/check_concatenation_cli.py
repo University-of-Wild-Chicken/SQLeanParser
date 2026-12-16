@@ -43,8 +43,10 @@ def operator_script():
         ("anynonarray", "text", "text", "anytextcat"),
         ("jsonb", "jsonb", "jsonb", "jsonb_concat"),
         ("bytea", "bytea", "bytea", "byteacat"),
+        ("tsvector", "tsvector", "tsvector", "tsvector_concat"),
+        ("tsquery", "tsquery", "tsquery", "tsquery_or"),
     }
-    assert len(rows) == 5 and {tuple(row[key] for key in ("left", "right", "output", "function"))
+    assert len(rows) == 7 and {tuple(row[key] for key in ("left", "right", "output", "function"))
                                for row in rows} == wanted
     assert all(row["operator"] == "||" for row in rows)
     commands, expected = [], []
@@ -141,15 +143,16 @@ def boundaries():
         "SELECT 'x'::TEXT || ARRAY[1]",
     ]
     valid = ["SELECT ARRAY[1] || ARRAY[2]", "SELECT ARRAY[1] || 2", "SELECT 1 || ARRAY[2]"]
-    unsupported = [
-        "SELECT ROW(1,2) || 'x'::TEXT",
-    ]
+    valid.append("SELECT ROW(1,2) || 'x'::TEXT")
+    projection = "SELECT (ROW(1,2)).row_to_json || 'x'::TEXT"
+    assert_report(["--assurance", "contract", projection], "valid", "contract",
+                  columns=(("?column?", "text", True),), profile="sqlean-pg16-query-scopes-v0.1")
     operator_forms = ["SELECT 'x' | 'y'", "SELECT 'x' ||| 'y'"]
     for sql in operator_forms:
         result = invoke(["--render-assurance", "identity", sql])
         assert result.returncode == 0 and json.loads(result.stdout)["status"] == "rendered", (sql, result.stdout)
     syntax = ["SELECT 'x' ||"]
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported), ("valid", valid)):
+    for status, queries in (("invalid", invalid), ("valid", valid)):
         for sql in queries:
             assert_report(["--assurance", "contract", sql], status, "contract")
     scalar = assert_report(["--assurance", "contract", "SELECT (SELECT 'x') || 'y'"],
@@ -160,7 +163,7 @@ def boundaries():
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (1, "invalid", "input.parse"), report
     assert_report(["--assurance", "checked", "SELECT 'x' || 'y'"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(valid) + len(syntax) + len(operator_forms) + 2
+    return len(invalid) + 1 + len(valid) + len(syntax) + len(operator_forms) + 2
 
 
 def main():

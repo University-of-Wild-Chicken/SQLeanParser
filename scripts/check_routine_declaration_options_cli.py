@@ -34,10 +34,10 @@ def main():
         # its actual signature. Pull its link name and int8 OID from pg_catalog.
         sym = native(pg, "SELECT prosrc FROM pg_proc WHERE oid='pg_catalog.row_number()'::regprocedure")
         state["internalSymbols"].append(sym)
-        state["types"].append(dict(oid=20, schema="pg_catalog", name="int8", usage=True,
-                                   ordinary=True, arrayOid=1016))
+        assert any(t["schema"] == "pg_catalog" and t["name"] == "int8" and t["oid"] == 20
+                   for t in state["types"])
         state["closedRoutines"] += ["opt_fn", "win", "opt_p"]
-        state["transformTypeIds"] = [[25, 25]]
+        state["transformTypeIds"] = [[25, 25], [23, 23], [1007, 1007]]
         state["transforms"] = []
         state["closedTransforms"] = True
         path.write_text(json.dumps({"tables": [], "languageRoutineState": state}))
@@ -65,6 +65,8 @@ def main():
             ("CREATE PROCEDURE opt_p() WINDOW LANGUAGE internal AS 'pg_advisory_unlock_all'", "42P13"),
             ("CREATE FUNCTION opt_fn() RETURNS int WINDOW WINDOW LANGUAGE internal AS 'int4abs'", "42601"),
             ("CREATE FUNCTION opt_fn() RETURNS int TRANSFORM FOR TYPE text LANGUAGE sql AS 'SELECT 1'", "42704"),
+            ("CREATE FUNCTION opt_fn() RETURNS int TRANSFORM FOR TYPE SETOF int LANGUAGE sql AS 'SELECT 1'", "42704"),
+            ("CREATE FUNCTION opt_fn() RETURNS int TRANSFORM FOR TYPE SETOF int ARRAY[1] LANGUAGE sql AS 'SELECT 1'", "42704"),
         ]
         for source, invocation, answer in successes:
             for sql in (source, canonical(source)):

@@ -65,16 +65,14 @@ def boundaries():
         "SELECT * FROM users JOIN orders USING (id)",
         "SELECT * FROM users NATURAL JOIN orders",
         "SELECT * FROM users u JOIN (SELECT id FROM orders) o ON u.id = o.id",
-    ]
-    unsupported = [
         "SELECT u.id FROM users u JOIN orders o ON 'true'",
         "SELECT u.id FROM users u JOIN orders o ON u.id = o.user_id WHERE 'true'",
     ]
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported), ("valid", valid)):
+    for status, queries in (("invalid", invalid), ("valid", valid)):
         for sql in queries:
             assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), sql],
                           status, "contract")
-    return len(invalid) + len(unsupported) + len(valid)
+    return len(invalid) + len(valid)
 
 
 def table_statements(temporary=False):

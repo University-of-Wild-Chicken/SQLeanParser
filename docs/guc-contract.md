@@ -40,6 +40,22 @@ The snapshot records the following facts about a single backend.
 
 Assignment checks cover registered Boolean settings, selected stock enums and abbreviations, integer limits and memory units, search-path and DateStyle lists, UTF8 client encoding, built-in text search configurations, custom placeholders and named or numeric time zones. Simple hour/minute interval forms have an exact offset conversion. SHOW reads any registered setting under the effective role. SHOW ALL returns visible rows in PostgreSQL name order with the descriptor `name, setting, description`. PostgreSQL parse-action errors for SET CATALOG and invalid time-zone fields, forbidden reset operations, fixed-at-startup variables, invalid values and early/late transaction restrictions have SQLSTATE diagnostics.
 
+### Optional check-hook metadata
+
+Supply `sessionSettings.hooks` when validating assignments that depend on this installation or backend. A snapshot that omits the object keeps its existing behavior. The checker preserves the object in the successor state.
+
+| Field | Meaning |
+|---|---|
+| `tableMethods`, `indexMethods` | Complete lists of table and index access-method names from `pg_am`. Each name belongs to one list. |
+| `tablespaces` | Complete list of names from `pg_tablespace`. |
+| `locales` | Observations with fields `setting`, `spelling`, and Boolean `installed`. The category and spelling must both match. An unobserved locale remains unsupported. |
+| `stackLimitBytes` | Server process stack limit in bytes. A value of zero means unknown. PostgreSQL reserves 512 KiB above `max_stack_depth`. |
+| `tempBuffersUsed` | Whether the backend has already initialized local buffers. Once initialized, `temp_buffers` can retain its value but cannot change. |
+
+Set `listInput` and `listQuote` for `session_preload_libraries` and `output_plugin_libraries`. For `createrole_self_grant` and `restrict_nonsystem_relation_kind`, set only `listInput`. Include independently checked POSIX zone spellings in `timeZones` when needed.
+
+The [vendored settings replay](../scripts/check_vendored_guc_contracts.py) reads catalog names from a private PostgreSQL 16.15 database. It checks locale availability on that host, compares fresh sessions with a backend that has used temporary buffers, and repeats the affected assignments after registering a second table access method. An index method used as a table method gives `55000`. An absent name gives `22023`.
+
 Independent rules are still needed for arbitrary extension check hooks, arbitrary encoding conversions, full interval/date/time-zone value parsing, snapshot identifier imports, nested transactions and security-definer or parallel contexts. These settings claims assume stable catalog and role identities, GUC metadata, built-in hooks, locale and the declared session images. The `unsupported` result identifies inputs outside these rules.
 
 ```sh

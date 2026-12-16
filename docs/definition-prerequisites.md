@@ -1,0 +1,19 @@
+# Callable definitions and shell types with supplied catalogs
+
+The PostgreSQL 16.15 operator, aggregate and base-type contracts run their full checks when their detailed state is present. A smaller supplied catalog can settle some of the same statements. The [prerequisite judgments](../SQLean/DefinitionPrerequisites.lean) take over only when one of the detailed checkers has deferred for lack of its catalog. Fresh-database answers retain their existing SQLSTATEs and profiles.
+
+## What can be proved without a namespace
+
+An operator needs an implementation named by `FUNCTION` or `PROCEDURE`. An aggregate needs a state type and transition function. The latter test normalizes the legacy `STYPE1` and `SFUNC1` spellings. A first `ALTER TYPE … SET` attribute outside the set of mutable properties cannot change a type. A nonempty base-type declaration containing only ignored attributes has neither an input nor an output function. These four refusals follow by ruling out a successful transition in every detailed catalog. The checks leave earlier conversions of unsupported option values to the detailed contract.
+
+The public result is `invalid` in the declarative contract and `rejected` at the checked tier. A refutation marked `all-definition-catalogs` uses a semantic diagnostic, such as `base_type.io`. Its `staticContract` records the target, input fields, ordered failure conditions and candidate SQLSTATEs. Unknown namespace or authority facts still affect which PostgreSQL error appears first. A bare `CREATE TYPE name` can actually succeed, so missing registration facts leave the status `unsupported` with a separate registration obligation.
+
+## Resolving the first error
+
+Use an empty `tables` list with the existing `typeDefinitionState` snapshot. Include `currentDatabase` to resolve a three-part target. The snapshot supplies the actor, effective CREATE and USAGE privileges, accessible search path, schema list, creation schema and complete occupancy of the type names in `closedNames`. Names in `otherTypes` are occupied but may still refer to undefined shells. To distinguish an undefined shell from an existing fully defined type, use the detailed `baseTypeState` inventory. The lighter `tableNamespace` inventory closes only the listed namespaces. It can establish missing types along a known search path and CREATE privileges, but cannot establish base-type creation authority.
+
+Base-type creation checks superuser authority before namespace resolution. Existing type lookup for `ALTER TYPE` checks schema usage and visibility before attribute validity. The exact rejection carries `refutation` equal to `definition-namespace`. For successful shell registration, `outputShellType` names the namespace, type, owner, pseudo-type kind and undefined status. The corresponding `outputTypeDefinitionState` appends the occupied identity exactly once. Physical OIDs, subsequent type completion and dependency updates remain separate. The check assumes a stable session without concurrent DDL, hooks or event triggers.
+
+## Reproduction
+
+Run `python3 -B scripts/check_definition_prerequisites_cli.py --local-bin /path/to/postgresql/16/bin` after building the parser. The script checks 131 callable and 110 type production pairs. With an explicit tables-only input, 234 are impossible in every catalog and 7 need shell-registration facts. Seven isolated PostgreSQL catalog settings give 1,687 paired comparisons with concrete supplied inventories. They include 5 successful registrations and exercise existing aggregates, operators, composites, domains, privilege changes, shadowing and an empty creation path. Additional controls distinguish existing shells from defined types, malformed snapshots and unresolved names. The gate hashes the reviewed SQL and canonical renderings before submitting any declarations to its disposable cluster and rolls back every observation.

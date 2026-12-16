@@ -178,7 +178,8 @@ class ValuesProtocolTests(unittest.TestCase):
         self.assertEqual([rows['literal-conversion'][k] for k in ('prepare', 'plan', 'execute')], ['22P02', None, None])
         self.assertEqual([rows['scalar-cardinality'][k] for k in ('prepare', 'plan', 'execute')], ['00000', '00000', '21000'])
         self.assertEqual(rows['values-boundary-finalizes-unknown']['status'], 'invalid')
-        for id_ in ('division-runtime', 'literal-conversion', 'scalar-cardinality'):
+        self.assertEqual(rows['literal-conversion']['diagnostic'], 'postgresql.22P02')
+        for id_ in ('division-runtime', 'scalar-cardinality'):
             self.assertEqual(rows[id_]['status'], 'valid')
         mutated = deepcopy(self.expected)
         next(e for e in mutated if e['key'] == 'division-runtime:source')['stages']['prepare'] = '22012'

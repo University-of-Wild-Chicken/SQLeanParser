@@ -74,14 +74,14 @@ def spelling(flag):
     return "on" if flag else "off"
 
 
-def report(sql, path=None, status="valid", extra=()):
+def report(sql, path=None, status="valid", extra=(), profile=PROFILE):
     args = ["--assurance", "contract", *extra]
     if path is not None:
         args += ["--guc-state", str(path)]
     result = invoke(args, stdin=sql)
     require(result.returncode == EXIT_CODES[status] and not result.stderr, (sql, result))
     payload = strict_json(result.stdout)
-    require((payload["status"], payload["profile"]) == (status, PROFILE), (sql, payload))
+    require((payload["status"], payload["profile"]) == (status, profile), (sql, payload))
     if status != "valid":
         require(
             payload["evidence"] == "none"
@@ -195,8 +195,33 @@ def main():
             and default["resultRows"] == [["on"]],
             default,
         )
-        for cmd in ["SET work_mem TO '1MB'", "SHOW search_path", "RESET ALL", "SHOW ALL"]:
-            report(cmd, status="unsupported")
+        # A supplied Boolean registry remains authoritative. Without one,
+        # richer settings use the fresh-cluster projection.
+        for cmd, n, display in [("SET work_mem TO '1MB'", "work_mem", "1MB"),
+                                ("SHOW search_path", "search_path", '"$user", public')]:
+            report(cmd, path, status="unsupported")
+            reply = report(cmd, profile="sqlean-pg16-session-settings-v0.1")
+            state = reply["outputSessionSettings"]
+            setting, = [e for e in state["entries"] if e["name"] == n]
+            show = cmd.startswith("SHOW")
+            image = {"display": display, "overridden": not show}
+            require(state["authenticated"] == "sqlean_test" and state["phase"] == "idle"
+                    and reply["evidence"] == "declarative-derivation" and not reply["warnings"]
+                    and reply["commandTag"] == cmd.split()[0] and reply["resultRows"] == ([[display]] if show else [])
+                    and reply["outputColumns"] == ([{"name": n, "type": "text", "nullable": False}] if show else [])
+                    and setting["current"] == setting["onCommit"] == setting["onRollback"] == image
+                    and setting["reset"] == {"display": display if show else "4MB", "overridden": False}, cmd)
+            actual = run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"],
+                         input=f"LOAD 'plpgsql';\n{cmd};\nSELECT current_setting('{n}');")
+            require(actual.stdout.splitlines() == ([display, display] if show else [display]), cmd)
+        for cmd in ["RESET ALL", "SHOW ALL"]:
+            report(cmd, path, status="unsupported")
+            initial = report(cmd, profile="sqlean-pg16-initial-catalog-v0.1")
+            columns = [{"name": name, "type": "text", "nullable": name != "name"}
+                       for name in ("name", "setting", "description")] if cmd == "SHOW ALL" else []
+            require(initial["outputColumns"] == columns and initial["commandTag"] == cmd.split()[0]
+                    and initial["catalogUnchanged"] and initial["externalConditions"]
+                    and "resultRows" not in initial, (cmd, initial))
             actual = run([*as_role, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=cmd + ";\n\\echo :SQLSTATE")
             require(actual.stdout.splitlines()[-1] == "00000", cmd)
         report("SHOW enable_seqscan", status="inconclusive", extra=["--max-depth", "0"])

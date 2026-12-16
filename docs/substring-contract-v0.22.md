@@ -91,7 +91,9 @@ Native execution checks cover 108 value/type observations, 108 independent
 SQL NULL observations, 124 exact prepared-result descriptors, sixteen
 expected runtime errors and six function declarations. Another 214 authored
 native-analysis cases agree with contract classification and result metadata.
-Conversion failures during native literal analysis remain conversion
-obligations, not a static rejection inferred from the literal's contents.
+The literal-input judgment follows the selected overload's argument order.
+For example, `SUBSTRING('abc' FOR 'bad')` must convert the length to INTEGER
+and fails with `22P02`. A text parameter used as a length can still fail when
+its value is supplied.
 The renderer suite adds 168 focused checks. Downloaded source statements
 are never executed.

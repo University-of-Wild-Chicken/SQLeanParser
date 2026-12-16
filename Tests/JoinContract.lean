@@ -62,6 +62,10 @@ def joinContractTests : IO Nat := do
       {name := "at", type := ⟨.timestamp [3], true⟩}])
     "outer join lost exact type modifiers"
   let invalid := [
+    "SELECT t.id FROM t JOIN u ON 'o'",
+    "SELECT t.id FROM t WHERE '2'",
+    "SELECT t.id FROM t LIMIT '9223372036854775808'",
+    "SELECT t.id FROM t OFFSET '1.0'",
     "SELECT id FROM t JOIN u ON t.id = u.id",
     "SELECT t.id FROM t JOIN u ON id = 1",
     "SELECT t.id FROM t x JOIN u ON x.id = u.id",
@@ -98,15 +102,16 @@ def joinContractTests : IO Nat := do
     "SELECT * FROM t CROSS JOIN (SELECT 1 AS id) q" ]
   for sql in supported do
     let _ ← queryOutput sql
-  let unsupported := [
+  let contextual := [
     "SELECT t.id FROM t JOIN u ON 'true'",
     "SELECT t.id FROM t JOIN u ON 'false'",
-    "SELECT t.id FROM t WHERE 'true'" ]
-  for sql in unsupported do
+    "SELECT t.id FROM t WHERE 'true'",
+    "SELECT t.id FROM t JOIN u ON ' y ' WHERE 'of' OFFSET '0b1' LIMIT '1_0'" ]
+  for sql in contextual do
     let query ← expectOk sql (Advanced.parseQuery sql)
-    match SelectContract.checkQuery .basicV32 joinCatalog [] query with
-    | .error (.unsupported _) => pure ()
-    | _ => throw (IO.userError s!"expected Unsupported source: {sql}")
+    let certificate ← expectOk sql
+      ((SelectContract.checkQuery .basicV32 joinCatalog [] query).mapError reprStr)
+    have _preserved := RenderContract.translateParameters_valid certificate.valid
   for source in [
       Advanced.From.join .cross (.table "t") (.table "u") (.on (.literal (.bool true))),
       Advanced.From.join .inner (.table "t") (.table "u") .none ] do
@@ -133,7 +138,7 @@ def joinContractTests : IO Nat := do
   match SelectContract.checkQuery .basicV32 joinCatalog params query 1 with
   | .error (.inconclusive _) => pure ()
   | _ => throw (IO.userError "join traversal exhaustion must be Inconclusive")
-  pure (nullableCases.length + invalid.length + supported.length + unsupported.length + 7)
+  pure (nullableCases.length + invalid.length + supported.length + contextual.length + 7)
 
 private def stringField (record : Lean.Json) (name : String) : IO String :=
   expectOk s!"join fixture {name}" ((record.getObjVal? name) >>= Lean.Json.getStr?)

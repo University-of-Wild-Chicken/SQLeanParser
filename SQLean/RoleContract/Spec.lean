@@ -63,6 +63,10 @@ def State.wellFormed (s : State) : Bool :=
 
 def ordinary (name : Name) := SchemaContract.ordinaryRole name && !name.startsWith "pg_"
 
+def writtenReserved : SchemaRole → Bool
+  | .named n => n.startsWith "pg_"
+  | _ => false
+
 def targetName (s : State) : SchemaRole → Option Name
   | .named name => some name
   | .currentRole | .currentUser => some s.schema.currentUser
@@ -281,7 +285,7 @@ private def entryFor (s : State) (n : Name) : AttrResult Entry := do
   return e
 
 private def roleFor (s : State) (r : SchemaRole) : AttrResult Entry := do
-  let some name := targetName s r | throw (.sql "0A000")
+  let some name := targetName s r | throw (.sql "42704")
   entryFor s name
 
 private def withEntry (s : State) (e : Entry) : State :=
@@ -295,7 +299,9 @@ private def grantInDefinition (s : State) (actor : Entry) (role member : Name) (
   let cmd : MembershipCommand := ⟨role,.named member,none,.grant (if admin then [(.admin,true)] else [])⟩
   let some issuer := issuer s g actor cmd | throw .outside
   knowAttr (issuerAuthorized s g actor cmd issuer && supportedGrant s g cmd member issuer && SchemaContract.ordinaryRole role && SchemaContract.ordinaryRole member)
-  knowAttr (role != "pg_database_owner" && member != "pg_database_owner")
+  -- PostgreSQL 16.15 reports these explicit membership attempts with
+  -- errcode_internal_error. The database owner's membership is implicit.
+  requireAttr (role != "pg_database_owner" && member != "pg_database_owner") "XX000"
   requireAttr (!(g.closure role (fun _ => true)).contains member) "0LP01"
   return projected s actor (g.updated role member issuer (m.flags.contains .inheritRole) cmd.edit)
 
@@ -310,20 +316,23 @@ private def createMemberships (s : State) (actor : Entry) (name : Name) (parents
     out := projected out actor g
   return out
 
-def declarationStep (s : State) (actor : Entry) (alias : RoleAlias) (create : Bool) (ref : SchemaRole)
+/-- Repeated attributes fail before the connection limit is checked,
+including when a bad limit occurred earlier in the written list. -/
+def attributeError (attrs : List RoleAttribute) : Option String :=
+  if !(attrs.filterMap optionKey).Nodup then some "42601"
+  else if attrs.any (fun | .connectionLimit n => n < -1 | _ => false) then some "22023"
+  else none
+
+private def attributedStep (s : State) (actor : Entry) (alias : RoleAlias) (create : Bool) (ref : SchemaRole)
     (attrs : List RoleAttribute) : AttrResult State := do
-  if !create then
-    if let .named n := ref then requireAttr (!n.startsWith "pg_") "42939"
-  requireAttr ((attrs.filterMap optionKey).Nodup) "42601"
   let flags := attrs.filterMap fun | .flag f b => some (f,b) | _ => none
   let conn := attrs.findSome? fun | .connectionLimit n => some n | _ => none
-  requireAttr (conn.all (fun n => n ≥ -1)) "22023"
   let expires :=  attrs.findSome? fun | .validUntil v => some v | _ => none
   let pwd := attrs.findSome? fun | .password _ v => some v | _ => none
   let parents := attrs.findSome? (fun | .members .inRole ns | .members .inGroup ns => some ns | _ => none)
   let members := attrs.findSome? (fun | .members .role ns | .members .user ns => some ns | _ => none)
   let admins := attrs.findSome? (fun | .members .admin ns => some ns | _ => none)
-  let some name := targetName s ref | throw (.sql "42939")
+  let some name := targetName s ref | throw (.sql (if create then "42939" else "42704"))
   let isSuper := actor.flags.contains .superuser
   let mut entry : Entry ← if create then do
     requireAttr (isSuper || actor.flags.contains .createrole) "42501"
@@ -354,6 +363,31 @@ def declarationStep (s : State) (actor : Entry) (alias : RoleAlias) (create : Bo
   for r in members.getD [] do out ← grantInDefinition out actor name (← roleFor out r).name false
   for r in admins.getD [] do out ← grantInDefinition out actor name (← roleFor out r).name true
   return out
+
+/-- Without attributes, PostgreSQL checks the written role name, looks
+up the target, and protects superusers. No ACL, membership, password or
+setting changes are requested. An implicit CURRENT_ROLE can itself be a
+predefined role even though its explicit pg_ spelling is reserved. -/
+def lookupStep (s : State) (actor : Entry) (ref : SchemaRole) : AttrResult State :=
+  if writtenReserved ref then .error (.sql "42939")
+  else match targetName s ref with
+    | none => .error (.sql "42704")
+    | some name =>
+      if s.schema.roles.contains name then
+        match s.lookup name with
+        | none => .error .outside
+        | some target =>
+          if actor.flags.contains .superuser || !target.flags.contains .superuser then .ok s
+          else .error (.sql "42501")
+      else .error (.sql "42704")
+
+def declarationStep (s : State) (actor : Entry) (alias : RoleAlias) (create : Bool) (ref : SchemaRole)
+    (attrs : List RoleAttribute) : AttrResult State :=
+  if !create && attrs.isEmpty then lookupStep s actor ref
+  else if !create && writtenReserved ref then .error (.sql "42939")
+  else match attributeError attrs with
+    | some code => .error (.sql code)
+    | none => attributedStep s actor alias create ref attrs
 
 def dropGroup (s : State) (actor : Entry) (targets : List SchemaRole) (guarded : Bool) : AttrResult State := do
   requireAttr (actor.flags.contains .superuser || actor.flags.contains .createrole) "42501"
@@ -401,7 +435,7 @@ inductive Transition (s : State) (actor : Entry) : RoleDDL → State → Prop wh
       (authority : SettingScope s actor cmd.target role)
       (change : SettingsUpdate cfg role cmd.database (actor.flags.contains .superuser) cmd.edit output) :
       Transition s actor ⟨alias,.settings cmd⟩ {s with roles := {s.roles with settings := some output}}
-  | groupMembers (bound : targetName s ref = some name) (nonempty : members ≠ [])
+  | groupMembers (allowed : writtenReserved ref = false) (bound : targetName s ref = some name) (nonempty : members ≠ [])
       (changes : GroupChanges actor name grantor add s members after) :
       Transition s actor ⟨.group,.groupMembers ref add members⟩ after
   | membershipList (options : m.options.resolve = some edit)

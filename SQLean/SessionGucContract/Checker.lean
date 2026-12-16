@@ -9,6 +9,8 @@ open Lean (Json FromJson ToJson fromJson? toJson)
 deriving instance FromJson, ToJson for Value
 deriving instance FromJson, ToJson for Entry
 deriving instance FromJson, ToJson for Role
+deriving instance FromJson, ToJson for LocaleFact
+deriving instance FromJson, ToJson for HookCatalog
 deriving instance FromJson, ToJson for State
 
 def decode (source : String) : Except String (Option State) := do
@@ -17,10 +19,11 @@ def decode (source : String) : Except String (Option State) := do
   unless toJson (s : State) == j do throw "Unexpected session settings fields"
   return some s
 
-def check (s : State) (cmd : GucCommand) (fuel : Nat := 1024) : Except Failure (Certificate s cmd) := do
+def check (s : State) (cmd : GucCommand) (fuel : Nat := 1024) (site : Site := .supplied) :
+    Except Failure (Certificate s cmd site) := do
   if fuel == 0 then throw exhausted
   if wf : legal s = true then
-    match h : transition s cmd with
+    match h : transition s cmd site with
     | .ok result =>
       if hw : legal result.state = true then return ⟨result,wf,h,hw⟩
       else throw (unsupported "guc.successor" "Missing or inconsistent session state after SET")
@@ -28,7 +31,7 @@ def check (s : State) (cmd : GucCommand) (fuel : Nat := 1024) : Except Failure (
     | .error (.sql code) => throw (invalid ("postgresql." ++ code) "PostgreSQL session setting precondition failed")
   else throw (invalid "guc.catalog" "Inconsistent session settings or role registry")
 
-def Certificate.descriptor (c : Certificate s cmd) : List SelectContract.OutputColumn :=
+def Certificate.descriptor (c : Certificate s cmd site) : List SelectContract.OutputColumn :=
   c.output.columns.map fun (n,nullable) => ⟨n,⟨.text,nullable⟩,some .databaseDefault⟩
 
 end SQLean.SessionGucContract

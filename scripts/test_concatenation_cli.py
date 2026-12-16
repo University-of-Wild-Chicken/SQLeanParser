@@ -95,9 +95,9 @@ class ConcatenationCliTests(unittest.TestCase):
                     self.assertRaises(AssertionError):
                 checker.load_cases()
 
-    def test_five_native_operators_have_exact_primitive_and_polymorphic_catalog_inputs(self):
+    def test_seven_native_operators_have_exact_primitive_and_polymorphic_catalog_inputs(self):
         script, expected = checker.operator_script()
-        self.assertEqual(expected, [f"{i}|t" for i in range(5)])
+        self.assertEqual(expected, [f"{i}|t" for i in range(7)])
         signatures = json.loads((checker.FIXTURES / "operator_signatures.json").read_text())
         self.assertEqual({(row["left"], row["right"], row["output"], row["function"]) for row in signatures}, {
             ("text", "text", "text", "textcat"),
@@ -105,6 +105,8 @@ class ConcatenationCliTests(unittest.TestCase):
             ("anynonarray", "text", "text", "anytextcat"),
             ("jsonb", "jsonb", "jsonb", "jsonb_concat"),
             ("bytea", "bytea", "bytea", "byteacat"),
+            ("tsvector", "tsvector", "tsvector", "tsvector_concat"),
+            ("tsquery", "tsquery", "tsquery", "tsquery_or"),
         })
         for line, row in zip(script.splitlines(), signatures):
             for clause in (
@@ -275,7 +277,7 @@ class ConcatenationCliTests(unittest.TestCase):
         runtime, label = checker.runtime_cases()[0], checker.label_cases()[3]
         values = transcript("exact_types", 1, [None, "text"]) if values is None else values
         metadata = "v|text\n" * 2 + "?column?|jsonb\n" * 2 if metadata is None else metadata
-        operators = "\n".join(f"{i}|t" for i in range(5)) + "\n" if operators is None else operators
+        operators = "\n".join(f"{i}|t" for i in range(7)) + "\n" if operators is None else operators
         errors = transcript("concatenation_error", 1, ["22P02"]) if errors is None else errors
         results = [subprocess.CompletedProcess(["psql"], 0, stdout, "") for stdout in
                    (values, metadata, operators, errors, "16.15\n")]
@@ -311,7 +313,7 @@ class ConcatenationCliTests(unittest.TestCase):
                 self.exercise_main(metadata=metadata)
 
     def test_pipeline_rejects_missing_false_duplicate_and_reordered_catalog_evidence(self):
-        expected = [f"{i}|t" for i in range(5)]
+        expected = [f"{i}|t" for i in range(7)]
         for lines in ([], expected[:-1], ["0|f"] + expected[1:], expected + expected[:1],
                       [expected[1], expected[0]] + expected[2:]):
             with self.subTest(lines=lines), self.assertRaises(AssertionError):
@@ -351,13 +353,16 @@ class ConcatenationCliTests(unittest.TestCase):
 
         with patch.object(checker, "assert_report", return_value={"outputCollations": ["default"]}) as reports, \
                 patch.object(checker, "invoke", side_effect=render) as invoke:
-            self.assertEqual(checker.boundaries(), 17)
+            self.assertEqual(checker.boundaries(), 18)
         self.assertEqual(len(invoke.call_args_list), 3)
         self.assertTrue(all(call.args[0][:2] == ["--render-assurance", "identity"]
                             for call in invoke.call_args_list))
         self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 8)
-        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 1)
-        self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 4)
+        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 0)
+        self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 6)
+        projected, = [c for c in reports.call_args_list if "row_to_json" in c.args[0][-1]]
+        self.assertEqual(projected.kwargs, {"columns": (("?column?", "text", True),),
+                                           "profile": "sqlean-pg16-query-scopes-v0.1"})
         for code, status, diagnostic in ((0, "rendered", "input.parse"),
                                          (1, "invalid", "resource.depth"),
                                          (3, "unsupported", "input.parse")):

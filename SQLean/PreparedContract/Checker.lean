@@ -69,7 +69,7 @@ private def plansValid (profile : Profile) (catalog : Catalog) : (fuel : Nat) �
         · exact tail.down x there⟩
     else throw (invalid "prepare_descriptor" "The saved result descriptor disagrees with the current catalog")
 
-private def checkRegistry (profile : Profile) (catalog : Catalog) (reg : Registry) (fuel : Nat) :
+def checkRegistry (profile : Profile) (catalog : Catalog) (reg : Registry) (fuel : Nat) :
     Except Failure (PLift (RegistryValid profile catalog reg)) := do
   if unique : (reg.map (·.definition.name)).Nodup then
     return ⟨⟨unique, (← plansValid profile catalog fuel reg).down⟩⟩
@@ -79,10 +79,22 @@ private def closedOperand : (fuel : Nat) → (arg : Advanced.Expr) → Except Fa
   | 0, _ => .error exhausted
   | _ + 1, .null => .ok ⟨.null⟩
   | _ + 1, .literal _ => .ok ⟨.literal⟩
+  | _ + 1, .decimal _ => .ok ⟨.decimal⟩
   | n + 1, .unary _ e => do return ⟨.unary (← closedOperand n e).down⟩
   | n + 1, .binary _ a b => do return ⟨.binary (← closedOperand n a).down (← closedOperand n b).down⟩
   | n + 1, .cast e _ => do return ⟨.cast (← closedOperand n e).down⟩
   | _, _ => .error (unsupported "execute_operand" "EXECUTE operands support closed literals, operators and casts")
+
+/-- The top-level expression kind can prohibit a sublink before analysis
+of its query. Do not scan arbitrary descendants ahead of earlier operands. -/
+private def operandError : Advanced.Expr → Option String
+  | .scalarQuery _ | .exists _ | .arrayQuery _ => some "0A000"
+  | .column none _ none => some "42703"
+  | .column (some _) _ _ => some "42P01"
+  | .parameter (.numbered _) => some "42P02"
+  | .countAll => some "42803"
+  | .rowNumber ⟨[],[],_⟩ => some "42P20"
+  | _ => none
 
 private def arguments (profile : Profile) (catalog : Catalog) : (fuel : Nat) →
     (args : List Advanced.Expr) → (declarations : List DataType) →
@@ -90,6 +102,8 @@ private def arguments (profile : Profile) (catalog : Catalog) : (fuel : Nat) →
   | _, [], [] => .ok ⟨.nil⟩
   | 0, _, _ => .error exhausted
   | n + 1, a :: as_, d :: ds => do
+    if let some state := operandError a then
+      throw (invalid ("postgresql." ++ state) "Expression is not permitted in an EXECUTE parameter")
     let closed ← closedOperand (n + 1) a
     let value ← checkCompleteExprCore _ [] (checkExpressionSubquery (n + 1) profile catalog [] [])
       (n + 1) profile [] .empty a
@@ -99,7 +113,9 @@ private def arguments (profile : Profile) (catalog : Catalog) : (fuel : Nat) →
         if coerces : assignable a value.type base then
           return ⟨.cons closed.down (uses ▸ value.valid) value.collationValid declared coerces
             (← arguments profile catalog n as_ ds).down⟩
-        else throw (unsupported "execute_coercion" "This argument requires an assignment cast or contextual input conversion")
+        else match assignment a value.type base with
+          | .refused state => throw (invalid ("postgresql." ++ state) "Invalid input for prepared parameter")
+          | _ => throw (unsupported "execute_coercion" "This argument requires another assignment or input function")
       | none => throw (unsupported "prepare_type" "Unknown prepared parameter type")
     else throw (invalid "execute_parameter" "EXECUTE cannot bind an outer parameter in this profile")
   | _, _, _ => .error (invalid "execute_arity" "EXECUTE argument count differs from the prepared signature")
@@ -123,7 +139,10 @@ def check (profile : Profile) (catalog : Catalog) (before : Registry) (cmd : Pre
     unless nameSupported name do throw (unsupported "prepare_name" "Name clipping requires PostgreSQL identifier normalization")
     match exists_ : named before name with
     | [entry] =>
-      let checked ← arguments profile catalog fuel args entry.definition.types
+      let consumed := effectiveOperands entry.definition.types args
+      if consumed.length != entry.definition.types.length then
+        throw (invalid "postgresql.42601" "EXECUTE argument count differs from the prepared signature")
+      let checked ← arguments profile catalog fuel consumed entry.definition.types
       if simple : descriptorOnly entry.definition.body then
         return ⟨entry.output, before, initial.down, form.symm ▸ .execute exists_ simple checked.down, initial.down⟩
       else throw (unsupported "prepared_select_into.execution" "EXECUTE requires a destination catalog and a materialization transition")

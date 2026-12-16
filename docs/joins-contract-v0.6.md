@@ -32,8 +32,9 @@ DISTINCT/grouping/aggregate/set-operation locking restrictions remain.
 USING and NATURAL joins, derived sources, source column renaming, CTEs,
 grouping and subqueries retain separate Unsupported outcomes in this full
 validity profile. Their expanded syntax and applicable lower assurance tiers
-remain available. Contextual Boolean conversion of a bare unknown string
-literal, such as `ON 'true'` or `WHERE 'true'`, is also Unsupported.
+remain available. The current predicate rule checks a bare unknown string
+in ON or WHERE with the Boolean input function. For example, `'t'` and
+`'of'` are valid, while the ambiguous `'o'` fails with 22P02.
 An explicitly TEXT-typed predicate, such as `ON CAST('true' AS TEXT)`, is
 Invalid. This distinction avoids claiming that PostgreSQL rejects its valid
 unknown-literal coercion.

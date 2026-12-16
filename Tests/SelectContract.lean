@@ -72,7 +72,7 @@ private def literalCertificate :
 example : SelectContract.ExprValid [] .empty
     (.binary .and .null (.literal (.bool true)))
     (some ⟨.bool, true⟩) [] :=
-  .binary .null .bool rfl
+  .binary .null .bool rfl rfl
 
 /-- Contextual NULL never permits arithmetic on a concrete TEXT operand. -/
 example : SelectContract.binarySignature .add
@@ -236,15 +236,16 @@ private def scalarContractTests : IO Nat := do
   checkContractCase "JSONB scalar casts can yield SQL NULL" "valid" [] [⟨1, ⟨.jsonb, []⟩, false⟩]
     (scalarProjection (.cast (.parameter (.numbered 1)) ⟨.numeric, [8, 2]⟩))
     (columns := some [{name := "v", type := ⟨.numeric [8, 2], true⟩}])
-  checkContractCase "unknown string temporal comparison remains explicit coverage gap" "unsupported" []
+  checkContractCase "unknown string temporal comparison uses date input" "valid" []
     [⟨1, ⟨.date, []⟩, false⟩]
     (scalarProjection (.binary .eq (.parameter (.numbered 1)) (.literal (.text "2024-01-01"))))
   checkContractCase "concrete TEXT does not implicitly become DATE" "invalid" []
     [⟨1, ⟨.date, []⟩, false⟩, ⟨2, ⟨.text, []⟩, false⟩]
     (scalarProjection (.binary .eq (.parameter (.numbered 1)) (.parameter (.numbered 2))))
-  checkContractCase "uncovered interval overload stays unsupported" "unsupported" []
+  checkContractCase "interval scaling coerces integers to double precision" "valid" []
     [⟨1, ⟨.interval, []⟩, false⟩]
     (scalarProjection (.binary .mul (.parameter (.numbered 1)) 2))
+    (columns := some [{name := "v", type := ⟨.interval [], false⟩}])
   checkContractCase "malformed manual decimal" "invalid" [] [] (scalarProjection (.decimal "1.2.3"))
   checkContractCase "unary plus unknown NULL chooses FLOAT8" "valid" [] []
     (scalarProjection (.unary .pos .null))
@@ -350,7 +351,7 @@ def selectContractTests : IO Nat := do
     { label := "concrete TEXT parameter pagination", expected := "invalid",
       params := [{ index := 1, type := ⟨.text, []⟩ }],
       query := { literalQuery with limit := some (.parameter (.numbered 1)) } },
-    { label := "unknown string pagination requires contextual coercion", expected := "unsupported",
+    { label := "unknown string pagination uses bigint input", expected := "valid",
       query := { literalQuery with limit := some (.literal (.text "5")) } },
     { label := "wide pagination literal", expected := "valid",
       query := { literalQuery with limit := some (.literal (.int 2147483648)) } },

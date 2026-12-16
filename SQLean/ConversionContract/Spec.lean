@@ -233,16 +233,38 @@ private def anchoredType (s : State) (path : List Name) : Lookup TypeEntry := do
   lookupWithin t.defined
   return t
 
+private def typeReference (checkDatabase : Name → Lookup Unit) :
+    RoutineTargetType → Lookup (ObjectTypeName × List Advanced.Expr)
+  | .named t => pure (t, modifierExprs t.base)
+  | .modified t mods [] => pure (t,mods)
+  | .modified t mods [db] => do checkDatabase db; pure (t,mods)
+  | .modified .. => throw (.sql "42601")
+  | .columnType .. => throw .outside
+
+/-- Resolve COMMENT, ALTER EXTENSION and SECURITY LABEL type addresses using
+their own pg_type inventories. Only the element owns the typmod input function.
+A valid modifier never changes the selected scalar or array OID. -/
+def addressType (database : Name) (bind : DataType → Option α)
+    (identity : α → Option Name × Name × String) (written : RoutineTargetType) : Lookup α := do
+  let (ref,mods) ← typeReference (fun db => lookupRequire (db == database) "0A000") written
+  let ty := ref.lookupType
+  let base := ty.name.scalarBase
+  let plain := if base matches .intervalRange _ then TypeName.interval else base
+  let some scalar := bind ⟨plain,[]⟩ | throw .outside
+  let (schema,name,kind) := identity scalar
+  if name == "interval" && !mods.isEmpty then
+    lookupWithin (base == .interval || (base matches .intervalRange _))
+  checkTypeModifiers schema name kind mods
+  if !ty.name.isArray then return scalar
+  let some array := bind ⟨.array plain,[]⟩ | throw .outside
+  return array
+
 /-- A written Typename identifies the element OID or its one registered array
 OID. SETOF and declared dimensions do not change that identity. PostgreSQL
 still evaluates type modifiers during lookup. -/
 def resolveType (s : State) (written : RoutineTargetType) : Lookup TypeEntry := do
   if let .columnType _ path := written then return ← anchoredType s path
-  let (ref,mods) ← match written with
-    | .named t => pure (t, modifierExprs t.base)
-    | .modified t mods [] => pure (t,mods)
-    | .modified t mods [db] => do currentDatabase s db; pure (t,mods)
-    | .modified .. | .columnType .. => throw .outside
+  let (ref,mods) ← typeReference (currentDatabase s) written
   let ty := ref.lookupType
   let base := ty.name.scalarBase
   let plain := if base matches .intervalRange _ then TypeName.interval else base

@@ -46,7 +46,7 @@ private theorem exists_valid :
   .jsonExistence (selected := ⟨[.jsonb, .text], .bool⟩)
     (.parameter (binding := ⟨1, ⟨.jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨2, ⟨.text, []⟩, true⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.jsonExistence .key (numbered 1) (numbered 2))
     (some ⟨.bool, true⟩) [.numbered 1, .numbered 2] := by
@@ -153,8 +153,15 @@ def jsonExistenceRenderingTests : IO Nat := do
     let .pgScalar (.operatorCall op _) _ := parsed | throw (IO.userError source)
     SQLean.Tests.assert (op.symbol == symbol) "a native operator must consume no anonymous slot"
     count := count + 1
-  for source in ["SELECT ?1", "SELECT ?0",
-      "SELECT ?::jsonb ? $1", "SELECT $1::jsonb ? ?", "SELECT ?1, ?"] do
+  for (source, n) in [("?1", 1), ("?0", 0)] do
+    let parsed ← expectOk source (Advanced.parseExpression source)
+    let expected := Advanced.Expr.pgScalar (.operatorCall ⟨[],"?",true⟩ true) [.literal (.int n)]
+    SQLean.Tests.assert (parsed == expected) "PostgreSQL prefix operator lost its operand"
+    count := count + 1
+  let mixed ← expectOk "prefix operator followed by template slot" (Advanced.parseQuery "SELECT ?1, ?")
+  SQLean.Tests.assert (Advanced.queryParameters 256 mixed == [.anonymous 1]) "prefix operator allocated a slot"
+  count := count + 1
+  for source in ["SELECT ?::jsonb ? $1", "SELECT $1::jsonb ? ?"] do
     expectError source (if source.startsWith "SELECT" then Advanced.parseQuery source |>.map fun _ => ()
       else Advanced.parseExpression source |>.map fun _ => ())
     count := count + 1

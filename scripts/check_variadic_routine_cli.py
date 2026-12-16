@@ -74,12 +74,20 @@ def main():
             assert native(pg,"BEGIN;"+procedure+";"+ddl+";SELECT nums FROM call_trace;ROLLBACK") == "{1,2,3}"
         for sql in ["CALL v(0)", "CALL v(0,ARRAY[2])"]:
             for spelling in (sql,canonical(sql)):
-                report(path,spelling,"unsupported","call_variadic")
+                report(path,spelling,"invalid","postgresql.42883")
                 native(pg,"BEGIN;"+procedure+";"+spelling,"42883")
         regular="CREATE PROCEDURE public.v(p int, i int) LANGUAGE sql BEGIN ATOMIC INSERT INTO call_trace VALUES(ARRAY[99]);END"
         registry([procedure,regular])
-        for sql in ("CALL v(0,1)", "CALL v(0,VARIADIC ARRAY[1])"):
-            report(path,sql,"unsupported","call_variadic_overload")
+        for sql, types, effect in [
+            ("CALL v(0,1)", ["INTEGER","INTEGER"], "{99}"),
+            ("CALL v(0,NULL)", ["INTEGER","INTEGER"], "{99}"),
+            ("CALL v(0,VARIADIC ARRAY[1])", ["INTEGER","INTEGER[]"], "{1}"),
+            ("CALL v(0,1,2)", ["INTEGER","INTEGER[]"], "{1,2}")]:
+            for text in (sql, canonical(sql)):
+                target = report(path,text)["resolvedProcedure"]
+                assert target == {"schema":"public", "name":"v", "inputTypes":types}, (text, target)
+                assert native(pg,"BEGIN;"+procedure+";"+regular+";"+text+
+                              ";SELECT nums FROM call_trace;ROLLBACK") == effect
         assert native(pg,"BEGIN;"+procedure+";"+regular+";CALL v(0,1);SELECT nums FROM call_trace;ROLLBACK") == "{99}"
         old="CREATE FUNCTION public.f(a int[]) RETURNS int RETURN 5"
         fresh="CREATE OR REPLACE FUNCTION public.f(VARIADIC a int[]) RETURNS int RETURN 5"

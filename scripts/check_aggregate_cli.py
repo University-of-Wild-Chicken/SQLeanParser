@@ -104,6 +104,8 @@ class Case:
     args: str = ""
     depth: int = 1024
     ordered: bool = False
+    stock: bool = False
+    replay: bool = False
 
 
 def app_query(source, suffix):
@@ -118,6 +120,14 @@ def app_query(source, suffix):
 
 def cases():
     return [
+        *(Case(f"SELECT {fn}({arg}) FROM a", (col(fn, result),))
+          for fn in ("var_pop", "var_samp", "variance", "stddev_pop", "stddev_samp", "stddev")
+          for arg, result in (("s", "numeric"), ("id", "numeric"), ("b", "numeric"), ("n", "numeric"),
+                              ("r", "double precision"), ("d", "double precision"))),
+        Case("SELECT pg_catalog.var_samp(d) FROM a WHERE id = 1",
+             (col("var_samp", "double precision"),), "[NULL]"),
+        Case("SELECT stddev_pop(DISTINCT s) FILTER (WHERE id > 42) FROM a",
+             (col("stddev_pop", "numeric"),), "[NULL]"),
         Case("SELECT count(*) * 2 + 1 AS n FROM a", (count_col("n"),), "7"),
         Case("SELECT sum(id) - count(*) FROM a", (col("?column?", "bigint"),), "3"),
         Case("SELECT 100.00 * sum(CASE WHEN id = 1 THEN n ELSE 0 END) / sum(n) AS pct FROM a",
@@ -128,8 +138,8 @@ def cases():
         Case("SELECT c, count(*) FROM (SELECT id, count(*) FROM a GROUP BY id) child(k,c) GROUP BY c",
              (count_col("c"), count_col()), ("1|3",)),
         Case("SELECT sum(s) FROM (SELECT count(*) AS s WHERE false)", (col("sum","numeric"),), "0"),
-        Case("SELECT id + sum(id) FROM a",status="unsupported",sqlstate="42803"),
-        Case("SELECT sum(count(*)) FROM a",status="unsupported",sqlstate="42803"),
+        Case("SELECT id + sum(id) FROM a",status="invalid", replay=True,sqlstate="42803"),
+        Case("SELECT sum(count(*)) FROM a",status="invalid", replay=True,sqlstate="42803"),
         Case("SELECT COUNT(*)", (count_col(),), "1"),
         Case(
             "SELECT COUNT(DISTINCT n) AS ct, sum(n), avg(n), min(t), max(c) FROM a",
@@ -226,11 +236,11 @@ def cases():
         ),
         Case("SELECT sum(missing) FROM a", status="invalid", sqlstate="42703"),
         Case("SELECT count(*) FILTER (WHERE id) FROM a", status="invalid", sqlstate="42804"),
-        Case("SELECT count(*) FILTER (WHERE count(*)>0) FROM a", status="unsupported", sqlstate="42803"),
-        Case("SELECT count(*) FROM a WHERE count(*)>0", status="unsupported", sqlstate="42803"),
-        Case("SELECT sum(count(*)) FROM a", status="unsupported", sqlstate="42803"),
-        Case("SELECT count(DISTINCT j) FROM a", status="unsupported", sqlstate="42883"),
-        Case("SELECT min(true) FROM a", status="unsupported", sqlstate="42883"),
+        Case("SELECT count(*) FILTER (WHERE count(*)>0) FROM a", status="invalid", replay=True, sqlstate="42803"),
+        Case("SELECT count(*) FROM a WHERE count(*)>0", status="invalid", replay=True, sqlstate="42803"),
+        Case("SELECT sum(count(*)) FROM a", status="invalid", replay=True, sqlstate="42803"),
+        Case("SELECT count(DISTINCT j) FROM a", status="invalid", stock=True, replay=True, sqlstate="42883"),
+        Case("SELECT min(true) FROM a", status="invalid", stock=True, replay=True, sqlstate="42883"),
         Case(
             "SELECT id,count(*) FROM a GROUP BY id",
             (col("id", "int32", nullable=False), count_col()),
@@ -252,12 +262,12 @@ def cases():
             ("1|1", "2|1", "3|1"),
         ),
         Case("SELECT t FROM a GROUP BY t", (col("t", "varchar(20)", "C"),), ("a", "b", "[NULL]")),
-        Case("SELECT n AS id, count(*) FROM a GROUP BY id", status="unsupported", sqlstate="42803"),
-        Case("SELECT t AS label,count(*) FROM a GROUP BY label", status="unsupported"),
-        Case("SELECT t,count(*) FROM a GROUP BY 1", status="unsupported"),
+        Case("SELECT n AS id, count(*) FROM a GROUP BY id", status="invalid", replay=True, sqlstate="42803"),
+        Case("SELECT t AS label,count(*) FROM a GROUP BY label", (col("label","varchar(20)","C"),count_col()), ("a|1","b|1","[NULL]|1"), replay=True),
+        Case("SELECT t,count(*) FROM a GROUP BY 1", (col("t","varchar(20)","C"),count_col()), ("a|1","b|1","[NULL]|1"), replay=True),
         Case(
             "SELECT e.id,count(*) FROM a e JOIN a f ON e.id=f.id GROUP BY id",
-            status="unsupported",
+            status="invalid", replay=True,
             sqlstate="42702",
         ),
         Case(
@@ -294,16 +304,16 @@ def cases():
             args="1,true,1,0,7,1,1",
             ordered=True,
         ),
-        Case("SELECT id AS k,count(*) FROM a GROUP BY id HAVING k>0", status="unsupported", sqlstate="42703"),
+        Case("SELECT id AS k,count(*) FROM a GROUP BY id HAVING k>0", status="invalid", replay=True, sqlstate="42703"),
         Case(
             "SELECT id AS k,count(*) AS k FROM a GROUP BY id ORDER BY k",
-            status="unsupported",
+            status="invalid", replay=True,
             sqlstate="42702",
         ),
         Case("SELECT count(*) FROM a ORDER BY sum(missing)", status="invalid", sqlstate="42703"),
         Case("SELECT count(*) FROM a ORDER BY 0", status="invalid", sqlstate="42P10"),
-        Case("SELECT count(*) FROM a ORDER BY 1+1", status="unsupported"),
-        Case("SELECT count(*) FROM a HAVING true", status="unsupported"),
+        Case("SELECT count(*) FROM a ORDER BY 1+1", (count_col(),), "3", replay=True),
+        Case("SELECT count(*) FROM a HAVING true", (count_col(),), "3", replay=True),
         Case(
             app_query("benchbase", ":Q3:query_stmt"),
             (
@@ -329,9 +339,23 @@ def cases():
             args="'A','B','2020-01-01','2020-01-01'",
             ordered=True,
         ),
-        Case("SELECT id,count(*) FROM a", status="unsupported", sqlstate="42803"),
-        Case("SELECT sum(NULL)", status="unsupported", sqlstate="42725"),
-        Case("SELECT count(*) FROM a FOR UPDATE", status="unsupported", sqlstate="0A000"),
+        Case("SELECT id,count(*) FROM a", status="invalid", replay=True, sqlstate="42803"),
+        Case("SELECT sum(NULL)", status="invalid", stock=True, replay=True, sqlstate="42725"),
+        Case("SELECT count(*) FROM a FOR UPDATE", status="invalid", replay=True, sqlstate="0A000"),
+        Case("SELECT id AS k, count(*) FROM a GROUP BY ROLLUP(k)", (col("k","int32"), count_col()),
+             ("1|1","2|1","3|1","[NULL]|3"), replay=True),
+        Case("SELECT id AS k, count(*) FROM a GROUP BY 1 HAVING TRUE",
+             (col("k","int32",nullable=False),count_col()), ("1|1","2|1","3|1"), replay=True),
+        Case("SELECT count(*) FROM a HAVING false", (count_col(),), (), replay=True),
+        Case("SELECT count(*) FROM a HAVING NULL", (count_col(),), (), replay=True),
+        Case("SELECT count(*) FROM a ORDER BY 3*2 DESC", (count_col(),), "3", replay=True),
+        Case("SELECT count(*) FROM a GROUP BY 1", status="invalid", sqlstate="42803", replay=True),
+        Case("SELECT id,count(*) FROM a GROUP BY 2", status="invalid", sqlstate="42803", replay=True),
+        Case("SELECT id,count(*) FROM a GROUP BY 3", status="invalid", sqlstate="42P10", replay=True),
+        Case("SELECT count(*) FROM a GROUP BY 0", status="invalid", sqlstate="42P10", replay=True),
+        Case("SELECT MAX(FALSE) FROM a", status="invalid", sqlstate="42883", stock=True, replay=True),
+        Case("SELECT AVG(NULL)", status="invalid", sqlstate="42725", stock=True, replay=True),
+        Case("SELECT count(*) FROM a FOR SHARE", status="invalid", sqlstate="0A000", replay=True),
         Case("SELECT count(*) FROM a", status="inconclusive", depth=0),
     ]
 
@@ -361,9 +385,22 @@ def static(case, schema):
     require(
         result.returncode == EXIT_CODES[case.status] and payload["status"] == case.status, (case.sql, payload)
     )
+    if case.replay:
+        canonical = invoke(["--postgres"], stdin=case.sql)
+        require(canonical.returncode == 0 and canonical.stdout, case.sql)
+        rendered = canonical.stdout.strip().removesuffix(";")
+        for original in (case.sql, rendered):
+            require(strict_json(invoke(args, stdin=original).stdout) == payload, (original, payload))
+            checked = strict_json(invoke(["--assurance", "checked", *args[2:]], stdin=original).stdout)
+            require(checked["status"] == ("checked" if case.status == "valid" else "rejected"), (original,checked))
+            if case.status == "invalid":
+                for doc in (checked,payload):
+                    require(doc["diagnostic"]["code"] == "postgresql." + case.sqlstate, (original,doc))
+            else:
+                require(checked["outputColumns"] == payload["outputColumns"], (original,checked))
     if case.status != "valid":
         require(payload["evidence"] == "none" and "outputColumns" not in payload, payload)
-        return [case.sql]
+        return [case.sql, rendered] if case.replay else [case.sql]
     require(
         payload["profile"] == PROFILE
         and payload["catalogUnchanged"] is True
@@ -439,7 +476,20 @@ def main():
         require(160000 <= int(version) < 170000, version)
         schema = Path(tmp) / "aggregate.json"
         schema.write_text(json.dumps(catalog))
-        rows = [(case, static(case, schema)) for case in cases()]
+        stock = Path(tmp) / "stock.json"
+        stock.write_text(json.dumps(catalog | {"routineRegistry":{"definitions":[], "searchPath":["public"]}}))
+        rows = [(case, static(case, stock if case.stock else schema)) for case in cases()]
+        for case in cases():
+            if case.stock:
+                guard = strict_json(invoke(["--assurance", "contract", "--schema", str(schema)], stdin=case.sql).stdout)
+                require(guard["status"] == "unsupported", (case,guard))
+        for t in catalog["tables"]:
+            if t["name"] == "a":
+                t["primaryKey"] = ["id"]
+        schema.write_text(json.dumps(catalog))
+        prior = "SELECT n AS id, count(*) FROM a GROUP BY id"
+        guard = strict_json(invoke(["--assurance", "contract", "--schema", str(schema)], stdin=prior).stdout)
+        require(guard["status"] == "unsupported", guard)
         native(psql, rows, setup)
     print(
         f"PASS: {len(rows)} aggregate and GROUP BY cases including five application sources, "

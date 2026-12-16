@@ -100,7 +100,7 @@ namespace SQLean.StatementContract
 open Advanced SelectContract
 
 /-- These PostgreSQL grammar reductions finish before catalog and parameter lookup. -/
-def rawDefinitionError : Advanced.Statement → Option String
+private def directDefinitionError : Advanced.Statement → Option String
   | .relationAlteration c => ConstraintActions.relation c
   | .writtenDomain c => ConstraintActions.domain c
   | .databaseDDL c => DatabaseContract.actionError c
@@ -115,6 +115,24 @@ def rawDefinitionError : Advanced.Statement → Option String
   | .conversionDDL c => if ConversionContract.malformedRoutine c then some "42601" else none
   | .replicationDDL c => if ReplicationContract.invalidObjectList c then some "42601" else none
   | stmt => DDLContract.actionError stmt
+
+/-- SQL-standard routine children are raw statements in the enclosing
+grammar. Quoted function text is instead parsed by the language validator. -/
+def rawDefinitionError : Advanced.Statement → Option String
+  | .atomicRoutine _ steps => steps.findSome? fun
+    | .command (.createAssertion a) => some (AssertionContract.action a).sqlstate
+    | .command stmt => directDefinitionError stmt
+    | .returnValue _ => none
+  | .routine r =>
+    match r.body with
+    | .atomicCommands commands _ => commands.findSome? fun
+      | .replication c => directDefinitionError (.replicationDDL c)
+      | .role c => directDefinitionError (.roleDDL c)
+      | .createTable c => directDefinitionError (.createTable c)
+      | .alterTable name actions => directDefinitionError (.alterTable name actions)
+      | _ => none
+    | _ => none
+  | stmt => directDefinitionError stmt
 
 structure Context where
   profile : Profile := .basicV37
@@ -168,6 +186,7 @@ structure Context where
   plpgsqlStrictMultiAssignment : Bool := false
   plpgsqlArrayInvocation : Option PLpgSQL.ArrayInvocation := none
   routineInvocationTypes : Option (List SelectContract.ScalarType) := none
+  routineEnumType : Option DataType := none
   objectOwners : Option ObjectOwnerContract.State := none
   handlerState : Option HandlerContract.State := none
   textSearchState : Option TextSearchContract.State := none
@@ -350,6 +369,7 @@ private def analyzeMutation (ctx : Context) (cmd : Advanced.Statement) (fuel : N
 
 def Context.plCaller (ctx : Context) : PLpgSQL.Caller :=
   {privileges := ctx.privileges, registry := ctx.routineRegistry, atomic := ctx.transactionState != .idle, catalogObjects := ctx.catalogObjects,
+   enumInvocation := ctx.typeCatalog.bind fun s => ctx.routineEnumType.map fun t => (s,t)
    routineInvocationTypes := ctx.routineInvocationTypes, arrayInvocation := ctx.plpgsqlArrayInvocation, compositeTypes := ctx.plpgsqlCompositeTypes, expectedRecord := ctx.plpgsqlExpectedRecord,
    strictMultiAssignment := ctx.plpgsqlStrictMultiAssignment, settings := ctx.sessionSettings, heaps := ctx.plpgsqlHeaps,
    materialization := ctx.materializationState, placement := ctx.executeIntoSite, indexes := ctx.indexState, foreign := ctx.foreignState, foreignTables := ctx.foreignTableState, extensions := ctx.extensionState, callables := ctx.callableDefinitionState, routineCreation := ctx.routineCreation,
@@ -360,7 +380,6 @@ inductive RoutineBodyEvidence (ctx : Context) (r : Advanced.Routine) where
   | trigger (invocation : ctx.triggerInvocation = some site) (proof : RoutineContract.TriggerCertificate ctx.profile ctx.catalog r site ctx.plCaller)
 
 inductive RoutineEvidence (ctx : Context) : Advanced.Routine → Type where
-  | registeredPL (source : String) (registration : PostgresScript.PLDefinition.RegisteredPL source r ctx.languageRoutines) : RoutineEvidence ctx r
   | body (externalCreation : ctx.routineCreation = none) (proof : RoutineBodyEvidence ctx r) : RoutineEvidence ctx r
   | installed (context : ctx.routineCreation = some setup) (registry : ctx.routineRegistry = some reg)
       (proof : CallContract.InstallCertificate ctx.profile ctx.catalog setup reg r ctx.plCaller.atomic)
@@ -368,6 +387,17 @@ inductive RoutineEvidence (ctx : Context) : Advanced.Routine → Type where
 
   | anchored (resolution : RoutineContract.resolveSignature ctx.catalog r = .ok effective)
       (valid : RoutineEvidence ctx effective) : RoutineEvidence ctx r
+
+/-- A catalog-backed PL validator certificate establishes the declaration
+independently of the invocation-specific body and installation profiles.
+Only a judgment indexed by the original CREATE can carry its pg_proc row. -/
+inductive RoutineCertification (ctx : Context) (r : Advanced.Routine) : Option String → Type where
+  | builtin (access : LanguageRoutineContract.BuiltinAccess r ctx.languageRoutines)
+      (profile : (r.body matches .plpgsql _) = false ∨
+        ctx.languageRoutines = none ∧ ctx.routineCreation.isSome = true)
+      (proof : RoutineEvidence ctx r) : RoutineCertification ctx r spelling
+  | registeredPL (registration : PostgresScript.PLDefinition.RegisteredPL source r ctx.languageRoutines) :
+      RoutineCertification ctx r (some source)
 
 private def analyzeEffectiveRoutine (ctx : Context) (r : Advanced.Routine) (fuel : Nat) : Except Failure (RoutineEvidence ctx r) := do
   unless ctx.parameters.isEmpty do
@@ -394,19 +424,70 @@ private def analyzeRoutine (ctx : Context) (r : Advanced.Routine) (fuel : Nat) :
   | .error e => throw (RoutineContract.signatureFailure e)
   | .ok effective => return .anchored h (← analyzeEffectiveRoutine ctx effective fuel)
 
+/-- Lower a recursive standard SQL body only when every step has a
+RoutineContract judgment. A utility can be rejected at definition without
+performing the utility itself. Earlier statements may fail transformation,
+so only use this shortcut on the first step of an uncomplicated signature. -/
+def atomicDefinition (d : RoutineDeclaration) (steps : List (AtomicStep Advanced.Statement)) :
+    Except Failure Advanced.Routine := do
+  unless d.parsedBody.isNone && (d.languages.isEmpty || d.languages == ["sql"]) &&
+      d.clauses.all (fun | .language _ | .property _ => true | _ => false) do
+    throw (unsupported "routine.atomic_clauses" "The routine needs a language and declaration catalog")
+  if d.arguments.isEmpty && d.schema.isNone && d.properties.isEmpty &&
+      d.writtenTypes.isEmpty && d.typeColumns.isEmpty then
+    if d.result == .inferredOutput then
+      throw (invalid "postgresql.42P13" "Function result type must be specified")
+    if d.result == .voidFunction || d.result == .procedure || d.result == .scalar ⟨.int,[]⟩ then
+      if let .command first :: _ := steps then
+        match first with
+        | .query _ | .selectInto .. | .misplacedInto .. | .insert _ | .update _ | .delete _ | .merge _
+        | .mutationTree _ | .withStatement _ | .explain .. | .explainCommand .. | .procedureCall _
+        | .cursor _ | .queryInto _ | .materialization _ | .executeInto _ => pure ()
+        | _ => throw (invalid "postgresql.0A000" "PostgreSQL prohibits this utility in an unquoted SQL body")
+  let (prefixSteps,finalReturn) := match steps.getLast? with
+    | some (.returnValue e) => (steps.dropLast,some e)
+    | _ => (steps,none)
+  let commands : List RoutineCommand ← prefixSteps.mapM fun
+    | .returnValue e => pure (.intermediateReturn e)
+    | .command (.query q) => pure (.ordinary (.query q))
+    | .command (.insert q) => pure (.ordinary (.insert q))
+    | .command (.update q) => pure (.ordinary (.update q))
+    | .command (.delete q) => pure (.ordinary (.delete q))
+    | .command (.merge m) => pure (.merge m)
+    | .command (.withStatement w) => pure (.withStatement w)
+    | .command _ => throw (unsupported "routine.atomic_statement" "The nested statement needs a separate transformation judgment")
+  return {
+    name := d.name, schema := d.schema, arguments := d.arguments, result := d.result,
+    body := .atomicCommands commands finalReturn, replace := d.replace, properties := d.properties,
+    typeColumns := d.typeColumns, writtenTypes := d.writtenTypes, defaults := d.defaults}
+
+structure AtomicCertification (ctx : Context) (d : RoutineDeclaration) (steps : List (AtomicStep Advanced.Statement)) where
+  routine : Advanced.Routine
+  lowered : atomicDefinition d steps = .ok routine
+  access : LanguageRoutineContract.BuiltinAccess routine ctx.languageRoutines
+  checked : RoutineEvidence ctx routine
+
 private def tableAlteration (ctx : Context) (stmt : Advanced.Statement)
-    (snapshot : Option RenameContract.State) (command : Option RenameCommand) : Type :=
-  match snapshot, command with
-  | some s, some c => RenameContract.Certificate (some s) c
-  | _, _ => DDLContract.Certificate ctx.profile ctx.catalog ctx.parameters stmt
+    (snapshot : Option RenameContract.State) (command : Option RenameCommand)
+    (physical : Option RelationAlterContract.State) (action : Option RelationAlteration) : Type :=
+  match physical, action, snapshot, command with
+  | some s, some c, _, _ => RelationAlterContract.Registered c (some s)
+  | _, _, some s, some c => RenameContract.Certificate (some s) c
+  | _, _, _, _ => DDLContract.Certificate ctx.profile ctx.catalog ctx.parameters stmt
 
 private def checkTableAlteration (ctx : Context) (stmt : Advanced.Statement) (fuel : Nat) :
     (snapshot : Option RenameContract.State) → (command : Option RenameCommand) →
-      Except Failure (tableAlteration ctx stmt snapshot command)
-  | some s, some c =>
+    (physical : Option RelationAlterContract.State) → (action : Option RelationAlteration) →
+      Except Failure (tableAlteration ctx stmt snapshot command physical action)
+  | _, _, some s, some c =>
+    if !ctx.parameters.isEmpty then .error (unsupported "relation_alter.parameters" "Relation alterations do not accept parameters")
+    else RelationAlterContract.checkRegistered c fuel (some s)
+  | some s, some c, none, _ | some s, some c, some _, none =>
     if !ctx.parameters.isEmpty then .error (unsupported "rename.parameters" "RENAME has no parameter slots")
     else RenameContract.check (some s) c fuel
-  | none, _ | some _, none => DDLContract.check ctx.profile ctx.catalog ctx.parameters stmt fuel
+  | none, _, none, _ | none, _, some _, none |
+    some _, none, none, _ | some _, none, some _, none =>
+    DDLContract.check ctx.profile ctx.catalog ctx.parameters stmt fuel
 
 private def typeEvidence (ctx : Context) (c : TypeDefinition) :
     Option BaseTypeDDL → Option BaseTypeContract.State → Type
@@ -470,7 +551,7 @@ private def definitionCheck (ctx : Context) (cmd : TypeDefinition) (fuel : Nat) 
   | some s, some d => WrittenDomainContract.checkRegistered d fuel (some s)
   | some _, none | none,_ => checkTypeEvidence ctx cmd fuel (BaseTypeContract.storageCommand cmd) ctx.baseTypeState
 
-def Evidence (ctx : Context) (stmt : Advanced.Statement) : Type :=
+def Evidence (ctx : Context) (stmt : Advanced.Statement) (spelling : Option String := none) : Type :=
   match stmt with
   | .guc c => settingsEvidence ctx.gucState c ctx.sessionSettings
   | .transactionControl c => TransactionControlContract.Certificate ctx.catalog ctx.transactionControl c
@@ -536,6 +617,7 @@ def Evidence (ctx : Context) (stmt : Advanced.Statement) : Type :=
   | .schemaElements h es => SchemaElementContract.Certificate ctx.profile ctx.schemaEnvironment ctx.tableNamespace h es ctx.indexLayout
   | .createSchema s => SchemaContract.Certificate ctx.schemaEnvironment s
   | .withStatement w => WithEvidence ctx w
+  | .misplacedInto .. => Empty
   | .selectInto t q => SelectIntoContract.Certificate ctx.profile ctx.catalog ctx.parameters
       (ViewDefinitionContract.namespaceFor ctx.tableNamespace ctx.catalog ctx.views (ctx.viewDefinitions.getD {}))
       (ctx.viewDefinitions.getD {}) t q
@@ -549,6 +631,7 @@ def Evidence (ctx : Context) (stmt : Advanced.Statement) : Type :=
       MutationEvidence ctx stmt
   | .createTable c => TableCreationEvidence ctx c
   | .alterTable t actions => tableAlteration ctx stmt ctx.renameState (RenameContract.tableAction t actions)
+      ctx.relationAlterState (RelationAlterContract.bindAttribute t actions)
   | .dropTable n g k => tableRemovalEvidence ctx n g k ctx.objectDropState
   | .explainCommand opts child => ExplainContract.CommandCertificate ctx.explainInputs opts child
   | .explain _ _ => ExplainContract.Certificate ctx.profile ctx.catalog ctx.parameters stmt
@@ -560,10 +643,11 @@ def Evidence (ctx : Context) (stmt : Advanced.Statement) : Type :=
   | .routineDeclaration r | .quotedRoutine r _ => LanguageRoutineContract.Registered ctx.languageRoutines r
   | .doOptions opts => LanguageRoutineContract.Anonymous ctx.languageRoutines opts
       (LanguageRoutineContract.TypedBlock ctx.profile ctx.catalog ctx.plCaller)
-  | .routine r => PLift (LanguageRoutineContract.BuiltinAccess r ctx.languageRoutines) × RoutineEvidence ctx r
+  | .atomicRoutine d steps => AtomicCertification ctx d steps
+  | .routine r => RoutineCertification ctx r spelling
 
-private def analyze (ctx : Context) (fuel : Nat) :
-    (stmt : Advanced.Statement) → Except Failure (Evidence ctx stmt)
+private def analyze (ctx : Context) (fuel : Nat) (spelling : Option String) :
+    (stmt : Advanced.Statement) → Except Failure (Evidence ctx stmt spelling)
   | .guc c =>
     if !ctx.parameters.isEmpty then .error (unsupported "guc_parameters" "GUC commands have no parameters")
     else checkSettings ctx c fuel ctx.sessionSettings
@@ -581,7 +665,7 @@ private def analyze (ctx : Context) (fuel : Nat) :
   | .procedureCall c => CallContract.check ctx.profile ctx.catalog ctx.parameters ctx.routineRegistry c fuel
   | .createTrigger c =>
     if !ctx.parameters.isEmpty then .error (unsupported "trigger.parameters" "Trigger definitions have no parameter slots")
-    else TriggerContract.check ctx.profile ctx.catalog ctx.triggerState c fuel
+    else TriggerContract.check ctx.profile ctx.catalog ctx.triggerState c fuel ctx.tableNamespace
   | .securityLabel c =>
     if !ctx.parameters.isEmpty then .error (unsupported "security_label.parameters" "Security labels have no parameter slots")
     else SecurityLabelContract.check ctx.securityLabelState c fuel
@@ -679,7 +763,7 @@ private def analyze (ctx : Context) (fuel : Nat) :
     else StatisticsContract.check ctx.profile ctx.catalog ctx.privileges ctx.statisticsState cmd fuel
   | .rowPolicy cmd =>
     if !ctx.parameters.isEmpty then .error (unsupported "policy.parameters" "Policy DDL has no parameters")
-    else RowPolicyContract.check ctx.profile ctx.catalog ctx.privileges ctx.rowPolicies cmd fuel ctx.compositeTypes
+    else RowPolicyContract.check ctx.profile ctx.catalog ctx.privileges ctx.rowPolicies cmd fuel ctx.compositeTypes ctx.tableNamespace
   | .eventTrigger cmd =>
     if !ctx.parameters.isEmpty then .error (unsupported "event_trigger.parameters" "Event trigger DDL has no parameters")
     else EventTriggerContract.check ctx.eventTriggers cmd fuel
@@ -738,6 +822,10 @@ private def analyze (ctx : Context) (fuel : Nat) :
   | .schemaElements h es => SchemaElementContract.check ctx.profile ctx.schemaEnvironment ctx.tableNamespace h es fuel ctx.indexLayout
   | .createSchema s => SchemaContract.check ctx.schemaEnvironment s fuel
   | .withStatement w => analyzeWith ctx w fuel
+  | .misplacedInto site target child =>
+    if (SelectIntoContract.reject? site target child).isSome then
+      .error (invalid "postgresql.42601" "INTO is only allowed on the first SELECT of the outer query")
+    else .error (unsupported "select_into.left" "Check the earlier set operand first")
   | .selectInto t q => SelectIntoContract.check ctx.profile ctx.catalog ctx.parameters
       (ViewDefinitionContract.namespaceFor ctx.tableNamespace ctx.catalog ctx.views (ctx.viewDefinitions.getD {}))
       (ctx.viewDefinitions.getD {}) t q fuel
@@ -754,6 +842,7 @@ private def analyze (ctx : Context) (fuel : Nat) :
     analyzeMutation ctx _ fuel
   | .createTable c => analyzeTableCreation ctx c fuel
   | .alterTable t actions => checkTableAlteration ctx (.alterTable t actions) fuel ctx.renameState (RenameContract.tableAction t actions)
+      ctx.relationAlterState (RelationAlterContract.bindAttribute t actions)
   | .dropTable n g k => checkTableRemoval ctx n g k fuel ctx.objectDropState
   | .truncate t => TruncateContract.check ctx.profile ctx.catalog ctx.parameters t fuel
   | .twoPhase c => TwoPhaseContract.check ctx.transactionState ctx.twoPhaseSite c
@@ -768,18 +857,33 @@ private def analyze (ctx : Context) (fuel : Nat) :
     return ⟨access,valid⟩
   | .routineDeclaration r | .quotedRoutine r _ => LanguageRoutineContract.check ctx.languageRoutines r ctx.parameters fuel
   | .doOptions opts => LanguageRoutineContract.checkDo ctx.languageRoutines opts ctx.profile ctx.catalog ctx.plCaller ctx.parameters fuel
+  | .atomicRoutine d steps => do
+    match h : atomicDefinition d steps with
+    | .error e => throw e
+    | .ok r =>
+      let ⟨access⟩ ← LanguageRoutineContract.checkBuiltinAccess ctx.languageRoutines r
+      return ⟨r,h,access,← analyzeRoutine ctx r fuel⟩
   | .routine r => do
-    let access ← LanguageRoutineContract.checkBuiltinAccess ctx.languageRoutines r
-    return (access,← analyzeRoutine ctx r fuel)
+    if profile : (r.body matches .plpgsql _) = false ∨
+        ctx.languageRoutines.isNone = true ∧ ctx.routineCreation.isSome = true then
+      let ⟨access⟩ ← LanguageRoutineContract.checkBuiltinAccess ctx.languageRoutines r
+      return .builtin access (by simpa using profile) (← analyzeRoutine ctx r fuel)
+    if ctx.languageRoutines.isSome then
+      throw (unsupported "plpgsql.creation_source" "Use the original CREATE source to certify the stored PL/pgSQL body")
+    throw (.unsupported PostgresScript.PLDefinition.missingCatalog)
 
-def check (ctx : Context) (stmt : Advanced.Statement) (fuel : Nat := 1024) :
-    Except Failure (Evidence ctx stmt) :=
+private def checkAt (ctx : Context) (stmt : Advanced.Statement) (fuel : Nat) (spelling : Option String) :
+    Except Failure (Evidence ctx stmt spelling) :=
   if fuel = 0 then .error exhausted
   else if let some code := rawDefinitionError stmt then
     .error (invalid ("postgresql." ++ code) "PostgreSQL rejects this definition during raw parsing")
   else if ctx.tableStorage.any (fun st => DDLContract.TableStorage.blocksPlainContract st stmt) then
     .error DDLContract.TableStorage.plainDiagnostic
-  else analyze ctx fuel stmt
+  else analyze ctx fuel spelling stmt
+
+def check (ctx : Context) (stmt : Advanced.Statement) (fuel : Nat := 1024) :
+    Except Failure (Evidence ctx stmt) :=
+  checkAt ctx stmt fuel none
 
 inductive Error where
   | parse (diagnostic : ParseError)
@@ -789,9 +893,15 @@ inductive Error where
 structure Checked (ctx : Context) (source : String) where
   statement : Advanced.Statement
   parsed : Advanced.parse source = .ok statement
-  certificate : Evidence ctx statement
-  /-- The stored routine row retains the spelling from this exact CREATE. -/
-  plRegistration : Option ((r : Advanced.Routine) × PostgresScript.PLDefinition.RegisteredPL source r ctx.languageRoutines) := none
+  certificate : Evidence ctx statement (some source)
+
+/-- Recover the source-indexed registration directly from this certificate.
+An equal AST with a different AS literal cannot supply this witness. -/
+def Checked.plRegistration {ctx : Context} {source : String} (checked : Checked ctx source) :
+    Option ((r : Advanced.Routine) × PostgresScript.PLDefinition.RegisteredPL source r ctx.languageRoutines) :=
+  match checked.statement, checked.certificate with
+  | .routine r, .registeredPL registration => some ⟨r,registration⟩
+  | _, _ => none
 
 /-- Parse and certify a single SQL statement in the supplied static context.
 Selecting a weaker assurance tier is a separate operation. -/
@@ -801,13 +911,12 @@ def parse (ctx : Context) (source : String) (fuel : Nat := 1024) : Except Error 
   | .ok (.routine r) =>
     if PostgresScript.PLDefinition.plRegistrationApplies ctx.languageRoutines r then
       let registration ← (PostgresScript.PLDefinition.registerPL source r ctx.languageRoutines ctx.parameters fuel parsed).mapError Error.contract
-      let access ← (LanguageRoutineContract.checkBuiltinAccess ctx.languageRoutines r).mapError Error.contract
-      return ⟨.routine r, parsed, (access,.registeredPL source registration), some ⟨r,registration⟩⟩
-    let certificate ← (check ctx (.routine r) fuel).mapError Error.contract
-    return ⟨.routine r, parsed, certificate, none⟩
+      return ⟨.routine r, parsed, .registeredPL registration⟩
+    let certificate ← (checkAt ctx (.routine r) fuel (some source)).mapError Error.contract
+    return ⟨.routine r, parsed, certificate⟩
   | .ok stmt =>
-    let certificate ← (check ctx stmt fuel).mapError Error.contract
-    return ⟨stmt, parsed, certificate, none⟩
+    let certificate ← (checkAt ctx stmt fuel (some source)).mapError Error.contract
+    return ⟨stmt, parsed, certificate⟩
 
 /-- Both derivations are indexed by the identical PostgreSQL source. The typed
 parse equation links the supplied text to the AST used by the static checker. -/

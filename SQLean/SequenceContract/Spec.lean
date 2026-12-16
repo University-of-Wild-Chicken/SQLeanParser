@@ -105,7 +105,7 @@ def creationLookupClosed (s : State) (ref : SequenceName) (kind : TablePersisten
   if kind == .temporary then s.sequences.closedNames.contains ref.name else closed s ref
 
 def regularOption : SequenceOption → Bool
-  | .numericLiteral .. | .asNamed _ | .ownedName _ | .logged _ | .sequenceName _ => false
+  | .numericLiteral .. | .asNamed _ | .asInterval _ | .ownedName _ | .logged _ | .sequenceName _ => false
   | _ => true
 
 def ownedOption (opts : List SequenceOption) :=

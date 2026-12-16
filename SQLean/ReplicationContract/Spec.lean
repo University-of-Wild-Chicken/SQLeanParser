@@ -48,6 +48,16 @@ structure WalPositions where
   origin : Nat
   deriving Repr, BEq, DecidableEq, Inhabited
 
+/-- Local options recorded for a disconnected subscription. The two-phase
+state starts pending when requested. Activation is a worker transition. -/
+structure LocalOptions where
+  origin : String := "any"
+  streaming : String := "off"
+  twoPhase : String := "disabled"
+  disableOnError : Bool := false
+  runAsOwner : Bool := false
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 structure Subscription where
   name : Name
   owner : Name
@@ -59,6 +69,7 @@ structure Subscription where
   syncing : Bool := false
   passwordRequired : Bool := true
   wal : Option WalPositions := none
+  localOptions : Option LocalOptions := none
   deriving Repr, BEq, DecidableEq, Inhabited
 structure State where
   actor : Name
@@ -80,9 +91,16 @@ def nameOK (n : Name) := !n.isEmpty && !n.toList.contains '\u0000' && n.utf8Byte
 private def namesOK (ns : List Name) := ns.all nameOK && decide ns.Nodup
 def owns (s : State) (n : Name) := s.superuser || s.ownedRoles.contains n
 
-private def connOK (v : String) := v.isEmpty || (v.startsWith "dbname=" &&
-  let n := (v.drop 7).toString
-  !n.isEmpty && n.toList.all (fun c => c.isAlphanum || c == '_' || c == '-'))
+private def word (v : String) :=
+  !v.isEmpty && v.toList.all (fun c => c.isAlphanum || c == '_' || c == '-')
+
+def connOK (v : String) := v.isEmpty || (v.startsWith "dbname=" && word (v.drop 7).toString)
+
+/-- A disabled subscription stores the original text. The optional second
+assignment is a single unquoted value. This is a lexical check only. -/
+def disconnectedConnOK (v : String) := connOK v || match v.splitOn " password=" with
+  | [db,value] => !db.isEmpty && connOK db && word value
+  | _ => false
 
 def wellFormed (s : State) : Bool :=
   nameOK s.actor && nameOK s.database && namesOK s.ownedRoles && s.ownedRoles.contains s.actor &&
@@ -96,8 +114,11 @@ def wellFormed (s : State) : Bool :=
     p.members.all (fun m => (s.relations.find? (·.id == m.table)).any (fun r =>
       r.simplePermanent && namesOK m.columns && m.columns.all (fun n => r.columns.any (fun c => c.name == n && !c.generated))) &&
       (m.columns.isEmpty || p.schemas.isEmpty))) &&
-  namesOK (s.subscriptions.map (·.name)) && s.subscriptions.all (fun sub => nameOK sub.owner && connOK sub.connection &&
+  namesOK (s.subscriptions.map (·.name)) && s.subscriptions.all (fun sub => nameOK sub.owner &&
+    (connOK sub.connection || (!sub.enabled && disconnectedConnOK sub.connection)) &&
     namesOK sub.publications && !sub.publications.isEmpty && sub.slotName.all nameOK &&
+    sub.localOptions.all (fun o => ["any","none"].contains o.origin.toLower &&
+      ["on","off","parallel"].contains o.streaming && ["disabled","pending","enabled"].contains o.twoPhase) &&
     (!sub.enabled || sub.slotName.isSome) && sub.wal.all (fun w => w.skip < 2^64 && w.origin < 2^64))
 
 inductive Error where
@@ -233,20 +254,69 @@ private def valuesOK (ns : List Name) : Result Unit := do
   unless !ns.isEmpty && ns.all nameOK do gap "Publication names exceed the checked identifier bounds"
   unless ns.Nodup do bad "42710"
 
+private def extraNames := ["streaming","two_phase","origin","disable_on_error","password_required","run_as_owner"]
+
+/-- Preserve the original projection for snapshots without the extra
+fields. For additional CREATE options, only handle a disconnected subscription
+with no other option error that could precede the checked values. -/
+private def localOptions (os : List ReplicationOption) : Result (Option LocalOptions × Bool) := do
+  if !os.any (fun o => extraNames.contains o.name) then return (none,true)
+  unless decide (os.map (·.name)).Nodup && os.all (fun o => extraNames.contains o.name ||
+      (o.name == "connect" && o.value == some "false") ||
+      (o.name == "slot_name" && o.value == some "none")) do
+    gap "Mixed subscription options need ordered error resolution"
+  let mut opts : LocalOptions := {}
+  let mut passwordRequired := true
+  for o in os do
+    match o.name with
+    | "origin" =>
+      let some v := o.value | bad "42601"
+      unless ["any","none"].contains v.toLower do bad "22023"
+      opts := {opts with origin := v}
+    | "streaming" =>
+      if o.value.map String.toLower == some "parallel" then
+        opts := {opts with streaming := "parallel"}
+      else
+        let enabled ← optionBool o
+        opts := {opts with streaming := if enabled then "on" else "off"}
+    | "two_phase" => opts := {opts with twoPhase := if (← optionBool o) then "pending" else "disabled"}
+    | "disable_on_error" => opts := {opts with disableOnError := ← optionBool o}
+    | "run_as_owner" => opts := {opts with runAsOwner := ← optionBool o}
+    | "password_required" => passwordRequired ← optionBool o
+    | _ => pure ()
+  return (some opts,passwordRequired)
+
+/-- In the absence of connect=false both enabled and create_slot default
+to true. slot_name=NONE requires both to be explicitly disabled. Preserve
+the publisher boundary when both are false. -/
+def slotConflict (os : List ReplicationOption) : Bool :=
+  decide (os.map (·.name)).Nodup &&
+  os.all (fun o => !o.integer && match o.name with
+    | "slot_name" => o.value == some "none"
+    | "enabled" | "create_slot" => o.value.all (fun v => ["true","false"].contains v.toLower)
+    | _ => false) &&
+  os.any (·.name == "slot_name") &&
+  ["enabled","create_slot"].any (fun key =>
+    !(os.any (fun o => o.name == key && o.value.map String.toLower == some "false")))
+
 private def createSubscription (s : State) (n c : String) (pubs : List Name) (os : List ReplicationOption) : Result State := do
   unless s.superuser || (s.mayCreateSubscription && s.databaseCreate) do bad "42501"
   unless s.superuser do gap "Nonsuperuser subscription connection password validation"
-  allowedOptions ["connect","enabled","create_slot","copy_data","slot_name","binary"] os
+  let (extra,passwordRequired) ← localOptions os
+  allowedOptions (["connect","enabled","create_slot","copy_data","slot_name","binary"] ++ extraNames) os
+  if slotConflict os then bad "42601"
   if (← selectOpt os "connect" true) then gap "Creating this subscription requires a publisher connection"
   if (← selectOpt os "enabled" false) || (← selectOpt os "create_slot" false) || (← selectOpt os "copy_data" false) then bad "42601"
-  unless connOK c do gap "Only empty or single dbname libpq connection strings are checked"
+  -- parse_subscription_options precedes the duplicate publication check.
+  let binary ← selectOpt os "binary" false
+  unless disconnectedConnOK c do gap "Unsupported local libpq connection string syntax"
   valuesOK pubs
   if s.subscriptions.any (·.name == n) then bad "42710"
   let sn ← match os.find? (·.name == "slot_name") with
     | none => pure (some n)
     | some o => match o.value with | none => bad "42601" | some v => slot v
   let sub : Subscription := {name := n, owner := s.actor, connection := c, publications := pubs, slotName := sn, wal := some ⟨0,0⟩,
-                                binary := ← selectOpt os "binary" false}
+                                binary, passwordRequired, localOptions := extra}
   return {s with subscriptions := s.subscriptions ++ [sub]}
 
 private def subscription (s : State) (n : Name) (change : Subscription → Result Subscription) : Result State := do
@@ -303,7 +373,10 @@ private def catalogTransition (s : State) : ReplicationDDL → Result State
     if allTables && !s.superuser then bad "42501"
     if allTables && !objs.isEmpty then gap "FOR ALL TABLES cannot include explicit objects"
     let p ← publishOptions {name := n, owner := s.actor, allTables} os
-    let p ← if objs.isEmpty then pure p else membership s p .set objs
+    -- ObjectsInPublicationToOids resolves every schema before OpenTableList.
+    let isSchema := fun (o : PublicationObject) => o matches .schema _
+    let ordered := objs.filter isSchema ++ objs.filter (fun o => !isSchema o)
+    let p ← if objs.isEmpty then pure p else membership s p .set ordered
     return {s with publications := s.publications ++ [p]}
   | .publicationOptions n os => publication s n (publishOptions · os)
   | .publicationMembers n a objs => publication s n (membership s · a objs)
@@ -319,7 +392,8 @@ private def catalogTransition (s : State) : ReplicationDDL → Result State
     let some pos := sub.wal | gap "Supply the subscription skip and replication origin WAL positions"
     if lsn != 0 && lsn < pos.origin then bad "22023"
     return {sub with wal := some {pos with skip := lsn}}
-  | .subscriptionRefresh .. => gap "REFRESH PUBLICATION requires connecting to the publisher"
+  | .subscriptionRefresh n _ => subscription s n fun _ =>
+      gap "REFRESH PUBLICATION requires connecting to the publisher"
   | .subscriptionMembers n a pubs os => subscription s n (subMembers · a pubs os)
   | .subscriptionOptions n os => subscription s n fun sub => do
     allowedOptions ["slot_name","binary"] os

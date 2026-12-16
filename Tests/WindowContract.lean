@@ -58,8 +58,54 @@ def windowContractTests : IO Nat := do
       "SELECT row_number() OVER () AS " ++ String.ofList (List.replicate 64 'a')] do
     expectError sql (WindowContract.check .basicV37 catalog [] (← query sql))
   let caseExpr ← query "SELECT CASE WHEN id>1 THEN row_number() OVER (ORDER BY id) ELSE 0 END FROM events"
-  SQLean.Tests.assert (!WindowContract.handles caseExpr) "nested CASE windows require expression-level typing"
+  let result ← expectOk "searched CASE with window arm"
+    ((WindowContract.check .basicV37 catalog [] caseExpr).mapError reprStr)
+  SQLean.Tests.assert (result.output == [⟨"case", ⟨.int64, false⟩, none⟩])
+    "the common type of an integer fallback and a ranking arm must be bigint"
+  for (sql,nullable) in [
+      ("SELECT CASE WHEN id>1 THEN row_number() OVER () END AS n FROM events", true),
+      ("SELECT COALESCE(sum(score) OVER (),0) AS n FROM events", false),
+      ("SELECT row_number() OVER () + dense_rank() OVER () AS n FROM events", false),
+      ("SELECT e.n FROM (SELECT row_number() OVER (ORDER BY id) AS n FROM events) AS e", false),
+      ("SELECT row_number() OVER (ORDER BY id) AS n FROM events ORDER BY n LIMIT 1", false),
+      ("SELECT rank() OVER (ORDER BY e.id) AS n FROM events AS e GROUP BY id", false)] do
+    let result ← expectOk sql ((WindowContract.check .basicV37 catalog [] (← query sql)).mapError reprStr)
+    SQLean.Tests.assert (result.output == [⟨"n", ⟨.int64, nullable⟩, none⟩]) sql
   expectError "zero window budget" (WindowContract.check .basicV37 catalog [] q 0)
-  return 10
+  for sql in [
+      "SELECT DISTINCT row_number() OVER () FROM events ORDER BY 1",
+      "SELECT dense_rank() OVER (ORDER BY score) FROM events GROUP BY score ORDER BY 1 DESC"] do
+    let checked ← expectOk sql ((WindowContract.check .basicV37 catalog [] (← query sql)).mapError reprStr)
+    SQLean.Tests.assert (checked.output.map (·.type) == [⟨.int64,false⟩]) "expected a non-null bigint ranking"
+  for (sql,state) in [
+      ("SELECT row_number() OVER () FROM events FOR SHARE", "0A000"),
+      ("SELECT row_number() OVER () FROM events WHERE row_number() OVER ()=1", "42P20"),
+      ("SELECT rank() OVER () FROM events ORDER BY 2", "42P10"),
+      ("SELECT sum(score) OVER (ROWS NULL::uuid PRECEDING) FROM events", "42804"),
+      ("SELECT nth_value(NULL,1) OVER ()", "42804"),
+      ("SELECT lag(id,1,true) OVER (ORDER BY id) FROM events", "42883"),
+      ("SELECT ntile('12345678901234') OVER ()", "22003"),
+      ("SELECT COALESCE(sum(score) OVER (),true) FROM events", "42804"),
+      ("SELECT CASE WHEN id>0 THEN row_number() OVER () ELSE 'bad' END FROM events", "22P02"),
+      ("SELECT rank() OVER (ORDER BY score) FROM events GROUP BY id ORDER BY 2", "42P10"),
+      ("SELECT rank() OVER (ORDER BY id GROUPS 'bad' PRECEDING) FROM events", "22P02"),
+      ("SELECT min(i) OVER () FROM generate_series(now(),now(),'bad interval') i", "22007"),
+      ("SELECT min(i) OVER (ORDER BY i RANGE 'bad interval' PRECEDING) FROM generate_series(now(),now(),'1 day') i", "22007"),
+      ("SELECT i%2, JSON_ARRAYAGG(i ORDER BY i), rank() OVER (ORDER BY i%3) FROM generate_series(1,2) i GROUP BY i%2", "42803")] do
+    let .error (.invalid d) := WindowContract.check .basicV37 catalog [] (← query sql)
+      | throw (IO.userError s!"expected window rejection for {sql}")
+    SQLean.Tests.assert (d.code == "postgresql." ++ state) s!"expected {state} for {sql}, got {d.code}"
+  for sql in [
+      "SELECT row_number() OVER (ORDER BY id) FROM events GROUP BY score",
+      "SELECT min(missing) OVER (ORDER BY i RANGE 'bad interval' PRECEDING) FROM generate_series(now(),now(),'1 day') i"] do
+    let .error (.unsupported _) := WindowContract.check .basicV37 catalog [] (← query sql)
+      | throw (IO.userError s!"unproved window decision for {sql}")
+  let competing : SelectContract.Profile := {tableFunctions := [
+    {name := "generate_series", schema := "public", exposeUnqualified := true,
+      inputs := [⟨.timestamp,[]⟩,⟨.timestamp,[]⟩,⟨.text,[]⟩], result := .scalar ⟨.int,[]⟩ none}]}
+  let ambiguous ← query "SELECT min(i) OVER () FROM generate_series(now(),now(),'bad interval') i"
+  let .error (.unsupported _) := WindowContract.check competing catalog [] ambiguous
+    | throw (IO.userError "a visible overload requires separate selection evidence")
+  return 35
 
 end SQLean.Tests

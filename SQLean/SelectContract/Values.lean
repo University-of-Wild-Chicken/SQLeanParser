@@ -9,11 +9,13 @@ set_option inductive.autoPromoteIndices false
 
 structure ValuesCell where
   input : ScalarInput
+  literal : Option String
   coercion : ScalarType → CollationDerivation
 
 def valuesCell (expr : Advanced.Expr) (type : ExprType)
     (derivation : CollationDerivation) : ValuesCell :=
-  ⟨scalarInput expr type, fun target => coercedCollation expr type target derivation⟩
+  ⟨scalarInput expr type, pgStringLiteral expr,
+    fun target => coercedCollation expr type target derivation⟩
 
 inductive ValuesRowValidCore (subqueries : SubqueryJudgment) (profile : Profile)
     (params : ParameterEnv) :
@@ -45,6 +47,23 @@ def valuesTranspose (rows : List (List ValuesCell)) : List (List ValuesCell) :=
   (List.range (rows.headD []).length).map fun index =>
     rows.filterMap fun row => row[index]?
 
+/-- Analyze unknown string constants with the column's common input
+function, in row order. An explicit COLLATE wrapper is not a raw constant.
+A typed expression can still fail later at evaluation. -/
+def valuesColumnInput (base : ScalarType) : List ValuesCell → LiteralInput.Outcome
+  | [] => .accepted
+  | cell :: cells =>
+    let step : LiteralInput.Outcome := match cell.input, cell.literal with
+      | .unknown false, some text =>
+        if base == .catalogAtom .point && pointLiteral text then .accepted
+        else if base == .catalogAtom .tid && tidLiteral text then .accepted
+        else LiteralInput.classify base.unmodified text
+      | .unknown false, none => if base.isString then .accepted else .outside
+      | _, _ => .accepted
+    match step with
+    | .accepted => valuesColumnInput base cells
+    | other => other
+
 /-- conditionalBase resolves the entire column simultaneously. It retains a
 modifier only when every input has exactly that type. Unknown literals acquire
 the target with no typmod, so an unknown alongside VARCHAR(n), for example,
@@ -54,6 +73,7 @@ inductive ValuesColumnsValid : Nat → List (List ValuesCell) → List OutputCol
   | nil : ValuesColumnsValid index [] []
   | cons (common : conditionalBase (cells.map ValuesCell.input) = some base)
       (coercions : (cells.map ValuesCell.input).all (fun input => acceptsInput input base) = true)
+      (literals : valuesColumnInput base cells = .accepted)
       (collation : CollationDerivation.mergeList (cells.map (fun cell => cell.coercion base)) = some derivation)
       (tail : ValuesColumnsValid (index + 1) columns output) :
       ValuesColumnsValid index (cells :: columns)

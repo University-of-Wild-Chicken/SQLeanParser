@@ -1,4 +1,4 @@
-import SQLean.SelectContract.ScalarSignatures
+import SQLean.SelectContract.PgScalarSignatures
 
 /-! Independent structural premises for the bounded recursive SELECT profile.
 References are syntactic occurrences, including unused WITH definitions; they
@@ -16,16 +16,186 @@ inductive TraversalError where
   | badName | duplicate | unsupported
   deriving Repr, BEq
 
+/-! CYCLE transforms both AexprConst operands before typing the CTE body.
+Explicit inputs are read in lexical order. Unknown strings are converted
+only *after* common-type selection. A missing user type cannot be refuted
+from the table catalog alone. -/
+namespace CycleMark
+
+inductive Problem where
+  | outside
+  | unknownInput (type : ScalarType) (text : String)
+  | invalid (state : String)
+  deriving Repr, BEq, DecidableEq
+
+private def admitted (t : ScalarType) : Bool :=
+  match t.unmodified with
+  | .numeric _ | .int32 | .smallInt | .int64 | .bool | .text | .varchar _ | .char _
+  | .real | .doublePrecision | .bit _ | .varbit _ | .date | .interval _ | .uuid
+  | .json | .jsonb | .catalogAtom .point | .bytea => true
+  | _ => false
+
+/-- The date/time lexer can skip an underscore between an interval
+unit and a small unsigned field. Only the input status is at issue. -/
+private def intervalWord (raw : String) : Bool := Id.run do
+  let [unit,value] := raw.toLower.splitOn "_" | return false
+  return ["year","month","day","hour","minute","second"].any (fun key =>
+    unit == key || unit == key ++ "s") && !value.isEmpty && value.length ≤ 3 &&
+      value.toList.all Char.isDigit
+
+def read (t : ScalarType) (raw : String) : Except Problem Unit := do
+  unless !raw.contains '\x00' do throw .outside
+  if t == .catalogAtom .point then
+    if pointLiteral raw then return ()
+    if raw.toList.all (fun ch => ch.isAlpha || ch.isWhitespace) then throw (.invalid "22P02")
+    if let [x,y] := raw.splitOn " " then
+      if [x,y].all (fun w => !w.isEmpty && w.length ≤ 9 && w.toList.all Char.isDigit) then
+        throw (.invalid "22P02")
+    throw .outside
+  match LiteralInput.classify t raw with
+  | .accepted => return ()
+  | .refused state => throw (.invalid state)
+  | .outside =>
+    if t == .interval [] && intervalWord raw then return ()
+    if t.unmodified == .numeric [] && raw.length ≤ 80 then
+      -- Decimal separators are legal only between digits.
+      if (raw.splitOn "_").all (fun part => !part.isEmpty && part.toList.all Char.isDigit) then return ()
+    throw (.unknownInput t raw)
+
+private def invalidModifier (t : ScalarType) : Bool :=
+  match t with
+  | .numeric [n] | .varchar [n] | .char [n] | .bit [n] | .varbit [n] => n ≤ 2147483647
+  | .numeric [p,s] | .negativeScaleNumeric p s => p ≤ 2147483647 && s ≤ 2147483647
+  | _ => false
+
+def input : CycleConstant → Except Problem ScalarInput
+  | .null => .ok (.unknown true)
+  | .literal (.text _) => .ok (.unknown false)
+  | .literal (.bool _) => .ok (.known ⟨.bool,false⟩)
+  | .literal (.int n) =>
+    if n.log2 ≤ 430000 then
+      .ok (.known ⟨if n ≤ 2147483647 then .int32 else if n ≤ 9223372036854775807 then .int64 else .numeric [],false⟩)
+    else .error .outside
+  | .decimal raw => do
+    unless decimalLexeme raw do throw .outside
+    read (.numeric []) raw
+    return .known ⟨.numeric [],false⟩
+  | .bitString hex digits => do
+    unless digits.toList.all (fun c => if hex then c.isDigit || "abcdefABCDEF".contains c
+      else c == '0' || c == '1') do throw (.invalid "22P02")
+    return .known ⟨.bit [],false⟩
+  | .typed name raw => do
+    let some ty := concreteType name | throw .outside
+    unless admitted ty do throw .outside
+    unless decide (DataTypeWellFormed name) do
+      if invalidModifier ty then throw (.invalid "22023")
+      throw .outside
+    read ty raw
+    return .known ⟨ty,false⟩
+
+def contextual (target : ScalarType) : CycleConstant → Except Problem Unit
+  | .literal (.text raw) => read target.unmodified raw
+  | _ => .ok ()
+
+def equalities (t : ScalarType) : Bool :=
+  admitted t && t != .json && t != .catalogAtom .point
+
+/-- A failed conversion *within* PostgreSQL's user-defined type
+category differs from a category mismatch. BIT and geometric types have
+separate categories even though the built-in signature helper groups
+their nonnumeric alternatives. -/
+def mismatch (left right : ScalarInput) : String :=
+  let user := fun (ty : ScalarType) => [ScalarType.bytea,.json,.jsonb,.uuid].contains ty
+  if left.base.any user && right.base.any user then "42846" else "42804"
+
+inductive Resolved (a b : CycleConstant) (t : ExactType) : Prop where
+  | common {left right : ScalarInput}
+      (first : input a = .ok left) (second : input b = .ok right)
+      (chosen : conditionalBase [left,right] = some t.base)
+      (firstInput : contextual t.base a = .ok ())
+      (secondInput : contextual t.base b = .ok ())
+      (equality : equalities t.base = true)
+      (nulls : t.nullable = (left.nullable || right.nullable)) : Resolved a b t
+
+inductive Blocked (a b : CycleConstant) : Problem → Prop where
+  | left (first : input a = .error e) : Blocked a b e
+  | right (first : input a = .ok l) (second : input b = .error e) : Blocked a b e
+  | categories (first : input a = .ok l) (second : input b = .ok r)
+      (failed : conditionalBase [l,r] = none) : Blocked a b (.invalid (mismatch l r))
+  | firstInput (first : input a = .ok l) (second : input b = .ok r)
+      (chosen : conditionalBase [l,r] = some t) (failed : contextual t a = .error e) : Blocked a b e
+  | secondInput (first : input a = .ok l) (second : input b = .ok r)
+      (chosen : conditionalBase [l,r] = some t) (ok : contextual t a = .ok ())
+      (failed : contextual t b = .error e) : Blocked a b e
+  | equality (first : input a = .ok l) (second : input b = .ok r)
+      (chosen : conditionalBase [l,r] = some t) (ok : contextual t a = .ok ())
+      (other : contextual t b = .ok ()) (missing : equalities t = false) :
+      Blocked a b (.invalid "42883")
+
+inductive Resolution (a b : CycleConstant) where
+  | typed (type : ExactType) (derivation : Resolved a b type)
+  | blocked (reason : Problem) (precedence : Blocked a b reason)
+
+/-- The common base follows the directional CASE rule. The typmod survives
+only when the operands have identical modifiers. Both the successful and
+the blocked branches carry their ordered premises. -/
+def resolve (a b : CycleConstant) : Resolution a b :=
+  match ha : input a with
+  | .error e => .blocked e (.left ha)
+  | .ok l =>
+    match hb : input b with
+    | .error e => .blocked e (.right ha hb)
+    | .ok r =>
+      match hc : conditionalBase [l,r] with
+      | none => .blocked _ (.categories ha hb hc)
+      | some t =>
+        match hd : contextual t a with
+        | .error e => .blocked e (.firstInput ha hb hc hd)
+        | .ok () =>
+          match he : contextual t b with
+          | .error e => .blocked e (.secondInput ha hb hc hd he)
+          | .ok () =>
+            match hf : equalities t with
+            | false => .blocked _ (.equality ha hb hc hd he hf)
+            | true => .typed ⟨t,l.nullable || r.nullable⟩ (.common ha hb hc hd he hf rfl)
+
+def select (a b : CycleConstant) : Except Problem ExactType :=
+  match resolve a b with
+  | .typed type _ => .ok type
+  | .blocked e _ => .error e
+
+theorem select_sound {a b : CycleConstant} {t : ExactType} (h : select a b = .ok t) :
+    Resolved a b t := by
+  cases h₁ : resolve a b with
+  | typed ty proof =>
+    have eq : ty = t := by simpa [select,h₁] using h
+    exact eq ▸ proof
+  | blocked _ _ => simp [select,h₁] at h
+
+theorem block_sound {a b : CycleConstant} {e : Problem} (h : select a b = .error e) :
+    Blocked a b e := by
+  cases h₁ : resolve a b with
+  | typed _ _ => simp [select,h₁] at h
+  | blocked reason proof =>
+    have eq : reason = e := by simpa [select,h₁] using h
+    exact eq ▸ proof
+
+end CycleMark
+
 private def markType : Option (CycleConstant × CycleConstant) → Option ExactType
-  | none | some (.literal (.bool _), .literal (.bool _)) => some ⟨.bool,false⟩
-  | some (.literal (.text _), .literal (.text _)) => some ⟨.text,false⟩
-  | some (.null,.null) | some (.literal (.text _),.null) | some (.null,.literal (.text _)) => some ⟨.text,true⟩
-  | some (.literal (.bool _),.null) | some (.null,.literal (.bool _)) => some ⟨.bool,true⟩
-  | some (.literal (.int a),.literal (.int b)) =>
-    some ⟨if max a b ≤ 2147483647 then .int32 else if max a b ≤ 9223372036854775807 then .int64 else .numeric [], false⟩
-  | _ => none
+  | none => some ⟨.bool,false⟩
+  | some (a,b) => (CycleMark.select a b).toOption
 
 def cycleMarksKnown (opts : CTEOptions) := opts.cycle.all (fun c => (markType c.values).isSome)
+
+/-- The mark-type premise used by the recursive step and generated
+output supplies a concrete derivation for every explicit mark pair. -/
+theorem cycleMarksKnown_resolved {opts : CTEOptions} {c : CTECycle} {a b : CycleConstant}
+    (present : opts.cycle = some c) (marks : c.values = some (a,b))
+    (ok : cycleMarksKnown opts = true) : ∃ t, CycleMark.Resolved a b t := by
+  cases h : CycleMark.select a b with
+  | ok t => exact ⟨t,CycleMark.select_sound h⟩
+  | error _ => simp [cycleMarksKnown,present,marks,markType,h,Except.toOption] at ok
 
 private def traversalKeys (output : List OutputColumn) (keys : List Name) : Except TraversalError Unit := do
   if keys.isEmpty then throw .badName
@@ -77,12 +247,18 @@ def traversalRange (name : Name) : Advanced.From → Bool
   | .join _ a b _ => traversalRange name a || traversalRange name b
   | _ => false
 
-def traversalDirectSelf (name : Name) (q : Advanced.Query) := match q.body with
+def traversalRangeNamed (name : Name) (q : Advanced.Query) := match q.body with
   | .select s => s.source.any (traversalRange name)
   | _ => false
 
+def traversalShape (opts : CTEOptions) (name : Name) (left right : Advanced.Query) :=
+  !opts.traversal || (traversalLeaf left && traversalLeaf right && traversalRangeNamed name right)
+
+/-- SEARCH/CYCLE rewriting requires the recursive binding in the right
+SELECT's own range table. A local WITH item of the same name shadows that
+binding in the SELECT, even if its definition reads the recursive binding. -/
 def traversalOperands (opts : CTEOptions) (name : Name) (left right : Advanced.Query) :=
-  !opts.traversal || (traversalLeaf left && traversalLeaf right && traversalDirectSelf name right)
+  traversalShape opts name left right && (!opts.traversal || !(right.ctes.map Advanced.CTE.name).contains name)
 
 /-- Local RECURSIVE names hide inherited bindings before any definition is
 analyzed. Forward dependencies are a separate explicit coverage boundary. -/

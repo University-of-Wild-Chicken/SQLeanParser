@@ -30,6 +30,10 @@ structure EffectiveTableFunction where
 structure Profile where
   collations : CollationEnv := .builtin
   tableFunctions : List EffectiveTableFunction := []
+  /-- Each listed spelling has a complete effective positional function
+  inventory. There are no variadics, defaults, type-name casts, or
+  additional visible candidates for that spelling. -/
+  closedTableFunctions : List (List Name) := []
   deriving Repr, BEq, DecidableEq, Inhabited
 
 def Profile.basicV37 : Profile := {}
@@ -83,8 +87,19 @@ instance (type : Advanced.DataType) : Decidable (DataTypeWellFormed type) := by
 The internal one-byte "char" has OID 18, distinct from SQL CHAR / bpchar. -/
 inductive CatalogAtom where
   | tid | oid | internalChar | xid | aclitem | nodeTree | inet | regclass | refcursor | xml
+  /-- Exact catalog field and built-in result OIDs. The void pseudo-type
+  is output-only. Other atoms still need independent conversion rules. -/
+  | money | macaddr | macaddr8
+  | pgLsn | xid8 | voidResult | regproc | int2vector | oidvector
+  /-- Additional stock relation and lookup result identities. Deliberately
+  absent from `fromName`: projecting a catalog value does not license a type
+  declaration, input conversion, or operator on an opaque pseudo-type. -/
+  | anyarray | anyrange | pgNdistinct | pgDependencies | pgMcvList | pgStatistic
+  | regrole | regnamespace | regoperator | regprocedure | regoper | regcollation
   | int4range | int8range | numrange | tsrange | tstzrange | daterange | anonymousRecord
   | point | line | lseg | box | path | polygon | circle
+  | regconfig | regdictionary | tsquery | tsvector | regtype | jsonpath
+  | int4multirange | int8multirange | nummultirange | tsmultirange | tstzmultirange | datemultirange
   deriving Repr, BEq, DecidableEq, Inhabited
 
 def CatalogAtom.geometry : CatalogAtom → Bool
@@ -92,6 +107,25 @@ def CatalogAtom.geometry : CatalogAtom → Bool
   | _ => false
 
 def CatalogAtom.name : CatalogAtom → Name
+  | .money => "money" | .macaddr => "macaddr" | .macaddr8 => "macaddr8"
+  | .pgLsn => "pg_lsn" | .xid8 => "xid8" | .voidResult => "void"
+  | .regproc => "regproc" | .int2vector => "int2vector" | .oidvector => "oidvector"
+  | .anyarray => "anyarray" | .anyrange => "anyrange" | .pgNdistinct => "pg_ndistinct" | .pgDependencies => "pg_dependencies"
+  | .pgMcvList => "pg_mcv_list" | .pgStatistic => "pg_statistic"
+  | .regrole => "regrole" | .regnamespace => "regnamespace" | .regoperator => "regoperator"
+  | .regprocedure => "regprocedure" | .regoper => "regoper" | .regcollation => "regcollation"
+  | .regconfig => "regconfig"
+  | .regdictionary => "regdictionary"
+  | .tsquery => "tsquery"
+  | .tsvector => "tsvector"
+  | .regtype => "regtype"
+  | .jsonpath => "jsonpath"
+  | .int4multirange => "int4multirange"
+  | .int8multirange => "int8multirange"
+  | .nummultirange => "nummultirange"
+  | .tsmultirange => "tsmultirange"
+  | .tstzmultirange => "tstzmultirange"
+  | .datemultirange => "datemultirange"
   | .anonymousRecord => "record"
   | .int4range => "int4range" | .int8range => "int8range" | .numrange => "numrange"
   | .tsrange => "tsrange" | .tstzrange => "tstzrange" | .daterange => "daterange"
@@ -108,6 +142,21 @@ def CatalogAtom.name : CatalogAtom → Name
 
 /-- Regclass input casts use the nominal catalog judgment; to_regclass supplies its result OID. -/
 def CatalogAtom.fromName : Name → Option CatalogAtom
+  | "money" => some .money | "macaddr" => some .macaddr | "macaddr8" => some .macaddr8
+  | "pg_lsn" => some .pgLsn | "xid8" => some .xid8
+  | "regproc" => some .regproc | "int2vector" => some .int2vector | "oidvector" => some .oidvector
+  | "regconfig" => some .regconfig
+  | "regdictionary" => some .regdictionary
+  | "tsquery" => some .tsquery
+  | "tsvector" => some .tsvector
+  | "regtype" => some .regtype
+  | "jsonpath" => some .jsonpath
+  | "int4multirange" => some .int4multirange
+  | "int8multirange" => some .int8multirange
+  | "nummultirange" => some .nummultirange
+  | "tsmultirange" => some .tsmultirange
+  | "tstzmultirange" => some .tstzmultirange
+  | "datemultirange" => some .datemultirange
   | "int4range" => some .int4range | "int8range" => some .int8range | "numrange" => some .numrange
   | "tsrange" => some .tsrange | "tstzrange" => some .tstzrange | "daterange" => some .daterange
   | "point" => some .point
@@ -154,6 +203,20 @@ def ScalarType.rangeSubtype? : ScalarType → Option ScalarType
   | .catalogAtom .tstzrange => some (.timestampTZ [])
   | .catalogAtom .daterange => some .date
   | _ => none
+
+/-- Each built-in range and its multirange share exactly one pg_range row.
+Two ranges with the same element type need not share an operator family. -/
+def ScalarType.singleRange? : ScalarType → Option ScalarType
+  | .catalogAtom .int4multirange => some (.catalogAtom .int4range)
+  | .catalogAtom .int8multirange => some (.catalogAtom .int8range)
+  | .catalogAtom .nummultirange => some (.catalogAtom .numrange)
+  | .catalogAtom .tsmultirange => some (.catalogAtom .tsrange)
+  | .catalogAtom .tstzmultirange => some (.catalogAtom .tstzrange)
+  | .catalogAtom .datemultirange => some (.catalogAtom .daterange)
+  | t => if t.rangeSubtype?.isSome then some t else none
+
+def ScalarType.sameRangeFamily (a b : ScalarType) : Bool :=
+  a.singleRange?.any fun r => b.singleRange? == some r
 
 /-- Array rank is syntax/value information, not a PostgreSQL type identity.
 Certified array types contain precisely one wrapper around a scalar leaf. -/
@@ -219,7 +282,11 @@ def ScalarType.isString : ScalarType → Bool
 def ScalarType.orderable : ScalarType → Bool
   | .json => false
   | .catalogAtom .tid | .catalogAtom .oid | .catalogAtom .internalChar | .catalogAtom .anonymousRecord => true
-  | .catalogAtom _ => false
+  | .catalogAtom .money | .catalogAtom .macaddr | .catalogAtom .macaddr8
+  | .catalogAtom .int2vector | .catalogAtom .oidvector | .catalogAtom .inet
+  | .catalogAtom .pgLsn | .catalogAtom .regtype | .catalogAtom .xid8
+  | .catalogAtom .tsvector | .catalogAtom .tsquery => true
+  | .catalogAtom atom => (ScalarType.catalogAtom atom).singleRange?.isSome
   | .array element => element.orderable
   | _ => true
 
@@ -232,7 +299,8 @@ def ScalarType.arrayOperatorGap (type : ScalarType) : Bool :=
 expression's collation: coercions and operators can retain another identity. -/
 def ScalarType.defaultCollation : ScalarType → Option CollationId
   | .name => some .c
-  | .catalogAtom .nodeTree => some .databaseDefault
+  | .catalogAtom .nodeTree | .catalogAtom .pgNdistinct | .catalogAtom .pgDependencies
+  | .catalogAtom .pgMcvList => some .databaseDefault
   | .text | .varchar _ | .char _ => some .databaseDefault
   | .array element => element.defaultCollation
   | _ => none
@@ -404,6 +472,13 @@ def typeNameLabel : Advanced.TypeName → Name
   | .jsonb => "jsonb" | .bytea => "bytea"
   | .array element | .declaredArray element .. => typeNameLabel element
 
+/-- Stock types for which an immediate unknown string requires an input
+judgment even when the unqualified type name is visible in pg_catalog. -/
+def CatalogAtom.stockInput : CatalogAtom → Bool
+  | .int2vector | .oidvector | .pgLsn | .xid8 | .internalChar | .inet | .macaddr | .macaddr8
+  | .money | .regtype | .tsquery | .tsvector | .jsonpath => true
+  | _ => false
+
 /-- Concrete conversion preserves declaration modifiers. Well-formedness is a
 separate prerequisite, not a family-level erasure through DataType.sqlType. -/
 def concreteTypeName : Advanced.TypeName → List Nat → Option ScalarType
@@ -420,6 +495,11 @@ def concreteTypeName : Advanced.TypeName → List Nat → Option ScalarType
   | .named none "polygon", [] => some (.catalogAtom .polygon)
   | .named none "circle", [] => some (.catalogAtom .circle)
 
+  | .named none id, [] => do
+      let atom ← CatalogAtom.fromName id
+      let t := ScalarType.catalogAtom atom
+      guard (t.singleRange?.isSome || atom.stockInput)
+      return t
   | .named (some "pg_catalog") id, [] => (CatalogAtom.fromName id).map .catalogAtom
   | .smallInt, [] => some .smallInt
   | .int, [] => some .int32 | .bigInt, [] => some .int64
@@ -504,7 +584,7 @@ def temporalResult (op : BinOp) (a b : ScalarType) : Option ScalarType :=
   | .add, .date, .smallInt | .add, .smallInt, .date | .sub, .date, .smallInt => some .date
   | .sub, .date, .date => some .int32
   | .add, .date, .interval _ | .sub, .date, .interval _ | .add, .interval _, .date => some (.timestamp [])
-  | .add, .date, .time _ | .add, .time _, .date => some (.timestamp [])
+  | .add, .date, .time _ | .add, .time _, .date | .sub, .date, .time _ => some (.timestamp [])
   | .add, .date, .timeTZ _ | .add, .timeTZ _, .date => some (.timestampTZ [])
   | .add, .timestamp _, .interval _ | .sub, .timestamp _, .interval _
   | .add, .interval _, .timestamp _ => some (.timestamp [])
@@ -515,8 +595,15 @@ def temporalResult (op : BinOp) (a b : ScalarType) : Option ScalarType :=
   | .add, .interval _, .interval _ | .sub, .interval _, .interval _ => some (.interval [])
   | .add, .time _, .interval _ | .sub, .time _, .interval _ | .add, .interval _, .time _ => some (.time [])
   | .add, .timeTZ _, .interval _ | .sub, .timeTZ _, .interval _ | .add, .interval _, .timeTZ _ => some (.timeTZ [])
-  | .mul, .interval _, .doublePrecision | .div, .interval _, .doublePrecision
-  | .mul, .doublePrecision, .interval _ => some (.interval [])
+  -- Multiplication and division select the float8 signature for
+  -- numeric operands, even when evaluating the result would overflow.
+  | .mul, .interval _, t | .div, .interval _, t | .mul, t, .interval _ =>
+    if t.numericRank.isSome then some (.interval []) else none
+  | .add, .catalogAtom .money, .catalogAtom .money
+  | .sub, .catalogAtom .money, .catalogAtom .money => some (.catalogAtom .money)
+  | .div, .catalogAtom .money, .catalogAtom .money => some .doublePrecision
+  | .mul, .catalogAtom .money, t | .div, .catalogAtom .money, t | .mul, t, .catalogAtom .money =>
+    if t.numericRank.isSome then some (.catalogAtom .money) else none
   | _, _, _ => none
 
 def arithmeticBase (op : BinOp) : ExprType → ExprType → Option ScalarType
@@ -539,9 +626,29 @@ def binarySignature (op : BinOp) (a b : ExprType) : Option ExprType :=
       guard ([ScalarType.smallInt, .int32, .int64, .numeric []].contains base)
       return some ⟨base, nullable⟩
   | .add | .sub | .mul | .div =>
-      (arithmeticBase op a b).map (fun base => some ⟨base, nullable⟩)
+      match a, b with
+      | some x, some y =>
+        if op != .div && x.base == y.base && x.base.singleRange?.isSome then
+          some (some ⟨x.base, nullable⟩)
+        else (arithmeticBase op a b).map (fun base => some ⟨base, nullable⟩)
+      | some x, none | none, some x =>
+        if op != .div && x.base.singleRange?.isSome then some (some ⟨x.base, true⟩)
+        else (arithmeticBase op a b).map (fun base => some ⟨base, nullable⟩)
+      | none, none => (arithmeticBase op a b).map (fun base => some ⟨base, nullable⟩)
   | .eq | .ne | .lt | .le | .gt | .ge =>
-      (commonBase a b).map (fun _ => some ⟨.bool, nullable⟩)
+      match a.map ExactType.base, b.map ExactType.base with
+      -- The integral family has implicit pg_cast edges to oid. Keep
+      -- these comparison-only coercions out of arithmetic and common types.
+      | some (.catalogAtom .regtype), some .smallInt | some .smallInt, some (.catalogAtom .regtype)
+      | some (.catalogAtom .regtype), some .int32 | some .int32, some (.catalogAtom .regtype)
+      | some (.catalogAtom .regtype), some .int64 | some .int64, some (.catalogAtom .regtype)
+      | some (.catalogAtom .oid), some .smallInt | some .smallInt, some (.catalogAtom .oid)
+      | some (.catalogAtom .oid), some .int32 | some .int32, some (.catalogAtom .oid)
+      | some (.catalogAtom .oid), some .int64 | some .int64, some (.catalogAtom .oid)
+      | some (.catalogAtom .regclass), some (.catalogAtom .oid)
+      | some (.catalogAtom .oid), some (.catalogAtom .regclass)
+      | some (.catalogAtom .regclass), some (.catalogAtom .regclass) => some (some ⟨.bool, nullable⟩)
+      | _, _ => (commonBase a b).map (fun _ => some ⟨.bool, nullable⟩)
 
 def unarySignature (op : UnOp) (arg : ExprType) : Option ExprType :=
   match op with
@@ -596,10 +703,25 @@ rule for string-category sources or targets. This is not a common-type rule. -/
 def explicitCastAllowed (source target : ScalarType) : Bool :=
   match source, target with
   | .array sourceElement, .array targetElement => explicitCastAllowed sourceElement targetElement
-  | .catalogAtom a, .catalogAtom b => a == b
+  | .catalogAtom .int2vector, .array t => explicitCastAllowed .smallInt t
+  | .catalogAtom .oidvector, .array t => explicitCastAllowed (.catalogAtom .oid) t
+  | .catalogAtom .oid, .int32 | .catalogAtom .oid, .int64
+  | .smallInt, .catalogAtom .oid | .int32, .catalogAtom .oid | .int64, .catalogAtom .oid => true
+  | .int32, .catalogAtom .internalChar | .catalogAtom .internalChar, .int32
+  | .int32, .catalogAtom .money | .int64, .catalogAtom .money
+  | .numeric _, .catalogAtom .money | .negativeScaleNumeric .., .catalogAtom .money
+  | .catalogAtom .money, .numeric _ | .catalogAtom .money, .negativeScaleNumeric ..
+  | .smallInt, .catalogAtom .regtype | .int32, .catalogAtom .regtype | .int64, .catalogAtom .regtype
+  | .catalogAtom .regtype, .int32 | .catalogAtom .regtype, .int64
+  | .catalogAtom .oid, .catalogAtom .regtype | .catalogAtom .regtype, .catalogAtom .oid
+  | .catalogAtom .macaddr, .catalogAtom .macaddr8 | .catalogAtom .macaddr8, .catalogAtom .macaddr => true
+  | .catalogAtom a, .catalogAtom b =>
+    a == b || (ScalarType.catalogAtom b).singleRange? == some (.catalogAtom a)
   | .catalogAtom _, out => out.isString
   | source, .catalogAtom .xml | source, .catalogAtom .tid => source.isString
-  | source, .catalogAtom other => other.geometry && source.isString
+  | source, .catalogAtom other =>
+    (other.geometry || (ScalarType.catalogAtom other).singleRange?.isSome ||
+      other.stockInput || other == .regconfig || other == .regdictionary) && source.isString
   | _, _ =>
     source.unmodified == target.unmodified ||
     (source.numericRank.isSome && target.numericRank.isSome) ||
@@ -648,7 +770,9 @@ def comparisonListSignature (types : List ExprType) : Option ExprType :=
   match types with
   | [] => none
   | arg :: values =>
-      if values.all (fun value => (commonBase arg value).isSome) then
+      -- Use the same pairwise operators as scalar comparisons, including
+      -- integral operands compared with OID aliases.
+      if values.all (fun value => (binarySignature .eq arg value).isSome) then
         some (some ⟨.bool, types.any ExprType.nullable⟩)
       else none
 

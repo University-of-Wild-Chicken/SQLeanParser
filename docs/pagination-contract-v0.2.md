@@ -78,8 +78,9 @@ literal range remain unsupported by independent validity checking.
 INT32 arithmetic, parameters, unary signs, and existing explicit casts can
 therefore form bounds. A concrete TEXT or BOOLEAN expression cannot be used
 directly as a row count under this profile; an appropriate explicit cast must
-first produce INT32. Bare string literals receive `unsupported` because their
-PostgreSQL contextual conversion is outside the implemented rules. NULL is
+first produce a numeric type. The current rule passes a bare string literal
+through the INT8 input function during analysis. Malformed input gives 22P02
+and overflow gives 22003. Nonnegative values remain an execution obligation. NULL is
 permitted directly. Scalar subqueries in bounds remain outside independent
 basic validity, even when the expanded syntax and renderer can represent them.
 

@@ -23,7 +23,7 @@ jobs:
   python:
     name: Python regressions and fixtures
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -174,12 +174,16 @@ jobs:
           python3 scripts/check_postgresql_grammar_modes_cli.py
           python3 scripts/check_typed_raw_modes_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_vendored_postgresql_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/postgresql-vendored-statements.json --require-complete
+          python3 scripts/check_postgresql_module_functions.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/postgresql-module-functions.json
           python3 scripts/check_create_table_vendored_contract_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/create-table-vendored-contracts.json
+          python3 scripts/check_vendored_guc_contracts.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/vendored-guc-contracts.json
           python3 scripts/check_typed_production_incidence_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/typed-production-incidence.json
+          python3 scripts/check_postgresql_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/production-pairs.json
           python3 scripts/check_recursive_traversal_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_sql_source_bodies.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_postgresql_typed_script_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_postgresql_raw_actions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_sql_source_bodies.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/sql-source-bodies.json
+          python3 scripts/check_sql_registration_conversions.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_postgresql_typed_script_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/typed-script.json
+          python3 scripts/check_postgresql_raw_actions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/native-raw-actions.json
           python3 scripts/check_raw_action_refutations_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_alter_productions_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_partition_elements_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -300,7 +304,18 @@ jobs:
           python3 scripts/check_postgresql_text_literals_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_mutations_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_body_corpus.py
-          python3 scripts/check_plpgsql_source_bodies.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_source_bodies.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/plpgsql-source-bodies.json
+          python3 scripts/check_polymorphic_source_calls.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/polymorphic-source-calls.json
+      - name: Compare new static decisions to native analysis and compilation
+        run: |
+          python3 -m pip install 'psycopg[binary]==3.2.13'
+          python3 scripts/check_sql_additional_invocations_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/sql-additional-invocations.json
+          python3 scripts/check_sql_polymorphic_families_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/sql-polymorphic-families.json
+          python3 scripts/check_plpgsql_catalog_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/plpgsql-catalog-bodies.json
+          python3 scripts/check_postgresql_static_progress.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --sql-report .lake/sql-source-bodies.json --plpgsql-report .lake/plpgsql-source-bodies.json --report-json .lake/postgresql-static-progress.json
+          python3 scripts/check_initial_relation_audit_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/initial-relation-audit.json
+          python3 scripts/audit_postgresql_open_tiers.py --output .lake/open-assurance.tsv
+          python3 scripts/check_plpgsql_compilation_cli.py --local-bin /usr/lib/postgresql/16/bin --matrix
           python3 scripts/check_plpgsql_source_queries_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_relation_statements_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_grammar_inventory.py --local-bin /usr/lib/postgresql/16/bin
@@ -376,6 +391,166 @@ jobs:
 
       - name: Check interval field qualifiers and exact native type modifiers
         run: python3 scripts/check_interval_fields_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Check interval inputs and range and text search operators
+        run: |
+          python3 scripts/check_interval_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_range_search_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_jsonpath_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Compare initial catalog lookups, routine registrations, roles and session commands
+        run: |
+          python3 scripts/check_initial_catalog_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_creation_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_roles_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_session_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_stock_scalar_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_stock_table_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_record_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_sql_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_pl_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_pl_inline_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_foreign_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_replication_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_access_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_functions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_definition_prerequisites_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_trigger_transfer_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_policy_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_routine_setting_stack_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_table_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_trigger_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_call_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_cursor_transfer_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_database_locale_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_foreach_entry_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_relation_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_relation_setting_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_role_prerequisites_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_cursor_requirements_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_domain_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_polymorphic_entry_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_trigger_branch_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_supplied_catalog_checks_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_system_attributes_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_cycle_marks_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_closed_query_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_predicate_literals_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_supplied_utility_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_derived_bindings_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_cursor_entry_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_resolved_locals_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_routine_row_lookup_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_supplied_scalar_calls_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_concrete_entry_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_sql_membership_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_window_compositions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_source_entry_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_sql_session_commands_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_command_arguments_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_routine_settings_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_invocation_flow_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_routine_aliases_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_control_entry_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_readonly_invocations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_local_value_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_merge_join_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_supplied_table_declarations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_column_repetitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_fixture_table_defaults_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_catalog_vectors_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_composite_operator_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_query_obligations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_temporal_boundaries_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json
+          python3 scripts/check_array_bound_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_information_sql_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_cast_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_contextual_literals_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_database_options_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_jsonb_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_prefix_operators_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_privilege_controls_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_subscription_options_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_unexpanded_module_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_local_fixture_coverage.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json
+          python3 scripts/check_plpgsql_entry_contracts_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_input_binding_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_row_entry_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_value_entry_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_additional_statement_coverage.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_additional_table_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_collation_inspection_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_dynamic_obligations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_guarded_utility_syntax_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_destination_analysis_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_extended_queries_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_ownership_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_signature_obligations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_type_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_polymorphic_obligations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_query_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_scalar_boundaries_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_schema_details_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_series_population_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_stock_actions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_utility_environment_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_catalog_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_catalog_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_sql_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_invocation_supplements_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_call_contexts_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_operator_ddl_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_literal_statement_coverage.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_session_commands_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_embedded_statement_shapes_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_extension_sql_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_catalog_select_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_database_transitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_table_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_destinations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_call_resolution_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_external_registration_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_pl_entry_flow_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_search_methods_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_setting_domains_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_type_transitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_command_binding_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_catalog_sql_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_pl_stock_relations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_pl_utilities_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_sql_extended_invocations_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/sql-extended-invocations.json
+          python3 scripts/check_sql_from_arguments_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_fresh_static_replay.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/fresh-static-replay.json
+          python3 scripts/check_initial_describe_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_object_alterations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_utility_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_aggregate_analysis_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_scalar_calls_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_scalar_operators_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_empty_raw_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin --all-accepted
+          python3 scripts/check_initial_cast_database_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_grammar_contexts_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_routine_options_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_utility_queries_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_call_arguments_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_raw_types_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_aggregate_levels_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_expression_boundaries_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_expression_windows_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_grouping_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_lateral_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_recursive_projections_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_table_call_projections_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_administration_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_system_relations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_transfer_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_objects_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_create_table_initial_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_operators_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_callable_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_query_children_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_language_creation_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Check SUBSTRING contracts and native text and bytea observations
         run: python3 scripts/check_substring_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -646,7 +821,9 @@ jobs:
         run: python3 scripts/check_array_coercion_collations_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Check exact scalar types and native PostgreSQL type results
-        run: python3 scripts/check_extended_types_cli.py --local-bin /usr/lib/postgresql/16/bin
+        run: |
+          python3 scripts/check_extended_types_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_select_literal_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin --report .lake/select-literal-inputs.json
 
       - name: Check PostgreSQL corpus
         run: python3 scripts/check_postgresql_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -656,3 +833,6 @@ jobs:
 
       - name: Check actual parameter execution
         run: python3 scripts/check_parameter_execution.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify shared inputs and summarize PostgreSQL 16 coverage
+        run: python3 scripts/summarize_postgresql_typed_coverage.py --definition-index .lake/definition-replay.tsv --open-index .lake/open-obligations.tsv > .lake/postgresql-typed-checkpoint.json

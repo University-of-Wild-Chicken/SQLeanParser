@@ -57,9 +57,10 @@ fuel exhaustion is Inconclusive.
 
 The certificate does not formalize the general native element-membership
 evaluation algorithm or prove successful execution of arbitrary values.
-Malformed array input strings, value conversion, unavailable runtime
-resources and failures in evaluated child expressions remain separate
-obligations. Runtime element comparisons use the fixed built-in environment;
+Unknown strings must pass the selected array input rule for both
+containment directions and overlap. For example, `ARRAY[1] && 'x'` fails
+with `22P02`. Typed casts can still fail during execution.
+Runtime element comparisons use the fixed built-in environment;
 custom equality operators, domains, ranges, geometric types and text-search
 operator families remain outside this profile.
 

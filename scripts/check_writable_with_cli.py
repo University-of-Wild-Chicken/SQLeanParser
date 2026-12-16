@@ -6,6 +6,9 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+import psycopg
+from psycopg import pq
+
 from check_assurance_cli import EXIT_CODES, invoke
 from check_postgresql_cli import ROOT, connection
 from check_procedure_call_cli import native as run_native
@@ -86,6 +89,174 @@ def report(path, sql, tier="contract", status="valid", extra=()):
     if (p.returncode, doc["profile"], doc["status"]) != (EXIT_CODES[status], PROFILE, status):
         raise AssertionError((sql, p.stderr, doc))
     return doc
+
+
+def nominal_error(path, psql, setup, sql, state):
+    for spelling in (sql, sql_render(sql)):
+        result = invoke(["--assurance", "contract", "--schema", str(path)], stdin=spelling)
+        doc = json.loads(result.stdout)
+        assert (result.returncode, doc["status"]) == (EXIT_CODES["invalid"], "invalid"), (spelling, doc)
+        assert doc["diagnostic"]["code"] == "postgresql." + state and "outputColumns" not in doc, (spelling, doc)
+        run_native(psql, "BEGIN; " + setup + " PREPARE bad AS " + spelling.rstrip(";") + "; ROLLBACK;", state)
+
+
+def nominal_pair(conn, path, enums, sql, state="00000", guard=None):
+    """Parse and Describe both spellings. Do not Bind or Execute the statements."""
+    def typed(text):
+        result = invoke(["--postgres-typed", "--schema", str(path)], stdin=text)
+        assert result.returncode == 0, (text, result.stderr)
+        [entry] = json.loads(result.stdout)["statements"]
+        return entry
+
+    source = typed(sql)
+    rendered = source["canonical"]
+    other = typed(rendered)
+    for key in ("canonical", "ast", "static"):
+        assert source[key] == other[key], (sql, rendered, key)
+    doc = source["static"]
+    for text in (sql, rendered):
+        with conn.transaction(force_rollback=True):
+            prepared = conn.pgconn.prepare(b"", text.encode())
+            if state != "00000":
+                assert prepared.status == pq.ExecStatus.FATAL_ERROR, (text, prepared.status)
+                assert prepared.error_field(pq.DiagnosticField.SQLSTATE).decode() == state, (text, prepared.error_message)
+            else:
+                assert prepared.status == pq.ExecStatus.COMMAND_OK, (text, prepared.error_message)
+                desc = conn.pgconn.describe_prepared(b"")
+                assert desc.status == pq.ExecStatus.COMMAND_OK, (text, desc.error_message)
+            if guard:
+                assert doc["status"] == "unsupported" and doc["diagnostic"]["code"] == guard, (text, doc)
+                continue
+            if state != "00000":
+                assert doc["status"] == "invalid" and doc["diagnostic"]["code"] == "postgresql." + state, (text, doc)
+                assert "outputColumns" not in doc, (text, doc)
+                continue
+            assert doc["status"] == "valid" and doc["catalogUnchanged"], (text, doc)
+            columns = []
+            for i in range(desc.nfields):
+                name, oid = desc.fname(i).decode(), desc.ftype(i)
+                assert desc.fmod(i) == -1, (text, i, desc.fmod(i))
+                builtin = {20: "bigint", 26: "oid", 27: "tid", 28: "xid"}
+                if oid in builtin:
+                    columns.append({"name": name, "type": builtin[oid], "nullable": False})
+                else:
+                    enum = enums[oid]
+                    columns.append({"name": name, "type": f'"app"."{enum}"', "nullable": False,
+                                    "typeIdentity": {"schema": "app", "name": enum, "array": False}})
+            assert doc["outputColumns"] == columns, (text, doc, columns)
+            assert doc["outputCollations"] == [None] * len(columns), (text, doc)
+
+
+def nominal_boundaries(path, psql, inputs):
+    with psycopg.connect(host=psql[psql.index("-h") + 1], user=psql[psql.index("-U") + 1],
+                         dbname="postgres", autocommit=True) as conn, conn.transaction(force_rollback=True):
+        assert conn.info.server_version == 160015
+        conn.execute("CREATE SCHEMA app")
+        conn.execute("SET LOCAL search_path=app,pg_catalog")
+        conn.execute("CREATE TYPE state AS ENUM ('ready','active')")
+        conn.execute("CREATE TABLE job(id bigint NOT NULL,state state NOT NULL)")
+        enums = {conn.execute("SELECT 'app.state'::regtype::oid").fetchone()[0]: "state"}
+        for sql in (
+            "INSERT INTO job(id,state) SELECT 7 AS x,'ready' AS y RETURNING *",
+            "INSERT INTO job SELECT 8,'active' RETURNING state AS mood",
+            "INSERT INTO job(id,state) SELECT 3,'active'::state RETURNING id",
+            "INSERT INTO job SELECT 5,NULL RETURNING state",
+            "DELETE FROM job WHERE state IN ('ready','active') RETURNING state",
+            "DELETE FROM job WHERE state IN (SELECT state FROM job) RETURNING id",
+            "DELETE FROM job WHERE state IN (SELECT state FROM job j WHERE id=2) RETURNING state",
+            "DELETE FROM job WHERE state='active'::state RETURNING *",
+            "DELETE FROM job WHERE state=state RETURNING tableoid",
+            "DELETE FROM job j RETURNING j.ctid, j.*, j.xmin, j.xmax, j.tableoid AS relation",
+            "WITH s AS (SELECT state FROM job) DELETE FROM job j USING s RETURNING j.ctid, s.state, *",
+            "WITH s AS (DELETE FROM job RETURNING tableoid AS origin, state) SELECT state, origin FROM s",
+            "WITH s AS (SELECT id,state FROM job) DELETE FROM job j USING s WHERE j.id=s.id RETURNING *",
+            "WITH s AS (SELECT id,state FROM job) DELETE FROM job j USING s WHERE j.id=s.id RETURNING s.*",
+            "WITH s AS (SELECT state AS k FROM job) DELETE FROM job j USING s RETURNING k",
+            "WITH s AS (SELECT state FROM job) UPDATE job j SET state=s.state FROM s RETURNING s.state AS mood",
+            "WITH s AS (SELECT id,state FROM job) UPDATE job j SET state=s.state FROM s RETURNING s.*,j.*",
+            "WITH s AS (SELECT id,state FROM job) UPDATE job j SET state=s.state FROM s RETURNING *",
+            "WITH s AS (DELETE FROM job RETURNING state) DELETE FROM job WHERE state IN (SELECT state FROM s)",
+            "WITH s AS (SELECT state FROM job) SELECT id FROM job WHERE state IN (SELECT s.state FROM s)",
+            "WITH s AS (SELECT id FROM job) DELETE FROM job WHERE state IN (SELECT state FROM s)",
+            "WITH s AS (SELECT state FROM job) DELETE FROM job j WHERE id IN (SELECT j.id FROM s)",
+            "WITH s AS (SELECT id AS state FROM job) UPDATE job j SET state='ready' FROM s WHERE j.id=s.state "
+            "RETURNING j.state,s.state",
+            "WITH s AS (SELECT id AS state FROM job) DELETE FROM job j USING s WHERE j.id=s.state RETURNING j.state,s.state",
+            "WITH s AS (SELECT state,id FROM job) SELECT * FROM job j JOIN s ON j.id=s.id",
+            "WITH s AS (SELECT state,id FROM job) SELECT s.* FROM job j JOIN s ON j.id=s.id",
+            "WITH s AS (DELETE FROM job RETURNING id,state) SELECT job.id,s.state FROM job JOIN s ON job.id=s.id",
+        ):
+            nominal_pair(conn, path, enums, sql)
+        for sql, state in (
+            ("INSERT INTO job(id,state) SELECT 3,'typo'", "22P02"),
+            ("INSERT INTO job SELECT 5,'active'::text RETURNING id", "42804"),
+            ("INSERT INTO job VALUES (4,'bad'::state) RETURNING count(*)", "22P02"),
+            ("INSERT INTO job VALUES (5,'ready'),(6,'typo') RETURNING *", "22P02"),
+            ("INSERT INTO job VALUES (5,'ready'::text),(6,'typo'::state)", "42804"),
+            ("UPDATE job SET state='typo' WHERE false", "22P02"),
+            ("UPDATE job SET state='bad' WHERE tableoid IS NULL", "22P02"),
+            ("UPDATE job SET state='typo' RETURNING count(*)", "42803"),
+            ("UPDATE job SET state='typo' WHERE missing", "42703"),
+            ("UPDATE job SET state='typo' WHERE state='ready'::text RETURNING count(*)", "42883"),
+            ("UPDATE job SET state='typo' RETURNING count(missing)", "42703"),
+            ("UPDATE job SET state='typo',id=missing", "42703"),
+            ("UPDATE job SET state='active'::varchar", "42804"),
+            ("UPDATE job SET state=id", "42804"),
+            ("UPDATE job SET id=state", "42804"),
+            ("UPDATE job SET state=true", "42804"),
+            ("UPDATE job SET state=CASE WHEN id=3 THEN 'ready' ELSE 'typo' END", "42804"),
+            ("DELETE FROM job RETURNING max(id)", "42803"),
+            ("DELETE FROM job WHERE state IN ('ready','bad')", "22P02"),
+            ("DELETE FROM job WHERE state IN ('typo','active'::text)", "22P02"),
+            ("DELETE FROM job WHERE state IN ('ready'::text,'bad')", "42883"),
+            ("DELETE FROM job WHERE state IN ('ready'::text,'bad'::state)", "22P02"),
+            ("DELETE FROM job WHERE id=state", "42883"),
+            ("WITH s AS (SELECT state FROM job) DELETE FROM job j WHERE id IN (SELECT j.state FROM s)", "42883"),
+            ("WITH s AS (SELECT state FROM job) DELETE FROM job j WHERE id IN (SELECT j.id FROM s j)", "42703"),
+            ("WITH s AS (SELECT id FROM job) DELETE FROM job WHERE state IN (SELECT missing FROM s)", "42703"),
+            ("WITH s AS (SELECT state AS a,state AS a FROM job) SELECT s.a FROM s", "42702"),
+            ("WITH s AS (SELECT id,state FROM job) UPDATE job j SET state=s.state FROM s WHERE j.id=s.id RETURNING state",
+             "42702"),
+            ("WITH s AS (SELECT state,id FROM job) SELECT state FROM job j JOIN s ON j.id=s.id", "42702"),
+            ("WITH s AS (DELETE FROM job) UPDATE job SET state='bad' FROM s", "0A000"),
+            ("WITH s AS (SELECT id FROM job) DELETE FROM job USING s AS job RETURNING count(*)", "42712"),
+            ("WITH s AS (INSERT INTO job VALUES (4,'typo') RETURNING state) SELECT missing FROM s", "22P02"),
+            ("WITH s AS (INSERT INTO job SELECT 4,'ready' RETURNING state) SELECT missing FROM s", "42703"),
+        ):
+            nominal_pair(conn, path, enums, sql, state)
+        # A successful stock functional projection cannot be refuted as a missing field.
+        nominal_pair(conn, path, enums,
+                     "WITH s AS (SELECT id FROM job) DELETE FROM job j WHERE id IN (SELECT s.pg_typeof FROM s)",
+                     guard="column_type")
+        # Matching labels do not make two enum definitions interchangeable.
+        conn.execute("CREATE TYPE status AS ENUM ('ready','active')")
+        conn.execute("ALTER TABLE job ADD other status NOT NULL")
+        enums[conn.execute("SELECT 'app.status'::regtype::oid").fetchone()[0]] = "status"
+        extended = json.loads(json.dumps(inputs))
+        extended["tables"][0]["columns"].append({"name": "other", "type": "app.status", "nullable": False})
+        extended["typeCatalog"]["enums"].append({"name": "status", "schema": "app", "labels": ["ready", "active"]})
+        path.write_text(json.dumps(extended))
+        for sql, state in (
+            ("UPDATE job SET state=other", "42804"),
+            ("UPDATE job SET state='bad'::status", "22P02"),
+            ("DELETE FROM job WHERE state=other", "42883"),
+            ("DELETE FROM job WHERE state IN (SELECT other FROM job)", "42883"),
+            ("WITH s AS (SELECT other FROM job) UPDATE job SET state='ready' FROM s RETURNING s.other", "00000"),
+        ):
+            nominal_pair(conn, path, enums, sql, state)
+        # An ordinary unqualified TEXT cast can bind an enum in app, unlike
+        # a schema-qualified cast to the stock type.
+        conn.execute("CREATE TYPE app.text AS ENUM ('ready','active')")
+        extended["typeCatalog"]["enums"].append({"name": "text", "schema": "app", "labels": ["ready", "active"]})
+        path.write_text(json.dumps(extended))
+        for sql, state in (
+            ("UPDATE job SET state='bad'::text", "22P02"),
+            ("UPDATE job SET state='bad'::pg_catalog.text", "42804"),
+            ("DELETE FROM job WHERE state='bad'::text", "22P02"),
+            ("DELETE FROM job WHERE state='bad'::pg_catalog.text", "42883"),
+        ):
+            nominal_pair(conn, path, enums, sql, state)
+        path.write_text(json.dumps(inputs))
 
 
 def nominal_rows(path, psql):
@@ -169,38 +340,35 @@ def nominal_rows(path, psql):
          "(SELECT id,state FROM job FOR UPDATE) UNION ALL SELECT id,state FROM x", "0A000"),
         (effects + "UPDATE job SET state=notified FROM effect", "42804"),
     ]:
-        for spelling in [sql, sql_render(sql)]:
-            doc = json.loads(invoke(["--assurance", "contract", "--schema", str(path)], stdin=spelling).stdout)
-            assert doc["status"] in {"unsupported", "invalid"}, (spelling,doc)
-            run_native(psql, "BEGIN; " + setup + spelling.rstrip(";") + "; ROLLBACK;", state)
+        nominal_error(path, psql, setup, sql, state)
+    nominal_boundaries(path, psql, inputs)
     # The independent scalar WITH rules can use a different registered table
     # while the entire mixed catalog and effective enum snapshot remain present.
     inputs["tables"].append({"name": "log", "columns": [{"name": "n", "type": "integer"}]})
     path.write_text(json.dumps(inputs))
     pure = report(path, "WITH d AS (DELETE FROM log RETURNING n) SELECT n FROM d")
     assert pure["outputColumns"][0]["type"] == "int32", pure
-    for sql in [source.replace("SELECT l.k", "SELECT bad.k"),
-                source.replace("SELECT id FROM deleted", "SELECT state FROM deleted"),
-                source.replace("FOR UPDATE OF j", "FOR UPDATE OF bad"),
-                source.replace("RETURNING j.id,j.state", "RETURNING j.unknown"),
-                update.replace("selected(k)", "selected(state)").replace("id=k+9", "id=state+9").replace("j.id=k", "j.id=selected.state"),
-                update.replace("FROM selected WHERE", "FROM selected AS j WHERE")]:
-        result = invoke(["--assurance", "contract", "--schema", str(path)], stdin=sql)
-        doc = json.loads(result.stdout)
-        assert doc["status"] in ("invalid", "unsupported") and "outputColumns" not in doc, (sql, doc)
-        native = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"],
-                                input="BEGIN; " + setup + " PREPARE bad AS " + sql + "; ROLLBACK;",
-                                text=True, capture_output=True)
-        assert native.returncode, (sql, native)
-    # A same-named CTE shadows the base in SELECT, including when it lacks RETURNING.
-    for sql in ("WITH job AS (DELETE FROM job) SELECT id,state FROM job",
-                "WITH job AS (DELETE FROM job RETURNING state) SELECT id,state FROM job"):
-        result = invoke(["--assurance", "contract", "--schema", str(path)], stdin=sql)
-        assert json.loads(result.stdout)["status"] in ("invalid", "unsupported"), (sql, result)
+    for sql, state in [
+        (source.replace("SELECT l.k", "SELECT bad.k"), "42P01"),
+        (source.replace("SELECT id FROM deleted", "SELECT state FROM deleted"), "42883"),
+        (source.replace("FOR UPDATE OF j", "FOR UPDATE OF bad"), "42P01"),
+        (source.replace("RETURNING j.id,j.state", "RETURNING j.unknown"), "42703"),
+        (update.replace("selected(k)", "selected(state)").replace("id=k+9", "id=state+9").replace("j.id=k", "j.id=selected.state"),
+         "42702"),
+        (update.replace("FROM selected WHERE", "FROM selected AS j WHERE"), "42712"),
+        # A same-named CTE shadows the base in SELECT, including when it lacks RETURNING.
+        ("WITH job AS (DELETE FROM job) SELECT id,state FROM job", "0A000"),
+        ("WITH job AS (DELETE FROM job RETURNING state) SELECT id,state FROM job", "42703"),
+    ]:
+        nominal_error(path, psql, setup, sql, state)
     inputs["typeCatalog"]["enums"] = []
     path.write_text(json.dumps(inputs))
-    result = invoke(["--assurance", "contract", "--schema", str(path)], stdin=source)
-    assert json.loads(result.stdout)["status"] == "unsupported", result
+    for sql, guard in ((source, "environment_type"), ("UPDATE job SET state='typo'", "catalog_declarations")):
+        for spelling in (sql, sql_render(sql)):
+            result = invoke(["--assurance", "contract", "--schema", str(path)], stdin=spelling)
+            doc = json.loads(result.stdout)
+            assert doc["status"] == "unsupported" and doc["diagnostic"]["code"] == guard, doc
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

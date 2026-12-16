@@ -2,7 +2,8 @@
 """Compare bounded mutation contracts to PostgreSQL 16 analysis and execution."""
 import argparse
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from hashlib import sha256
 import json
 from pathlib import Path
 import tempfile
@@ -16,6 +17,7 @@ from check_postgresql_grammar_cli import require, strict_json
 PROFILE = "sqlean-pg16-mutation-v0.1"
 FIXTURES = ROOT / "fixtures"
 PG_TYPES = {"int32": "integer", "text": "text", "bool": "boolean",
+            "tid": "tid", "xid": "xid", "oid": "oid",
             "varchar(3)": "character varying(3)", "numeric(5,2)": "numeric(5,2)"}
 
 
@@ -33,11 +35,16 @@ class Case:
     returned: tuple = ()
     state: tuple | None = None
     depth: int = 1024
+    diagnostic: str = ""
+    paired: bool = False
 
 
 I = ("int32", False)
 S = ("varchar(3)", True)
 N = ("numeric(5,2)", True)
+TID = ("tid", False)
+OID = ("oid", False)
+XID = ("xid", False)
 EDGE_SCHEMA = {"tables": [
     {"schema": "sqlean_mutation", "name": "edge", "exposeUnqualified": True, "primaryKey": ["id"], "namedKeys": {"edge_pkey": ["id"]},
      "columns": [{"name": "id", "type": "int"}, {"name": "code", "type": "varchar(3)", "nullable": True},
@@ -87,10 +94,10 @@ def edge_cases():
              values="3,'ok'", columns=(("text", False), I), returned=("ok|3",)),
         Case("INSERT INTO edge (id, price) SELECT 88, 3::numeric(6,3) RETURNING id, price",
              columns=(I, N), returned=("88|3.00",)),
-        Case("INSERT INTO edge (id) SELECT NULL", "unsupported"),
-        Case("INSERT INTO edge (id) SELECT '7'", "unsupported"),
-        Case("INSERT INTO edge (id) SELECT 'bad'", "unsupported", "22P02"),
-        Case("UPDATE edge SET id = 1.5", "unsupported"),
+        Case("INSERT INTO edge (id) SELECT NULL", execute="23502", paired=True),
+        Case("INSERT INTO edge (id) SELECT '7'", state=("3|old|1.20", "7||"), paired=True),
+        Case("INSERT INTO edge (id) SELECT 'bad'", "invalid", "22P02", diagnostic="postgresql.22P02", paired=True),
+        Case("UPDATE edge SET id = 1.5", state=("2|old|1.20",), paired=True),
         Case("INSERT INTO edge(id) VALUES (1) ON CONFLICT(id) DO NOTHING"),
         Case("INSERT INTO edge VALUES (3,'new') ON CONFLICT (id,id) WHERE id > 0 DO NOTHING",
              state=("3|old|1.20",)),
@@ -108,9 +115,9 @@ def edge_cases():
         Case("INSERT INTO edge VALUES (3) ON CONFLICT(id) DO UPDATE SET id=3 WHERE excluded.id",
              "invalid", "42804"),
         Case("INSERT INTO edge VALUES (3) ON CONFLICT(code) DO NOTHING",
-             "unsupported", execute="42P10"),
+             "unsupported", execute="42P10", diagnostic="on_conflict", paired=True),
         Case("INSERT INTO edge VALUES (1) ON CONFLICT (id) WHERE (SELECT TRUE) DO NOTHING",
-             "unsupported", "0A000"),
+             "invalid", "0A000", diagnostic="postgresql.0A000", paired=True),
         Case("INSERT INTO edge(id) VALUES (1) ON CONFLICT DO NOTHING RETURNING id", columns=(I,)),
         Case("INSERT INTO edge (id, code) VALUES (1)", "invalid", "42601"),
         Case("INSERT INTO edge VALUES (1, 'aa', 2, 3)", "invalid", "42601"),
@@ -121,7 +128,7 @@ def edge_cases():
         Case("UPDATE edge SET id=1, id=2", "invalid", "42601"),
         Case("DELETE FROM edge AS e WHERE edge.id=3", "invalid", "42P01"),
         Case("DELETE FROM edge WHERE code", "invalid", "42804"),
-        Case("DELETE FROM edge RETURNING ctid", "unsupported"),
+        Case("DELETE FROM edge RETURNING ctid", columns=(TID,), paired=True),
         Case("DELETE FROM edge RETURNING id", "inconclusive", depth=0),
         Case("UPDATE sqlean_mutation.edge SET id = id RETURNING id", columns=(I,)),
         Case("UPDATE edge AS e SET price = s.v FROM src AS s WHERE e.id=s.id RETURNING *",
@@ -184,8 +191,268 @@ def merge_cases():
         Case("MERGE INTO edge e USING src e ON TRUE WHEN MATCHED THEN DO NOTHING", "invalid", "42712"),
         Case("MERGE INTO edge e USING (SELECT e.id) s ON TRUE WHEN MATCHED THEN DO NOTHING", "invalid", "42P01"),
         Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id ON e.id=s.id "
-             "WHEN MATCHED THEN DO NOTHING", "unsupported"),
+             "WHEN MATCHED THEN DO NOTHING", state=original, paired=True),
     ]
+
+
+def assignment_cases():
+    return [
+        # Type resolution of the original SELECT precedes target conversion.
+        Case("INSERT INTO edge(id) SELECT '2147483648' AS n", "invalid", "22003", diagnostic="postgresql.22003"),
+        Case("INSERT INTO edge(id) SELECT '2147483648' WHERE false", "invalid", "22003", diagnostic="postgresql.22003"),
+        Case("INSERT INTO edge(id) SELECT '2147483648' FROM src", "invalid", "22003", diagnostic="postgresql.22003"),
+        Case("INSERT INTO edge(id) SELECT 'bad' ORDER BY 1", "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge(id) SELECT 'bad' UNION ALL SELECT '7'",
+             "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge(id) SELECT '7'::text", "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge(id) SELECT '7' FROM src s WHERE s.id = 3"),
+        Case("INSERT INTO edge(id) SELECT a FROM (SELECT '7' AS a) t",
+             "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge(id) SELECT '7' AS a ORDER BY 1", "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge(id,code,price) SELECT '7' AS n, 'xyz', '4.125' RETURNING *",
+             columns=(I, S, N), returned=("7|xyz|4.13",)),
+        Case("INSERT INTO edge(id,code,price) SELECT NULL, NULL, NULL RETURNING id", columns=(I,)),
+        Case("INSERT INTO edge(id,price) SELECT '7', 'not a decimal'",
+             "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("INSERT INTO edge(id,code) SELECT 'bad' WHERE false", "invalid", "42601", diagnostic="write_targets"),
+        Case("INSERT INTO edge(id,code) SELECT 'bad', 'text', NULL", "invalid", "42601", diagnostic="write_targets"),
+        Case("INSERT INTO edge(id) SELECT 'bad', missing", "invalid", "42703", diagnostic="postgresql.42703"),
+        Case("INSERT INTO edge(id) SELECT 'bad', 'x'::int", "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("INSERT INTO edge(id,code) SELECT '7', s.v::text FROM src AS s RETURNING id, code", columns=(I, S)),
+        # Typed numeric assignment can still overflow at execution.
+        Case("INSERT INTO edge(id) SELECT 1.5 RETURNING id", columns=(I,)),
+        Case("INSERT INTO edge(id) SELECT 1::bigint RETURNING id", columns=(I,)),
+        Case("INSERT INTO edge(id) VALUES ('7') RETURNING id", columns=(I,)),
+        Case("INSERT INTO edge(id) VALUES ('bad') RETURNING id", "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("UPDATE edge SET id = 1.5 RETURNING id", columns=(I,), returned=("2",)),
+        Case("UPDATE edge SET id = price RETURNING id", columns=(I,), returned=("1",)),
+        Case("UPDATE edge SET id = 2147483648.5 RETURNING id", columns=(I,), execute="22003"),
+        Case("UPDATE edge SET id = 'bad' RETURNING id", "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("UPDATE edge SET id = '8' RETURNING id", columns=(I,)),
+        Case("UPDATE edge SET id = 'bad'::text RETURNING id", "invalid", "42804", diagnostic="postgresql.42804"),
+        # Index predicates reject sublinks before inspecting their query.
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(id) WHERE EXISTS (SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(id) WHERE (SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(code) WHERE (SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(missing) WHERE (SELECT TRUE) DO NOTHING",
+             "invalid", "42703", diagnostic="postgresql.42703"),
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(id) WHERE NOT (SELECT true) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(id) WHERE 1 IN (SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(id) WHERE (SELECT 1) = 1 DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        # The physical relation namespace is independent of user columns.
+        Case("DELETE FROM edge e WHERE e.id=3 RETURNING e.ctid AS original", columns=(TID,)),
+        Case("DELETE FROM edge e RETURNING edge.ctid", "invalid", "42P01", diagnostic="relation_reference"),
+        Case("DELETE FROM edge e RETURNING e.ctid, e.id", columns=(TID, I)),
+        Case("DELETE FROM edge e USING src s WHERE e.id=s.id RETURNING ctid",
+             "invalid", "42702", diagnostic="postgresql.42702"),
+        Case("DELETE FROM edge WHERE false RETURNING tableoid", columns=(OID,)),
+        # Source JOIN conditions cannot see the MERGE target. ON and MATCHED can.
+        Case("MERGE INTO edge e USING src s LEFT JOIN src r ON s.id=r.id ON e.id=s.id "
+             "WHEN MATCHED THEN UPDATE SET id=r.v"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id ON e.id=s.id "
+             "WHEN NOT MATCHED THEN INSERT(id) VALUES (r.id)"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id ON e.id=s.id "
+             "WHEN NOT MATCHED THEN INSERT(id) VALUES (e.id)",
+             "invalid", "42P01", diagnostic="relation_reference"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id ON e.id=s.id "
+             "WHEN MATCHED THEN UPDATE SET id=v", "invalid", "42702", diagnostic="column_binding"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id ON e.id=s.id "
+             "WHEN NOT MATCHED AND e.id=3 THEN DO NOTHING",
+             "invalid", "42P01", diagnostic="relation_reference"),
+        # A JOIN has no single relation alias to compare with the target.
+        Case("MERGE INTO edge e USING src s JOIN src e ON s.id=e.id ON true WHEN MATCHED THEN DO NOTHING"),
+        Case("MERGE INTO edge e USING src e JOIN src r ON e.id=r.id ON true WHEN MATCHED THEN DO NOTHING"),
+        Case("MERGE INTO edge e USING src s JOIN src s ON true ON true WHEN MATCHED THEN DO NOTHING",
+             "invalid", "42712", diagnostic="duplicate_relation_alias"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON e.id=s.id ON true WHEN MATCHED THEN DO NOTHING",
+             "invalid", "42P01", diagnostic="relation_reference"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON true ON id=s.id WHEN MATCHED THEN DO NOTHING",
+             "invalid", "42702", diagnostic="column_binding"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.v ON e.id=s.id WHEN MATCHED THEN DO NOTHING",
+             "invalid", "42804", diagnostic="join_predicate_type"),
+        Case("MERGE INTO edge e USING src s JOIN src r USING (id) ON e.id=id WHEN MATCHED THEN DO NOTHING",
+             "invalid", "42702", diagnostic="column_binding"),
+        Case("MERGE INTO edge e USING src s JOIN src r USING (id) ON e.id=s.id WHEN MATCHED THEN DO NOTHING"),
+        Case("MERGE INTO edge e USING src s CROSS JOIN src r ON e.id=r.id WHEN MATCHED THEN DO NOTHING"),
+        Case("MERGE INTO edge e USING src s JOIN (SELECT id FROM src) r ON s.id=r.id ON e.id=s.id "
+             "WHEN MATCHED THEN DO NOTHING"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id JOIN src q ON q.id=r.id ON e.id=q.id "
+             "WHEN MATCHED THEN DO NOTHING"),
+        # System attributes remain outside star expansion, including in a USING join.
+        Case("DELETE FROM edge RETURNING xmin", columns=(XID,)),
+        Case("DELETE FROM edge RETURNING xmax", columns=(XID,)),
+        Case("DELETE FROM edge RETURNING ctid,xmin,xmax,tableoid", columns=(TID, XID, XID, OID)),
+        Case("DELETE FROM edge RETURNING ctid,*", columns=(TID, I, S, N)),
+        Case("DELETE FROM edge USING src RETURNING edge.ctid", columns=(TID,)),
+        Case("DELETE FROM edge USING src RETURNING src.ctid", columns=(TID,)),
+        Case("DELETE FROM edge e USING src s RETURNING e.ctid,s.ctid", columns=(TID, TID)),
+        Case("DELETE FROM edge RETURNING id,ctid AS physical,tableoid, code", columns=(I, TID, OID, S)),
+        # Sort keys and DISTINCT can force a raw constant to text before assignment.
+        Case("INSERT INTO edge(id) SELECT '9' WHERE false RETURNING id", columns=(I,)),
+        Case("INSERT INTO edge(id) SELECT DISTINCT '9' RETURNING id",
+             "invalid", "42804", diagnostic="postgresql.42804"),
+        # The collated wrapper produces XX000 on 16.15. Leave its conversion deferred.
+        Case("INSERT INTO edge(id) SELECT '9' COLLATE \"C\" RETURNING id",
+             "unsupported", "XX000", diagnostic="assignment_cast"),
+        Case("INSERT INTO edge(id) SELECT ('7') LIMIT 1"),
+        Case("INSERT INTO edge(id) SELECT '7' UNION SELECT '8'", "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge(id) SELECT (SELECT '7')", "invalid", "42804", diagnostic="postgresql.42804"),
+        # All expression transformations of a row precede assignment coercion.
+        Case("UPDATE edge SET id='bad', price='9000000000'::int", "invalid", "22003", diagnostic="postgresql.22003"),
+        Case("UPDATE edge SET id='bad', price=missing", "invalid", "42703", diagnostic="column_binding"),
+        Case("UPDATE edge SET id='bad' WHERE missing", "invalid", "42703", diagnostic="column_binding"),
+        Case("UPDATE edge SET id='bad' RETURNING missing", "invalid", "42703", diagnostic="column_binding"),
+        Case("INSERT INTO edge(id,code) VALUES ('bad','2147483648'::int)",
+             "invalid", "22003", diagnostic="postgresql.22003"),
+        Case("INSERT INTO edge(id) VALUES ('bad'),('2147483648'::int)",
+             "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("INSERT INTO edge(id,price) SELECT 'bad','2147483648'", "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("INSERT INTO edge(id) SELECT '7' ORDER BY 1", "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge(id) SELECT '7' ORDER BY 1+2"),
+        # Duplicate names beneath an unaliased join matter only where referenced.
+        Case("MERGE INTO edge e USING src e JOIN src r ON e.id=r.id ON e.id=3 WHEN MATCHED THEN DO NOTHING",
+             "invalid", "42P09", diagnostic="ambiguous_relation_reference"),
+        Case("MERGE INTO edge e USING src s JOIN src e ON s.id=e.id ON s.id=3 "
+             "WHEN MATCHED THEN UPDATE SET code='ok'"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id ON e.id=s.id "
+             "WHEN MATCHED THEN UPDATE SET id=1.5"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id ON e.id=s.id "
+             "WHEN MATCHED THEN UPDATE SET id='bad'", "invalid", "22P02", diagnostic="postgresql.22P02"),
+        # A sublink node is forbidden before checking its arguments.
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(id) WHERE missing IN (SELECT true) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES (3) ON CONFLICT(id) WHERE missing = (SELECT true) DO NOTHING",
+             "invalid", "42703", diagnostic="column_binding"),
+    ]
+
+
+def projection_cases():
+    # PostgreSQL 16.15 reports an internal conversion error for an
+    # untyped COLLATE wrapper projected into a numeric target. Preserve
+    # XX000 as a regression observation and keep that conversion open.
+    # A direct VALUES row still exposes the underlying constant. DISTINCT
+    # and ORDER BY 1 first force text, just like an explicit text cast.
+    for expr in ("'9'", "NULL", "'9'::text"):
+        for target in ("code", "price", "id"):
+            for collation in ('"C"', '"POSIX"'):
+                value = expr + " COLLATE " + collation
+                for pos, form in enumerate(("SELECT {}", "SELECT {} ORDER BY 1",
+                                            "SELECT DISTINCT {}", "VALUES ({})")):
+                    sql = f"INSERT INTO edge({target}) " + form.format(value)
+                    if target == "code" or (pos == 3 and expr != "'9'::text"):
+                        yield Case(sql)
+                    elif pos == 0 and expr != "'9'::text":
+                        yield Case(sql, "unsupported", "XX000", diagnostic="assignment_cast")
+                    else:
+                        yield Case(sql, "invalid", "42804", diagnostic="postgresql.42804")
+    # The raw input ordinal follows star expansion. System attributes on
+    # the non-preserved side of a join acquire nullability.
+    yield Case("INSERT INTO edge(id, code,price) SELECT s.*, '3.14' FROM (SELECT 7 AS id,'xyz'::varchar AS code) s")
+    yield Case("INSERT INTO edge(id, code,price) SELECT s.*, 'bad' FROM (SELECT 7 AS id,'xyz'::varchar AS code) s",
+               "invalid", "22P02", diagnostic="postgresql.22P02")
+    yield Case("INSERT INTO edge(id, code,price) SELECT '7',s.* FROM (SELECT 'xyz' AS code,1.0 AS price) s")
+    yield Case("DELETE FROM edge e USING src s LEFT JOIN src r ON false WHERE e.id=s.id RETURNING e.ctid,r.ctid",
+               columns=(TID, ("tid", True)))
+    yield Case("INSERT INTO edge VALUES (3) ON CONFLICT(missing) WHERE (SELECT true) DO UPDATE SET code='x'",
+               "invalid", "42703", diagnostic="postgresql.42703")
+
+
+PAIR_SHA256 = "e18e6529d412b966ede589a6bf0d5ce6edebe9eb4722cff4045694d529e8f021"
+
+
+def inference_cases():
+    # AND and OR coerce their left argument to Boolean before the
+    # right sublink is examined. Other binary operators postpone lookup.
+    return [
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE 1 AND (SELECT true) DO NOTHING",
+             "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE 1 OR (SELECT true) DO NOTHING",
+             "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE id AND (SELECT true) DO NOTHING",
+             "invalid", "42804", diagnostic="postgresql.42804"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE true AND (SELECT true) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE 'x' AND (SELECT true) DO NOTHING",
+             "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE missing AND (SELECT true) DO NOTHING",
+             "invalid", "42703", diagnostic="column_binding"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE NOT (SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE 1 = (SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE 1 + (SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE lower(code)=(SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE NOT 1 AND (SELECT missing) DO NOTHING",
+             "invalid", "42804", diagnostic="operator_signature"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE 'bad'::integer = (SELECT true) DO NOTHING",
+             "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE (SELECT 1) AND missing DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE id = 1 AND (SELECT missing) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE id = 1 AND (SELECT true) IS NULL DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE id = 1 OR missing IN (SELECT true) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        Case("INSERT INTO edge VALUES(3) ON CONFLICT(id) WHERE (id > 0) IS FALSE AND (SELECT true) DO NOTHING",
+             "invalid", "0A000", diagnostic="postgresql.0A000"),
+        # Explicit RHS casts transform before an earlier contextual conversion.
+        Case("INSERT INTO edge(id,price) SELECT 'bad', '9000000000'::integer",
+             "invalid", "22003", diagnostic="postgresql.22003"),
+        Case("INSERT INTO edge(id) VALUES ('bad') ON CONFLICT(missing) WHERE (SELECT 1) DO NOTHING",
+             "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("INSERT INTO edge(id) SELECT 'bad' ON CONFLICT(missing) WHERE (SELECT 1) DO NOTHING",
+             "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("UPDATE edge SET id='bad' WHERE code",
+             "invalid", "42804", diagnostic="predicate_type"),
+        Case("MERGE INTO edge e USING src s JOIN src r ON s.id=r.id ON s.id=e.id WHEN MATCHED THEN UPDATE SET id='bad',price='9000000000'::int",
+             "invalid", "22003", diagnostic="postgresql.22003"),
+        Case("INSERT INTO edge(id) VALUES (7) ON CONFLICT(id) DO UPDATE SET id='bad' WHERE missing",
+             "invalid", "22P02", diagnostic="postgresql.22P02"),
+        Case("UPDATE edge SET id='7' COLLATE \"C\" RETURNING id", columns=(I,), returned=("7",)),
+    ]
+
+
+def paired_cases():
+    cases = ([c for c in edge_cases() + merge_cases() if c.paired] + assignment_cases() +
+             list(projection_cases()) + inference_cases())
+    sources = [c.sql for c in cases]
+    require(len(cases) == len(set(sources)) == 193, "mutation pair population changed")
+    return cases
+
+
+def paired_checks(psql, path, setup, cases, pin=None):
+    # Require both spellings to give the same static judgment as their
+    # direct command. Compare the result against PostgreSQL PREPARE and
+    # the descriptor on the same fresh data, with rollback for every case.
+    def typed(sql):
+        reply = invoke(["--postgres-typed", "--schema", str(path)], stdin=sql)
+        doc = strict_json(reply.stdout)
+        require(not reply.returncode and not reply.stderr and doc["status"] == "typed", (sql, doc))
+        item, = doc["statements"]
+        return item
+
+    spellings, descriptors, pairs = [], [], []
+    for case in cases:
+        left = typed(case.sql)
+        right = typed(left["canonical"])
+        require(all(left[k] == right[k] for k in ("ast", "canonical", "static")), case.sql)
+        pairs.append([case.sql, left["canonical"]])
+        for sql in (case.sql, left["canonical"]):
+            form = replace(case, sql=sql)
+            spellings.append(form)
+            descriptors.append(static(form, path, expected=left["static"]))
+    if pin is not None:
+        require(sha256(json.dumps(pairs).encode()).hexdigest() == pin, "mutation spelling changed")
+    native(psql, setup, spellings, descriptors)
 
 
 def populations():
@@ -207,13 +474,17 @@ def populations():
         yield name, path, table_setup(json.loads(path.read_text()), False), cases
 
 
-def static(case, schema):
+def static(case, schema, expected=None):
     args = ["--assurance", "contract", "--schema", str(schema), "--max-depth", str(case.depth)]
     if case.params:
         args += ["--param-types", case.params]
     proc = invoke(args, stdin=case.sql)
     require(not proc.stderr, f"{case.sql}: {proc.stderr}")
     report = strict_json(proc.stdout)
+    if expected is not None:
+        require(expected == report, (case.sql, expected, report))
+    if case.diagnostic:
+        require(report["diagnostic"]["code"] == case.diagnostic, (case.sql, report))
     require((proc.returncode, report.get("status"), report.get("profile"), report.get("assurance")) ==
             (EXIT_CODES[case.status], case.status, PROFILE, "declarative"), f"{case.sql}: {report}")
     if case.status != "valid":
@@ -273,6 +544,27 @@ def native(psql, setup, cases, descriptors):
     require(len(seen) == len(expected), "unexpected trailing native output")
 
 
+def numeric_casts(psql):
+    # A typed numeric RHS can be assigned across widths, including the
+    # narrowing direction. No ordinary text type has such a numeric cast.
+    sql = """
+        SELECT src.typname, dst.typname
+          FROM pg_catalog.pg_cast c
+          JOIN pg_catalog.pg_type src ON src.oid = c.castsource
+          JOIN pg_catalog.pg_type dst ON dst.oid = c.casttarget
+         WHERE c.castcontext IN ('i','a') AND src.oid <> dst.oid
+           AND src.typnamespace = 'pg_catalog'::regnamespace
+           AND dst.typnamespace = 'pg_catalog'::regnamespace
+           AND src.typname IN ('int2','int4','int8','numeric','float4','float8',
+                               'name','text','varchar','bpchar')
+           AND dst.typname IN ('int2','int4','int8','numeric','float4','float8')
+    """
+    names = ("int2", "int4", "int8", "numeric", "float4", "float8")
+    observed = run([*psql, "-XAt", "-F", "|", "-c", sql]).stdout.splitlines()
+    expected = {a + "|" + b for a in names for b in names if a != b}
+    require(set(observed) == expected, ("numeric assignment casts", observed))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-bin", required=True, help="PostgreSQL 16 private cluster binaries")
@@ -280,6 +572,7 @@ def main():
     with tempfile.TemporaryDirectory() as temporary, connection(args) as psql:
         version = run([*psql, "-XAtc", "SHOW server_version_num"]).stdout.strip()
         require(160000 <= int(version) < 170000, "PostgreSQL 16 required")
+        numeric_casts(psql)
         schema = Path(temporary) / "schema.json"
         schema.write_text(json.dumps(EDGE_SCHEMA))
         for name, path, setup, cases in [*populations(), ("boundaries", schema, EDGE_SETUP, edge_cases()),
@@ -288,6 +581,18 @@ def main():
             native(psql, setup, cases, descriptors)
             print(f"PASS: {name}: {len(cases)} mutation contract and PG {version} PREPARE outcomes, "
                   f"{sum(map(len, descriptors))} ordered result columns; {dict(Counter(c.status for c in cases))}")
+
+        controls = paired_cases()
+        paired_checks(psql, schema, EDGE_SETUP, controls, PAIR_SHA256)
+        # A positive declaration of an immediate unique index supplies
+        # the missing evidence for the same ON CONFLICT clause.
+        indexed = json.loads(schema.read_text())
+        indexed["tables"][0]["uniqueKeys"] = [["code"]]
+        schema.write_text(json.dumps(indexed))
+        unresolved, = (c for c in controls if c.diagnostic == "on_conflict")
+        known = replace(unresolved, status="valid", diagnostic="", execute="")
+        paired_checks(psql, schema, EDGE_SETUP + ["CREATE UNIQUE INDEX code_idx ON edge(code);"], [known])
+        print(f"PASS: {len(controls)} mutation pairs and a supplied unique-index control")
 
 
 if __name__ == "__main__":

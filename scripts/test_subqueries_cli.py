@@ -190,7 +190,7 @@ class SubqueryCliTests(unittest.TestCase):
     def test_static_boundaries_are_preregistered_and_wrong_codes_fail(self):
         cases = checker.boundary_cases()
         self.assertEqual(Counter(checker.boundary_classification(r)['status'] for r in cases),
-                         {'valid': 14, 'invalid': 17, 'unsupported': 7})
+                         {'valid': 12, 'invalid': 19, 'unsupported': 7})
         rows = {r['id']: checker.boundary_classification(r) for r in cases}
         self.assertEqual(rows['scalar-indeterminate-collation']['diagnostic'], 'scalar_subquery_collation')
         self.assertEqual(rows['in-row']['output_columns'],
@@ -198,8 +198,8 @@ class SubqueryCliTests(unittest.TestCase):
         self.assertEqual(rows['exists-nullable-lock']['diagnostic'], 'subquery_planning_lock')
         self.assertEqual(rows['scalar-unknown-arithmetic']['diagnostic'], 'operator_signature')
         self.assertEqual(rows['exists-bad-operator']['diagnostic'], 'operator_signature')
-        self.assertEqual(rows['exists-bad-literal']['status'], 'valid')
-        self.assertEqual(rows['in-bad-left-literal']['status'], 'valid')
+        self.assertEqual(rows['exists-bad-literal'], {'status': 'invalid', 'diagnostic': 'postgresql.22P02'})
+        self.assertEqual(rows['in-bad-left-literal']['diagnostic'], 'postgresql.22P02')
         parse = subprocess.CompletedProcess([],1,json.dumps({'status':'invalid','diagnostic':{'code':'input.parse'}}),'')
         with patch.object(checker, 'invoke', return_value=parse), \
              patch.object(checker, 'replay', side_effect=lambda _,sql: {'sql':sql}), \

@@ -54,6 +54,16 @@ def load_cases():
 
 
 def static_check(row, schema, *, sql=None):
+    if row["id"] == "collation-boundary-noncollatable-row":
+        assert (row["expected_status"], row["diagnostic"], row["postgres_prepare"]) == (
+            "unsupported", "record_value", "42804")
+        row = dict(row, expected_status="invalid", diagnostic="collation_type")
+    if row["id"] == "collation-boundary-unknown-boolean":
+        assert (row["expected_status"], row["diagnostic"], row["postgres_prepare"]) == (
+            "unsupported", "unknown_string_context", "00000")
+        assert row["postgres_columns"] == [dict(name="v", type="boolean", collation=None)]
+        row = dict(row, expected_status="valid", diagnostic=None,
+                   output_columns=[dict(name="v", type="bool", nullable=False, collation=None)])
     columns = None if row["output_columns"] is None else tuple(
         (c["name"], c["type"], c["nullable"]) for c in row["output_columns"])
     report = assert_report(

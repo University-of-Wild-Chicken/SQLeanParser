@@ -11,11 +11,16 @@ private def needs (p : Prop) [Decidable p] (failure : Failure) : Except Failure 
 private def denied := invalid "role.privilege" "The current role lacks the required role attribute or ADMIN option"
 private def unknown := unsupported "role.catalog" "The role and privilege snapshot must include the current and target role"
 private def unknownRole (s : State) (name : Name) :=
-  if s.schema.roles.contains name then unknown else invalid "role.missing" "The target role does not exist"
+  if s.schema.roles.contains name then unknown else invalid "postgresql.42704" "The target role does not exist"
+private def missingPublic := invalid "postgresql.42704" "PUBLIC does not identify an existing role"
+private def systemName (s : State) (name : Name) :=
+  -- A caller may know the role exists but supply no attributes for it.
+  if s.schema.roles.contains name && (s.lookup name).isNone then unknown
+  else invalid "postgresql.42939" "PostgreSQL reserves role names beginning with pg_"
 private def reserved := invalid "role.reserved" "PostgreSQL reserves this role name"
 private def dup := invalid "role.duplicate" "The requested role name already exists"
 private def active := invalid "role.in_use" "Cannot drop or rename the current or session role"
-private def repeated := invalid "role.options" "Conflicting or redundant role attributes"
+private def repeated := invalid "postgresql.42601" "Conflicting or redundant role attributes"
 
 private structure CheckedMembership (s : State) (actor : Entry) (cmd : MembershipCommand) where
   graph : MembershipGraph
@@ -31,7 +36,7 @@ private def membership (s : State) (actor : Entry) (cmd : MembershipCommand) :
   | some g =>
     match targetBound : s.lookup cmd.role, resolved : targetName s cmd.member with
     | none, _ => throw (unknownRole s cmd.role)
-    | _, none => throw (invalid "membership.public" "PUBLIC cannot be a member of a role")
+    | _, none => throw missingPublic
     | some target, some name =>
       match memberKnown : s.lookup name with
       | none => throw (unknownRole s name)
@@ -130,8 +135,9 @@ private def settingScope (s : State) (actor : Entry) (db : Option Name) : (t : O
     return ⟨none,.all super⟩
   | some target => do
     match bound : targetName s target with
-    | none => throw reserved
+    | none => throw missingPublic
     | some name =>
+      if name.startsWith "pg_" then throw (systemName s name)
       match known : s.lookup name with
       | none => throw (unknownRole s name)
       | some e =>
@@ -159,13 +165,17 @@ private def checkEdit (s : State) (actor : Entry) : (cmd : RoleDDL) → Except F
     match declared : s.roles.settings with
     | none => throw (unsupported "role.settings" "Supply roleCatalog.settings with persistent role/database configuration")
     | some cfg =>
-      let ⟨db⟩ ← needs (cmd.database.all cfg.databases.contains = true) (invalid "role.database" "The database does not exist")
       let scope ← settingScope s actor cmd.database cmd.target
+      let ⟨db⟩ ← needs (cmd.database.all cfg.databases.contains = true) (invalid "postgresql.3D000" "The database does not exist")
       let change ← settingsEdit cfg scope.val cmd.database (actor.flags.contains .superuser) cmd.edit
       return ⟨_,.settings raw a declared db scope.property change.property⟩
   | ⟨.group,.groupMembers ref add members⟩ => do
+    -- ALTER GROUP applies the written-name restriction before membership lookup.
+    let ⟨allowed⟩ ← needs (writtenReserved ref = false) (match ref with
+      | .named n => systemName s n
+      | _ => reserved)
     match h : targetName s ref with
-    | none => throw reserved
+    | none => throw missingPublic
     | some n =>
       match hm : members with
       | [] => throw (invalid "group.members" "Expected a nonempty member list")
@@ -175,7 +185,7 @@ private def checkEdit (s : State) (actor : Entry) : (cmd : RoleDDL) → Except F
         let next := projected s actor (head.graph.updated n head.member.name head.grantor
           (head.member.flags.contains .inheritRole) cmd.edit)
         let tail ← groupChanges actor n head.grantor add next rest
-        return ⟨tail.val,.groupMembers h (by simp [hm]) (hm ▸ GroupChanges.cons head.valid tail.property)⟩
+        return ⟨tail.val,.groupMembers allowed h (by simp [hm]) (hm ▸ GroupChanges.cons head.valid tail.property)⟩
   | ⟨_,.groupMembers ..⟩ => throw (unsupported "group.alias" "Group member lists require ALTER GROUP")
   | ⟨.role,.membershipList m⟩ => do
     match h : m.options.resolve with
@@ -185,7 +195,7 @@ private def checkEdit (s : State) (actor : Entry) : (cmd : RoleDDL) → Except F
       let ⟨targets⟩ ← needs (m.targets ≠ []) (invalid "membership.targets" "Expected granted roles")
       -- GrantRole resolves the grantor and all recipients before the target list.
       for ref in m.grantor.toList ++ m.members do
-        let some n := targetName s ref | throw (invalid "membership.public" "PUBLIC cannot be a role member or grantor")
+        let some n := targetName s ref | throw missingPublic
         unless s.schema.roles.contains n do throw (invalid "postgresql.42704" "The referenced role does not exist")
       let result ← grantedRoles actor m edit s m.targets
       return ⟨result.val,.membershipList h members targets result.property⟩
@@ -218,10 +228,12 @@ private def checkEdit (s : State) (actor : Entry) : (cmd : RoleDDL) → Except F
     else throw denied
   | ⟨alias,.alter target opts⟩ => do
     let ⟨aliasOK⟩ ← needs (alias ≠ .group) (unsupported "role.group" "ALTER GROUP supports rename and membership forms")
+    if let .named n := target then
+      if n.startsWith "pg_" then throw (systemName s n)
     let ⟨nonempty⟩ ← needs (opts ≠ []) (unsupported "role.options" "Supply a Boolean role attribute")
     let ⟨distinct⟩ ← needs ((opts.map Prod.fst).Nodup) repeated
     match bound : targetName s target with
-    | none => throw reserved
+    | none => throw missingPublic
     | some name =>
       match known : s.lookup name with
       | none => throw (unknownRole s name)
@@ -229,7 +241,7 @@ private def checkEdit (s : State) (actor : Entry) : (cmd : RoleDDL) → Except F
         let ⟨ok⟩ ← needs (ordinary e.name = true) reserved
         let ⟨allowed⟩ ← needs (alterPrivileges actor e opts = true) denied
         let ⟨boot⟩ ← needs (e.name ≠ s.roles.bootstrap ∨ opts.lookup .superuser ≠ some false)
-          (invalid "role.bootstrap" "The bootstrap role must remain SUPERUSER")
+          (invalid "postgresql.0A000" "The bootstrap role must remain SUPERUSER")
         let ⟨keep⟩ ← needs (e.name ≠ s.schema.currentUser ∨ (opts.lookup .superuser).getD (e.flags.contains .superuser) = e.flags.contains .superuser)
           (unsupported "role.current_superuser" "Changing current-user superuser status requires recomputing effective database permissions")
         return ⟨_, .alter aliasOK bound known ok nonempty distinct allowed boot keep⟩

@@ -5,6 +5,7 @@ import json
 import sqlite3
 
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_call_context
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_pagination_cli import ROOT, replay, prepare_capture, sqlite_bindings
@@ -141,18 +142,17 @@ def boundaries():
         "SELECT (ARRAY[1],1) = (ARRAY[1::BIGINT],1)",
         "SELECT ROW(1,2) + ROW(3,4)",
     ]
-    unsupported = [
-        "SELECT ROW(1,2)", "SELECT (ROW(1,NULL),2) = (ROW(1,NULL),2)",
-        "SELECT (NULL::JSON[],1) = (NULL::JSON[],1)",
-        "SELECT ROW(1,2) IN (ROW(1,2))",
-        "SELECT ROW(1,2) = NULL",
-    ]
+    check_call_context(assert_report, "SELECT (NULL::JSON[],1) = (NULL::JSON[],1)", "00000")
+    bad_literal = assert_report(["--assurance", "contract", "SELECT ROW(1,2) IN (ROW(1,'not an integer'))"],
+                                "invalid", "contract", profile="sqlean-pg16-record-v0.1")
+    assert bad_literal["diagnostic"]["code"] == "postgresql.22P02", bad_literal
     syntax = [
         "SELECT ()", "SELECT (1,)", "SELECT ROW(1,)",
         "SELECT (1,2)[1]", "SELECT ROW(1,2)[1]",
     ]
-    valid = ["SELECT ROW(1,2) IS NULL"]
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported), ("valid", valid)):
+    valid = ["SELECT ROW(1,2) IS NULL", "SELECT ROW(1,2)", "SELECT (ROW(1,NULL),2) = (ROW(1,NULL),2)",
+             "SELECT ROW(1,2) IN (ROW(1,2))", "SELECT ROW(1,2) = NULL"]
+    for status, queries in (("invalid", invalid), ("valid", valid)):
         for sql in queries:
             assert_report(["--assurance", "contract", sql], status, "contract")
     for sql in syntax:
@@ -161,7 +161,7 @@ def boundaries():
         assert result.returncode == 1 and report["status"] == "invalid", report
         assert report["diagnostic"]["code"] == "input.parse", report
     assert_report(["--assurance", "checked", "SELECT (1,2) < (1,3)"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(valid) + len(syntax) + 1
+    return len(invalid) + len(valid) + len(syntax) + 3
 
 
 def main():

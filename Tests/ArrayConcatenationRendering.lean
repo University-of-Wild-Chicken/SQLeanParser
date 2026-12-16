@@ -24,7 +24,7 @@ private theorem cat_valid :
   .arrayConcat (selected := ⟨.cat, [.array .int64, .array .int64], .array .int64⟩)
     (.parameter (binding := ⟨1, ⟨.array .int, []⟩, true⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨2, ⟨.array .bigInt, []⟩, true⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.concat (numbered 1) (numbered 2))
     (some ⟨.array .int64, true⟩) [.numbered 1, .numbered 2] := by
@@ -37,7 +37,7 @@ private theorem append_valid :
   .arrayConcat (selected := ⟨.append, [.array .int32, .int32], .array .int32⟩)
     (.parameter (binding := ⟨1, ⟨.array .int, []⟩, true⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨3, ⟨.int, []⟩, true⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.concat (numbered 1) (numbered 3))
     (some ⟨.array .int32, false⟩) [.numbered 1, .numbered 3] := by
@@ -49,7 +49,7 @@ private theorem prepend_valid :
   .arrayConcat (selected := ⟨.prepend, [.int32, .array .int32], .array .int32⟩)
     (.parameter (binding := ⟨3, ⟨.int, []⟩, true⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨1, ⟨.array .int, []⟩, true⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.concat (numbered 3) (numbered 1))
     (some ⟨.array .int32, false⟩) [.numbered 3, .numbered 1] := by
@@ -62,7 +62,7 @@ private theorem json_append_valid :
   .arrayConcat (selected := ⟨.append, [.array .json, .json], .array .json⟩)
     (.parameter (binding := ⟨4, ⟨.array .json, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨5, ⟨.json, []⟩, true⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.concat (numbered 4) (numbered 5))
     (some ⟨.array .json, false⟩) [.numbered 4, .numbered 5] := by

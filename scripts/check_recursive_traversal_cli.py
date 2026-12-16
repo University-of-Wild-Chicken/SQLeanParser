@@ -61,9 +61,29 @@ def main():
                       + cond + ") " + clause + "SELECT * FROM w", [("n","int32")]+extra, None))
     cases.append(("WITH RECURSIVE w(n) AS (VALUES(1) UNION ALL SELECT 2 FROM w WHERE false) "
                   "SEARCH DEPTH FIRST BY n SET n SELECT * FROM w", None, "42601"))
+    # The right SELECT's x is local. Only its WITH definition reads the
+    # recursive x. PostgreSQL diagnoses invalid keys before traversal rewrite.
+    shadowed = ("WITH RECURSIVE x(col) AS (SELECT 1 UNION "
+                "(WITH x AS (SELECT * FROM x) SELECT * FROM x)) ")
+    for clause, state in [
+        ("SEARCH DEPTH FIRST BY col SET seq", "0A000"),
+        ("CYCLE col SET mark USING path", "0A000"),
+        ("SEARCH BREADTH FIRST BY absent SET seq", "42601"),
+        ("CYCLE col,col SET mark USING path", "42701"),
+    ]:
+        cases.append((shadowed + clause + " SELECT * FROM x", None, state))
+    cases.append(("WITH RECURSIVE x(col) AS (SELECT 1 UNION ALL "
+                  "(WITH y AS (SELECT 1) SELECT * FROM x WHERE false)) "
+                  "SEARCH DEPTH FIRST BY col SET seq SELECT * FROM x",
+                  [("col", "int32"), ("seq", "record[]")], None))
     with connection(args) as pg:
         version = native(pg, "SHOW server_version_num")
         assert int(version) // 10000 == 16
+        # Without traversal the declarative profile allows a nested reference.
+        # The standalone expanded checker only covers direct recursive ranges.
+        plain = shadowed + "SELECT * FROM x"
+        result = json.loads(cli(args.binary, ["--assurance", "contract"], plain).stdout)
+        assert result["status"] == "valid" and native(pg, plain) == "1", result
         for sql, cols, state in cases:
             emitted = cli(args.binary, ["--postgres"], sql)
             assert emitted.returncode == 0, (sql, emitted.stderr)
@@ -76,6 +96,9 @@ def main():
                     assert doc["status"] == expected, (spelling,tier,doc)
                     if state:
                         assert doc["diagnostic"]["code"] == "postgresql."+state, (spelling,tier,doc)
+                        if state == "0A000":
+                            assert result.returncode == 1 and doc["profile"] == "sqlean-basic-select-v0.37", doc
+                            assert doc["assurance"] == ("executable" if tier == "checked" else "declarative"), doc
                     elif tier == "contract":
                         assert [(c["name"],c["type"]) for c in doc["outputColumns"]] == cols, (spelling,doc)
                 if state:

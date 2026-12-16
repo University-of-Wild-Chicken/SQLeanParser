@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 
-from check_assurance_cli import EXIT_CODES, PROFILES, invoke
+from check_assurance_cli import EXIT_CODES, invoke
 from check_postgresql_cli import connection, run, sql_literal
 from check_postgresql_grammar_cli import require, strict_json
 
@@ -96,17 +96,26 @@ def cases():
         ),
         Case("SELECT row_number() OVER (ORDER BY j) FROM events", "invalid", "42883"),
         Case("SELECT row_number() OVER (PARTITION BY j) FROM events", "invalid", "42883"),
-        Case("SELECT row_number() OVER (ORDER BY ja) FROM events", "unsupported", "42883"),
-        Case("SELECT row_number() OVER () FROM events FOR UPDATE", "unsupported", "0A000"),
-        Case("SELECT row_number() OVER () FROM events WHERE row_number() OVER ()=1", "unsupported", "42P20"),
-        Case("SELECT DISTINCT row_number() OVER () FROM events", "unsupported"),
-        Case("SELECT row_number() OVER () FROM events GROUP BY team", "unsupported"),
-        Case("SELECT row_number() OVER () FROM events ORDER BY 1", "unsupported"),
+        Case("SELECT row_number() OVER (ORDER BY ja) FROM events", "invalid", "42883"),
+        Case("SELECT row_number() OVER () FROM events FOR UPDATE", "invalid", "0A000"),
+        Case("SELECT row_number() OVER () FROM events WHERE row_number() OVER ()=1", "invalid", "42P20"),
+        Case("SELECT DISTINCT row_number() OVER () FROM events", cols=(rank(),), rows=('1', '2', '3', '4', '5')),
+        Case("SELECT row_number() OVER () FROM events GROUP BY team", cols=(rank(),), rows=('1', '2')),
+        Case("SELECT row_number() OVER () FROM events ORDER BY 1", cols=(rank(),), rows=('1', '2', '3', '4', '5')),
         Case(
             "SELECT CASE WHEN id>2 THEN row_number() OVER (ORDER BY id) ELSE 0 END AS n FROM events",
-            "unsupported",
-            profile=PROFILES["contract"],
+            cols=(rank("n"),), rows=("0","0","3","4","5"),
         ),
+        Case("SELECT rank() OVER (ORDER BY team) AS r FROM events GROUP BY team ORDER BY 1",
+             cols=(rank("r"),), rows=("1","2")),
+        Case("SELECT DISTINCT row_number() OVER (ORDER BY id) AS n FROM events ORDER BY 1 DESC",
+             cols=(rank("n"),), rows=("1","2","3","4","5")),
+        Case("SELECT dense_rank() OVER (ORDER BY score) FROM events FOR SHARE NOWAIT",
+             "invalid", "0A000"),
+        Case("SELECT rank() OVER (ORDER BY score) FROM events WHERE row_number() OVER ()>2",
+             "invalid", "42P20"),
+        Case("SELECT row_number() OVER (ORDER BY score) FROM events GROUP BY team", "unsupported", "42803"),
+        Case("SELECT row_number() OVER () FROM events ORDER BY 2", "invalid", "42P10"),
         Case("SELECT row_number() OVER () AS " + "a" * 64, "unsupported"),
         Case(
             "SELECT row_number() OVER () FROM (SELECT 1 FROM events AS "
@@ -149,6 +158,14 @@ def static(case, path):
             and "outputColumns" not in payload,
             case.sql,
         )
+        if case.status == "invalid" and (case.sqlstate in {"0A000", "42P20", "42P10"} or
+                                         case.sql == "SELECT row_number() OVER (ORDER BY ja) FROM events"):
+            require(payload["diagnostic"]["code"] == "postgresql." + case.sqlstate, (case, payload))
+            rendered = invoke(["--postgres"], stdin=case.sql)
+            require(rendered.returncode == 0 and rendered.stdout, case.sql)
+            canonical = rendered.stdout.strip()
+            require(strict_json(invoke(args, stdin=canonical).stdout) == payload, (canonical, payload))
+            return [case.sql, canonical]
         return [case.sql]
     require(
         payload["evidence"] == "declarative-derivation"

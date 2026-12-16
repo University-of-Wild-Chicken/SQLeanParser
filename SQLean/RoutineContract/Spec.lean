@@ -1,10 +1,287 @@
+import SQLean.DDLContract.Spec
+import SQLean.InitialCatalog.Types
 import SQLean.WindowContract.Spec
+import SQLean.AggregateContract.Spec
+import SQLean.LanguageRoutineContract.Spec
 import SQLean.CursorContract.Spec
 import SQLean.WithContract.Spec
 import SQLean.MutationTreeContract.Spec
 import SQLean.UtilityRules
 import SQLean.PLpgSQL.Spec
 import SQLean.RoutineContract.Polymorphic
+
+/-! Derived-source and WITH row descriptors shared by supplied SELECTs and
+SQL-language routines. PostgreSQL's nullable-side row-mark test is applied
+during planning. It is separate from query and routine parse analysis. -/
+namespace SQLean.DerivedQuery
+open Advanced SelectContract
+
+inductive LockPlan where
+  | ordinary | unreferenced | conditional | nullable | forbidden
+  deriving BEq, DecidableEq, Repr
+
+def LockPlan.combine : LockPlan → LockPlan → LockPlan
+  | .forbidden, _ | _, .forbidden => .forbidden
+  | .conditional, _ | _, .conditional => .conditional
+  | .nullable, _ | _, .nullable => .nullable
+  | .unreferenced, _ | _, .unreferenced => .unreferenced
+  | _, _ => .ordinary
+
+def LockPlan.demanded (plan : LockPlan) (read : Bool) : LockPlan :=
+  if (plan == .nullable || plan == .conditional) && !read then .unreferenced else plan
+
+theorem unused_lock : LockPlan.nullable.demanded false = .unreferenced := rfl
+
+theorem used_lock : LockPlan.nullable.demanded true = .nullable := rfl
+
+theorem parse_failure_not_skipped (read : Bool) : LockPlan.forbidden.demanded read = .forbidden := by
+  cases read <;> rfl
+
+/-- A derived relation propagates its row mark to physical inputs. An
+unqualified mark skips CTEs and does not change their definitions. An
+explicit OF naming a CTE is illegal at parse time. -/
+structure Range where
+  name : Option Name
+  cte : Bool
+  physical : Bool
+  effect : LockPlan
+
+def Range.outer (r : Range) : Range :=
+  if r.physical then { r with effect := r.effect.combine .nullable } else r
+
+private def prohibited (s : Advanced.Select) : Bool :=
+  s.distinct || !s.distinctOn.isEmpty || !s.groupBy.isEmpty || s.having.isSome ||
+    s.items.any AggregateContract.direct
+
+/-- Inner projections have already been typed. Only simple base, CTE,
+derived and qualified join sources participate in propagation. -/
+private def ranges (env : CTEEnv) : Nat → Option From → Option (List Range)
+  | 0,_ => none
+  | _+1,none => some []
+  | _+1,some (.table name alias _ ns) =>
+    let cte := ns.isNone && (env.lookup name).isSome
+    some [⟨some (alias.getD name),cte,!cte,.ordinary⟩]
+  | n+1,some (.join kind l r _) => do
+    let left ← ranges env n (some l)
+    let right ← ranges env n (some r)
+    return (if kind == .right || kind == .full then left.map Range.outer else left) ++
+      (if kind == .left || kind == .full then right.map Range.outer else right)
+  | n+1,some src => do
+    let (q,name) ← match src with
+      | .derived sub alias .. => some (sub,some alias)
+      | .derivedAnonymous sub _ => some (sub,none)
+      | _ => none
+    guard (q.ctes.isEmpty && !q.recursive && name.all NominalContract.nameOK)
+    match q.body with
+    | .set .. => return [⟨name,false,false,.forbidden⟩]
+    | .select s =>
+      if prohibited s then return [⟨name,false,false,.forbidden⟩]
+      let children ← ranges env n s.source
+      return [⟨name,false,children.any (·.physical),
+        children.foldl (fun result item => result.combine item.effect) LockPlan.ordinary⟩]
+    | _ => none
+
+/-- Strict predicates above an outer join can cause the planner to reduce
+it to an inner join. Only predict a nullable-side failure for a single
+join without a filtering ancestor. Nested derived wrappers preserve the
+restriction. CTE definition planning is considered separately. -/
+private def joinCount : Nat → Option From → Option Nat
+  | 0, _ => none
+  | _+1, none | _+1, some (.table ..) => some 0
+  | n+1, some (.join _ l r _) => do
+    return 1 + (← joinCount n (some l)) + (← joinCount n (some r))
+  | n+1, some src => do
+    let q ← match src with
+      | .derived sub .. | .derivedAnonymous sub _ => some sub
+      | _ => none
+    let .select s := q.body | none
+    guard s.whereClause.isNone
+    joinCount n s.source
+
+private def planning (s : Advanced.Select) (result : LockPlan) :=
+  if result == .nullable && (s.whereClause.isSome || joinCount 128 s.source != some 1) then
+    LockPlan.conditional
+  else result
+
+def locking (env : CTEEnv) (q : Advanced.Query) : Option LockPlan := do
+  if q.locking.isEmpty then return .ordinary
+  guard (q.ctes.isEmpty && !q.recursive)
+  let .select s := q.body | none
+  if prohibited s then return .forbidden
+  let inputs ← ranges env 128 s.source
+  let mut result := LockPlan.ordinary
+  for clause in q.locking do
+    if clause.targets.isEmpty then
+      for r in inputs do result := result.combine r.effect
+    else
+      for name in clause.targets do
+        guard (NominalContract.nameOK name)
+        let [r] := inputs.filter (·.name == some name) | none
+        result := result.combine (if r.cte then .forbidden else r.effect)
+  return planning s result
+
+structure Lateral where
+  left : From
+  kind : JoinKind
+  inner : Advanced.Select
+  alias : Option Name
+  names : List Name
+  onClause : Option Advanced.Expr
+  items : List Advanced.SelectItem
+  predicate : Option Advanced.Expr
+  orders : List Advanced.OrderBy
+
+private def qualified : Advanced.Expr → Bool
+  | .column (some _) .. | .literal _ | .null => true
+  | _ => false
+
+/-- A source-free lateral target can read the preceding namespace but
+cannot expand an unqualified star. A local table with a distinct alias may
+combine with that namespace for fully qualified references. -/
+private def exposure (s : Advanced.Select) : Bool :=
+  !s.items.isEmpty && (match s.source with
+    | none => s.items.all fun i => !(i matches .all none _)
+    | some (.table ..) =>
+      (s.items.all fun i => match i with
+        | .expression e _ => qualified e
+        | .all qualifier _ => qualifier.isSome) &&
+      s.whereClause.all fun e => match e with
+        | .binary _ l r => qualified l && qualified r
+        | _ => qualified e
+    | _ => false)
+
+def lateral? : Advanced.Query → Option Lateral
+  | ⟨.select ⟨items,some (.join kind left right cond),pred,[],none,false,[]⟩,[],false,terms,none,none,[],false⟩ => do
+    guard ((left matches .table ..) && !items.isEmpty)
+    let (sub,alias,names) ← match right with
+      | .derived q name cols true => some (q,some name,cols)
+      | .derivedAnonymous q true => some (q,none,[])
+      | _ => none
+    let ⟨.select s,[],false,[],none,none,[],false⟩ := sub | none
+    guard (!prohibited s && exposure s && alias.all NominalContract.nameOK && names.all NominalContract.nameOK)
+    let onClause ← match kind,cond with
+      | .cross,.none => some none
+      | .inner,.on e | .left,.on e => some (some e)
+      | _,_ => none
+    return ⟨left,kind,s,alias,names,onClause,items,pred,terms⟩
+  | _ => none
+
+def Lateral.scope (f : Lateral) (fields : List OutputColumn) : SelectContract.Scope :=
+  match f.alias with
+  | some alias => .ofOutput alias (renameOutput f.names fields)
+  | none => .ofAnonymousOutput fields
+
+inductive Projection (p : Profile) (params : SelectContract.ParameterEnv) (scope : SelectContract.Scope)
+    (items : List Advanced.SelectItem) (pred : Option Advanced.Expr) (terms : List Advanced.OrderBy) :
+    List OutputColumn → List Parameter → List Parameter → Prop where
+  | typed (rows : ItemsValidCore NoSubqueries p params [] scope items out pu)
+      (inputs : ItemsInputValidCore NoSubqueries p params [] scope items pending pu)
+      (condition : PredicateValidCore NoSubqueries p params [] scope pred wu)
+      (order : OrdersValidCore NoSubqueries p params [] scope items out false terms ou)
+      (collated : OrdersCollationValidCore NoSubqueries p params [] scope pending terms) :
+      Projection p params scope items pred terms out pu (wu ++ ou)
+
+inductive Rows (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv) (env : CTEEnv) :
+    Advanced.Query → List OutputColumn → List Parameter → Prop where
+  | ordinary (typed : QueryValid p cat params env q out uses) : Rows p cat params env q out uses
+  | aggregate (empty : env = []) (typed : AggregateContract.Derivation p cat params q out uses) :
+      Rows p cat params env q out uses
+  | derivedAggregate (empty : env = []) (typed : AggregateContract.Derivation p cat params sub out uses)
+      (name : NominalContract.nameOK alias = true) :
+      Rows p cat params env ⟨.select ⟨[.all none none],some (.derived sub alias [] false),
+        none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ out uses
+  | lateral {f : Lateral} (shape : lateral? q = some f)
+      (lhs : SourceValid p cat params env (some f.left) left lu)
+      (rhs : SourceValid p cat params (CTEEnv.nested env) f.inner.source localScope ru)
+      (localNames : JoinAliasesDistinct left localScope)
+      (sub : Projection p params (left ++ localScope) f.inner.items f.inner.whereClause [] fields iu iw)
+      (names : ColumnAliasesValid f.names fields)
+      (distinct : JoinAliasesDistinct left (f.scope fields))
+      (onClause : PredicateValidCore NoSubqueries p params [] (left ++ f.scope fields) f.onClause ju)
+      (outer : Projection p params (joinScope f.kind left (f.scope fields)) f.items f.predicate f.orders out pu tail) :
+      Rows p cat params env q out (pu ++ lu ++ iu ++ ru ++ iw ++ ju ++ tail)
+
+structure Part (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv) (env : CTEEnv)
+    (q : Advanced.Query) (out : List OutputColumn) (uses : List Parameter) (plan : LockPlan) : Prop where
+  rows : Rows p cat params env {q with locking := []} out uses
+  marks : locking env q = some plan
+
+def extend (head : Advanced.CTE) (out : List OutputColumn) : CTEEnv :=
+  [⟨head.name,renameOutput head.columns out,.ordinary⟩]
+
+def tail (q : Advanced.Query) := {q with ctes := q.ctes.drop 1}
+
+def ordered (q : Advanced.Query) (head : Advanced.CTE) : Prop :=
+  q.recursive = false ∧ head.options.traversal = false ∧ (q.ctes.map (·.name)).Nodup ∧
+    q.ctes.all (fun c => NominalContract.nameOK c.name) = true
+
+instance (q : Advanced.Query) (h : Advanced.CTE) : Decidable (ordered q h) := by
+  unfold ordered
+  infer_instance
+
+inductive Analysis (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv)
+    (q : Advanced.Query) : List OutputColumn → List Parameter → LockPlan → Prop where
+  | plain (simple : q.ctes = []) (main : Part p cat params [] q out uses action) :
+      Analysis p cat params q out uses action
+  | cte {head : Advanced.CTE} (bound : q.ctes.head? = some head) (names : ordered q head)
+      (definition : Part p cat params [] head.query cols cu child)
+      (aliases : ColumnAliasesValid head.columns cols)
+      (main : Part p cat params (extend head cols) (tail q) out uses action) :
+      Analysis p cat params q out (cu ++ uses)
+        ((child.demanded (WithContract.reads head.name (.query (tail q)))).combine action)
+
+structure Valid (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv)
+    (q : Advanced.Query) (out : List OutputColumn) (uses : List Parameter) (plan : LockPlan) : Prop where
+  environment : WellFormedEnvironment cat params
+  collations : CollationEnvironment p cat
+  supported : SupportedEnvironment cat params
+  analysis : Analysis p cat params q out uses plan
+  order : ParameterOrder uses
+  permitted : plan ≠ .forbidden
+
+/-- A missing *qualified* attribute may still bind as a function taking
+the entire row. That case requires a function registry. -/
+def fieldFailure (scope : SelectContract.Scope) (items : List Advanced.SelectItem) : Option String := do
+  let [.expression (.column q n none) _] := items | none
+  guard (NominalContract.nameOK n && q.all NominalContract.nameOK &&
+    !["ctid","tableoid","xmin","xmax","cmin","cmax"].contains n)
+  if let some owner := q then
+    if (scope.matchingRelations owner).isEmpty then return "42P01"
+    guard ((scope.matchingRelations owner).length == 1)
+  match (scope.columns q).filter (·.name == n) with
+  | [] =>
+    guard (q.isNone && (scope.matchingRelations n).isEmpty)
+    return "42703"
+  | _::_::_ => return "42702"
+  | _ => none
+
+def jointFailure (f : Lateral) (left : SelectContract.Scope) (fields : List OutputColumn) : Option String := do
+  if f.names.length > fields.length then return "42P10"
+  let right := f.scope fields
+  unless JoinAliasesDistinct left right do return "42712"
+  guard f.onClause.isNone
+  fieldFailure (joinScope f.kind left right) f.items
+
+def cteFailure (h : Advanced.CTE) (fields : List OutputColumn) (q : Advanced.Query) : Option String := do
+  let ⟨.select ⟨items,some (.table n a [] none),_,[],none,false,[]⟩,[],false,_,_,_,_,_⟩ := q | none
+  guard (n == h.name && a.all NominalContract.nameOK)
+  fieldFailure (.ofCTE n a (renameOutput h.columns fields)) items
+
+inductive NameFailure (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv)
+    (q : Advanced.Query) : String → Prop where
+  | localField {f : Lateral} (form : lateral? q = some f) (simple : f.inner.source = none)
+      (valid : SourceValid p cat params [] (some f.left) left lu)
+      (failed : fieldFailure left f.inner.items = some state) : NameFailure p cat params q state
+  | joint {f : Lateral} (form : lateral? q = some f) (simple : f.inner.source = none)
+      (valid : SourceValid p cat params [] (some f.left) left lu)
+      (child : Projection p params left f.inner.items f.inner.whereClause [] fields iu iw)
+      (failed : jointFailure f left fields = some state) : NameFailure p cat params q state
+  | cte {h : Advanced.CTE} (bound : q.ctes.head? = some h) (names : ordered q h)
+      (definition : Part p cat params [] h.query fields uses plan) (parsed : plan ≠ .forbidden)
+      (aliases : ColumnAliasesValid h.columns fields) (failed : cteFailure h fields (tail q) = some state) :
+      NameFailure p cat params q state
+
+end SQLean.DerivedQuery
 
 namespace SQLean.RoutineContract
 open Advanced SelectContract
@@ -93,13 +370,39 @@ structure FunctionBehavior where
   strict : Bool := false
   securityDefiner : Bool := false
   parallelSafety : Name := "unsafe"
+  leakproof : Bool := false
   cost : Nat := 100
+  costScale : Nat := 0
   rows : Nat := 0
+  rowsScale : Nat := 0
   deriving BEq, DecidableEq, Repr
 
 inductive PropertyError where
   | duplicate | procedure | invalidEstimate | invalidParallel | unsupported
   deriving BEq, Repr
+
+def constantBody (r : Routine) : Bool :=
+  r.arguments.isEmpty && r.defaults.isEmpty && match r.body with
+  | .quoted [.query ⟨.select ⟨[.expression (.literal (.int _)) _],none,none,[],none,false,[]⟩,
+                     [],false,[],none,none,[],false⟩] => true
+  | _ => false
+
+/-- The only positive settings here are memory/message settings and a
+small set of validated settings on constant bodies. Their values cannot
+change binding or result types in the checked body. Defer role, text search
+and transaction hooks to the catalog-aware validator. Only registerSql and
+the SQL language OID are consulted for this whitelist. -/
+private def safeSetting (r : Routine) (edit : PersistentEdit) : Bool := Id.run do
+  unless r.body matches .quoted _ do return false
+  let allowed := match edit with
+    | .set key _ => ["work_mem", "client_min_messages"].contains key.toLower ||
+        (constantBody r && ["extra_float_digits", "search_path"].contains key.toLower)
+    | .configuration _ => constantBody r
+    | _ => false
+  unless allowed do return false
+  let s := {(default : LanguageRoutineContract.State) with registerSql := true}
+  let l := {(default : LanguageRoutineContract.Language) with name := "sql", oid := 14}
+  return (LanguageRoutineContract.configure s l [] edit).isOk
 
 /-- CREATE and CREATE OR REPLACE both start with the PostgreSQL defaults.
 The presence flags distinguish an explicit default from an omitted option. -/
@@ -126,15 +429,17 @@ def functionBehavior (r : Routine) : Except PropertyError FunctionBehavior := do
     | .parallelSafety level =>
       unless ["unsafe","restricted","safe"].contains level do throw .invalidParallel
       result := {result with parallelSafety := level}
-    | .leakproof false => pure ()
+    | .leakproof enabled => result := {result with leakproof := enabled}
     | .cost literal | .rows literal =>
-      let some v := (literal.dropPrefix "+").toString.toInt? | throw .unsupported
-      if v ≤ 0 then throw .invalidEstimate
-      if v > 16777216 then throw .unsupported
-      if key == "cost" then result := {result with cost := v.toNat}
+      let (v,scale) ← match LanguageRoutineContract.estimate literal with
+        | .ok pair => pure pair
+        | .error (.sql _) => throw .invalidEstimate
+        | .error _ => throw .unsupported
+      if key == "cost" then result := {result with cost := v, costScale := scale}
       else if !isSet then throw .invalidEstimate
-      else result := {result with rows := v.toNat}
-    | .support _ | .config _ | .leakproof true => throw .unsupported
+      else result := {result with rows := v, rowsScale := scale}
+    | .config edit => unless safeSetting r edit do throw .unsupported
+    | .support _ => throw .unsupported
   return result
 
 inductive NullInputAction where
@@ -379,15 +684,18 @@ def defaultOperand : Advanced.Expr → Bool
 termination_by e => sizeOf e
 decreasing_by all_goals (simp_all <;> omega)
 
+/-- Resolve a raw default literal through the parameter's input function.
+A default is analyzed before any invocation and before the body validator. -/
+def defaultLiteralInput (s : String) (target : ScalarType) : LiteralInput.Outcome :=
+  if target.isBitString then
+    if validBitLiteral (.text s) target.dataType then .accepted else .refused "22P02"
+  else LiteralInput.classify target.unmodified s
+
 def defaultAssignable (e : Advanced.Expr) (t : ExprType) (target : ScalarType) : Bool :=
-  AssignmentContract.assignable e t target || (t.any (·.base.numericRank.isSome) && target.numericRank.isSome) ||
-    match e with
-    | .literal (.text s) => (s.trimAscii.toString.toInt?).any (fun n => match target with
-      | .smallInt => -32768 ≤ n && n ≤ 32767
-      | .int32 => -2147483648 ≤ n && n ≤ 2147483647
-      | .int64 => -9223372036854775808 ≤ n && n ≤ 9223372036854775807
-      | _ => false)
-    | _ => false
+  match e with
+  | .literal (.text s) => defaultLiteralInput s target == .accepted
+  | _ => AssignmentContract.assignable e t target ||
+    (t.any (·.base.numericRank.isSome) && target.numericRank.isSome)
 
 inductive DefaultsValid (p : Profile) (catalog : Catalog) (r : Routine) : List (Nat × Advanced.Expr) → Prop where
   | nil : DefaultsValid p catalog r []
@@ -402,13 +710,45 @@ def sqlVoidType (r : Routine) (t : DataType) : Bool :=
   !(r.body matches .plpgsql _) && t.modifiers.isEmpty &&
     (t.name == .named none "void" || t.name == .named (some "pg_catalog") "void")
 
-private def headerSupportedWith (r : Routine) (rowInput : RoutineArgument → Bool) : Bool :=
+/-- A caller may fix the row type of a quoted SQL function returning
+anonymous record. Named OUT fields and table declarations bind separately. -/
+def anonymousSqlRecord (r : Routine) : Bool :=
+  (r.body matches .quoted _ | .quotedCommands _) && (outputArgs r).isEmpty &&
+    match r.result with
+    | .setOf ⟨.named schema "record",[]⟩ | .scalar ⟨.named schema "record",[]⟩ =>
+      schema.isNone || schema == some "pg_catalog"
+    | _ => false
+
+/-- Named row results come from a relation or a standalone composite. A
+caller descriptor for anonymous RECORD cannot replace a named type. For
+an unqualified name the stock pg_catalog search step takes precedence. -/
+def namedSqlRow? (catalog : Catalog) (caller : PLpgSQL.Caller) (r : Routine) :
+    Option (List OutputColumn) := do
+  guard ((r.body matches .quoted _ | .quotedCommands _) && (outputArgs r).isEmpty)
+  let t ← match r.result with
+    | .setOf t | .scalar t => some t
+    | _ => none
+  let ⟨.named ns name,[]⟩ := t | none
+  guard (exactIdentifier name && ns.all exactIdentifier && (routineType t).isNone &&
+    ns != some "pg_catalog" && (ns.isSome || !SQLean.InitialCatalog.catalogNames.contains name))
+  let fields ← PLpgSQL.tableRow? (catalog ++ caller.compositeTypes) ns name
+  guard (!fields.isEmpty && fields.length ≤ 1600 && fields.all (fun f => exactIdentifier f.name) &&
+    decide (fields.map OutputColumn.name).Nodup)
+  return fields
+
+def resultColumnsAt? (catalog : Catalog) (caller : PLpgSQL.Caller) (r : Routine) :
+    Option (List OutputColumn) :=
+  if anonymousSqlRecord r then caller.expectedRecord
+  else (namedSqlRow? catalog caller r).orElse fun _ => outputColumns? r
+
+def headerSupportedWith (r : Routine) (rowInput : RoutineArgument → Bool)
+    (rowResult : Bool := false) : Bool :=
   defaultOrder r && r.typeColumns.isEmpty && r.writtenTypes.isEmpty && (variadicElement r).isOk && (functionBehavior r).isOk && exactIdentifier r.name && r.schema.all exactIdentifier && (inputArgs r).length ≤ 100 && agreesWithOutputs r &&
     ((allArgs r).filterMap RoutineArgument.name).all exactIdentifier &&
     signatureNamesValid r &&
     (arrayPolymorphic r || (allArgs r).all (fun arg => signatureType arg.type || rowInput arg)) &&
     match r.result with
-    | .setOf type | .scalar type => signatureType type || (r.result == .setOf type && sqlVoidType r type) ||
+    | .setOf type | .scalar type => signatureType type || rowResult || (r.result == .setOf type && sqlVoidType r type) ||
         (((r.body matches .plpgsql _) || !(outputArgs r).isEmpty) && type.modifiers.isEmpty && (type.name matches .named ..))
     | _ => true
 
@@ -421,7 +761,10 @@ private def compositeInput? (catalog : Catalog) (caller : PLpgSQL.Caller) (arg :
   PLpgSQL.tableRow? (catalog ++ caller.compositeTypes) schema name
 
 def headerSupportedAt (catalog : Catalog) (caller : PLpgSQL.Caller) (r : Routine) : Bool :=
-  headerSupportedWith r fun arg => (r.body matches .plpgsql _) && (compositeInput? catalog caller arg).isSome
+  headerSupportedWith r (fun arg => (r.body matches .plpgsql _) && (compositeInput? catalog caller arg).isSome)
+    -- Resolve the command before checking the descriptor. Missing relations
+    -- in a SQL body also matter when the caller has yet to supply its row.
+    (rowResult := anonymousSqlRecord r || (namedSqlRow? catalog caller r).isSome)
 
 /-- Composite PL/pgSQL arguments have ordered field descriptors in the procedure context.
 The scalar SQL environment retains the original positions of all other parameters. -/
@@ -434,17 +777,23 @@ template is not a routine argument declaration. -/
 def nativeUses (uses : List Parameter) : Bool :=
   uses.all (fun p => match p with | .numbered n => n > 0 | .anonymous _ => false)
 
-/-- A SQL-language argument is a fallback for a ColumnRef. The query's
-columns and whole-row relation names have priority. The function qualifier
-also exposes shadowed arguments. Colliding relation qualifiers require the
-whole-row and composite-field lookup rules. -/
+/-- A SQL-language argument is a fallback for a ColumnRef. When the
+function and an explicit relation alias have the same spelling, qualified
+lookup first tries the alias's columns and whole-row functions. Keep
+the actual relation unchanged for star expansion and mutation targets.
+Whole-row arguments and unaliased schema qualification need separate rules. -/
 def argumentReadScope (r : Routine) (target : Scope) : Option Scope := do
   let arguments := namedScope r
-  let relations := target.relations.filter (·.visible) |>.map (·.name)
-  guard (!relations.contains r.name && !arguments.output.any (fun c => relations.contains c.name))
-  return {
-    relations := target.relations ++ arguments.relations
-    output := target.output ++ arguments.output.filter (fun arg => !target.output.any (·.name == arg.name))}
+  let visible := target.relations.filter (·.visible)
+  guard (!arguments.output.any fun arg => visible.any (·.name == arg.name))
+  let output := target.output ++ arguments.output.filter (fun arg => !target.output.any (·.name == arg.name))
+  match visible.filter (·.name == r.name) with
+  | [] => return {relations := target.relations ++ arguments.relations, output}
+  | [rel] =>
+    guard (rel.aliased && !rel.nullable &&
+      !arguments.output.any fun arg => ["ctid","tableoid","xmin","xmax","cmin","cmax"].contains arg.name)
+    return {target with output, starOutput := some (target.starOutput.getD target.output)}
+  | _ => none
 
 /-- PostgreSQL expands a star against actual relations. A scalar target can
 also refer to a function parameter that is absent from the query namespace. -/
@@ -452,25 +801,93 @@ def itemScope (readScope target : Scope) : Advanced.SelectItem → Scope
   | .all .. => target
   | .expression .. => readScope
 
-inductive ArgumentItems (profile : Profile) (catalog : Catalog) (r : Routine) (readScope target : Scope) :
+inductive ArgumentItems (profile : Profile) (catalog : Catalog) (r : Routine) (readScope target : Scope) (selecting : Bool) :
     List Advanced.SelectItem → List OutputColumn → List Parameter → Prop where
-  | framed (checked : WindowContract.FramedValid profile catalog (parameters r) target readScope w es c uses)
+  | conditional (inSelect : selecting = true)
+      (checked : WindowContract.CompoundValid profile catalog (parameters r) target readScope item col uses)
+      (tail : ArgumentItems profile catalog r readScope target selecting rest output others) :
+      ArgumentItems profile catalog r readScope target selecting (item :: rest) (col :: output) (uses ++ others)
+  | positionalWindow (inSelect : selecting = true) (plain : spec.frame = none)
+      (checked : WindowContract.StockValid profile catalog (parameters r) readScope spec call operands c uses)
       (label : ∀ n ∈ alias, n ≠ "")
-      (tail : ArgumentItems profile catalog r readScope target items output others) :
-      ArgumentItems profile catalog r readScope target (.expression (.pgScalar (.windowed w) es) alias :: items)
+      (tail : ArgumentItems profile catalog r readScope target selecting rest output others) :
+      ArgumentItems profile catalog r readScope target selecting
+        (.expression (.pgScalar (.appliedWindow (.inline spec)) (call :: operands)) alias :: rest)
         ({c with name := alias.getD c.name} :: output) (uses ++ others)
-  | nil : ArgumentItems profile catalog r readScope target [] [] []
+  | ranking (inSelect : selecting = true)
+      (keys : WindowContract.KeysValid profile catalog (parameters r) readScope (WindowContract.keys w))
+      (label : ∀ n ∈ alias, n ≠ "")
+      (tail : ArgumentItems profile catalog r readScope target selecting rest output others) :
+      ArgumentItems profile catalog r readScope target selecting (.expression (.rowNumber w) alias :: rest)
+        (WindowContract.rowNumberColumn alias :: output) others
+  | framed (inSelect : selecting = true)
+      (checked : WindowContract.FramedValid profile catalog (parameters r) target readScope w es c uses)
+      (label : ∀ n ∈ alias, n ≠ "")
+      (tail : ArgumentItems profile catalog r readScope target selecting items output others) :
+      ArgumentItems profile catalog r readScope target selecting (.expression (.pgScalar (.windowed w) es) alias :: items)
+        ({c with name := alias.getD c.name} :: output) (uses ++ others)
+  | nil : ArgumentItems profile catalog r readScope target selecting [] [] []
   | cons (head : ItemsValidCore (QueryValid profile catalog (parameters r)) profile (parameters r) []
         (itemScope readScope target item) [item] cols uses)
-      (tail : ArgumentItems profile catalog r readScope target rest output otherUses) :
-      ArgumentItems profile catalog r readScope target (item :: rest) (cols ++ output) (uses ++ otherUses)
+      (tail : ArgumentItems profile catalog r readScope target selecting rest output otherUses) :
+      ArgumentItems profile catalog r readScope target selecting (item :: rest) (cols ++ output) (uses ++ otherUses)
+
+/-- Analyze a RETURNING projection in the target and argument namespaces
+before applying the restriction on a window call at this query level.
+A window inside a subquery does not meet this test. -/
+structure ReturningWindow (profile : Profile) (catalog : Catalog) (r : Routine)
+    (readScope target : Scope) (items : List Advanced.SelectItem) : Prop where
+  projection : ∃ output uses, ArgumentItems profile catalog r readScope target true items output uses
+  window : items.any WindowContract.direct = true
+
+def returningUsesWindow : Advanced.WithBody → Bool
+  | .insert i => i.returning.any WindowContract.direct
+  | .update u => u.returning.any WindowContract.direct
+  | .delete d => d.returning.any WindowContract.direct
+  | _ => false
 
 inductive MutationTail (profile : Profile) (catalog : Catalog) (r : Routine) (target : Scope)
     (predicate : Option Advanced.Expr) (items : List Advanced.SelectItem) : List OutputColumn → List Parameter → Prop where
   | checked (binding : argumentReadScope r target = some readScope)
       (guard : PredicateValidCore (QueryValid profile catalog (parameters r)) profile (parameters r) [] readScope predicate condUses)
-      (result : ArgumentItems profile catalog r readScope target items output uses) :
+      (result : ArgumentItems profile catalog r readScope target false items output uses) :
       MutationTail profile catalog r target predicate items output (condUses ++ uses)
+
+/-- SQL argument binding for row counts, range functions and MERGE.
+PostgreSQL binds a named SQL parameter to its positional number only after checking
+the input namespace for a column or a whole-row relation. In particular,
+a local column must never be turned into a same-named routine argument.
+Nested queries have separate scopes and are left untouched. -/
+def bindSQLArgument (r : Routine) (target : Scope) : Advanced.Expr → Advanced.Expr
+  | .column owner n none =>
+    let original := Advanced.Expr.column owner n
+    if owner.any (· != r.name) ||
+       target.relations.any (fun t => t.visible && t.name == owner.getD n) ||
+       (owner.isNone && target.output.any (·.name == n)) then original
+    else
+      match (inputArgs r).zipIdx.filter (fun (a,_) => a.name == some n) with
+      | [(_,i)] => .parameter (.numbered (i + 1))
+      | _ => original
+  | .binary op lhs rhs => .binary op (bindSQLArgument r target lhs) (bindSQLArgument r target rhs)
+  | .unary op arg => .unary op (bindSQLArgument r target arg)
+  | .cast arg ty => .cast (bindSQLArgument r target arg) ty
+  | e => e
+
+abbrev bindPagination := bindSQLArgument
+
+/-- The first FROM item has no input rows, even for an implicitly lateral
+call. Its positional arguments can refer to SQL function parameters.
+Do not enter joins, later items, result column declarations or subqueries.
+Once the source is bound, its output has priority in the target list. -/
+def bindFromArguments (r : Routine) (src : Option Advanced.From) : Option Advanced.From :=
+  let call := fun (e : Advanced.Expr) => match e with
+    | .call path args => Advanced.Expr.call path (args.map (bindSQLArgument r .empty))
+    | other => other
+  match src with
+  | some (.rangeFunction e alias cols lat ord) =>
+    some (.rangeFunction (call e) alias cols lat ord)
+  | some (.functionTable spec es) => some (.functionTable spec (es.map call))
+  | _ => src
 
 /-- Named arguments form a scalar namespace in source-free target expressions.
 Queries with their own FROM namespace use the independent query rules. -/
@@ -478,22 +895,32 @@ inductive CommandValid (profile : Profile) (catalog : Catalog) (r : Routine) :
     Advanced.WithBody → List OutputColumn → List Parameter → Prop where
   | query (valid : QueryValid profile catalog (parameters r) [] q output uses) :
       CommandValid profile catalog r (.query q) output uses
+  | derived (positional : (inputArgs r).all (·.name.isNone) = true)
+      (valid : DerivedQuery.Valid profile catalog (parameters r) q output uses plan) :
+      CommandValid profile catalog r (.query q) output uses
+  | aggregate (positional : (inputArgs r).all (·.name.isNone) = true)
+      (valid : AggregateContract.Derivation profile catalog (parameters r) q output uses) :
+      CommandValid profile catalog r (.query q) output uses
   | projectSet (valid : SetReturningContract.Valid profile catalog (parameters r) [] q output uses) :
       CommandValid profile catalog r (.query q) output uses
-  | argumentSets (source : SourceValid profile catalog (parameters r) [] src target sourceUses)
+  | argumentSets (source : SourceValid profile catalog (parameters r) [] (bindFromArguments r src) target sourceUses)
       (bound : argumentReadScope r target = some readScope) (present : items.any SetReturningContract.direct = true)
       (projection : SetReturningContract.Items profile catalog (parameters r) [] readScope items output uses)
       (noStar : items.all (fun i => match i with | .all .. => false | _ => true) = true)
       (predicate : PredicateValidCore (QueryValid profile catalog (parameters r)) profile (parameters r) [] readScope filterExpr filterUses) :
       CommandValid profile catalog r (.query ⟨.select ⟨items,src,filterExpr,[],none,false,[]⟩,[],false,[],none,none,[],false⟩)
         output (uses ++ sourceUses ++ filterUses)
-  | arguments (source : SourceValid profile catalog (parameters r) [] src target sourceUses)
+  | arguments (source : SourceValid profile catalog (parameters r) [] (bindFromArguments r src) target sourceUses)
       (bound : argumentReadScope r target = some readScope)
       (nonempty : items ≠ [])
-      (projection : ArgumentItems profile catalog r readScope target items output uses)
-      (predicate : PredicateValidCore (QueryValid profile catalog (parameters r)) profile (parameters r) [] readScope filterExpr filterUses) :
-      CommandValid profile catalog r (.query ⟨.select ⟨items,src,filterExpr,[],none,false,[]⟩,[],false,[],none,none,[],false⟩)
-        output (uses ++ sourceUses ++ filterUses)
+      (projection : ArgumentItems profile catalog r readScope target true items output uses)
+      (predicate : PredicateValidCore (QueryValid profile catalog (parameters r)) profile (parameters r) [] readScope filterExpr filterUses)
+      (limitValid : PaginationValidCore (QueryValid profile catalog (parameters r)) profile (parameters r) []
+        (limit.map (bindSQLArgument r target)) limitUses)
+      (offsetValid : PaginationValidCore (QueryValid profile catalog (parameters r)) profile (parameters r) []
+        (offset.map (bindSQLArgument r target)) offsetUses) :
+      CommandValid profile catalog r (.query ⟨.select ⟨items,src,filterExpr,[],none,false,[]⟩,[],false,[],limit,offset,[],offsetFirst⟩)
+        output (uses ++ sourceUses ++ filterUses ++ (if offsetFirst then offsetUses ++ limitUses else limitUses ++ offsetUses))
   | namedInsert (header : i.headerAllowed = true) (plain : i.onConflict = none)
       (target : SourceValid profile catalog (parameters r) [] (some (.table i.table i.alias [] i.schema)) scope targetUses)
       (input : MutationContract.InsertInput profile catalog (parameters r) [] (namedScope r) scope.output i.columns i.source writeUses)
@@ -515,6 +942,41 @@ inductive CommandValid (profile : Profile) (catalog : Catalog) (r : Routine) :
       (valid : WithContract.BodyValid profile catalog (parameters r) [] cmd output uses) :
       CommandValid profile catalog r cmd output uses
 
+/-- MERGE uses the joined namespace for ON and MATCHED, but only
+the source for NOT MATCHED. Reuse the column-first SQL parameter rule
+at those read sites. Target names and USING definitions stay untouched. -/
+def bindMergeClause (r : Routine) (target source : Scope) (c : MergeWhen) : MergeWhen :=
+  let scope := if c.action.matched then target ++ source else source
+  let expr := bindSQLArgument r scope
+  let action := match c.action with
+    | .update xs => .update (xs.map fun x => {x with value := expr x.value})
+    | .insert names xs override => .insert names (xs.map expr) override
+    | other => other
+  ⟨c.condition.map expr,action⟩
+
+theorem bindMergeClause_category (r : Routine) (target source : Scope) (c : MergeWhen) :
+    (bindMergeClause r target source c).action.matched = c.action.matched := by
+  cases c with
+  | mk condition action => cases action <;> rfl
+
+def bindMerge (r : Routine) (target source : Scope) (m : Merge) : Merge :=
+  {m with on := bindSQLArgument r (target ++ source) m.on,
+          clauses := m.clauses.map (bindMergeClause r target source)}
+
+/-- Both catalogs and aliases used to lower a named argument are
+witnessed by source derivations for the original MERGE. The bound child
+checks numbered slots at the routine's actual signature. -/
+inductive MergeValid (p : Profile) (catalog : Catalog) (r : Routine) (m : Merge) :
+    List OutputColumn → List Parameter → Prop where
+  | ordinary (child : MutationContract.BodyValid p catalog (parameters r) (.merge m) out uses) :
+      MergeValid p catalog r m out uses
+  | arguments
+      (left : SourceValid p catalog (parameters r) [] (some (.table m.table m.alias [] m.schema)) target tu)
+      (right : SourceValid p catalog (parameters r) [] (some m.source) source su)
+      (names : argumentReadScope r (target ++ source) = some scope)
+      (child : MutationContract.BodyValid p catalog (parameters r)
+        (.merge (bindMerge r target source m)) out uses) : MergeValid p catalog r m out uses
+
 /-- SQL-language EXPLAIN examines its child at definition and can run it at
 invocation. Its utility result cannot supply the SQL function's return row. -/
 inductive ExplainedChild (p : Profile) (catalog : Catalog) (r : Routine) :
@@ -528,7 +990,7 @@ inductive ExplainedChild (p : Profile) (catalog : Catalog) (r : Routine) :
   | insert (child : CommandValid p catalog r (.insert i) out uses) : ExplainedChild p catalog r (.insert i) uses
   | update (child : CommandValid p catalog r (.update u) out uses) : ExplainedChild p catalog r (.update u) uses
   | delete (child : CommandValid p catalog r (.delete d) out uses) : ExplainedChild p catalog r (.delete d) uses
-  | merge (child : MutationContract.BodyValid p catalog (parameters r) (.merge m) out uses) :
+  | merge (child : MergeValid p catalog r m out uses) :
       ExplainedChild p catalog r (.merge m) uses
   | writableWith (child : WithContract.Valid p catalog (parameters r) w out uses) :
       ExplainedChild p catalog r (.withStatement w) uses
@@ -558,7 +1020,7 @@ inductive GeneralCommand (profile : Profile) (catalog : Catalog) (r : Routine) (
       GeneralCommand profile catalog r caller atomic (.intermediateReturn e) [⟨"?column?",projectedType t,projectedCollation e t d⟩] uses
   | ordinary (typed : CommandValid profile catalog r cmd cols uses) :
       GeneralCommand profile catalog r caller atomic (.ordinary cmd) cols uses
-  | merge (typed : MutationContract.BodyValid profile catalog (parameters r) (.merge m) cols uses) :
+  | merge (typed : MergeValid profile catalog r m cols uses) :
       GeneralCommand profile catalog r caller atomic (.merge m) cols uses
   | writableWith (typed : WithContract.Valid profile catalog (parameters r) w cols uses) :
       GeneralCommand profile catalog r caller atomic (.withStatement w) cols uses
@@ -592,9 +1054,77 @@ inductive GeneralCommands (profile : Profile) (catalog : Catalog) (r : Routine) 
       (tail : GeneralCommands profile catalog r caller atomic cs last) :
       GeneralCommands profile catalog r caller atomic (c :: cs) (last.orElse (fun _ => some cols))
 
+/-- A closed namespace of ordinary tables. Erasing the common public
+qualifier allows the legacy single-namespace DDL transition to be used
+without erasing visibility differences or ignoring a richer snapshot. -/
+def closedTableCatalog (catalog : Catalog) (caller : PLpgSQL.Caller) : Bool :=
+  caller.tableNamespace.isNone && caller.views.isNone && caller.heaps.isEmpty &&
+  caller.foreignTables.isNone && caller.indexes.isNone && caller.materialization.isNone &&
+  caller.compositeTypes.isEmpty && caller.catalogObjects.isNone && caller.privileges.isNone &&
+  catalog.all (fun t => t.exposeUnqualified && t.schema.all (· == "public"))
+
+def publicTables (catalog : Catalog) : Catalog :=
+  catalog.map fun t => { t with schema := none }
+
+/-- All query bindings and the final result are determined before
+execution. Deferred table commands see earlier transitions at
+invocation, never during definition-time query analysis. -/
+def tableStep? : RoutineCommand → Option Advanced.Statement
+  | .createTable c => some (.createTable c)
+  | .alterTable name actions => some (.alterTable name actions)
+  | .dropTable name guard cascade => some (.dropTable name guard cascade)
+  | _ => none
+
+def tableCommands (cs : List RoutineCommand) : List Advanced.Statement :=
+  cs.filterMap tableStep?
+
+/-- Renaming, altering and dropping a table can invalidate existing
+references. Only certify these transitions alongside projections that
+cannot contain a reference to any relation. -/
+def tableIndependent : Advanced.Query → Bool
+  | ⟨.select ⟨items,none,none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ =>
+    items.all fun
+      | .expression e _ => (e matches .literal _ | .null | .parameter _ | .decimal _ | .column _ _ none)
+      | _ => false
+  | _ => false
+
+def tablePlan (cs : List RoutineCommand) : Bool :=
+  let changing := cs.any fun c => c matches .alterTable .. | .dropTable ..
+  !(tableCommands cs).isEmpty && cs.all fun
+    | .createTable c => DDLContract.plainDefinition c && !c.columns.isEmpty &&
+        c.columns.all fun col => signatureType col.type
+    | .alterTable _ [.addColumn col ..] => DDLContract.addableColumn col && signatureType col.type
+    | .alterTable _ [.dropColumn _ _ false] | .alterTable _ [.renameTable _]
+    | .alterTable _ [.renameColumn ..] | .dropTable _ _ false => true
+    | .ordinary (.query q) => !changing || tableIndependent q
+    | _ => false
+
+def plannedQueries (cs : List RoutineCommand) : List RoutineCommand :=
+  cs.filter fun c => (tableStep? c).isNone
+
+def tablePlanResult (cs : List RoutineCommand) (last : Option (List OutputColumn)) :=
+  if (cs.getLast?.bind tableStep?).isSome then some [] else last
+
+inductive TableInvocations (p : Profile) : Catalog → List Advanced.Statement → Prop where
+  | nil : TableInvocations p catalog []
+  | cons (created : DDLContract.Certificate p catalog [] cmd)
+      (rest : TableInvocations p created.outputCatalog more) :
+      TableInvocations p catalog (cmd :: more)
+
+/-- SQL function result checking uses assignment coercion. The six stock
+numeric types have implicit or assignment casts in both directions. Array
+coercions follow their elements, and string destinations permit CoerceViaIO.
+A successful declaration says nothing about overflow at execution. -/
+def sqlResultAssignable (source target : ScalarType) : Bool :=
+  match source, target with
+  | .array a, .array b => sqlResultAssignable a b
+  | _, _ => implicitCast source target ||
+    (source.numericRank.isSome && target.numericRank.isSome) ||
+    (target.isString && !(source matches .catalogAtom _))
+
 def queryResult (result : RoutineResult) (last : Option (List OutputColumn)) : Bool :=
   match result, last with
-  | .setOf target, some [column] | .scalar target, some [column] => (routineType target).any (implicitCast column.type.base)
+  | .setOf target, some [column] | .scalar target, some [column] => (routineType target).any (sqlResultAssignable column.type.base)
   | .setOf _, _ | .scalar _, _ => false
   | _, _ => true
 
@@ -602,7 +1132,7 @@ def queryResult (result : RoutineResult) (last : Option (List OutputColumn)) : B
 therefore resolves to text before the function result coercion. -/
 def exprResult (result : RoutineResult) (type : ExprType) : Bool :=
   match result with
-  | .setOf target | .scalar target => (routineType target).any (implicitCast (projectedType type).base)
+  | .setOf target | .scalar target => (routineType target).any (sqlResultAssignable (projectedType type).base)
   | _ => true
 
 /-- SQL-language OUT results are taken from the final statement in ordinal
@@ -615,8 +1145,73 @@ def bodyOutputFits (r : Routine) (last : Option (List OutputColumn)) : Bool :=
   else
   match outputColumns? r, last with
   | some dest, some cols => dest.length == cols.length && (cols.zip dest).all (fun (c,d) =>
-      implicitCast c.type.base d.type.base || ((r.result matches .table _) && c.type.base.numericRank.isSome && d.type.base.numericRank.isSome))
+      sqlResultAssignable c.type.base d.type.base)
   | _, _ => false
+
+/-- PostgreSQL's SQL-language validator applies assignment coercion
+to the fields of a resolved row result. These families have a closed set
+of built-in assignment paths. Type modifiers constrain the value at
+execution, independently of whether a path exists. -/
+private def assignmentFamily : ScalarType → Bool
+  | .catalogAtom _ => false
+  | .array e => assignmentFamily e
+  | _ => true
+
+private def fieldPath (source target : ScalarType) : Bool :=
+  match source, target with
+  | .array a, .array b => fieldPath a b
+  | _, _ =>
+    let a := source.unmodified
+    let b := target.unmodified
+    a == b || b.isString || (a.numericRank.isSome && b.numericRank.isSome) ||
+      (a.isBitString && b.isBitString) || match a, b with
+      | .json, .jsonb | .jsonb, .json
+      | .date, .timestamp _ | .date, .timestampTZ _
+      | .timestamp _, .date | .timestamp _, .time _ | .timestamp _, .timestampTZ _
+      | .timestampTZ _, .date | .timestampTZ _, .timestamp _ | .timestampTZ _, .time _ | .timestampTZ _, .timeTZ _
+      | .interval _, .time _ | .time _, .interval _
+      | .time _, .timeTZ _ | .timeTZ _, .time _ => true
+      | _, _ => false
+
+def fieldAssignment? (source target : ScalarType) : Option Bool :=
+  if source == target then some true
+  else if assignmentFamily source && assignmentFamily target then some (fieldPath source target)
+  else none
+
+/-- A single record-valued expression can supply a tuple without its
+attributes appearing as individual targets. Require ordinary scalar
+projections before refuting a width mismatch. A missing descriptor
+is never evidence that an assignment fails. -/
+def rowAssignment? (expected : List OutputColumn) (last : Option (List OutputColumn)) : Option Bool := do
+  let cols ← last
+  guard (!cols.isEmpty && !expected.isEmpty)
+  if cols.length != expected.length then
+    guard (cols.length > 1 || cols.all fun col => assignmentFamily col.type.base)
+    return false
+  let paths ← (cols.zip expected).mapM fun (a,b) => fieldAssignment? a.type.base b.type.base
+  return paths.all id
+
+/-- Named composites bind at definition. Anonymous RECORD needs the
+descriptor supplied by the caller at invocation. Both use positional
+assignment with the destination's field names and collations. -/
+def bodyOutputFitsAt (catalog : Catalog) (r : Routine) (caller : PLpgSQL.Caller)
+    (last : Option (List OutputColumn)) : Bool :=
+  if anonymousSqlRecord r then
+    caller.expectedRecord.any fun fields => rowAssignment? fields last == some true
+  else
+    match namedSqlRow? catalog caller r with
+    | some expected => rowAssignment? expected last == some true
+    | none => bodyOutputFits r last
+
+theorem anonymousRowMismatch {r : Routine} {caller : PLpgSQL.Caller} (anon : anonymousSqlRecord r = true)
+    (supplied : caller.expectedRecord = some fields) (bad : rowAssignment? fields last = some false) :
+    bodyOutputFitsAt catalog r caller last = false := by
+  simp [bodyOutputFitsAt, anon, supplied, bad]
+
+theorem namedRowMismatch {r : Routine} (named : namedSqlRow? catalog caller r = some fields)
+    (ordinary : anonymousSqlRecord r = false) (bad : rowAssignment? fields last = some false) :
+    bodyOutputFitsAt catalog r caller last = false := by
+  simp [bodyOutputFitsAt, ordinary, named, bad]
 
 def bodyExprFits (r : Routine) (t : ExprType) : Bool :=
   if (outputArgs r).isEmpty then exprResult r.result t
@@ -650,24 +1245,37 @@ def triggerLocals (kind : TriggerKind) : PLpgSQL.Locals :=
         ("tg_table_schema", .name), ("tg_nargs", .int32), ("tg_argv", .array .text)]
   variables.map fun (n,t) => ⟨n,⟨t,true⟩,false,none⟩
 
-/-- Parameters have a permanent positional alias. Named parameters may also
-be referenced by the routine's implicit outer block label. The automatic
-FOUND variable hides a same-named argument, whose positional alias survives. -/
-def plContext? (r : Routine) (catalog : Catalog := []) (caller : PLpgSQL.Caller := {}) : Option PLpgSQL.Context := do
+/-- A single indexed parameter. Both aliases point to the same input. -/
+def plInput? (catalog : Catalog) (caller : PLpgSQL.Caller) (ctx : PLpgSQL.Context)
+    (indexed : RoutineArgument × Nat) : Option PLpgSQL.Context := do
+  let (arg,idx) := indexed
+  guard (!arg.name.any (fun name => name.startsWith "$"))
+  let names := ("$" ++ toString (idx + 1)) :: arg.name.toList
+  if let some ty := routineType arg.type then
+    let vars := names.map (fun n => (⟨n,⟨ty,true⟩,false,none⟩ : PLpgSQL.Local))
+    let aliases := (arg.name.filter (· != "found")).toList.map fun n => (n,"$" ++ toString (idx + 1))
+    return {ctx with arguments := ctx.arguments ++ vars, argumentAliases := aliases ++ ctx.argumentAliases}
+  let cols ← compositeInput? catalog caller arg
+  let visible := names.filter (· != "found")
+  guard (visible.all fun n => decide (PLpgSQL.recordShape ctx n cols))
+  return visible.foldl (fun c n => c.withMutableRow n false cols) ctx
+
+/-- Retain the original order of failures. In particular the polymorphic
+element descriptor and routine properties precede every input binding. -/
+def withPLInputs (r : Routine) (catalog : Catalog) (caller : PLpgSQL.Caller)
+    (finish : PLpgSQL.Context → Option PLpgSQL.Context) : Option PLpgSQL.Context := do
   let fields ← if arrayPolymorphic r then some <$> (caller.arrayInvocation >>= PLpgSQL.ArrayInvocation.descriptor?) else pure none
   let behavior ← (functionBehavior r).toOption
   let nonAtomic := !caller.atomic && r.result == .procedure && !behavior.securityDefiner
   let base : PLpgSQL.Context := {catalog, label := some r.name, arrayFields := fields, nonAtomic, registry := caller.registry, catalogObjects := caller.catalogObjects, settings := caller.settings, materialization := caller.materialization, placement := caller.placement, indexes := caller.indexes, foreign := caller.foreign, foreignTables := caller.foreignTables, extensions := caller.extensions, callables := caller.callables, routineCreation := caller.routineCreation, tableNamespace := caller.tableNamespace, views := caller.views, heaps := caller.heaps, strictMultiAssignment := caller.strictMultiAssignment, compositeTypes := caller.compositeTypes}
-  let context ← (if fields.isSome then [] else allArgs r).zipIdx.foldlM (init := base) fun ctx (arg,idx) => do
-    guard (!arg.name.any (fun name => name.startsWith "$"))
-    let names := ("$" ++ toString (idx + 1)) :: arg.name.toList
-    if let some ty := routineType arg.type then
-      let vars := names.map (fun n => (⟨n,⟨ty,true⟩,false,none⟩ : PLpgSQL.Local))
-      return {ctx with arguments := ctx.arguments ++ vars}
-    let cols ← compositeInput? catalog caller arg
-    let visible := names.filter (· != "found")
-    guard (visible.all fun n => decide (PLpgSQL.recordShape ctx n cols))
-    return visible.foldl (fun c n => c.withMutableRow n false cols) ctx
+  let context ← (if fields.isSome then [] else allArgs r).zipIdx.foldlM (init := base) (plInput? catalog caller)
+  finish context
+
+def plInputs? (r : Routine) (catalog : Catalog) (caller : PLpgSQL.Caller) :=
+  withPLInputs r catalog caller some
+
+def plResults? (r : Routine) (caller : PLpgSQL.Caller)
+    (context : PLpgSQL.Context) : Option PLpgSQL.Context := do
   if let some kind := triggerKind? r then
     guard (r.arguments.isEmpty && !(r.result matches .setOf _))
     let base := {context with arguments := triggerLocals kind}
@@ -691,6 +1299,18 @@ def plContext? (r : Routine) (catalog : Catalog := []) (caller : PLpgSQL.Caller 
   let result ← if name == "record" && (schema.isNone || schema == some "pg_catalog") then pure ((caller.expectedRecord.map PLpgSQL.RowResult.named).getD .record)
     else PLpgSQL.RowResult.named <$> context.compositeRow? schema name
   return {context with rowResult := some result, rowSet := returnsSet}
+
+/-- Parameters have a permanent positional alias. Named parameters may also
+be referenced by the routine's implicit outer block label. The automatic
+FOUND variable hides a same-named argument, whose positional alias survives. -/
+def plContext? (r : Routine) (catalog : Catalog := []) (caller : PLpgSQL.Caller := {}) : Option PLpgSQL.Context :=
+  withPLInputs r catalog caller (plResults? r caller)
+
+/-- The original single-pass context builder agrees extensionally with
+binding the inputs first and checking the result in the resulting context. -/
+theorem plContext_staged (r : Routine) (catalog : Catalog) (caller : PLpgSQL.Caller) :
+    plContext? r catalog caller = (plInputs? r catalog caller).bind (plResults? r caller) := by
+  cases h : arrayPolymorphic r <;> simp [plContext?, plInputs?, withPLInputs, h, Option.bind_assoc]
 
 /-- One firing on an ordinary table. Transition relations are read-only
 ephemeral named relations from an AFTER trigger on a single event. -/
@@ -749,7 +1369,42 @@ def functionReturn? : RoutineBody → Option (List Name × List Advanced.Expr)
       if limit.isNone || limit == some (1 : Advanced.Expr) then some (names,args) else none
   | _ => none
 
+/-- ParseFuncOrColumn checks the supplied operand count after the
+arguments are transformed and before searching for overloads. -/
+inductive OversizedApplication (profile : Profile) (catalog : Catalog) (r : Routine) : Prop where
+  | call (shape : functionReturn? r.body = some ([name],args)) (size : args.length > 100)
+      (arguments : ExprListValidCore (QueryValid profile catalog (parameters r)) (parameters r) []
+        (namedScope r) args types uses)
+      (effects : ExprCollationListValidCore (QueryValid profile catalog (parameters r)) profile
+        (parameters r) [] (namedScope r) args types collations)
+      (numbered : nativeUses uses = true) : OversizedApplication profile catalog r
+
+/-- A single anonymous ROW can supply a multi-OUT descriptor. Analyze the
+literal fields as individual expressions in the same scope, without FROM,
+ordering, or grouping. This is a single record, not several SQL targets. -/
+def outputRowQuery? (r : Routine) : Option Advanced.Query := do
+  guard ((outputArgs r).length > 1 && r.result == .inferredOutput && r.arguments.all (·.mode == .output))
+  let .quoted [.query ⟨.select ⟨[.expression (.row fields) _],none,none,[],none,false,[]⟩,
+                       [],false,[],none,none,[],false⟩] := r.body | none
+  guard (!fields.isEmpty && fields.all fun e => e matches .literal (.int _) | .decimal _ | .literal (.bool _))
+  let sel : Advanced.Select := {items := fields.map (fun e => .expression e none)}
+  return {body := .select sel}
+
+/-- For a record-valued target, PostgreSQL compares the tuple descriptor
+at the call boundary, without assignment casts between individual fields.
+Limit this rule to scalar types with distinct built-in OIDs. -/
+def outputRowFits? (r : Routine) (fields : List OutputColumn) : Option Bool := do
+  let expected ← outputColumns? r
+  let types := fun (cols : List OutputColumn) => cols.map (fun c => c.type.base.unmodified)
+  let actual := types fields
+  let declared := types expected
+  guard ((actual ++ declared).all (fun t => t == .bool || t.numericRank.isSome))
+  return actual == declared
+
 inductive BodyValidIn (profile : Profile) (catalog : Catalog) (r : Routine) (caller : PLpgSQL.Caller) : RoutineBody → Prop where
+  | outputRow (shape : outputRowQuery? r = some q)
+      (valid : CommandValid profile catalog r (.query q) fields uses) (numbered : nativeUses uses = true)
+      (fits : outputRowFits? r fields = some true) : BodyValidIn profile catalog r caller r.body
   | registeredReturn (shape : functionReturn? body = some (names,args)) (supplied : caller.registry = some reg)
       (arguments : ExprListValidCore (QueryValid profile catalog (parameters r)) (parameters r) []
         (namedScope r) args types uses)
@@ -763,18 +1418,29 @@ inductive BodyValidIn (profile : Profile) (catalog : Catalog) (r : Routine) (cal
       BodyValidIn profile catalog r caller (.atomicCommands cs none)
   | atomicCommandsReturn (commands : GeneralCommands profile catalog r caller true cs last) (result : ReturnValid profile catalog r e) :
       BodyValidIn profile catalog r caller (.atomicCommands cs (some e))
-  | quotedCommands (commands : GeneralCommands profile catalog r caller false cs last) (result : bodyOutputFits r last = true) :
+  | quotedTables (closed : closedTableCatalog catalog caller = true)
+      (shape : tablePlan cs = true)
+      (queries : GeneralCommands profile catalog r caller false (plannedQueries cs) last)
+      (result : bodyOutputFitsAt catalog r caller (tablePlanResult cs last) = true)
+      (steps : TableInvocations profile (publicTables catalog) (tableCommands cs)) :
+      BodyValidIn profile catalog r caller (.quotedCommands cs)
+  | quotedCommands (commands : GeneralCommands profile catalog r caller false cs last) (result : bodyOutputFitsAt catalog r caller last = true) :
       BodyValidIn profile catalog r caller (.quotedCommands cs)
   | direct (valid : ReturnValid profile catalog r e) : BodyValidIn profile catalog r caller (.directReturn e)
   | atomicQuery (valid : QueriesValid profile catalog r qs last) (result : bodyOutputFits r last = true) :
       BodyValidIn profile catalog r caller (.atomic qs none)
   | atomicReturn (commands : QueriesValid profile catalog r qs last) (valid : ReturnValid profile catalog r e) :
       BodyValidIn profile catalog r caller (.atomic qs (some e))
-  | quoted (valid : QueriesValid profile catalog r qs last) (result : bodyOutputFits r last = true) :
+  | quoted (valid : QueriesValid profile catalog r qs last) (result : bodyOutputFitsAt catalog r caller last = true) :
       BodyValidIn profile catalog r caller (.quoted qs)
   | plpgsql (signature : plContext? r catalog caller = some ctx)
       (valid : PLpgSQL.Compiled profile ctx ctx.entryLocals block)
       (returns : ctx.needsReturn = true → ¬ PLpgSQL.FallsThrough block) :
+      BodyValidIn profile catalog r caller (.plpgsql block)
+  | plpgsqlCaught (signature : plContext? r catalog caller = some ctx)
+      (valid : PLpgSQL.Compiled profile ctx ctx.entryLocals block)
+      (entry : ctx.canReadDiagnostics = false)
+      (returns : PLpgSQL.SelectedExit block.core) :
       BodyValidIn profile catalog r caller (.plpgsql block)
 
 abbrev BodyValid (profile : Profile) (catalog : Catalog) (r : Routine) := BodyValidIn profile catalog r {}
@@ -789,7 +1455,7 @@ structure ConcreteCertificate (profile : Profile) (catalog : Catalog) (r : Routi
   body : BodyValidIn profile catalog r caller r.body
 
 inductive Certificate (profile : Profile) (catalog : Catalog) (r : Routine) (caller : PLpgSQL.Caller := {}) : Prop where
-  | atInvocation (resolution : invocationRoutine r caller.routineInvocationTypes (arrayPolymorphic r) = .ok concrete)
+  | atInvocation (resolution : invocationRoutine r caller.routineInvocationTypes (arrayPolymorphic r) caller.enumInvocation = .ok concrete)
       (checked : ConcreteCertificate profile catalog concrete caller) : Certificate profile catalog r caller
 
 structure DeclaredCertificate (p : Profile) (catalog : Catalog) (source : Routine) (caller : PLpgSQL.Caller := {}) where

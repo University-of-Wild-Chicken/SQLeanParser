@@ -1,4 +1,5 @@
 import SQLean.CallContract.Checker
+import SQLean.InitialCatalog.Procedure
 import SQLean.AdvancedParser
 import SQLean.AdvancedPretty
 import Tests.Support
@@ -25,14 +26,15 @@ def procedureCallTests : IO Nat := do
   let verify := fun (cmd : ProcedureCall) => CallContract.check .basicV37 [] [] (some reg) cmd
   for (sql, expected) in [
       ("CALL p(2)", r1), ("CALL b.p(2)", r2), ("CALL p(CAST('x' AS text))", r3),
+      ("CALL p(NULL)", r3), ("CALL p('hello')", r3), ("CALL w('42')", r4),
       ("CALL w(1 + 2)", r4), ("CALL w(NULL)", r4), ("CALL nested(2)", r6)] do
     let cmd ← callCmd sql
     let cert ← expectOk sql ((verify cmd).mapError reprStr)
     SQLean.Tests.assert (cert.definition == expected && cert.uses.isEmpty) sql
     SQLean.Tests.assert ((← callCmd (Advanced.renderPostgres (.procedureCall cmd))) == cmd) sql
     expectError "SQLite CALL" (Advanced.parseSQLite sql)
-  for (sql, code) in [("CALL w(TRUE)", "call_coercion"), ("CALL p(NULL)", "call_overload"),
-      ("CALL missing()", "call_missing"), ("CALL f()", "call_function"), ("CALL w((SELECT 1))", "call_operand")] do
+  for (sql, code) in [("CALL w(TRUE)", "postgresql.42883"), ("CALL w('x')", "postgresql.22P02"),
+      ("CALL missing()", "call_missing"), ("CALL f()", "call_function"), ("CALL w((SELECT 1))", "postgresql.0A000")] do
     let cmd ← callCmd sql
     match verify cmd with
     | .error (.invalid d) | .error (.unsupported d) => SQLean.Tests.assert (d.code == code) sql
@@ -71,6 +73,34 @@ def procedureCallTests : IO Nat := do
     | throw (IO.userError "expected a structured multi-target routine drop")
   SQLean.Tests.assert (multi.kind == .procedure && multi.first.path == ["p"] && multi.rest.map (·.path) == [["w"]])
     "both routine targets must retain their independent identities"
-  return 30
+  -- The fresh-catalog checker is separate from the explicit registry above.
+  -- A failed argument precedes arity, notation, namespace and routine lookup.
+  let initial := [
+    ("CALL absent(*)", "42883"),
+    ("CALL count(*)", "42809"),
+    ("CALL public.count(*)", "42883"),
+    ("CALL absent(1 ORDER BY unknown_col)", "42883"),
+    ("CALL absent(VARIADIC ARRAY[1,2])", "42883"),
+    ("CALL no_schema.absent(a => 1, a => 2)", "42601"),
+    ("CALL no_schema.absent(a => 1, a => NOT missing_name)", "42703"),
+    ("CALL absent(x := DEFAULT IS JSON OBJECT)", "42601"),
+    ("CALL absent(x => DEFAULT LIKE ANY (SELECT))", "0A000"),
+    ("CALL absent(DEFAULT LIKE ANY (DEFAULT))", "42601"),
+    ("CALL absent(unknown_col IN (SELECT 1))", "0A000"),
+    ("CALL absent(unknown_col, DEFAULT IS NULL)", "42703"),
+    ("CALL absent(DEFAULT IS NULL, unknown_col)", "42601"),
+    ("CALL absent(1/0, DEFAULT IS NOT UNKNOWN)", "42601"),
+    ("CALL absent('bad'::int, DEFAULT IS NOT TRUE)", "22P02"),
+    ("CALL absent(DEFAULT::missing_type IS NULL)", "42704"),
+    ("CALL absent(NOT rel.x)", "42P01"),
+    ("CALL absent(1 AND DEFAULT IS NULL)", "42804"),
+    ("CALL absent(sum(1), DEFAULT IS NULL)", "42803"),
+    ("CALL absent(unresolved(), DEFAULT IS NULL)", "42883"),
+    ("CALL int4(1)", "42809")]
+  for (sql, state) in initial do
+    let cmd ← callCmd sql
+    for c in [cmd, ← callCmd (Advanced.renderPostgres (.procedureCall cmd))] do
+      SQLean.Tests.assert (InitialCatalog.Procedure.issue c == some state) sql
+  return 33 + initial.length
 
 end SQLean.Tests

@@ -234,7 +234,14 @@ mutual
           if typeEq : typed.type = some column.type then
             .ok ⟨typed, .stored column.collation, by rw [typeEq]; exact .column resolved⟩
           else .error collationShape
-        | _ => .error collationShape
+        | _ =>
+          match typeEq : typed.type with
+          | some ⟨.catalogAtom .anonymousRecord,n⟩ =>
+            .ok ⟨typed, .none, by
+              have root : ExprValidCore subqueries params env scope (.column qualifier name schema)
+                  (some ⟨.catalogAtom .anonymousRecord,n⟩) typed.uses := by simpa only [typeEq] using typed.valid
+              simpa only [typeEq] using (ExprCollationValidCore.atom (profile := profile) root .wholeRow)⟩
+          | _ => .error collationShape
       | .collate arg name => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.collate arg name)
         if name.length > 3 then
@@ -254,19 +261,19 @@ mutual
         else .error collationShape
       | .cast (.array es) target => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.cast (.array es) target)
-        match supported : concreteType target with
+        match supported : transientType target with
         | none => .error collationShape
         | some base =>
-          if base.isArray then
+          if base.isArray || (vectorElement? base).isSome then
             let child ← checkArrayCollationCore subqueries env checkSubquery fuel profile params scope base es
             .ok ⟨typed, child.derivation, .castArray typed.valid supported child.valid⟩
           else
             let child ← checkCompleteExprCore subqueries env checkSubquery fuel profile params scope (.array es)
             .ok ⟨typed, coercedCollation (.array es) child.type base child.derivation,
-              .cast typed.valid child.collationValid supported⟩
+              .cast typed.valid child.collationValid (by simp [collationCastTarget, supported])⟩
       | .cast arg target => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.cast arg target)
-        match supported : concreteType target with
+        match supported : collationCastTarget target with
         | none => .error collationShape
         | some base =>
           let child ← checkCompleteExprCore subqueries env checkSubquery fuel profile params scope arg
@@ -296,6 +303,20 @@ mutual
                 simpa only [opEq] using
                   (ExprCollationValidCore.rowComparison root left.valid right.valid selected pairs.down)⟩
           else .error collationShape
+      | .binary binary (.row fields) (.scalarQuery child) => do
+        let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope
+          (.binary binary (.row fields) (.scalarQuery child))
+        let left ← checkCollationListCore subqueries env checkSubquery fuel profile params scope fields
+        let checked ← checkSubquery child
+        let some op := rowComparisonOperator binary | throw collationShape
+        if operation : rowComparisonOperator binary = some op then
+          match selected : quantifiedRowSignature op (scalarInputs fields left.types)
+              (checked.output.map (fun column => ScalarInput.known column.type)) with
+          | none => .error collationShape
+          | some signatures =>
+            let pairs ← checkSubqueryComparisonCollations fields left.types left.derivations checked.output signatures
+            .ok ⟨typed, .none, .rowSubLink operation typed.valid left.valid checked.valid selected pairs.down⟩
+        else .error collationShape
       | .binary op a b => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.binary op a b)
         let left ← checkCompleteExprCore subqueries env checkSubquery fuel profile params scope a
@@ -308,7 +329,10 @@ mutual
           if ordinary : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .div ∨ op = .mod then
             match selected : binarySignature op left.type right.type with
             | some (some _) => applicationCertificate typed children (.arithmetic op ordinary selected)
-            | _ => .error collationShape
+            | _ =>
+              match range : literalArithmeticSignature op (pgStringLiteral a) (pgStringLiteral b) left.type right.type with
+              | some _ => applicationCertificate typed children (.literalArithmetic range)
+              | none => .error collationShape
           else .error collationShape
         | .eq => match selected : comparisonOverload .eq (scalarInput a left.type) (scalarInput b right.type) with
           | some _ => applicationCertificate typed children (by simpa only [opEq, ComparisonOp.toBinOp, children, pairCertificate] using (CollationApplication.comparison .eq selected))
@@ -343,7 +367,7 @@ mutual
         let right ← checkCompleteExprCore subqueries env checkSubquery fuel profile params scope b
         match selected : jsonContainmentSignature (scalarInput a left.type) (scalarInput b right.type) with
         | some _ => applicationCertificate typed (pairCertificate left right) (.containment selected)
-        | none => match selected : arrayPredicateSignature (scalarInput a left.type) (scalarInput b right.type) with
+        | none => match selected : collectionPredicateSignature (some containedBy) (scalarInput a left.type) (scalarInput b right.type) with
           | some _ => applicationCertificate typed (pairCertificate left right) (.arrayContainment selected)
           | none => .error collationShape
       | .pattern a b false => do
@@ -368,6 +392,14 @@ mutual
           match inputs : signature.inputs with
           | [_, _] => applicationCertificate typed (pairCertificate left right) (.quantified selected inputs)
           | _ => .error collationShape
+      | .row fields => do
+        let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.row fields)
+        let children ← checkCollationListCore subqueries env checkSubquery fuel profile params scope fields
+        .ok ⟨typed,.none,.independent typed.valid children.valid .constructedRow⟩
+      | .fieldSelect (.row fields) name => do
+        let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.fieldSelect (.row fields) name)
+        let children ← checkCollationListCore subqueries env checkSubquery fuel profile params scope fields
+        .ok ⟨typed,.none,.independent typed.valid children.valid .constructorProjection⟩
       | .isNull (.row fields) negated => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.isNull (.row fields) negated)
         let children ← checkCollationListCore subqueries env checkSubquery fuel profile params scope fields
@@ -438,13 +470,14 @@ mutual
               (es.map fun _ => none) (scalarInputs es children.types)
             .ok ⟨typed, .none, .defaultCall typed.valid children.valid (interval ▸ callee) arguments.property⟩
           else if variadic : functionName = "concat" ∨ functionName = "num_nulls" ∨ functionName = "num_nonnulls" ∨
-        functionName = "json_build_object" ∨ functionName = "jsonb_build_object" then
+        functionName = "json_build_object" ∨ functionName = "jsonb_build_object" ∨
+        functionName = "json_build_array" ∨ functionName = "jsonb_build_array" ∨ functionName = "pg_typeof" then
             applicationCertificate typed children (.variadicCall callee variadic)
-          else if separated : functionName = "concat_ws" then
+          else if separated : builtinName name = some "concat_ws" ∨ builtinName name = some "format" then
             match esEq : es, children with
             | separator :: rest, ⟨separatorType :: types, derivations, valid⟩ =>
               applicationCertificate typed ⟨separatorType :: types, derivations, valid⟩
-                (by simpa only [esEq] using (CollationApplication.concatWS (separated ▸ callee)))
+                (by simpa only [esEq] using (CollationApplication.textFirstCall separated))
             | _, _ => .error collationShape
           else
             match selected : scalarCallOverload functionName (scalarInputs es children.types) with
@@ -457,7 +490,15 @@ mutual
           let arguments ← checkArguments makeIntervalParameters (args.map CallArgument.name?)
             (scalarInputs (args.map CallArgument.expression) children.types)
           .ok ⟨typed, .none, .namedCall typed.valid children.valid callee arguments.property⟩
-        else .error collationShape
+        else
+          match path : builtinName name with
+          | none => throw collationShape
+          | some fn =>
+            match h : namedScalarSignature fn (args.map CallArgument.name?)
+                (scalarInputs (args.map CallArgument.expression) children.types) with
+            | none => throw collationShape
+            | some _ => return ⟨typed,namedScalarCollation typed.type children.derivations,
+                .pathNamed typed.valid children.valid path h⟩
       | .pgScalar form es => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.pgScalar form es)
         let children ← checkCollationListCore subqueries env checkSubquery fuel profile params scope es
@@ -568,7 +609,7 @@ mutual
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.overlap a b)
         let left ← checkCompleteExprCore subqueries env checkSubquery fuel profile params scope a
         let right ← checkCompleteExprCore subqueries env checkSubquery fuel profile params scope b
-        match selected : arrayPredicateSignature (scalarInput a left.type) (scalarInput b right.type) with
+        match selected : collectionPredicateSignature none (scalarInput a left.type) (scalarInput b right.type) with
         | some _ => applicationCertificate typed (pairCertificate left right) (.overlap selected)
         | none => .error collationShape
       | .nullIf a b => do
@@ -578,6 +619,11 @@ mutual
         match selected : equalityOverload (scalarInput a left.type) (scalarInput b right.type) with
         | some _ => applicationCertificate typed (pairCertificate left right) (.nullIf selected)
         | none => .error collationShape
+      | .unary .not (.literal (.text raw)) => do
+        let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.unary .not (.literal (.text raw)))
+        let child ← checkCompleteExprCore subqueries env checkSubquery fuel profile params scope (.literal (.text raw))
+        applicationCertificate typed
+          ⟨[child.type], [child.derivation], .cons child.collationValid .nil⟩ .notLiteral
       | .unary op arg => do
         let typed ← checkExprCore subqueries env checkSubquery (fuel + 1) params scope (.unary op arg)
         match folded : rawIntegerValue (.unary op arg) with
@@ -632,7 +678,9 @@ mutual
         let checked ← checkSubquery child
         match width : checked.output with
         | [column] =>
-          if reentry : column.type.base.collatable = false ∨ column.collation.isSome = true then
+          if column.type.base == .catalogAtom .nodeTree then
+            .error (invalid "postgresql.42704" "pg_node_tree has no array type")
+          else if reentry : column.type.base.collatable = false ∨ column.collation.isSome = true then
             .ok ⟨⟨some ⟨column.type.base.asArray, false⟩, checked.uses,
               .arrayQuery (width ▸ checked.valid)⟩,
               .stored column.collation, .arrayQuery (width ▸ checked.valid) reentry⟩
@@ -727,7 +775,7 @@ mutual
     | fuel + 1 => do
       let children ← checkArrayElementsCollationCore subqueries env checkSubquery fuel profile params scope target exprs
       let targetElement := if (scalarInputs exprs children.types).any (fun input => input.base.any ScalarType.isArray)
-        then target else target.arrayElement
+        then target else constructorElement target
       match coercions : coercedCollations exprs children.types children.derivations
           (List.replicate exprs.length targetElement) with
       | none => .error collationShape

@@ -51,8 +51,46 @@ def main():
             native(pg,ddl,"42601")
         collation=function("","text","DECLARE x t.coll%TYPE; BEGIN RETURN x; END")
         for ddl in (collation,canonical(collation)):
-            report(path,ddl,"unsupported","plpgsql_type_collation")
+            report(path,ddl)
             assert native(pg,"BEGIN;"+ddl+";SELECT f() IS NULL;ROLLBACK")=="t"
+        # A table-column %TYPE copies the collation OID and supports an
+        # explicit override. Observe the identity inside the PL expression.
+        for decl, expr, expected in [
+            ('x t.coll%TYPE;', 'COLLATION FOR (x)', '"C"'),
+            ('x public.t.coll%TYPE; y x%TYPE;', 'COLLATION FOR (y)', '"C"'),
+            ('x public.t.coll%TYPE COLLATE "POSIX";', 'COLLATION FOR (x)', '"POSIX"'),
+            ('x t.coll%TYPE;', 'COLLATION FOR (x) FROM hub', '"C"'),
+            ('x t.coll%TYPE; y x%TYPE COLLATE "POSIX";', 'COLLATION FOR (y)', '"POSIX"'),
+        ]:
+            src=function("","text","DECLARE "+decl+" BEGIN RETURN "+expr+"; END")
+            for sql in (src,canonical(src)):
+                report(path,sql)
+                assert native(pg,"BEGIN;"+sql+";SELECT f();ROLLBACK")==expected
+        for decl,state in [('x t.coll%TYPE COLLATE missing_coll;', "42704"),
+                           ('x hub.nslots%TYPE COLLATE "C";', "42804")]:
+            src=function("","text","DECLARE "+decl+" BEGIN RETURN NULL; END")
+            for sql in (src,canonical(src)):
+                report(path,sql,"invalid","postgresql."+state)
+                native(pg,"BEGIN;"+sql+";ROLLBACK",state)
+        # Resolve a custom collation by catalog identity, including a
+        # nondefault type modifier. Verify the native datum and length bound.
+        columns=table("narrow",[("s","varchar(3)",False)])
+        columns["columnCollations"]=[{"column":"s","collation":"custom:short"}]
+        collations=[{"id":n,"schema":"pg_catalog","name":n,"exposeUnqualified":True}
+                    for n in ["default","C","POSIX"]]
+        collations.append({"id":"custom:short","schema":"public","name":"short_sort",
+                           "exposeUnqualified":True})
+        path.write_text(json.dumps({"tables":tables+[columns],
+            "collations":{"encoding":"UTF8","entries":collations}}))
+        native(pg,'CREATE COLLATION public.short_sort FROM "C";'
+                  'CREATE TABLE narrow(s varchar(3) COLLATE public.short_sort NOT NULL)')
+        for expr in ["COLLATION FOR (x)", "COLLATION FOR (x) FROM hub"]:
+            src=function("v text","text","DECLARE x narrow.s%TYPE; BEGIN x:=v; RETURN "+expr+"; END")
+            for sql in (src,canonical(src)):
+                report(path,sql)
+                assert native(pg,"BEGIN;"+sql+";SELECT f('abc');ROLLBACK")=="short_sort"
+                native(pg,"BEGIN;"+sql+";SELECT f('long');ROLLBACK","22001")
+        path.write_text(json.dumps({"tables":tables}))
         constant=function("","text","DECLARE x CONSTANT t.s%TYPE:='ok'; BEGIN x:='abc'; RETURN x; END")
         for ddl in (constant,canonical(constant)):
             report(path,ddl,"invalid","plpgsql_constant")

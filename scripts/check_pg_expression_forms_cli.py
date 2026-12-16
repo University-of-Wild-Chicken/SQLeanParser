@@ -17,6 +17,20 @@ VALID = [
     ("overlay(B'10' placing B'11' from 1)", "overlay", "bit", '"bit"', False, "11"),
     ("normalize('x', nfkd)", "normalize", "text", "text", False, "x"),
     ("collation for (null::text)", "pg_collation_for", "text", "text", True, '"default"'),
+    ("collation for ('x')", "pg_collation_for", "text", "text", True, None),
+    ("concat(VARIADIC ARRAY[2,3])", "concat", "text", "text", False, "23"),
+    ("concat(VARIADIC NULL::int[])", "concat", "text", "text", True, None),
+    ("pg_catalog.concat_ws('|', VARIADIC ARRAY['x',NULL,'z'])", "concat_ws", "text", "text", False, "x|z"),
+    ("concat_ws(',', VARIADIC NULL::text[])", "concat_ws", "text", "text", True, None),
+    ("format('%2$s-%1$s', VARIADIC ARRAY[1,2])", "format", "text", "text", False, "2-1"),
+    ("format('hello', VARIADIC NULL::int[])", "format", "text", "text", False, "hello"),
+    ("format(VARIADIC 'hello')", "format", "text", "text", False, "hello"),
+    ("num_nonnulls(VARIADIC '{1,NULL,2}'::int[])", "num_nonnulls", "int32", "integer", False, "2"),
+    ("num_nulls(VARIADIC NULL::text[])", "num_nulls", "int32", "integer", True, None),
+    ("json_build_array(VARIADIC NULL::int[])", "json_build_array", "json", "json", True, None),
+    ("jsonb_build_array(VARIADIC '{{1,2},{3,4}}'::int[][])", "jsonb_build_array", "jsonb", "jsonb", False, "[1, 2, 3, 4]"),
+    ("json_build_object(VARIADIC ARRAY[]::int[])", "json_build_object", "json", "json", False, "{}"),
+    ("jsonb_build_object(VARIADIC ARRAY['x','y'])", "jsonb_build_object", "jsonb", "jsonb", False, '{"x": "y"}'),
     ("CHAR 'abc' = CHAR 'abc  '", "?column?", "bool", "boolean", False, "t"),
     ("BIT '101' = B'101'", "?column?", "bool", "boolean", False, "t"),
     ("TRUE IS NOT FALSE", "?column?", "bool", "boolean", False, "t"),
@@ -55,6 +69,11 @@ VALID = [
 ]
 # Errors during PREPARE. Each refutation is bound to the typed children of the source.
 INVALID = [
+    ("B' 0'", "22P02"), ("X'0 '", "22P02"), ("X'fg'", "22P02"),
+    ("concat('|',VARIADIC ARRAY[1])", "42883"), ("concat(VARIADIC NULL)", "42804"),
+    ("concat_ws(1,VARIADIC 3)", "42883"), ("concat_ws(',',VARIADIC 3)", "42804"),
+    ("num_nulls(VARIADIC 'abc')", "42804"), ("format(VARIADIC ARRAY['abc'])", "42883"),
+    ("json_build_array(1,VARIADIC ARRAY[1])", "42883"),
     ("3 IS TRUE", "42804"), ("'' IS NOT FALSE", "22P02"), ("'o' IS UNKNOWN", "22P02"),
     ("'true'::text IS TRUE", "42804"), ("1 NOT LIKE 'x' ESCAPE '!'", "42883"),
     ("'abc' ILIKE 'x' ESCAPE 1", "42883"), ("'x'::bytea ILIKE 'x'::bytea ESCAPE '!'::bytea", "42883"),
@@ -66,6 +85,8 @@ INVALID = [
 SYNTAX = ["ROW() OVERLAPS ROW()", "(1,2,3) OVERLAPS (3,4)", "(1,2) OVERLAPS (3,4,5)"]
 # These expressions analyze successfully and error only when evaluated.
 RUNTIME = [
+    ("format('%s', VARIADIC NULL::text[])", "22023"),
+    ("json_build_object(VARIADIC ARRAY[1,2,3])", "22023"),
     ("'x' LIKE 'x' ESCAPE 'ab'", "22025"),
     ("'x' SIMILAR TO '['", "2201B"),
     ("TIMESTAMP '2000-01-01' AT TIME ZONE 'invalid zone name'", "22023"),

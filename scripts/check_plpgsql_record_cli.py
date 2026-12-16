@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 
+from check_plpgsql_body_corpus import SOURCE, statements
 from check_plpgsql_query_cli import function, report
 from check_postgresql_cli import connection
 from check_procedure_call_cli import canonical, native
@@ -56,11 +57,50 @@ def main():
         c("record","v RECORD;","SELECT 42 AS k INTO v; RETURN v;","SELECT k FROM f() AS x(k text)",CallError("42804")),
         c(row,"v RECORD;","SELECT id AS k INTO v FROM samples LIMIT 1; RETURN v;","SELECT * FROM f()",CallError("42804"),"invalid","plpgsql_record_result"),
         c("SETOF "+row,"v RECORD;","RETURN QUERY SELECT id,reading::text FROM samples;","SELECT * FROM f()",CallError("42804"),"invalid","plpgsql_record_result"),
-        c("int","v RECORD;","RETURN v.k;","SELECT f()",CallError("55000"),"unsupported"),
+        c("int","v RECORD;","RETURN v.k;","SELECT f()",CallError("55000"),"invalid","postgresql.55000"),
         c("int","v samples%ROWTYPE;","RETURN v.missing;","SELECT f()",CallError("42703"),"invalid","postgresql.42703"),
         c("int","v RECORD;","SELECT id AS k INTO v FROM samples LIMIT 1; SELECT reading AS renamed INTO v FROM samples WHERE id=1; RETURN v.renamed;",
-          "SELECT f()","10","unsupported","plpgsql_record_assignment"),
-        c(row,"v samples%ROWTYPE;","IF found THEN RETURN v; END IF;","SELECT * FROM f()",CallError("2F005"),"unsupported","routine_plpgsql_fallthrough"),
+          "SELECT f()","10"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; SELECT v.a+3 AS b, 4 AS c INTO v; RETURN v.b+v.c;",
+          "SELECT f()","8"),
+        c("text","v RECORD;","SELECT 1 AS a INTO v; SELECT 'new'::text AS a INTO v; RETURN v.a;",
+          "SELECT f()","new"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; SELECT 2 AS b INTO v WHERE false; RETURN v.b;",
+          "SELECT f() IS NULL","t"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; SELECT 2 AS b INTO v; RETURN v.a;",
+          "SELECT f()",CallError("42703"),"invalid","postgresql.42703"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; v:=ROW(2,3); RETURN v.f2;","SELECT f()","3"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; SELECT 2 AS b INTO v; v.b:=7; RETURN v.b;",
+          "SELECT f()","7"),
+        c("int","v RECORD; x int;","x:=v.a; RETURN x;","SELECT f()",CallError("55000"),"invalid","postgresql.55000"),
+        c("int","v RECORD;","RETURN v.a+1;","SELECT f()",CallError("55000"),"invalid","postgresql.55000"),
+        c("boolean","v RECORD;","RETURN v.a IS NULL;","SELECT f()",CallError("55000"),"invalid","postgresql.55000"),
+        # Known entry flags and closed ranges select the last descriptor.
+        c("int","v RECORD;","SELECT 1 AS a INTO v; IF FOUND THEN SELECT 2 AS b INTO v; END IF; RETURN v.b;",
+          "SELECT f()","2"),
+        c("int","v RECORD;","IF FOUND THEN SELECT 1 AS a INTO v; END IF; RETURN v.a;",
+          "SELECT f()",CallError("55000"),"invalid","postgresql.55000"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; FOR i IN 1..2 LOOP SELECT i AS b INTO v; END LOOP; RETURN v.b;",
+          "SELECT f()","2"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; FOR i IN REVERSE 4..2 LOOP SELECT i AS b INTO v; END LOOP; RETURN v.b;",
+          "SELECT f()","2"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; FOR i IN 3..2 LOOP SELECT i AS b INTO v; END LOOP; RETURN v.a;",
+          "SELECT f()","1"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; FOR i IN 3..2 LOOP SELECT i AS b INTO v; END LOOP; RETURN v.b;",
+          "SELECT f()",CallError("42703"),"invalid","postgresql.42703"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v WHERE false; IF FOUND THEN SELECT 2 AS b INTO v; END IF; RETURN v.a;",
+          "SELECT f() IS NULL","t"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; IF FOUND THEN SELECT 2 AS b INTO v; END IF; RETURN v.a;",
+          "SELECT f()",CallError("42703"),"invalid","postgresql.42703"),
+        c("int","v RECORD;","SELECT 1 AS a INTO v; FOR i IN 1..2 LOOP SELECT v.a AS b INTO v; END LOOP; RETURN v.b;",
+          "SELECT f()",CallError("42703"),"unsupported","plpgsql_record_assignment"),
+        c(row,"v samples%ROWTYPE;","IF found THEN RETURN v; END IF;","SELECT * FROM f()",CallError("2F005"),"invalid","postgresql.2F005"),
+        c("int","x int;","IF FOUND THEN RETURN 3; END IF;",
+          "SELECT f()",CallError("2F005"),"invalid","postgresql.2F005"),
+        c("int","found boolean := true;","IF FOUND THEN RETURN 3; END IF;",
+          "SELECT f()","3"),
+        c("int","x int;","PERFORM 1; IF FOUND THEN RETURN 3; END IF;",
+          "SELECT f()","3"),
         c("SETOF "+row,"c CURSOR(n int) FOR SELECT * FROM samples WHERE id>=c.n ORDER BY id;",
           "FOR v IN c(2) LOOP RETURN NEXT v; END LOOP;","SELECT array_agg(id) FROM f()","{2,3}"),
         c("SETOF words","x varchar(3) := 'a';","RETURN QUERY SELECT x;","SELECT v FROM f()","a"),
@@ -79,6 +119,8 @@ def main():
         for sql,call,result,status,code in cases:
             for form in (sql,canonical(sql)):
                 doc=report(path,form,status,code)
+                if status=="valid" and "IF FOUND THEN RETURN 3; END IF;" in sql:
+                    assert doc["invocationFlow"]["value"]==3 and doc["invocationFlow"]["arguments"]==[],doc
                 if status=="valid" and (" RETURNS record " in sql or " RETURNS SETOF record " in sql):
                     assert any("caller-supplied descriptor" in text for text in doc["externalConditions"]),doc
                 native(psql,"DROP FUNCTION IF EXISTS f();")
@@ -88,6 +130,72 @@ def main():
                 else:
                     real=native(psql,call)
                     assert real==result,(sql,call,result,real)
+        # A repeated label is harmless for an immediate positional return.
+        # Only a supplied result descriptor allows this additional rule.
+        fields=[{"name":"i","type":"int"},{"name":"j","type":"int"}]
+        for many in [False,True]:
+            send="RETURN NEXT v; RETURN NEXT v;" if many else "RETURN v;"
+            typ="SETOF record" if many else "record"
+            tail=" RETURN;" if many else ""
+            query="SELECT * FROM f({}) AS r(i int,j int)"
+            for projection,ok in [("7, 8",True),("7 AS x, 8 AS x",True),("7 AS x, 'x'::text AS x",False)]:
+                src=function("n int",typ,"DECLARE v RECORD; BEGIN IF n>0 THEN "
+                    "SELECT INTO v 5, 6; "+send+" ELSE SELECT INTO v "+projection+"; "+send+" END IF;"+tail+" END")
+                for sql in (src,canonical(src)):
+                    path.write_text(json.dumps({"tables": tables}))
+                    report(path,sql,"unsupported","plpgsql_record_assignment")
+                    path.write_text(json.dumps({"tables":tables,"plpgsqlExpectedRecord":fields}))
+                    if ok:
+                        report(path,sql)
+                    else:
+                        # One arm alone fits. An argument chosen by the caller
+                        # determines whether the other arm raises 42804.
+                        report(path,sql,"unsupported","plpgsql_record_assignment")
+                    if not ok:
+                        # A known actual and an exact caller descriptor
+                        # determine the selected branch and its tuple map.
+                        meta={"tables":tables,"plpgsqlExpectedRecord":fields}
+                        for value in [1,0,None]:
+                            take=value==1
+                            info=dict(meta,routineInvocationArguments=[value],routineInvocationNulls=[value is None])
+                            path.write_text(json.dumps(info))
+                            doc=report(path,sql,"valid" if take else "invalid",None if take else "postgresql.42804")
+                            assert doc["assignmentEntry"]=={"rule":"positional","argument":value,"taken":take},doc
+                        for guarded in [
+                            {"tables":tables,"routineInvocationArguments":[1]},
+                            dict(meta,routineInvocationArguments=[1],routineInvocationNulls=[True]),
+                            dict(meta,routineInvocationArguments=["1"]),
+                            dict(meta,routineInvocationArguments=[2147483648]),
+                        ]:
+                            path.write_text(json.dumps(guarded))
+                            report(path,sql,"unsupported","plpgsql_record_assignment")
+                        native(psql,"BEGIN;"+sql+";"+query.format("NULL")+";ROLLBACK","42804")
+                    prefix="BEGIN;"+sql+";"
+                    for value,expected in [(1,"5|6"),(0,"7|8")]:
+                        stmt=prefix+query.format(value)+";ROLLBACK"
+                        if value==0 and not ok:
+                            native(psql,stmt,"42804")
+                        else:
+                            assert native(psql,stmt)=="\n".join([expected]*(2 if many else 1))
+        # The original polymorphic row branches emit different tuple
+        # types. A single descriptor does not fit both calls.
+        originals={i:s for i,_,s in statements(SOURCE.read_text()) if i in (295,298)}
+        for i,name,repetitions in [(295,"test_ret_set_rec_dyn",2),(298,"test_ret_rec_dyn",1)]:
+            for sql in (originals[i],canonical(originals[i])):
+                path.write_text(json.dumps({"tables":tables}))
+                report(path,sql,"unsupported","plpgsql_record_assignment")
+                fields=[{"name":n,"type":t} for n,t in zip("abc",["int","numeric","text"])]
+                path.write_text(json.dumps({"tables":tables,"plpgsqlExpectedRecord":fields}))
+                report(path,sql,"unsupported","plpgsql_record_assignment")
+                for value,ok in [(1,True),(11,False)]:
+                    meta={"tables":tables,"plpgsqlExpectedRecord":fields,"routineInvocationArguments":[value]}
+                    path.write_text(json.dumps(meta))
+                    doc=report(path,sql,"valid" if ok else "invalid",None if ok else "postgresql.42804")
+                    assert doc["assignmentEntry"]=={"rule":"positional","argument":value,"taken":not ok},doc
+                query="BEGIN;"+sql+";SELECT * FROM "+name+"({}) AS r(a int,b numeric,c text);ROLLBACK"
+                assert native(psql,query.format(1))=="\n".join(["50|5|xxx"]*repetitions)
+                native(psql,query.format(11),"42804")
+        path.write_text(json.dumps({"tables":tables}))
         # Two structurally equal native tables have distinct composite type OIDs.
         tables.append({**tables[0],"name":"other_samples"})
         native(psql,"CREATE TABLE public.other_samples (LIKE public.samples); DROP FUNCTION IF EXISTS f();")
@@ -100,7 +208,7 @@ def main():
             path.write_text(json.dumps(data))
             report(path,new,status)
             native(psql,new,state)
-    print(f"Passed {len(cases)} original/canonical composite routine cases and two return-type identity replacements on PostgreSQL {version}.")
+    print(f"Passed {len(cases)} original/canonical composite routine cases, six positional return branches, two upstream dynamic record definitions and two return-type identity replacements on PostgreSQL {version}.")
 
 
 if __name__ == "__main__":

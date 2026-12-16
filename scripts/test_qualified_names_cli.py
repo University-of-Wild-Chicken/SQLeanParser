@@ -246,10 +246,22 @@ class QualifiedNamesCliTests(unittest.TestCase):
         self.assertTrue(script.endswith("ROLLBACK;"))
 
     def test_boundaries_distinguish_namespace_ambiguity_planning_and_whole_row_fallback(self):
-        with patch.object(checker, "assert_report") as report:
+        descriptors = {"users": '"qa"."users"', "ctid": "tid", "xmin": "xid", "xmax": "xid",
+                       "cmin": "cid", "cmax": "cid", "tableoid": "oid"}
+
+        def response(args, status, tier, *, profile):
+            if status != "valid":
+                self.assertIsNone(profile)
+                return {}
+            self.assertEqual(profile, "sqlean-pg16-base-projection-v0.1")
+            name = args[-1].split()[1]
+            return {"outputColumns": [dict(name=name, type=descriptors[name], nullable=False)],
+                    "externalConditions": ["ordinary table"]}
+
+        with patch.object(checker, "assert_report", side_effect=response) as report:
             self.assertEqual(checker.boundaries(), 25)
         self.assertEqual([sum(call.args[1] == status for call in report.call_args_list)
-                          for status in ("invalid", "unsupported")], [12, 13])
+                          for status in ("invalid", "unsupported", "valid")], [12, 6, 7])
         script, states = checker.boundary_script()
         self.assertEqual(states, ["42P09", "42P09", "42P01", "42P01", "42P01", "42712",
                                   "42712", "42712", "0A000", "42P01", "42P01", "42703",
@@ -258,8 +270,8 @@ class QualifiedNamesCliTests(unittest.TestCase):
         self.assertIn("IF EXISTS (SELECT 1 FROM pg_prepared_statements", script)
         self.assertIn("DEALLOCATE qualified_boundary; END IF; RETURN SQLSTATE;", script)
         self.assertEqual(script.count("SELECT pg_temp.qualified_analysis("), 25)
-        for expression in ("users", "ctid", "xmin", "xmax", "cmin", "cmax", "tableoid"):
-            self.assertIn((f"SELECT {expression} FROM qa.users", "unsupported", "00000"),
+        for expression in descriptors:
+            self.assertIn((f"SELECT {expression} FROM qa.users", "valid", "00000"),
                           checker.BOUNDARIES)
         self.assertIn(("SELECT ctid FROM qa.users, (SELECT 1 AS ctid) d", "unsupported", "42702"),
                       checker.BOUNDARIES)

@@ -168,13 +168,13 @@ def setOperationsRenderingTests : IO Nat := do
     (scalar (.parameter (.numbered 2)))) "unsupported" "coverage.mixed-parameters" .postgres16V01
   boundary (nested 12) "inconclusive" "resource.depth" .identityV01 8
   count := count + 4
-  -- PostgreSQL 16 accepts these wrapper merges; the current typed input
-  -- parser deliberately leaves them as explicit coverage gaps. This is not
-  -- evidence that they are invalid native SQL.
+  -- Parentheses can add missing clauses at the same query level.
   for sql in ["(SELECT 1 ORDER BY 1) LIMIT 1",
       "((SELECT 1 UNION SELECT 2) ORDER BY 1) LIMIT 1",
       "(SELECT 1 LIMIT 1) OFFSET 1", "(SELECT 1 OFFSET 1) LIMIT 1"] do
-    expectError "documented wrapper coverage gap" (Advanced.parseQuery sql)
+    let q ← expectOk sql (Advanced.parseQuery sql)
+    reconstruct .identityV01 q
+    reconstruct .postgres16V01 q
     count := count + 1
   pure count
 

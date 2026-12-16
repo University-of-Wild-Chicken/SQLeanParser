@@ -28,9 +28,10 @@ the structure of PostgreSQL's
 Bare string literals and untyped NULL remain unknown inputs. Thus
 `2 = ANY('{1,2}')`, `2 = SOME(NULL)` and `'b' = ANY('{a,b}')` can acquire
 their contextual array types. An explicitly typed TEXT expression remains
-TEXT: `2 = ANY('{1,2}'::TEXT)` is Invalid. PostgreSQL can reject malformed
-literal contents during analysis or execution. This type-level evidence
-does not prove successful value conversion in either phase.
+TEXT: `2 = ANY('{1,2}'::TEXT)` is Invalid. For raw literals the checker applies the
+scalar input function on the left and the corresponding array input function
+on the right. For instance, `1 = ANY ('{1,bad}')` fails with `22P02` during
+analysis. Supplied parameter values can still cause execution errors.
 
 Every admitted result has BOOL type with `nullable = true`. This is a
 deliberate conservative bound because current array metadata contains neither

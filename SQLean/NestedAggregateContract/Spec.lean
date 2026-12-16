@@ -90,4 +90,113 @@ structure Certificate (p : Profile) (t : Catalog) (ps : SelectContract.Parameter
   collations : CollationEnvironment p t
   valid : Derivation p t ps [] [] q output uses
   ordered : ParameterOrder uses
+/-- The left side and each surrounding target must bind before the
+scalar subquery can be blamed. A plain column together with a local
+aggregate is a grouping error only after the comparison itself binds. -/
+structure Comparison where
+  source : Option Advanced.From
+  columns : List Advanced.SelectItem
+  aggregates : List Advanced.SelectItem
+  subject : Advanced.Expr
+  child : Advanced.Query
+  innerSource : Option Advanced.From
+  innerItems : List Advanced.SelectItem
+  innerWhere : Option Advanced.Expr
+
+private def isAggregateColumn : Advanced.SelectItem → Bool
+  | .expression (.aggregate _ (.column ..) _) _ | .expression .countAll _ => true
+  | _ => false
+
+def comparison? (q : Advanced.Query) : Option Comparison := do
+  let ⟨.select ⟨targets,src,some (.binary op subject (.scalarQuery child)),[],none,false,[]⟩,
+    [],false,[],none,none,[],false⟩ := q | none
+  let ⟨.select ⟨items,inner,cond,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ := child | none
+  let columns := targets.filter fun | .expression (.column ..) _ => true | _ => false
+  let aggregates := targets.filter isAggregateColumn
+  guard ((src matches some (.table ..)) && (inner matches some (.table ..)) &&
+    AggregateContract.numericComparison op && (subject matches .column ..) &&
+    !columns.isEmpty && columns.length + aggregates.length == targets.length &&
+    !items.isEmpty && items.all isAggregateColumn)
+  return ⟨src,columns,aggregates,subject,child,inner,items,cond⟩
+
+/-- Search every visible query level for a requested qualifier. The
+physical table name is hidden when its range item has an alias. -/
+def absentQualifier (outer inner : SelectContract.Scope) : Advanced.Expr → Bool
+  | .column (some qualifier) _ none =>
+      (inner.matchingRelations qualifier).isEmpty && (outer.matchingRelations qualifier).isEmpty
+  | _ => false
+
+def Comparison.firstMissing (f : Comparison) (outer inner : SelectContract.Scope) : Bool :=
+  match f.innerItems with
+  | .expression (.aggregate _ e _) _ :: _ => absentQualifier outer inner e
+  | _ => false
+
+/-- An aggregate whose only argument is a column of the enclosing
+query belongs to that outer query. Here the enclosing expression is a
+WHERE comparison. A local alias of the same name suppresses the rule. -/
+def Comparison.enclosingAggregate? (f : Comparison) (outer inner : SelectContract.Scope) :
+    Option Advanced.SelectItem := do
+  let item ← f.innerItems.head?
+  let .expression (.aggregate _ (.column (some rel) n none) false) _ := item | none
+  guard ((inner.matchingRelations rel).isEmpty &&
+    (outer.matchingRelations rel).length == 1 &&
+    CorrelatedContract.agrees [inner,outer] (some rel) n none)
+  let [_] := (outer.columns (some rel)).filter (·.name == n) | none
+  return item
+
+inductive PredicateMissing (outer inner : SelectContract.Scope) : Option Advanced.Expr → Prop where
+  | left (missing : absentQualifier outer inner lhs = true) :
+      PredicateMissing outer inner (some (.binary op lhs rhs))
+  | right (bound : CorrelatedContract.scopedScalar [inner,outer] lhs = true)
+      (typed : ExprValidCore NoSubqueries [] [] (CorrelatedContract.overlay [inner,outer]) lhs ty uses)
+      (missing : absentQualifier outer inner rhs = true) :
+      PredicateMissing outer inner (some (.binary op lhs rhs))
+
+structure BoundComparison (p : Profile) (t : Catalog) (f : Comparison)
+    (outer inner : SelectContract.Scope) (lhs : ExactType) : Prop where
+  fromOuter : ∃ uses, SourceValid p t [] [] f.source outer uses
+  fields : ∃ out uses, ItemsValidCore (QueryValid p t []) p [] [] outer f.columns out uses
+  values : ∃ out uses, AggregateContract.ItemsValid p t [] outer [] f.aggregates out uses
+  subject : ∃ uses, ExprValidCore NoSubqueries [] [] outer f.subject (some lhs) uses
+  fromInner : ∃ uses, SourceValid p t [] [] f.innerSource inner uses
+
+inductive ComparisonError (p : Profile) (t : Catalog) (f : Comparison)
+    (outer inner : SelectContract.Scope) (lhs : ExactType) : String → Prop where
+  | target (first : f.firstMissing outer inner = true) :
+      ComparisonError p t f outer inner lhs "42P01"
+  | enclosing (owned : f.enclosingAggregate? outer inner = some item)
+      (aggregate : AggregateContract.ItemsValid p t [] outer [] [item] out uses) :
+      ComparisonError p t f outer inner lhs "42803"
+  | condition (projection : AggregateContract.ItemsValid p t [] inner [] f.innerItems out uses)
+      (whereError : PredicateMissing outer inner f.innerWhere) :
+      ComparisonError p t f outer inner lhs "42P01"
+  | width (child : Derivation p t [] [outer] [] f.child out uses) (wide : out.length > 1) :
+      ComparisonError p t f outer inner lhs "42601"
+  | grouping (child : Derivation p t [] [outer] [] f.child [rhs] uses)
+      (compatible : (lhs.base.numericRank.isSome && rhs.type.base.numericRank.isSome) = true)
+      (mixed : f.aggregates ≠ []) : ComparisonError p t f outer inner lhs "42803"
+
+structure Refuted (p : Profile) (t : Catalog) (q : Advanced.Query) (code : String) : Prop where
+  wellFormed : WellFormedEnvironment t []
+  supported : SupportedEnvironment t []
+  collations : CollationEnvironment p t
+  error : ∃ f outer inner lhs, comparison? q = some f ∧
+    BoundComparison p t f outer inner lhs ∧ ComparisonError p t f outer inner lhs code
+
+/-- Restrict the checked-tier fallback to the same scalar-aggregate
+links as the independent nested SELECT judgment. -/
+private def linked : Advanced.Expr → Bool
+  | .binary _ _ (.scalarQuery q) | .inQuery _ q =>
+    match q.body with
+    | .select s => s.items.any AggregateContract.direct || !s.groupBy.isEmpty
+    | _ => false
+  | _ => false
+
+def hasLink (q : Advanced.Query) : Bool := Id.run do
+  let .select s := q.body | return false
+  if s.whereClause.any linked || s.having.any linked then return true
+  let some (.derived child ..) := s.source | return false
+  let .select inner := child.body | return false
+  return s.items.any AggregateContract.direct && inner.whereClause.any linked
+
 end SQLean.NestedAggregateContract

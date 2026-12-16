@@ -75,7 +75,7 @@ private theorem nullUnion_valid :
         (left := {name := "?column?", input := .unknown true, origin := .unknownConstant, sortKey := some (none, [])})
         (right := {name := "?column?", input := .known ⟨.int32, false⟩})
         (base := .int32) (derivation := .none)
-        (by decide) (by decide) (by decide) (by decide) rfl (Or.inl ⟨rfl, rfl⟩) .nil)
+        (by decide) (by decide) (by decide) rfl rfl (by decide) rfl (Or.inl ⟨rfl, rfl⟩) .nil)
       .nil .absent .absent
   · decide
 
@@ -127,7 +127,8 @@ def setOperationsContractTests : IO Nat := do
   let valid : List (String × List OutputColumn) := [
     ("SELECT NULL AS x UNION SELECT 1", [{name := "x", type := ⟨.int32, true⟩}]),
     ("SELECT '1' AS x INTERSECT SELECT 1", [{name := "x", type := ⟨.int32, false⟩}]),
-    ("SELECT 'bad' AS x UNION SELECT 1", [{name := "x", type := ⟨.int32, false⟩}]),
+    ("SELECT '0x_2a' AS x UNION SELECT 1", [{name := "x", type := ⟨.int32, false⟩}]),
+    ("SELECT 1 AS x UNION SELECT 'bad'::text::int", [{name := "x", type := ⟨.int32, false⟩}]),
     ("SELECT NULL AS x UNION ALL (SELECT NULL UNION SELECT 1)", [{name := "x", type := ⟨.int32, true⟩}]),
     ("(SELECT NULL AS x LIMIT 1) UNION SELECT 1", [{name := "x", type := ⟨.int32, true⟩}]),
     ("(SELECT NULL AS x ORDER BY 1+1) UNION SELECT 1", [{name := "x", type := ⟨.int32, true⟩}]),
@@ -183,6 +184,19 @@ def setOperationsContractTests : IO Nat := do
     | .error (.unsupported _) => pure ()
     | result => throw (IO.userError s!"set Unsupported expected {sql}: {reprStr (result.map (fun _ => ()))}")
   let mut count := valid.length + invalid.length + unsupported.length
+  for (sql,state) in [
+      ("SELECT '3.4'::numeric UNION SELECT 'foo'", "22P02"),
+      ("SELECT 'bad' AS x UNION SELECT 1", "22P02"),
+      ("SELECT 1::smallint INTERSECT ALL SELECT '40000'", "22003"),
+      ("SELECT NULL::int[] EXCEPT SELECT '{1,no}'", "22P02"),
+      ("SELECT 1, DATE '2024-02-29' UNION ALL SELECT 2, '2023-02-29'", "22008"),
+      ("SELECT '1 2' UNION ALL SELECT INTERVAL '1' DAY TO HOUR", "22007"),
+      ("WITH RECURSIVE t(x) AS (SELECT 1 UNION ALL SELECT 'bad' FROM t) SELECT x FROM t", "22P02")] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    let .error (.invalid d) := SelectContract.checkQuery .basicV37 [] [] query
+      | throw (IO.userError s!"invalid set literal accepted: {sql}")
+    SQLean.Tests.assert (d.code == "postgresql." ++ state) s!"set literal diagnostic: {sql} {d.code}"
+    count := count + 1
   for op in ["UNION ALL","UNION","INTERSECT ALL","INTERSECT","EXCEPT ALL","EXCEPT"] do
     for type in ["JSON","JSON[]"] do
       let sql := s!"SELECT NULL::{type} AS x {op} SELECT NULL::{type}"

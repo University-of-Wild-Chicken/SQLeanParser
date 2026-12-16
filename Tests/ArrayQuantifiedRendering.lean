@@ -52,7 +52,7 @@ private theorem typed_valid :
   .quantifiedComparison (selected := ⟨[.int32, .int64], .bool⟩)
     (.parameter (binding := ⟨1, ⟨.int, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨2, ⟨.array .bigInt, []⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (translateExpr typed)
     (some ⟨.bool, true⟩) [.numbered 1, .numbered 2] :=

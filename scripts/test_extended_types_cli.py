@@ -81,6 +81,20 @@ class ExtendedTypeCliTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "missing rendered type case"):
             cli.database_script(self.synthetic, [case["sql"] for case in self.synthetic][:-1])
 
+    def test_literal_analysis_checks_exact_order_and_sqlstate_without_execution(self):
+        cases = [("SELECT 'bad'::integer", "22P02"), ("SELECT 'bad'::text::integer", "00000")]
+        with patch.object(cli, "run") as run:
+            run.return_value.stdout = "22P02\n00000\n"
+            cli.prepare_inputs(["psql"], cases)
+            script = run.call_args.kwargs["input"]
+            self.assertIn("PREPARE literal_probe AS ", script)
+            self.assertNotIn("EXECUTE literal_probe", script)
+            self.assertEqual(script.count("SELECT pg_temp.analyze_literal("), 2)
+            for bad in ("", "22P02\n", "00000\n22P02\n", "22003\n00000\n", "22P02\n00000\n00000\n"):
+                run.return_value.stdout = bad
+                with self.subTest(bad=bad), self.assertRaises(AssertionError):
+                    cli.prepare_inputs(["psql"], cases)
+
     def test_contract_assertion_keeps_exact_type_and_nullability(self):
         case = next(case for case in self.synthetic if case["parameter_types"] and case["nullable"])
         with patch.object(cli, "assert_report") as assertion:
@@ -90,8 +104,11 @@ class ExtendedTypeCliTests(unittest.TestCase):
             "valid", "contract", (("v", case["contract_type"], case["nullable"]),))
 
     def test_json_comparison_boundary_inventory_remains_closed(self):
-        with patch.object(cli, "assert_report") as assertion:
+        with patch.object(cli, "assert_report", return_value={"diagnostic": {"code": "postgresql.42883"}}) as assertion:
             self.assertEqual(cli.boundaries(), 21)
+        with patch.object(cli, "assert_report", return_value={"diagnostic": {"code": "postgresql.42601"}}), \
+                self.assertRaises(AssertionError):
+            cli.boundaries()
         calls = assertion.call_args_list
         self.assertEqual(len(calls), 21)
         self.assertEqual(sum(call.args[1] == "invalid" for call in calls), 6)

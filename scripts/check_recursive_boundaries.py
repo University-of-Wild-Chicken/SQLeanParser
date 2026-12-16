@@ -30,11 +30,32 @@ def load_cases():
     return rows
 
 
+def initial_case(row):
+    """Keep the pinned baseline and check additional recursive scopes."""
+    profile = "sqlean-pg16-recursive-projection-v0.1"
+    if row["id"] == "recursive-boundary-step-aggregate":
+        assert row["diagnostic"] == "aggregate" and row["postgres_sqlstate"] == "42P19"
+        return dict(row, expected_status="invalid", diagnostic="postgresql.42P19", profile=profile)
+    if row["id"] == "recursive-boundary-step-group":
+        assert row["diagnostic"] == "group_by" and row["postgres_columns"] == [["x", "integer"]]
+        return dict(row, expected_status="valid", diagnostic=None,
+                    output_columns=[dict(name="x", type="int32", nullable=True, collation=None)],
+                    profile="sqlean-pg16-query-scopes-v0.1")
+    if row["id"] == "recursive-boundary-mutual":
+        assert row["diagnostic"] == "recursive_dependency" and row["postgres_sqlstate"] == "0A000"
+        return dict(row, expected_status="invalid", diagnostic="postgresql.0A000", profile=profile)
+    if row["id"] in ("recursive-boundary-forward", "recursive-wrapper-7"):
+        assert row["diagnostic"] == "recursive_dependency" and row["postgres_columns"] == [["x", "integer"]]
+        column = dict(name="x", type="int32", nullable=row["id"] == "recursive-wrapper-7", collation=None)
+        return dict(row, expected_status="valid", diagnostic=None, output_columns=[column], profile=profile)
+    return row
+
+
 def static_check(row):
     columns = None if row["output_columns"] is None else tuple(
         (c["name"], c["type"], c["nullable"]) for c in row["output_columns"])
     report = assert_report(["--assurance", "contract", row["sql"]],
-                           row["expected_status"], "contract", columns)
+                           row["expected_status"], "contract", columns, profile=row.get("profile"))
     if row["diagnostic"] is not None:
         assert report["diagnostic"]["code"] == row["diagnostic"], (row["id"], report)
         assert "outputCollations" not in report, (row["id"], report)
@@ -92,16 +113,20 @@ def main():
     args = parser.parse_args()
     rows, canonical = load_cases(), []
     for row in rows:
-        static_check(row)
+        current = initial_case(row)
+        static_check(current)
         replay("identity", row["sql"])
         canonical.append(replay("postgres", row["sql"])["sql"])
+        if current != row:
+            static_check(dict(current, sql=canonical[-1]))
+    assert Counter(initial_case(r)["expected_status"] for r in rows) == {"valid": 45, "invalid": 40}
     script, expected = native_script(rows, canonical)
     with connection(args) as psql:
         version = int(run([*psql, "-X", "-qAt", "-c", "SHOW server_version_num;"]).stdout.strip())
         assert 160000 <= version < 170000, "recursive boundary observations target PostgreSQL 16"
         result = run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"], input=script, timeout=120)
         validate_native(result.stdout, expected)
-    print("PASS: 85 authored recursive boundaries: 42 exact static outputs, 38 Invalid, 5 Unsupported")
+    print("PASS: 85 authored recursive boundaries: 45 exact static outputs, 40 Invalid")
     print("PASS: PostgreSQL 16: 170 source/canonical PREPARE outcomes; 90 prepared result descriptions")
     print("Scope: analysis-only evidence; no recursive query values, termination, or downloaded SQL execution claimed.")
 

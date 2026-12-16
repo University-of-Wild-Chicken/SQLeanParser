@@ -6,8 +6,8 @@ open PostgresGrammar PostgresGrammar.TypedTokens RelationTargetParser
 def accepts (pieces : Input) : Bool := Id.run do
   let core := if pieces.getLast?.any (kind · "';'") then pieces.dropLast else pieces
   match core.reverse with
-  | _ :: b :: c :: tail =>
-    return (kind b "SCHEMA" && kind c "SET") ||
+  | value :: b :: c :: tail =>
+    return (kind b "SCHEMA" && kind c "SET" && !kind value "SCONST") ||
       (kind b "EXTENSION" && kind c "ON" && tail.head?.any (kind · "DEPENDS"))
   | _ => return false
 

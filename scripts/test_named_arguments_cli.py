@@ -53,17 +53,22 @@ class NamedArgumentsCliTests(unittest.TestCase):
         self.assertEqual(self.case("strict-null-suppresses-infinity")["expected_value"], None)
         self.assertEqual(self.case("nullable-declaration")["parameter_types"], "float8?")
 
-    def test_seven_source_registry_entries_use_only_two_real_interface_declarations(self):
+    def test_source_registry_entries_use_only_two_real_interface_declarations(self):
         _, sources = checker.load_cases()
         registry = checker.source_registry()
-        self.assertEqual(len(registry), 7)
+        self.assertEqual(len(registry), 19)
         self.assertEqual(Counter(e["parameter_types"] for e in registry.values()),
-                         {"": 5, "double precision": 1, "integer": 1})
+                         {"": 17, "double precision": 1, "integer": 1})
         self.assertEqual(Counter(e["columns"] for e in registry.values()),
                          {(("make_interval", "interval", False),): 6,
-                          (("?column?", "bool", False),): 1})
+                          (("parse_ident", "text[]", True),): 1,
+                          (("?column?", "bool", False),): 1,
+                          (("jsonb_path_query_array", "jsonb", True),): 2,
+                          (("jsonb_path_query_first", "jsonb", True),): 3,
+                          (("jsonb_path_exists", "bool", True),): 2,
+                          (("jsonb_path_match", "bool", True),): 4})
         self.assertEqual(sum(s["observed_syntax"]["source_free"] and s["id"] not in registry
-                             for s in sources), 41)
+                             for s in sources), 29)
         self.assertEqual(sum(not s["observed_syntax"]["source_free"] and s["id"] not in registry
                              for s in sources), 2)
 
@@ -290,15 +295,21 @@ class NamedArgumentsCliTests(unittest.TestCase):
     def test_static_boundaries_require_exact_parse_status_and_exit(self):
         failure = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
-        with patch.object(checker, "assert_report") as reports, \
+        diagnostic_report = {"diagnostic": {"code": "postgresql.42883"}}
+        with patch.object(checker, "assert_report", return_value=diagnostic_report) as reports, \
                 patch.object(checker, "invoke", return_value=failure) as invoke:
             self.assertEqual(checker.boundaries(), 173)
+        query = "SELECT lower(string => 'X')"
+        reports.assert_any_call(["--assurance", "contract", query], "invalid", "contract",
+                                profile="sqlean-pg16-initial-call-contexts-v0.1")
+        self.assertTrue(any("--schema" in call.args[0] and query in call.args[0] and
+                            call.args[1] == "unsupported" for call in reports.call_args_list))
         self.assertEqual(Counter(c.args[1] for c in reports.call_args_list),
-                         {"valid": 23, "invalid": 137, "unsupported": 5})
+                         {"valid": 20, "invalid": 141, "unsupported": 5})
         self.assertEqual(invoke.call_count, 8)
         for status, code, diagnostic in (("rendered", 0, "input.parse"), ("unsupported", 3, "input.parse"),
                                          ("invalid", 1, "coverage.other")):
-            with self.subTest(status=status), patch.object(checker, "assert_report"), \
+            with self.subTest(status=status), patch.object(checker, "assert_report", return_value=diagnostic_report), \
                     patch.object(checker, "invoke", return_value=subprocess.CompletedProcess(
                         [], code, json.dumps({"status": status, "diagnostic": {"code": diagnostic}}), "")), \
                     self.assertRaises(AssertionError):

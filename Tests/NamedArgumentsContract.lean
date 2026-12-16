@@ -41,7 +41,7 @@ private theorem defaultIntervalBinding : SelectContract.ArgumentsBound
 
 example : SelectContract.ExprValid [] .empty (.call ["make_interval"] [])
     (some ⟨.interval [], false⟩) [] :=
-  .defaultCall .nil rfl defaultIntervalBinding rfl
+  .defaultCall .nil rfl defaultIntervalBinding rfl rfl
 
 private theorem namedIntervalBinding : SelectContract.ArgumentsBound
     SelectContract.makeIntervalParameters [some "days"] [.known ⟨.int32, false⟩]
@@ -58,7 +58,7 @@ private theorem namedIntervalBinding : SelectContract.ArgumentsBound
 example : SelectContract.ExprValid [] .empty
     (.namedCall ["make_interval"] [.named "days" (.literal (.int 1))])
     (some ⟨.interval [], false⟩) [] :=
-  .namedCall (.cons (.int (by decide)) .nil) rfl namedIntervalBinding rfl
+  .namedCall (.cons (.int (by decide)) .nil) rfl namedIntervalBinding rfl rfl
 
 private def namedField (id : String) (record : Lean.Json) (field : String) : IO String :=
   expectOk s!"{id}: {field}" ((record.getObjVal? field) >>= Lean.Json.getStr?)
@@ -172,7 +172,6 @@ def namedArgumentsContractTests : IO Nat := do
       ("SELECT make_interval(secs => $1, days => $2) AS v", "DOUBLE PRECISION?,INTEGER", true),
       ("SELECT make_interval(\"years\" := 1, \"secs\" => 1.5) AS v", "", false),
       ("SELECT pg_catalog.make_interval(days => 1) AS v", "", false),
-      ("SELECT make_interval(days => 'not an integer') AS v", "", false),
       ("SELECT make_interval(secs => 'Infinity'::DOUBLE PRECISION) AS v", "", false),
       ("SELECT make_interval(years => NULL, secs => 'Infinity'::DOUBLE PRECISION) AS v", "", true)] do
     SQLean.Tests.assert (sameOutputTypes (← namedOutput sql params) [{name := "v", type := ⟨.interval [], nullable⟩}])
@@ -183,6 +182,7 @@ def namedArgumentsContractTests : IO Nat := do
     SQLean.Tests.assert (sameOutputTypes (← namedOutput s!"SELECT {expr}") [{name := "make_interval", type := ⟨.interval [], false⟩}]) "default strong function label"
     count := count + 1
   for (sql, expectedCode) in [
+      ("SELECT make_interval(days => 'not an integer') AS v", "postgresql.22P02"),
       ("SELECT make_interval(days=>1,2)", "named_argument_order"),
       ("SELECT make_interval(days=>1,days=>2)", "duplicate_argument"),
       ("SELECT make_interval(1,years=>2)", "duplicate_argument"),

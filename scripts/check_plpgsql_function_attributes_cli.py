@@ -87,7 +87,7 @@ def main():
                       "WITH c AS (SELECT id FROM users FOR UPDATE) SELECT id FROM c"]:
             sql = "CREATE FUNCTION locked_body() RETURNS int STABLE LANGUAGE sql AS $$" + query + "$$"
             for form in (sql, canonical(sql)):
-                report(schema, form, "unsupported", "nonvolatile_function_body")
+                report(schema, form, "invalid", "postgresql.0A000")
                 native(pg, "BEGIN;" + form + ";SELECT locked_body()", "0A000")
         for tail in ["AS $$BEGIN INSERT INTO users VALUES(1,'x'); RETURN 4; END$$ LANGUAGE plpgsql",
                      "LANGUAGE sql AS $$INSERT INTO users VALUES(1,'x'); SELECT 4$$",
@@ -95,7 +95,8 @@ def main():
                      "LANGUAGE sql AS $$SELECT id FROM users FOR UPDATE$$"]:
             ddl = "CREATE FUNCTION nonvol(int) RETURNS int STABLE STRICT " + tail
             for spelling in (ddl, canonical(ddl)):
-                report(schema, spelling, "unsupported", "nonvolatile_function_body")
+                conditional = report(schema, spelling, "unsupported", "nonvolatile_function_body")
+                assert conditional["strictCallOutcomes"] == {"anyNull":"returns-null", "allPresent":"postgresql.0A000"}, conditional
                 assert native(pg, "BEGIN;"+spelling+";SELECT nonvol(NULL) IS NULL;ROLLBACK") == "t"
                 native(pg, "BEGIN;"+spelling+";SELECT nonvol(3)", "0A000")
 

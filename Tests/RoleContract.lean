@@ -1,4 +1,5 @@
 import SQLean.RoleContract.Checker
+import SQLean.InitialCatalog.Roles
 import SQLean.AdvancedParser
 import SQLean.AdvancedPretty
 import Tests.Support
@@ -76,6 +77,25 @@ def roleContractTests : IO Nat := do
     SQLean.Tests.assert (settings.config (some "reader") none == values &&
       ((settings.customParameters.getD []).head?.bind (·.current)) == current) source
     expectError source (Advanced.parseSQLite source)
-  return 16
+  let fresh := InitialCatalog.roleState
+  SQLean.Tests.assert (fresh.wellFormed && fresh.roles.entries.length == 15) "initdb role inventory"
+  for source in ["CREATE ROLE reader IN ROLE pg_monitor", "DROP ROLE IF EXISTS reader"] do
+    let .roleDDL cmd ← expectOk source (Advanced.parse source) | throw (IO.userError source)
+    let c ← expectOk source ((RoleContract.check (some fresh.schema) (some fresh.roles) cmd).mapError reprStr)
+    SQLean.Tests.assert (InitialCatalog.useRoleCatalog cmd &&
+      (if source.startsWith "CREATE" then c.output.roles.memberships.any (fun g =>
+         g.edges.any fun e => e.member == "reader" && e.role == "pg_monitor" && e.grantor == "sqlean_test")
+       else c.output == fresh)) source
+  for (source,code) in [
+      ("CREATE ROLE reader IN ROLE pg_database_owner", "XX000"),
+      ("ALTER ROLE PUBLIC NOLOGIN", "42704"),
+      ("ALTER ROLE unknown_role IN DATABASE absentdb SET enable_seqscan TO on", "42704"),
+      ("ALTER ROLE CURRENT_USER IN DATABASE absentdb SET enable_seqscan TO on", "3D000"),
+      ("ALTER ROLE pg_unregistered NOLOGIN", "42939")] do
+    let .roleDDL cmd ← expectOk source (Advanced.parse source) | throw (IO.userError source)
+    let .error (.invalid d) := RoleContract.check (some fresh.schema) (some fresh.roles) cmd
+      | throw (IO.userError source)
+    SQLean.Tests.assert (d.code == "postgresql." ++ code) source
+  return 23
 
 end SQLean.Tests

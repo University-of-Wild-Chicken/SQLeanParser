@@ -25,6 +25,74 @@ private def guc (s : String) : IO GucCommand := do
 
 example (c : Certificate before cmd) : transition before cmd = .ok c.output := c.step
 
+private def hookFacts : HookCatalog :=
+  {tableMethods := ["heap"], indexMethods := ["btree"], tablespaces := ["pg_default","pg_global"],
+   locales := [⟨"lc_time","C",true⟩,⟨"lc_time","absent_locale",false⟩],
+   stackLimitBytes := 8388608, tempBuffersUsed := false}
+
+private def hookTests : IO Nat := do
+  let temp := {setting "temp_buffers" "integer" "8MB" with min := 100, max := 1073741823, unit := "8kB"}
+  let stack := {setting "max_stack_depth" "integer" "2MB" with context := "superuser", min := 100, max := 2147483647, unit := "kB"}
+  let libraries := {setting "session_preload_libraries" "string" "" with context := "superuser", listInput := true, listQuote := true}
+  let kinds := {setting "restrict_nonsystem_relation_kind" "string" "" with listInput := true}
+  let state := {settings with
+    roles := [⟨"reader",true,true,[],[],[]⟩], hooks? := some hookFacts,
+    entries := settings.entries ++ [temp,stack,libraries,kinds,
+      setting "default_table_access_method" "string" "heap", setting "default_tablespace" "string" "",
+      setting "lc_time" "string" "C"]}
+  let mut count := 0
+  for snapshot in [settings,state] do
+    let json := Lean.Json.mkObj [("tables", Lean.Json.arr #[]), ("sessionSettings", Lean.toJson snapshot)]
+    let roundtrip ← expectOk "session hooks" (SessionGucContract.decode json.compress)
+    SQLean.Tests.assert (roundtrip == some snapshot) "session hook metadata did not round trip"
+    SQLean.Tests.assert (((Lean.toJson snapshot).getObjVal? "hooks").isOk == snapshot.hooks?.isSome)
+      "an omitted host catalog must remain absent"
+    count := count + 1
+  for (sql,n,expected) in [
+      ("SET temp_buffers = 100",temp.name,"800kB"),
+      ("SET max_stack_depth TO '7680kB'",stack.name,"7680kB"),
+      ("SET session_preload_libraries TO 'test-lib'",libraries.name,"\"test-lib\""),
+      ("SET restrict_nonsystem_relation_kind TO view, 'foreign-table'",kinds.name,"view, foreign-table"),
+      ("SET lc_time TO 'C'","lc_time","C"),
+      ("SET default_table_access_method = heap","default_table_access_method","heap"),
+      ("SET default_tablespace = pg_global","default_tablespace","pg_global")] do
+    let cmd ← guc sql
+    let c ← expectOk sql ((SessionGucContract.check state cmd).mapError reprStr)
+    SQLean.Tests.assert (c.output.state.hooks? == state.hooks? &&
+      c.output.state.entries.any (fun e => e.name == n && e.current.display == expected)) sql
+    count := count + 1
+  for (sql,code) in [
+      ("SET temp_buffers = 99","22023"),
+      ("SET max_stack_depth TO '7681kB'","22023"),
+      ("SET default_table_access_method = heap2","22023"),
+      ("SET default_table_access_method = btree","55000"),
+      ("SET default_tablespace = absent_space","22023"),
+      ("SET lc_time TO 'absent_locale'","22023"),
+      ("SET restrict_nonsystem_relation_kind = 'table'","22023")] do
+    let cmd ← guc sql
+    match SessionGucContract.check state cmd with
+    | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql." ++ code) sql
+    | _ => throw (IO.userError s!"expected {code} for {sql}")
+    count := count + 1
+  let method ← guc "SET default_table_access_method = heap2"
+  let extended := {state with hooks? := some {hookFacts with tableMethods := ["heap","heap2"]}}
+  let _ ← expectOk "method registration" ((SessionGucContract.check extended method).mapError reprStr)
+  let used := {state with hooks? := some {hookFacts with tempBuffersUsed := true}}
+  match SessionGucContract.check used (← guc "SET temp_buffers = 100") with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.22023") "temp buffer lock"
+  | _ => throw (IO.userError "a session using temporary buffers cannot resize them")
+  let inconsistent := {state with hooks? := some {hookFacts with indexMethods := ["heap"]}}
+  match SessionGucContract.check inconsistent method with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "guc.catalog") "ambiguous access method"
+  | _ => throw (IO.userError "ambiguous access method was admitted")
+  for (snapshot,cmd) in [({state with hooks? := none},method),
+      (state,← guc "SET lc_time = 'unobserved_locale'"),
+      ({state with hooks? := some {hookFacts with stackLimitBytes := 0}},← guc "SET max_stack_depth = 128")] do
+    match SessionGucContract.check snapshot cmd with
+    | .error (.unsupported _) => pure ()
+    | _ => throw (IO.userError "an unobserved host fact decided SET")
+  return count + 6
+
 def sessionGucTests : IO Nat := do
   for sql in ["SET userland.name TO 1, -2, 3.25, 'a'", "SET LOCAL work_mem FROM CURRENT",
       "SET TIME ZONE INTERVAL '4:10' HOUR TO MINUTE", "RESET \"Custom\".thing", "SHOW SESSION AUTHORIZATION",
@@ -51,6 +119,31 @@ def sessionGucTests : IO Nat := do
   SQLean.Tests.assert (c.output.state.entries.any (fun e => e.name == "example.checked" && e.current.display == "7"))
     "missing custom session variable"
   let _ ← expectOk "public session dispatch" ((StatementContract.check {sessionSettings := some settings} (.guc cmd)).mapError reprStr)
-  return 19
+  let scan := {setting "min_parallel_table_scan_size" "integer" "8MB" with max := 715827882, unit := "8kB"}
+  let delay := {setting "vacuum_cost_delay" "real" "0" with max := 100, unit := "ms"}
+  let workers := {setting "max_parallel_workers_per_gather" "integer" "2" with max := 1024}
+  let hashMemory := {setting "HASH_MEM_MULTIPLIER" "real" "2" with min := 1, max := 1000}
+  let queryId := {setting "compute_query_id" "enum" "auto" with
+    context := "superuser", enums := ["auto","regress","on","off"]}
+  let context := {settings with entries := settings.entries ++ [scan,delay,workers,queryId,hashMemory]}
+  for (sql,name,display) in [
+      ("SET min_parallel_table_scan_size = '4kB'",scan.name,"0"),
+      ("SET min_parallel_table_scan_size = '12kB'",scan.name,"16kB"),
+      ("SET min_parallel_table_scan_size = 128",scan.name,"1MB"),
+      ("SET vacuum_cost_delay = 80.1",delay.name,"80100us"),
+      ("SET vacuum_cost_delay = '900us'",delay.name,"900us"),
+      ("SET max_parallel_workers_per_gather TO 0",workers.name,"0")] do
+    let cmd ← guc sql
+    let cert ← expectOk sql ((SessionGucContract.check context cmd).mapError reprStr)
+    SQLean.Tests.assert (cert.output.state.entries.any (fun e =>
+      e.name == name && e.current.display == display && e.onCommit == e.current && e.onRollback == e.reset)) sql
+  for (sql,code) in [("SET vacuum_cost_delay TO '10s'","22023"),
+      ("SET hash_mem_multiplier TO 1001","22023"),
+      ("SET max_parallel_workers_per_gather = -1","22023"),("SET compute_query_id = 1","42501")] do
+    let cmd ← guc sql
+    match SessionGucContract.check context cmd with
+    | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql." ++ code) sql
+    | _ => throw (IO.userError s!"expected {code} for {sql}")
+  return 29 + (← hookTests)
 
 end SQLean.Tests

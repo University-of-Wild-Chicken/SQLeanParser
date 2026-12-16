@@ -272,9 +272,28 @@ def resolveRoutine (s : State) (k : LabelRoutineKind) (ns : List Name)
   let explicit := direct.isSome
   resolveRoutineOids s k ns ids explicit (!args.isEmpty && args.all (·.mode == .unspecified))
 
+def typeObject (s : State) (t : RoutineTargetType) : Result Object :=
+  let bind := fun (ty : DataType) => do
+    let oid ← ObjectOwnerContract.bindType s.owners ty
+    object? s "pg_type" oid
+  (ConversionContract.addressType s.owners.database bind (fun o => (o.schema,o.name,o.kind)) t).mapError
+    (fun | .outside => .outside | .sql code => .sql code)
+
+def resolveWrittenRoutine (s : State) (k : LabelRoutineKind) (ids : List Name)
+    (ds os : Option (List RoutineTargetArg)) : Result Object := do
+  scopePath s ids
+  let args := ds.getD [] ++ os.getD []
+  inside (os.isNone || !args.any (·.mode == .variadic))
+  if k == .aggregate then need (!args.any (fun a => a.mode == .output || a.mode == .inout)) "0A000"
+  let inputs := args.filter (·.mode != .output)
+  need (inputs.length ≤ 100) "54023"
+  let types ← inputs.mapM fun a => return (← typeObject s a.type).oid
+  resolveRoutineOids s k ids types ds.isSome (!args.isEmpty && args.all (·.mode == .unspecified))
+
 private def generic (s : State) (target : RenameTarget) (n : Name) : Result Output := do
   let o ← match target with
     | .routine k ns args ordered => resolveRoutine s k ns args ordered
+    | .writtenRoutine k ns ds os => resolveWrittenRoutine s k ns ds os
     | .catalog (.named k ns) =>
       if [.tsParser,.tsTemplate].contains k then
         known (lookup s.owners (SecurityLabelContract.catalogOf k) true ns (fun _ => true))

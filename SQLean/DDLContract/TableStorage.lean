@@ -1,5 +1,6 @@
 import SQLean.DDLContract.TableStorageSpec
 import SQLean.DDLContract.SchemaCreate
+import SQLean.InitialCatalog.CreateTable
 
 namespace SQLean.DDLContract.TableStorage
 open Advanced SelectContract
@@ -19,7 +20,7 @@ instance : Lean.ToJson Properties where
     ("constraints",toJson p.constraints),("sequences",toJson p.sequences),("options",toJson p.options)] ++
     p.toastOptions.toList.map (fun opts => ("toastOptions",toJson opts)))
 
-deriving instance Lean.FromJson, Lean.ToJson for CompositeShape, Stored
+deriving instance Lean.FromJson, Lean.ToJson for CompositeShape, Stored, IndexOidOrder, DefaultPartitionKeys
 deriving instance Lean.FromJson for State
 instance : Lean.ToJson State where
   toJson st := Json.mkObj ([
@@ -28,7 +29,14 @@ instance : Lean.ToJson State where
     ("tablespaces",toJson st.tablespaces),("simpleParents",toJson st.simpleParents),
     ("partitionTrees",toJson st.partitionTrees),("compositeTypes",toJson st.compositeTypes),
     ("stored",toJson st.stored)] ++ st.indexAccessMethods.toList.map (fun ms => ("indexAccessMethods",toJson ms)) ++
-    st.collations.toList.map (fun cs => ("collations",toJson cs)))
+    st.collations.toList.map (fun cs => ("collations",toJson cs)) ++
+    st.lz4.toList.map (fun flag => ("lz4",toJson flag)) ++
+    st.builtinOpclasses.toList.map (fun flag => ("builtinOpclasses",toJson flag)) ++
+    st.builtinCasts.toList.map (fun flag => ("builtinCasts",toJson flag)) ++
+    st.additionalRoutines.toList.map (fun ns => ("additionalRoutines",toJson ns)) ++
+    st.defaultPartitionKeys.toList.map (fun keys => ("defaultPartitionKeys",toJson keys)) ++
+    st.indexOidOrder.toList.map (fun order => ("indexOidOrder",toJson order)) ++
+    st.protectedHeaps.toList.map (fun names => ("protectedHeaps",toJson names)))
 
 def profileName := "sqlean-pg16-table-storage-v0.1"
 def decode (source : String) : Except String (Option State) := do
@@ -39,6 +47,7 @@ def decode (source : String) : Except String (Option State) := do
   return some state
 
 def error : Error → Failure
+  | .defaultConflict => invalid "postgresql.23514" "A default partition row matches the new bound"
   | .constraintAction code => invalid ("postgresql." ++ code) "PostgreSQL rejects the written table constraint or bound"
   | .namespace => invalid "postgresql.3F000" "Schema does not exist"
   | .permission => invalid "postgresql.42501" "Creating this relation requires additional privilege"
@@ -53,20 +62,39 @@ def error : Error → Failure
   | .ordinary .privilege => invalid "postgresql.42501" "Missing schema creation privilege"
   | _ => unsupported "ddl.table_storage" "This table needs additional source, key, type or storage rules"
 
+/-- Additional declaration errors require a coherent explicit environment.
+A failed transition alone cannot witness a particular SQLSTATE. -/
+structure DefinitionRefutation (p : Profile) (tables : Catalog) (ps : SelectContract.ParameterEnv)
+    (s : TableNamespace.State) (st : State) (c : CreateTable) where
+  error : InitialCatalog.CreateTable.Error
+  input : ps = [] ∧ st.coherent s tables ∧ TableNamespace.wellFormed s ∧ TableNamespace.compatible s tables
+  environment : WellFormedEnvironment tables ps ∧ CollationEnvironment p tables
+  deferred : ∃ detail, apply tables s st c p.collations = .error detail ∧
+    (detail = .unsupported ∨ detail = .ordinary .key)
+  rule : InitialCatalog.CreateTable.registeredFailure s st p.collations c = some error
+
 inductive Decision (p : Profile) (tables : Catalog) (ps : SelectContract.ParameterEnv)
     (s : TableNamespace.State) (st : State) (c : CreateTable) where
   | certified (proof : Certificate p tables ps s st c)
+  | definition (proof : DefinitionRefutation p tables ps s st c)
   | refuted (code : String) (proof : Refuted p tables ps s st c code)
 
 def analyze (p : Profile) (tables : Catalog) (ps : SelectContract.ParameterEnv) (s : TableNamespace.State)
-    (st : State) (c : CreateTable) : Except Failure (Decision p tables ps s st c) := do
+    (st : State) (c : CreateTable) (explicitSnapshot : Bool := true) :
+    Except Failure (Decision p tables ps s st c) := do
   if h : ps = [] ∧ st.coherent s tables ∧ TableNamespace.wellFormed s ∧ TableNamespace.compatible s tables then
     if env : WellFormedEnvironment tables ps ∧ CollationEnvironment p tables then
-      match transition : apply tables s st c with
+      match transition : apply tables s st c p.collations with
       | .error detail =>
         match code : rejectionState detail with
         | some n => return .refuted n ⟨h,env,detail,transition,code⟩
-        | none => throw (error detail)
+        | none =>
+          if explicitSnapshot then
+            if deferred : detail = .unsupported ∨ detail = .ordinary .key then
+              match rule : InitialCatalog.CreateTable.registeredFailure s st p.collations c with
+              | some cause => return .definition ⟨cause,h,env,⟨detail,transition,deferred⟩,rule⟩
+              | none => pure ()
+          throw (error detail)
       | .ok result =>
         if out : TableNamespace.wellFormed result.namespaceState ∧ TableNamespace.compatible result.namespaceState result.tables ∧
             WellFormedEnvironment result.tables ps ∧ CollationEnvironment p result.tables then
@@ -81,6 +109,7 @@ def check (p : Profile) (tables : Catalog) (ps : SelectContract.ParameterEnv) (s
     (st : State) (c : CreateTable) : Except Failure (Certificate p tables ps s st c) := do
   match ← analyze p tables ps s st c with
   | .certified proof => return proof
+  | .definition proof => throw (invalid ("postgresql." ++ proof.error.code) proof.error.detail)
   | .refuted code _ => throw (invalid ("postgresql." ++ code) "CREATE TABLE fails a registered PostgreSQL catalog or definition rule")
 private def specialWrite (r : Stored) := r.ofType.isSome || !r.parents.isEmpty ||
   r.properties.partition.isSome || !r.properties.sequences.isEmpty ||
@@ -111,5 +140,26 @@ def blocksPlainContract (s : State) (cmd : Advanced.Statement) : Bool :=
 
 def plainDiagnostic := unsupported "ddl.storage_sensitive_target"
   "A mutation or dependent DDL transition for this storage snapshot needs table-specific rules"
+
+
+namespace Identity
+
+def check (p : Profile) (tables : Catalog) (s : TableNamespace.State) (st : State)
+    (cmd : Advanced.Statement) : Option (Derivation p tables s st cmd) := do
+  if input : st.coherent s tables ∧ TableNamespace.wellFormed s ∧
+      TableNamespace.compatible s tables ∧ WellFormedEnvironment tables [] ∧ CollationEnvironment p tables then
+    match step : transition tables s st cmd with
+    | none => none
+    | some (.ddl out changed) =>
+        if output : out.storage.coherent out.namespaceState out.tables ∧ TableNamespace.wellFormed out.namespaceState ∧
+            TableNamespace.compatible out.namespaceState out.tables ∧ WellFormedEnvironment out.tables [] ∧
+            CollationEnvironment p out.tables then
+          return ⟨.ddl out changed,input,step,output⟩
+        else none
+    | some (.write rows) => return ⟨.write rows,input,step,True.intro⟩
+    | some (.reject code) => return ⟨.reject code,input,step,True.intro⟩
+  else none
+
+end Identity
 
 end SQLean.DDLContract.TableStorage

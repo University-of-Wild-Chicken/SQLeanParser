@@ -42,12 +42,11 @@ implicitly. Explicit casts remain governed by their own existing rules.
 
 Successful calls are strict: the output's conservative nullable flag is the OR
 of supplied input flags. Defaults do not add nullable inputs, so a call with no
-arguments returns nonnullable INTERVAL. Input conversion, floating-point
-rounding, and interval arithmetic are value obligations. Invalid literal
-conversion can fail during native analysis or execution. PostgreSQL 16 rejects
-NaN/infinite seconds at execution; large integer field arithmetic need not
-raise an overflow error. The certificate promises neither successful execution
-nor mathematical overflow behavior.
+arguments returns nonnullable INTERVAL. The checker converts an unknown string
+using the declared type of its bound slot. For example, `days => 'bad'`
+fails INTEGER input with `22P02`, even when another argument is NULL.
+Floating-point rounding and interval arithmetic remain execution obligations.
+PostgreSQL 16 rejects NaN and infinite seconds at execution.
 
 ## Syntax and parameter order
 

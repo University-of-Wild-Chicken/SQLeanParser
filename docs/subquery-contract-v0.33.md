@@ -57,11 +57,15 @@ so an INTEGER left operand is not compared as if the child were an unknown
 literal. Operand coercions and input-collation merging have their own premises.
 The child is represented with the native PARAM_SUBLINK collation behavior,
 which differs from scalar SubLink reentry when its identity is absent.
-NOT IN uses Boolean negation of the same typed comparison. Row-valued IN and
-quantified query comparisons remain separate coverage gaps.
+NOT IN uses Boolean negation of the same typed comparison. For scalar
+and row-valued IN, ANY and ALL, each untyped string on the left must pass
+the corresponding selected operator's input function. For example,
+`SELECT 'bad' IN (SELECT 1)` fails with `22P02`.
 
-A static derivation does not establish row cardinality, successful literal
-conversion, successful expression evaluation or query termination. PostgreSQL
+Input checks for explicit literal casts reach the child projection.
+`SELECT EXISTS(SELECT CAST('bad' AS INTEGER))` fails with `22P02` during
+analysis even though EXISTS only needs to test for a row. A static derivation
+does not establish row cardinality, successful evaluation or termination. PostgreSQL
 can raise `21000` when a scalar subquery returns multiple rows. SQLite can
 instead select its first row; those are separately registered native outcomes.
 

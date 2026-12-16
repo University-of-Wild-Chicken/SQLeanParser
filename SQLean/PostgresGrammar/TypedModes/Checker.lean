@@ -12,6 +12,9 @@ def constantRefutation? (p : Profile) (ctx : Context) : {mode : RawParseMode} �
     Option (PLift (¬ ∃ out, Valid p ctx value out))
   | _,.assignment mode stmt => do
     let vars ← ctx.variables.attach
+    if h : vars.val.isEmpty then
+      have empty : ctx.variables = some [] := vars.property.trans (congrArg some (List.isEmpty_iff.mp h))
+      return ⟨empty_has_no_assignment empty⟩
     let dest ← (destination vars.val mode stmt).attach
     if fixed : dest.val.binding.writable = false then
       return ⟨constant_has_no_assignment vars.property dest.property fixed⟩
@@ -34,13 +37,15 @@ def check (p : Profile) (ctx : Context) (fuel : Nat) : {mode : RawParseMode} →
   | _,.expression q => do
     match catalog : ctx.catalog, scope : scopedQuery ctx q with
     | some c,some bound =>
-      let cert ← checkQuery p c (bindings ctx) bound fuel
+      let cert ← SelectContract.checkQuery p c (bindings ctx) bound fuel
       return ⟨_,.expression catalog scope cert.valid⟩
     | none,_ => throw (missing "visible SQL relation catalog")
     | _,_ => throw (missing "PL variable scope and SQL name-resolution rules")
   | _,.assignment m stmt => do
     match catalog : ctx.catalog, vars : ctx.variables with
     | some c,some vs =>
+      if vs.isEmpty then throw (invalid "typed_mode.unbound_target"
+        "An explicitly empty PL/pgSQL declaration list has no assignment target")
       match dest : destination vs m stmt, scope : scopedQuery ctx stmt.value with
       | some d,some q =>
         if writable : d.binding.writable then
@@ -52,7 +57,7 @@ def check (p : Profile) (ctx : Context) (fuel : Nat) : {mode : RawParseMode} →
               | .error _ => throw (missing "procedural array subscript bindings"))
             let idx ← MutationContract.checkArrayWriteType p c (bindings ctx) [] .empty
               ⟨"target",⟨ty,true⟩,ty.defaultCollation⟩ fuel boundIndices
-            let typed ← checkQuery p c (bindings ctx) q fuel
+            let typed ← SelectContract.checkQuery p c (bindings ctx) q fuel
             match shape : typed.output with
             | [col] =>
               if same : col.type.base = idx.1 then

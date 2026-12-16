@@ -18,4 +18,16 @@ example : XmlTableRefuted [] Scope.empty ordinalSource [rowPath,.literal (.int 1
   ⟨⟨[some ⟨.text,false⟩,some ⟨.int32,false⟩],[],.wrongType,
     .cons .text (.cons (.int (by decide)) .nil),rfl,rfl⟩⟩
 
+example : XmlTail a (.join .cross b (.join .cross c (.xmlTable spec args alias names lateral) .none) .none)
+    (.join .cross (.join .cross a b .none) c .none) (.xmlTable spec args alias names lateral) :=
+  .nested (.nested .last)
+
+example (valid : SourceValid profile cat ps env (some (.join .cross a b .none)) earlier us)
+    (typed : XmlTableValid profile ps earlier spec args alias names result vs)
+    (distinct : JoinAliasesDistinct earlier result) :
+    SourceValid profile cat ps env
+      (some (.join .cross a (.join .cross b (.xmlTable spec args alias names lateral) .none) .none))
+      (earlier ++ result) (us ++ vs) :=
+  .xmlTableNested (.nested .last) valid typed distinct
+
 end SQLean.Tests

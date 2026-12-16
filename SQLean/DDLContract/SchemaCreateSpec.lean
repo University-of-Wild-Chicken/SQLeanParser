@@ -7,6 +7,7 @@ open Advanced SelectContract TableNamespace
 def profileName := "sqlean-pg16-schema-table-create-v0.1"
 
 inductive Error where
+  | missingParent | missingType | tableRowType | permanentCommit
   | lookup | privilege | duplicate | typeConflict | key | overlap | shape | typeClass | indexName | namespace
   deriving BEq, DecidableEq
 
@@ -23,7 +24,10 @@ def declaredKeys (c : CreateTable) : Except Error (List Name × List (List Name)
   unless keys.Nodup do throw .overlap
   for x in c.columns do
     if keys.any (·.contains x.name) then
-      unless (concreteType x.type).any (·.orderable) do throw .typeClass
+      -- Stock btree inet_ops applies after name resolution. This says
+      -- nothing about admitting additional expressions in SELECT.
+      unless (concreteType x.type).any (·.orderable) ||
+        x.type == ⟨.named (some "pg_catalog") "inet",[]⟩ do throw .typeClass
   return (pk,unique)
 
 private def indexName (occupied : List ObjectName) (ns stem label : Name) : Except Error Name := do
@@ -34,7 +38,7 @@ private def indexName (occupied : List ObjectName) (ns stem label : Name) : Exce
 
 /-- The raw index key sequence includes INCLUDE columns when forming PostgreSQL's
 default UNIQUE name. Repeated attribute names receive numeric suffixes. -/
-private def indexColumnLabels (cols : List Name) : List Name := Id.run do
+def indexColumnLabels (cols : List Name) : List Name := Id.run do
   let mut labels := []
   for col in cols do
     let candidates := col :: (List.range labels.length).map (fun i => col ++ toString (i+1))
@@ -57,10 +61,58 @@ private def constraintName (relations : List ObjectName) (ns table : Name) (cols
   if primary then indexName relations ns table "pkey"
   else indexName relations ns (String.intercalate "_" (table :: labels)) "key"
 
+/-- Outcomes independent of the heap representation. Only registered schemas
+are closed. For an unqualified reference the search path must include the
+implicit catalog namespace. In particular an unlisted explicit schema is
+not proof that a schema is missing. -/
+private def absent (s : TableNamespace.State) (inventory : List ObjectName)
+    (ref : TableDefinitionRef) : Bool :=
+  let path := (ref.schema.map List.singleton).getD s.searchPath
+  exactName ref.name && path.all s.namespaces.contains &&
+    (ref.schema.isSome || path.contains "pg_catalog") &&
+    !path.any (fun n => inventory.contains (n,ref.name))
+
+/-- IF NOT EXISTS skips transformation. Otherwise PostgreSQL transforms
+the OF type and leading LIKE first. ON COMMIT precedes inheritance lookup,
+which itself precedes testing the partition bound or creating the heap. -/
+private def namespaceStep (tables : Catalog) (s : TableNamespace.State) (c : CreateTable) :
+    Except Error (Catalog × TableNamespace.State) := do
+  let o := c.options
+  let ns := c.schema.getD s.creationSchema
+  unless o.persistence != .temporary && o.partitionBy.isNone && !ns.startsWith "pg_" &&
+      exactName c.name && s.namespaces.contains ns && s.createSchemas.contains ns &&
+      (ConstraintActions.table c).isNone && c.constraints.isEmpty do throw .shape
+  let occupied := s.relations.contains (ns,c.name)
+  if occupied && c.ifNotExists then return (tables,s)
+  match o.origin with
+  | .typed r =>
+    if tables.any (fun t => t.name == r.name && t.schema.any (fun ns => !s.types.contains (ns,t.name))) then
+      throw .shape
+    if absent s s.types r then throw .missingType
+    let path := (r.schema.map List.singleton).getD s.searchPath
+    let some n := path.find? (fun x => s.types.contains (x,r.name)) | throw .shape
+    if (r.schema.isSome || path.contains "pg_catalog") && exactName r.name &&
+        tables.any (fun t => t.schema == some n && t.name == r.name) then throw .tableRowType
+  | .partition r _ =>
+    unless c.columns.isEmpty && o.declarations.all (fun d => d matches .overrideColumn _ _ []) do throw .shape
+    if o.onCommit.isSome then throw .permanentCommit
+    if absent s s.relations r then throw .missingParent
+  | .ordinary =>
+    if let .like r _ :: _ := o.declarations then
+      if absent s s.relations r then throw .missingParent
+    unless c.columns.isEmpty && o.declarations.isEmpty do throw .shape
+    if let some (r,_) := o.likeTable then
+      if absent s s.relations r then throw .missingParent
+      throw .shape
+    if o.onCommit.isSome then throw .permanentCommit
+    if let r :: _ := o.inherits then
+      if absent s s.relations r then throw .missingParent
+  throw .shape
+
 def applyCreate (tables : Catalog) (s : TableNamespace.State) (c : CreateTable) (temporarySchema : Option Name := none)
     (keyNames : List KeyNaming := []) :
     Except Error (Catalog × TableNamespace.State) := do
-  let some c := c.compactDefinition? | throw .shape
+  let some c := c.compactDefinition? | namespaceStep tables s c
   let ns := c.schema.getD s.creationSchema
   unless s.namespaces.contains ns do throw .lookup
   if (ns.startsWith "pg_" && temporarySchema != some ns) || !exactName c.name then throw .namespace
@@ -104,5 +156,13 @@ structure Certificate (p : Profile) (tables : Catalog) (params : SelectContract.
   output : TableNamespace.wellFormed after = true ∧ compatible after outputTables = true
   afterEnvironment : WellFormedEnvironment outputTables params ∧ CollationEnvironment p outputTables
   columnTypes : c.columns.all (fun col => (concreteType col.type).isSome) = true
+
+theorem no_certificate_of_error {s : TableNamespace.State} {c : CreateTable}
+    (failure : applyCreate tables s c = .error reason) :
+    ¬ Nonempty (Certificate p tables ps s c) := by
+  rintro ⟨cert⟩
+  have step := cert.step
+  rw [failure] at step
+  contradiction
 
 end SQLean.DDLContract.SchemaCreate

@@ -5,7 +5,7 @@ import SQLean.CatalogStatementContract.WriteSpec
 /-! Nonrecursive writable WITH over tables with registered nominal columns.
 CTE tuples preserve complete field descriptors and nominal identities. A
 base-table projection or DELETE RETURNING may read a previously bound CTE
-through a one-column integer IN subquery. -/
+through a one-column integer or registered enum IN subquery. -/
 namespace SQLean.WithContract.Nominal
 open Advanced SelectContract CatalogStatementContract.Rows
 open CatalogStatementContract.Writes (JointPredicate)
@@ -28,23 +28,44 @@ private def integerField : Field → Option ScalarType
   | .ordinary c => if [.smallInt,.int32,.int64].contains c.type.base then some c.type.base else none
   | _ => none
 
-/-- The subquery has its own FROM binding and exactly one projected attribute.
-Missing or nonunique attributes do not acquire a correlated binding here. -/
-def integerMembership (scope : RowScope) (env : Env) (left : Advanced.Expr) (q : Advanced.Query) : Bool := Id.run do
+/-- Equality of integers is independent of width. Two nominal attributes
+must denote the same scalar enum. Coincident labels alone are insufficient. -/
+def membershipPair (l r : Field) : Bool :=
+  match l,r with
+  | .named a,.named b => !a.type.array && (a.type.base matches .enumeration _) && decide (a.type = b.type)
+  | _, _ => (integerField l).isSome && (integerField r).isSome
+
+theorem membershipPair_enum_identity (a b : NominalContract.Column)
+    (h : membershipPair (.named a) (.named b) = true) : a.type = b.type := by
+  simp only [membershipPair, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact h.2
+
+/-- Project one attribute from a previously bound CTE. A matching local
+alias blocks outer qualified lookup. A missing unqualified column may
+resolve to the outer row, but a duplicate local match is always ambiguous. -/
+def membership (scope : RowScope) (env : Env) (left : Advanced.Expr) (q : Advanced.Query) : Bool := Id.run do
   let .column lq ln ls := left | return false
-  let some lhs := (scope.lookup lq ln ls).bind integerField | return false
-  let ⟨.select ⟨[.expression (.column rq rn none) label], some (.table source alias [] none),
-        none,[],none,false,[]⟩, [],false,[],none,none,[],_⟩ := q | return false
-  unless alias.all NominalContract.nameOK && label.all NominalContract.nameOK &&
-      rq.all (· == alias.getD source) do return false
+  let some lhs := scope.lookup lq ln ls | return false
+  let ⟨.select ⟨[.expression (.column rq rn none) label],some (.table source alias [] none),
+        none,[],none,false,[]⟩,[],false,[],none,none,[],_⟩ := q | return false
+  unless alias.all NominalContract.nameOK && label.all NominalContract.nameOK do return false
   let some columns := fieldsAt env source | return false
-  let [col] := columns.filter (·.name == rn) | return false
-  return integerField col == some lhs
+  if columns.isEmpty then return false
+  let relation := alias.getD source
+  if rq.all (· == relation) then
+    match columns.filter (·.name == rn) with
+    | [f] => return membershipPair lhs f
+    | [] => if rq.isSome || rn == relation then return false
+    | _ => return false
+  let some rhs := scope.lookup rq rn none | return false
+  return membershipPair lhs rhs
 
 inductive WhereValid (p : Profile) (s : Snapshot) (params : SelectContract.ParameterEnv)
     (scope : RowScope) (env : Env) : Option Advanced.Expr → List Parameter → Prop where
   | ordinary (typed : Predicate p s params scope e uses) : WhereValid p s params scope env e uses
-  | membership (typed : integerMembership scope env lhs inner = true) :
+  | registered (proof : JointPredicate p s params ⟨scope.scalar,namedColumn scope⟩ e uses) :
+      WhereValid p s params scope env e uses
+  | membership (typed : membership scope env lhs inner = true) :
       WhereValid p s params scope env (some (.inQuery lhs inner)) []
 
   | logical (opOK : op = .and ∨ op = .or)
@@ -146,21 +167,70 @@ def mixedJoint (t : RowScope) (env : Env) : Option From → Option Joint
     return ⟨t.scalar ++ src.scalar,some src⟩
   | _ => none
 
+private def qualifiedAtom : Advanced.Expr → Bool
+  | .column (some _) .. | .literal _ | .null | .cast (.literal _) _ => true
+  | _ => false
+
+/-- A cross-kind name collision cannot change the binding of a qualified
+column. Allow these simple assignments and comparisons without discarding
+the ambiguity in the full namespace used by RETURNING. -/
+def writeJoint (t : RowScope) (env : Env) (src : Option From)
+    (pred : Option Advanced.Expr) (values : List Advanced.Expr) : Option Joint :=
+  (mixedJoint t env src).orElse fun _ => do
+    guard (values.all qualifiedAtom && pred.all (fun e => match e with
+      | .binary _ l r => qualifiedAtom l && qualifiedAtom r
+      | _ => qualifiedAtom e))
+    let some (.table n alias [] none) := src | none
+    let fs ← fieldsAt env n
+    guard (!fs.isEmpty && (fs.map Field.name).Nodup && alias.all NominalContract.nameOK &&
+      alias.getD n != t.alias.getD t.table.name)
+    let row := queryScope (alias.getD n) fs
+    return ⟨t.scalar ++ row.scalar,some row⟩
+
+def systemName (n : Name) : Bool :=
+  ["ctid","tableoid","xmin","xmax","cmin","cmax"].contains n
+
+/-- Resolve implicit physical attributes on the base relation alone. A
+CTE only supplies its explicitly projected fields, even when its row comes
+from an UPDATE or DELETE. A star never expands physical attributes. -/
+private def baseItem (t : RowScope) (item : Advanced.SelectItem) : Option (List Field) := do
+  match item with
+  | .all .. | .expression (.column ..) _ =>
+    if let some out := project t item then return out
+    let some (.ok col) := MutationContract.physicalResult t.scalar item | none
+    return [.ordinary col]
+  | _ => none
+
+def baseReturning (t : RowScope) (items : List Advanced.SelectItem) : Option (List Field) := do
+  return (← items.mapM (baseItem t)).flatten
+
+/-- UPDATE FROM and DELETE USING expose both relations to RETURNING. Bind
+the field before separating scalar and nominal columns, so a same-name pair
+remains ambiguous. Preserve each source's position in star expansion. -/
 def jointReturning (t : RowScope) (j : Joint) (items : List Advanced.SelectItem) : Option (List Field) := do
-  guard (items.all fun item => match item with
-    | .expression (.column none n none) _ => !j.source.any (fun src => src.fields.any (·.name == n))
-    | _ => true)
-  projections t items
+  let some src := j.source | baseReturning t items
+  let parts ← items.mapM fun item => do
+    match item with
+    | .all none none => return t.fields ++ src.fields
+    | .all .. | .expression (.column ..) _ =>
+      let [fields] := [baseItem t item,project src item].filterMap id | none
+      return fields
+    | _ => none
+  return parts.flatten
+
+theorem jointReturning_star (target source : RowScope) (scalar : SelectContract.Scope) :
+    jointReturning target ⟨scalar,some source⟩ [.all none none] = some (target.fields ++ source.fields) := by
+  simp [jointReturning]
 
 def sameSetFields (unionAll : Bool) (left right : List Field) : Bool :=
   !left.isEmpty && left.length == right.length && (left.zip right).all fun (l,r) =>
     l == r.rename l.name && (unionAll || l.comparable)
 
-def integerResult (scope : RowScope) (left : Advanced.Expr) (out : List Field) : Bool := Id.run do
+def membershipResult (scope : RowScope) (left : Advanced.Expr) (out : List Field) : Bool := Id.run do
   let .column q n ns := left | return false
-  let some t := (scope.lookup q n ns).bind integerField | return false
+  let some t := scope.lookup q n ns | return false
   let [f] := out | return false
-  return integerField f == some t
+  return membershipPair t f
 
 def setOrdering (out : List Field) (terms : List Advanced.OrderBy) : Bool :=
   terms.all fun term => match term.expr with
@@ -203,6 +273,26 @@ def cteInsertProjection (env : Env) : InsertSource → Option InsertProjection
       | .expression e label => do guard (label.all NominalContract.nameOK); return e
       | _ => none
     return ⟨queryScope (alias.getD name) fs, es⟩
+  | _ => none
+
+/-- Unlike the special VARCHAR grammar, unqualified TEXT is resolved
+through the effective search path. Table row types participate as well. -/
+def textShadow (s : Snapshot) : Option NominalContract.Identity :=
+  let names := (s.enums.map (·.id)) ++ s.otherTypes ++ s.relations
+  (s.searchPath.takeWhile (· != "pg_catalog")).findSome? (fun ns =>
+    names.find? (fun id => id.schema == ns && id.name == "text"))
+
+/-- INSERT SELECT retains top-level unknown constants for target coercion.
+No FROM, grouping or set operation can resolve them to text first. -/
+def literalProjection : InsertSource → Option (List Advanced.Expr)
+  | .query ⟨.select ⟨items,none,none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ => do
+    guard (!items.isEmpty)
+    items.mapM fun item => do
+      let .expression e label := item | none
+      guard (label.all NominalContract.nameOK)
+      match e with
+      | .literal _ | .null | .cast (.literal _) _ | .cast .null _ => return e
+      | _ => none
   | _ => none
 
 /-- Restrict reuse of the ordinary SRF checker to positional array parameters
@@ -248,10 +338,10 @@ inductive Body (p : Profile) (s : Snapshot) (cat : Catalog) (params : SelectCont
         [],false,[],none,none,[],false⟩) out (su ++ pu)
   | deleteIn (base : baseScope s cat d.table d.schema d.alias = some scope)
       (simple : d.usingSource = none) (filter : d.whereClause = some (.inQuery l q))
-      (sub : Body p s cat params env (.query q) fields uses) (types : integerResult scope l fields = true)
-      (items : projections scope d.returning = some output) : Body p s cat params env (.delete d) output uses
+      (sub : Body p s cat params env (.query q) fields uses) (types : membershipResult scope l fields = true)
+      (items : baseReturning scope d.returning = some output) : Body p s cat params env (.delete d) output uses
   | deleteUsing (base : baseScope s cat d.table d.schema d.alias = some scope)
-      (input : mixedJoint scope env d.usingSource = some source)
+      (input : writeJoint scope env d.usingSource d.whereClause [] = some source)
       (pred : JointPredicate p s params ⟨source.scalar, Joint.named scope source⟩ d.whereClause uses)
       (items : jointReturning scope source d.returning = some output) : Body p s cat params env (.delete d) output uses
   | joinCTE (baseVisible : schema.isSome || (fieldsAt env n).isNone)
@@ -259,7 +349,6 @@ inductive Body (p : Profile) (s : Snapshot) (cat : Catalog) (params : SelectCont
       (source : mixedJoint scope env (some (.table cte ca [] none)) = some joint)
       (onClause : JointPredicate p s params ⟨joint.scalar, Joint.named scope joint⟩ (some onExpr) ou)
       (filter : JoinFilter p s params scope joint env filterExpr wu)
-      (simple : items.all (fun i => !(i matches .all none _)) = true)
       (result : jointReturning scope joint items = some out) :
       Body p s cat params env (.query ⟨.select ⟨items, some (.join .inner (.table n alias [] schema)
         (.table cte ca [] none) (.on onExpr)),filterExpr,[],none,false,[]⟩,[],false,[],none,none,[],false⟩) out (ou++wu)
@@ -286,12 +375,18 @@ inductive Body (p : Profile) (s : Snapshot) (cat : Catalog) (params : SelectCont
   | sourceUnnest (closed : parameterUnnest q = true)
       (typed : SetReturningContract.Valid p cat params [] q fields uses) :
       Body p s cat params env (.query q) (fields.map Field.ordinary) uses
+  | literals (simple : i.onConflict = none ∧ i.overriding = none ∧ textShadow s = none)
+      (base : baseScope s cat i.table i.schema i.alias = some scope)
+      (projected : literalProjection i.source = some es)
+      (targets : CatalogStatementContract.Writes.targets scope.fields i.columns es.length = some written)
+      (writes : CatalogStatementContract.Writes.Values p s params .empty written es uses)
+      (items : baseReturning scope i.returning = some output) : Body p s cat params env (.insert i) output uses
   | insertSelect (simple : i.onConflict = none)
       (base : baseScope s cat i.table i.schema i.alias = some scope)
       (projected : cteInsertProjection env i.source = some src)
       (targets : CatalogStatementContract.Writes.targets scope.fields i.columns src.values.length = some written)
       (writes : CatalogStatementContract.Writes.Values p s params ⟨src.source.scalar, namedColumn src.source⟩ written src.values uses)
-      (items : projections scope i.returning = some output) : Body p s cat params env (.insert i) output uses
+      (items : baseReturning scope i.returning = some output) : Body p s cat params env (.insert i) output uses
   | fromCTE (selection : cteProjection env q = some output) :
       Body p s cat params env (.query q) output []
   | query (form : projection? q = some f)
@@ -305,7 +400,7 @@ inductive Body (p : Profile) (s : Snapshot) (cat : Catalog) (params : SelectCont
       Body p s cat params env (.query q) output (wu ++ if q.offsetFirst then ou ++ lu else lu ++ ou)
   | delete (simple : d.usingSource = none)
       (base : baseScope s cat d.table d.schema d.alias = some scope)
-      (items : projections scope d.returning = some output)
+      (items : baseReturning scope d.returning = some output)
       (pred : WhereValid p s params scope env d.whereClause uses) :
       Body p s cat params env (.delete d) output uses
 
@@ -314,10 +409,10 @@ inductive Body (p : Profile) (s : Snapshot) (cat : Catalog) (params : SelectCont
       (input : i.source = .values (first :: rest))
       (targets : CatalogStatementContract.Writes.targets scope.fields i.columns first.length = some written)
       (writes : CatalogStatementContract.Writes.Tuples p s params .empty written (first::rest) uses)
-      (items : projections scope i.returning = some output) :
+      (items : baseReturning scope i.returning = some output) :
       Body p s cat params env (.insert i) output uses
   | updateMixed (base : baseScope s cat u.table u.schema u.alias = some scope)
-      (input : mixedJoint scope env u.fromSource = some source)
+      (input : writeJoint scope env u.fromSource u.whereClause (u.assignments.map (·.value)) = some source)
       (targets : CatalogStatementContract.Writes.targets scope.fields (u.assignments.map (·.column))
         u.assignments.length = some written)
       (writes : CatalogStatementContract.Writes.Values p s params ⟨source.scalar, Joint.named scope source⟩
@@ -383,5 +478,321 @@ structure Standalone (p : Profile) (s : Snapshot) (cat : Catalog) (params : Sele
   collations : CollationEnvironment p cat
   analysis : ∃ body, standalone? stmt = some body ∧ Body p s cat params [] body output uses
   order : ParameterOrder uses
+
+/-- A query-only WITH has the same lexical binding order. Lower it only
+when the first CTE projects a supplied nominal table. RECURSIVE, SEARCH and
+CYCLE are excluded because these can add fields or change visibility. -/
+def readOnly? (cat : Catalog) (q : Advanced.Query) : Option WithStatement := do
+  guard (!q.recursive && q.ctes.all (fun c => !c.options.traversal))
+  let first::_ := q.ctes | none
+  let f ← projection? first.query
+  guard (cat.any fun t => t.matchesReference f.source f.schema &&
+    t.columns.any (fun c => (concreteType c.type).isNone))
+  let bindings := q.ctes.map fun c => (⟨c.name,c.columns,c.options.materialized,.query c.query⟩ : WithBinding)
+  return ⟨false,bindings,.query {q with ctes := []}⟩
+
+/-! First-error rules for supplied, fully declared nominal relations. These
+rules model parse analysis, with stock casts, functions and operators. They
+do not infer a rejection from failure of a positive checker. -/
+namespace Refusal
+
+inductive Issue where
+  | outside | label | assignment | comparison | aggregate | ambiguous | duplicate
+  | missing | relation | unreadable | setLock
+  deriving Repr, BEq, DecidableEq
+
+def Issue.state : Issue → Option String
+  | .outside => none
+  | .label => some "22P02"
+  | .assignment => some "42804"
+  | .comparison => some "42883"
+  | .aggregate => some "42803"
+  | .ambiguous => some "42702"
+  | .duplicate => some "42712"
+  | .missing => some "42703"
+  | .relation => some "42P01"
+  | .unreadable | .setLock => some "0A000"
+
+/-- These are the input distinctions needed for the covered overloads.
+An unknown literal keeps its spelling until a particular enum consumes it. -/
+inductive InputType where
+  | integer | truth | text | effect | null | unknown (value : String)
+  | enumeration (definition : NominalContract.EnumType)
+  deriving Repr, BEq
+
+private def fieldType : Field → Except Issue InputType
+  | .ordinary c => match c.type.base with
+    | .smallInt | .int32 | .int64 => .ok .integer
+    | .text | .varchar _ => .ok .text
+    | .bool => .ok .truth
+    | _ => .error .outside
+  | .named ⟨_,⟨.enumeration e,false⟩,_⟩ => .ok (.enumeration e)
+  | .void .. => .ok .effect
+  | _ => .error .outside
+
+private def requireSome {α} : Option α → Except Issue α
+  | some a => .ok a
+  | none => .error .outside
+
+private def source (s : Snapshot) (cat : Catalog) (env : Env) (n : Name)
+    (schema alias : Option Name) : Except Issue RowScope := do
+  unless alias.all NominalContract.nameOK do throw .outside
+  if schema.isNone then
+    if let some fields := fieldsAt env n then
+      if fields.isEmpty then throw .unreadable
+      return queryScope (alias.getD n) fields
+  requireSome (baseScope s cat n schema alias)
+
+/-- Include the entire target row and the earlier CTE in one namespace.
+PostgreSQL rejects a duplicate relation alias before transforming WHERE. -/
+private def joint (t : RowScope) (env : Env) : Option From → Except Issue (List RowScope)
+  | none => .ok [t]
+  | some (.table n alias [] none) => do
+    let fields ← requireSome (fieldsAt env n)
+    unless alias.all NominalContract.nameOK do throw .outside
+    if fields.isEmpty then throw .unreadable
+    if alias.getD n == t.alias.getD t.table.name then throw .duplicate
+    return [t,queryScope (alias.getD n) fields]
+  | _ => .error .outside
+
+/-- Local relation aliases hide outer aliases even if the requested column
+is absent. An unqualified missing field can continue into the outer scope.
+System attributes, a possible whole row, and a possible functional projection
+do not supply negative evidence. -/
+private def column (functions : List Name) (rows outer : List RowScope) (q : Option Name) (n : Name) :
+    Except Issue InputType := do
+  unless q.all NominalContract.nameOK && NominalContract.nameOK n && !systemName n do throw .outside
+  let localRows := rows.filter (·.visible q none)
+  let here := localRows.flatMap (fun r => r.fields.filter (·.name == n))
+  let candidates := if localRows.isEmpty || (q.isNone && here.isEmpty) then
+      outer.filter (·.visible q none) else localRows
+  if candidates.isEmpty && q.isSome && !rows.isEmpty then throw .relation
+  match candidates.flatMap (fun r => r.fields.filter (·.name == n)) with
+  | [f] => fieldType f
+  | _::_::_ => throw .ambiguous
+  | [] =>
+    if rows.isEmpty || (q.isNone && (rows ++ outer).any (·.visible (some n) none)) ||
+        (q.isSome && functions.contains n) then throw .outside
+    throw .missing
+
+private def label (defn : NominalContract.EnumType) (v : String) : Except Issue Unit := do
+  unless defn.labels.contains v do throw .label
+
+private def atom (functions : List Name) (s : Snapshot) (rows : List RowScope) : Advanced.Expr → Except Issue InputType
+  | .column q n none => column functions rows [] q n
+  | .literal (.text v) => .ok (.unknown v)
+  | .literal (.int k) => if k ≤ 2147483647 then .ok .integer else .error .outside
+  | .literal (.bool _) => .ok .truth
+  | .null => .ok .null
+  | .cast (.literal (.text v)) decl => do
+    if decl.modifiers.isEmpty && (decl.name == .text || decl.name == .named none "text") then
+      if let some id := textShadow s then
+        let some defn := s.enums.find? (·.id == id) | throw .outside
+        label defn v
+        return .enumeration defn
+      return .text
+    if decl.modifiers.isEmpty && (decl.name == .named (some "pg_catalog") "text" ||
+        decl.name == .named (some "pg_catalog") "varchar" || concreteType decl == some (.varchar [])) then
+      return .text
+    let some ⟨.enumeration e,false⟩ := NominalContract.resolve s decl | throw .outside
+    label e v
+    return .enumeration e
+  | _ => .error .outside
+
+private def compareEnum (e : NominalContract.EnumType) : InputType → Except Issue Unit
+  | .unknown v => label e v
+  | .null => .ok ()
+  | .enumeration other => if other.id == e.id then .ok () else .error .comparison
+  | .integer | .text | .truth => .error .comparison
+  | .effect => .error .outside
+
+private def compareTypes : InputType → InputType → Except Issue Unit
+  | .integer, .integer => .ok ()
+  | .enumeration e, b | b, .enumeration e => compareEnum e b
+  | _, _ => .error .outside
+
+private def condition (functions : List Name) (s : Snapshot) (cat : Catalog) (env : Env) (rows : List RowScope) :
+    Option Advanced.Expr → Except Issue Unit
+  | none | some (.literal (.bool _)) => .ok ()
+  | some (.column q n none) => do
+    unless (← column functions rows [] q n) == .truth do throw .outside
+  | some (.isNull (.column q n none) _) => do
+    if systemName n then
+      let [t] := rows | throw .outside
+      if t.table.columns.isEmpty then throw .outside
+      let some (.ok _) := MutationContract.physicalResult t.scalar (.expression (.column q n none) none)
+        | throw .outside
+      return ()
+    let _ ← column functions rows [] q n
+  | some (.binary op l r) => do
+    unless [BinOp.eq,.ne,.lt,.le,.gt,.ge].contains op do throw .outside
+    compareTypes (← atom functions s rows l) (← atom functions s rows r)
+  | some (.inList l args) => do
+    let .enumeration e ← atom functions s rows l | throw .outside
+    -- Transform every literal (including any explicit input casts) first,
+    -- then compare in order. A Var would change scalar-array grouping.
+    unless !args.isEmpty && args.all (fun v => match v with
+      | .literal _ | .cast (.literal _) _ | .null => true
+      | _ => false) do throw .outside
+    let types ← args.mapM (atom functions s rows)
+    for t in types do compareEnum e t
+  | some (.inQuery l ⟨.select ⟨[.expression (.column q n none) a],some (.table rel alias [] ns),
+      none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩) => do
+    unless a.all NominalContract.nameOK do throw .outside
+    let inner ← source s cat env rel ns alias
+    let rhs ← column functions [inner] rows q n
+    compareTypes (← atom functions s rows l) rhs
+  | _ => .error .outside
+
+/-- A searched CASE with only unknown string arms resolves to text before
+assignment. Comparing the condition is still mandatory. -/
+private def value (functions : List Name) (s : Snapshot) (cat : Catalog) (env : Env) (rows : List RowScope) :
+    Advanced.Expr → Except Issue InputType
+  | .caseExpr none branches (some (.literal (.text _))) => do
+    if branches.isEmpty then throw .outside
+    for (test,arm) in branches do
+      condition functions s cat env rows (some test)
+      unless arm matches .literal (.text _) do throw .outside
+    return .text
+  | .binary .add (.column q n none) (.literal (.int k)) => do
+    unless (← column functions rows [] q n) == .integer && k ≤ 2147483647 do throw .outside
+    return .integer
+  | other => atom functions s rows other
+
+private def assign (target : Field) (v : InputType) : Except Issue Unit := do
+  match ← fieldType target, v with
+  | _, .null | .integer, .integer => pure ()
+  | .enumeration e, .unknown text => label e text
+  | .enumeration e, .enumeration b => unless e.id == b.id do throw .assignment
+  | .enumeration _, _ | .integer, .enumeration _ => throw .assignment
+  | _, _ => throw .outside
+
+private def projectItems (functions : List Name) (rows : List RowScope) (returning : Bool)
+    (items : List Advanced.SelectItem) : Except Issue Unit := do
+  for item in items do
+    match item with
+    | .all q none =>
+      unless q.all NominalContract.nameOK && rows.any (·.visible q none) do throw .outside
+    | .expression e a =>
+      unless a.all NominalContract.nameOK do throw .outside
+      match e with
+      | .column q n none => let _ ← column functions rows [] q n
+      | .countAll => throw (if returning then .aggregate else .outside)
+      | .aggregate fn (.column q n none) false =>
+        let v ← column functions rows [] q n
+        unless returning && (fn == .count || v == .integer) do throw .outside
+        throw .aggregate
+      | _ => throw .outside
+    | _ => throw .outside
+
+private def insertion (functions : List Name) (s : Snapshot) (cat : Catalog) (env : Env) (i : Insert) : Except Issue Unit := do
+  unless i.onConflict.isNone && i.overriding.isNone && i.headerAllowed do throw .outside
+  let t ← requireSome (baseScope s cat i.table i.schema i.alias)
+  let rows ← match i.source with
+    | .values rows => pure rows
+    | _ => pure [← requireSome (literalProjection i.source)]
+  let first::_ := rows | throw .outside
+  let fields ← requireSome (CatalogStatementContract.Writes.targets t.fields i.columns first.length)
+  for es in rows do
+    unless es.length == first.length do throw .outside
+    let vs ← es.mapM (value functions s cat env [])
+    for (f,v) in fields.zip vs do assign f v
+  projectItems functions [t] true i.returning
+
+/-- The UPDATE target list is transformed after WHERE and RETURNING. Right
+hand sides are transformed together before assignment casts are selected. -/
+def transform (functions : List Name) (s : Snapshot) (cat : Catalog) (env : Env) : WithBody → Except Issue Unit
+  | .insert i => insertion functions s cat env i
+  | .update u => do
+    let t ← requireSome (baseScope s cat u.table u.schema u.alias)
+    let rows ← joint t env u.fromSource
+    condition functions s cat env rows u.whereClause
+    projectItems functions rows true u.returning
+    let vs ← u.assignments.mapM (fun a => value functions s cat env rows a.value)
+    let fs ← requireSome (CatalogStatementContract.Writes.targets t.fields (u.assignments.map (·.column)) vs.length)
+    for (f,v) in fs.zip vs do assign f v
+  | .delete d => do
+    let t ← requireSome (baseScope s cat d.table d.schema d.alias)
+    let rows ← joint t env d.usingSource
+    condition functions s cat env rows d.whereClause
+    projectItems functions rows true d.returning
+  | .query ⟨.select ⟨items,some (.join .inner (.table n a [] ns) (.table c ca [] none) (.on test)),
+       filterExpr,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ => do
+    let t ← source s cat env n ns a
+    let rows ← joint t env (some (.table c ca [] none))
+    condition functions s cat env rows (some test)
+    projectItems functions rows false items
+    condition functions s cat env rows filterExpr
+  | .query q => do
+    let f ← requireSome (projection? q)
+    let t ← source s cat env f.source f.schema f.alias
+    projectItems functions [t] false f.items
+    condition functions s cat env [t] f.condition
+    -- A missing OF alias is reported only after sorting and pagination.
+    if !q.locking.isEmpty then
+      unless f.schema.isSome || (fieldsAt env f.source).isNone do throw .outside
+      let out ← requireSome (projections t f.items)
+      unless q.orderBy.all (fun term => (sortField t out term).any Field.comparable) &&
+        q.limit.all (fun e => e matches .literal (.int _)) && q.offset.isNone do throw .outside
+      for lock in q.locking do
+        for n in lock.targets do
+          unless NominalContract.nameOK n do throw .outside
+          unless t.visible (some n) none do throw .relation
+
+/-- Each prior CTE must have a complete positive body derivation and alias
+mapping. Empty output denotes a non-readable write only, never a zero-column
+SELECT. A locking/set conflict requires both input derivations. -/
+inductive Failed (functions : List Name) (p : Profile) (s : Snapshot) (cat : Catalog) (env : Env) : WithBody → Issue → Prop where
+  | step (failure : transform functions s cat env body = .error issue) : Failed functions p s cat env body issue
+  | locked (left : Body p s cat [] env (.query l) lo lu) (right : Body p s cat [] env (.query r) ro ru)
+      (present : l.locking ≠ [] ∨ r.locking ≠ []) (shape : sameSetFields (op == .union && all) lo ro = true) :
+      Failed functions p s cat env (.query ⟨.set op all l r,[],false,[],none,none,[],false⟩) .setLock
+
+inductive First (functions : List Name) (p : Profile) (s : Snapshot) (cat : Catalog) :
+    Env → List WithBinding → WithBody → Issue → Prop where
+  | final (failure : Failed functions p s cat env body issue) : First functions p s cat env [] body issue
+  | head {h : WithBinding} (failure : Failed functions p s cat env h.body issue) : First functions p s cat env (h::t) body issue
+  | next {h : WithBinding} (positive : Body p s cat [] env h.body fields uses)
+      (aliasesOK : aliases h.columns fields = some out) (readability : readable h.body = (!out.isEmpty))
+      (tail : First functions p s cat ((h.name,out)::env) t body issue) :
+      First functions p s cat env (h::t) body issue
+
+/-- The first failing transformation is preceded only by fully certified
+bindings. No negative judgment can skip over an unchecked WITH body. -/
+theorem First.certifiedPrefix (proof : First functions p s cat env bs body issue) :
+    ∃ (pre rest : List WithBinding) (visible : Env) (uses : List Parameter),
+      bs = pre ++ rest ∧ Bindings p s cat [] env pre visible uses ∧
+        Failed functions p s cat visible ((rest.head?.map (·.body)).getD body) issue := by
+  induction proof with
+  | final reason => exact ⟨[],[],_,[],rfl,.nil,reason⟩
+  | head reason => exact ⟨[],_,_,[],rfl,.nil,reason⟩
+  | next positive mapping _ _ ih =>
+    obtain ⟨pre,rest,visible,uses,rfl,certified,reason⟩ := ih
+    exact ⟨_::pre,rest,visible,_,rfl,.cons positive mapping certified,reason⟩
+
+inductive Invalid (functions : List Name) (p : Profile) (s : Snapshot) (cat : Catalog) : Advanced.Statement → Issue → Prop where
+  | simple (form : standalone? stmt = some body) (failure : Failed functions p s cat [] body issue) :
+      Invalid functions p s cat stmt issue
+  | ctes {cmd : WithStatement} (names : cmd.recursive = false ∧ cmd.bindings ≠ [] ∧ (cmd.bindings.map (·.name)).Nodup ∧
+      cmd.bindings.all (fun b => NominalContract.nameOK b.name) = true)
+      (failure : First functions p s cat [] cmd.bindings cmd.body issue) :
+      Invalid functions p s cat (.withStatement cmd) issue
+
+structure Rejected (functions : List Name) (p : Profile) (s : Snapshot) (cat : Catalog)
+    (stmt : Advanced.Statement) (state : String) : Prop where
+  environment : WellFormedEnvironment cat []
+  declarations : CatalogStatementContract.Declared s cat []
+  collations : CollationEnvironment p cat
+  first : ∃ issue, Invalid functions p s cat stmt issue ∧ issue.state = some state
+
+theorem outside_no_state (state : String) : Issue.outside.state ≠ some state := by simp [Issue.state]
+
+end Refusal
+
+inductive ReadOnlyDecision (functions : List Name) (p : Profile) (s : Snapshot) (cat : Catalog)
+    (q : Advanced.Query) where
+  | accepted (form : readOnly? cat q = some cmd) (cert : Certificate p s cat [] cmd)
+  | refused (form : readOnly? cat q = some cmd) (state : String)
+      (cert : Refusal.Rejected functions p s cat (.withStatement cmd) state)
 
 end SQLean.WithContract.Nominal

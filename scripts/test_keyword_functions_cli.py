@@ -271,15 +271,21 @@ class KeywordFunctionsCliTests(unittest.TestCase):
     def test_boundary_classification_requires_exact_parser_status_and_exit(self):
         failure = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
-        with patch.object(checker, "assert_report") as reports, \
+        diagnostic_report = {"diagnostic": {"code": "postgresql.42883"}}
+        with patch.object(checker, "assert_report", return_value=diagnostic_report) as reports, \
                 patch.object(checker, "invoke", return_value=failure) as invoke:
             self.assertEqual(checker.boundaries(), 1279)
+        query = "SELECT left(string => 'abc', n => 1)"
+        reports.assert_any_call(["--assurance", "contract", query], "invalid", "contract",
+                                profile="sqlean-pg16-initial-call-contexts-v0.1")
+        self.assertTrue(any("--schema" in call.args[0] and query in call.args[0] and
+                            call.args[1] == "unsupported" for call in reports.call_args_list))
         self.assertEqual(Counter(c.args[1] for c in reports.call_args_list),
-                         {"valid": 27, "invalid": 1240, "unsupported": 6})
+                         {"valid": 23, "invalid": 1245, "unsupported": 6})
         self.assertEqual(invoke.call_count, 6)
         for status, code, diagnostic in (("rendered", 0, "input.parse"), ("unsupported", 3, "input.parse"),
                                          ("invalid", 1, "coverage.other")):
-            with self.subTest(status=status), patch.object(checker, "assert_report"), \
+            with self.subTest(status=status), patch.object(checker, "assert_report", return_value=diagnostic_report), \
                     patch.object(checker, "invoke", return_value=subprocess.CompletedProcess(
                         [], code, json.dumps({"status": status, "diagnostic": {"code": diagnostic}}), "")), \
                     self.assertRaises(AssertionError):

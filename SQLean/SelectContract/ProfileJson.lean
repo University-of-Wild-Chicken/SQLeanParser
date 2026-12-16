@@ -13,7 +13,7 @@ private def functionField (value : Lean.Json) : Except String FunctionResultColu
   let collation ← match (value.getObjVal? "collation").toOption with
     | none => pure none
     | some path => some <$> (← path.getArr?).toList.mapM Lean.Json.getStr?
-  return ⟨name,⟨type,false,false,[]⟩,collation⟩
+  return ⟨name,⟨type,false,false,[]⟩,collation,0⟩
 
 private def functionEntry (v : Lean.Json) : Except String EffectiveTableFunction := do
   let schema ← (← v.getObjVal? "schema").getStr?
@@ -41,6 +41,14 @@ def decodeProfileJson (source : String) : Except String Profile := do
   let json ← Lean.Json.parse source
   let tableFunctions ← match (json.getObjVal? "tableFunctions").toOption with
     | none => pure [] | some arr => (← arr.getArr?).toList.mapM functionEntry
-  return {collations,tableFunctions}
+  let closedTableFunctions ← match (json.getObjVal? "closedTableFunctions").toOption with
+    | none => pure []
+    | some arr => (← arr.getArr?).toList.mapM fun path => do
+      let names ← (← path.getArr?).toList.mapM Lean.Json.getStr?
+      unless (names.length == 1 || names.length == 2) &&
+          names.all (fun n => !n.isEmpty && n.utf8ByteSize < 64 && !n.toList.contains '\u0000') do
+        throw "Expected one or two table function name components"
+      return names
+  return {collations,tableFunctions,closedTableFunctions}
 
 end SQLean.SelectContract

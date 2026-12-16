@@ -372,8 +372,14 @@ class ArrayConcatenationCliTests(unittest.TestCase):
         rendered = subprocess.CompletedProcess([], 0, json.dumps({"status": "rendered"}), "")
         with patch.object(checker, "assert_report") as reports, \
                 patch.object(checker, "invoke", return_value=rendered) as invoke:
+            reports.return_value = {"diagnostic": {"code": "postgresql.42883"}}
             self.assertEqual(checker.boundaries(), 15)
-        self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 5)
+        query = "SELECT DISTINCT ARRAY['1'::JSON] || ARRAY['2'::JSON]"
+        reports.assert_any_call(["--assurance", "contract", query], "invalid", "contract",
+                                profile="sqlean-pg16-initial-call-contexts-v0.1")
+        self.assertTrue(any("--schema" in call.args[0] and query in call.args[0] and
+                            call.args[1] == "unsupported" for call in reports.call_args_list))
+        self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 6)
         self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 2)
         self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 4)
         self.assertEqual(sum(call.args[1:] == ("rejected", "checked") for call in reports.call_args_list), 3)

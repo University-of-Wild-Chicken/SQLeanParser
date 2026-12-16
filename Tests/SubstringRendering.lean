@@ -48,7 +48,7 @@ private theorem for_first_valid :
       (.cons (.parameter (binding := ⟨2, ⟨.int, []⟩, false⟩) (by simp [params]) rfl rfl)
         (.cons (.parameter (binding := ⟨3, ⟨.int, []⟩, false⟩) (by simp [params]) rfl rfl)
           .nil)))
-    .forFrom (by decide)
+    .forFrom (by decide) rfl
 
 example :
     ExprValid params Scope.empty (.substring .forFrom [numbered 1, numbered 2, numbered 3])
@@ -64,7 +64,7 @@ private theorem for_only_valid :
   .substring (params := []) (scope := Scope.empty)
     (es := [text "abc", .literal (.bool true)]) (selected := ⟨[.text, .int32, .int32], .text⟩)
     (.cons .text (.cons .bool .nil))
-    (.forOnly (.known (by decide) rfl)) (by decide)
+    (.forOnly (.known (by decide) rfl)) (by decide) rfl
 
 example :
     ExprValid [] Scope.empty

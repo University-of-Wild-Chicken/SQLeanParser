@@ -8,6 +8,7 @@ import sqlite3
 
 from check_advanced_cli import literal, question_parameters
 from check_assurance_cli import assert_report, invoke
+from check_extended_types_cli import prepare_inputs
 from check_join_contract_cli import bag, sqlite_bindings, validate_native
 from check_locking_cli import copy_cell
 from check_pagination_cli import ROOT, replay
@@ -115,10 +116,41 @@ def boundary_cases():
         add(factor, "scalar-subquery", f"SELECT (SELECT 1) {op} SELECT 1", "valid", "00000")
         add(factor, "recursive", f"WITH RECURSIVE c AS (SELECT 1 AS x) SELECT x FROM c {op} SELECT 1", "valid", "00000")
         add(factor, "lateral", f"SELECT d.x FROM LATERAL (SELECT 1 AS x) d {op} SELECT 1", "unsupported", "00000")
-        # Existing contracts certify type/coercion admissibility, not literal
-        # input-function success (which PostgreSQL may check during analysis).
-        add(factor, "unknown-string-conversion", f"SELECT 'bad' {op} SELECT 1", "valid", "22P02")
+        add(factor, "unknown-string-conversion", f"SELECT 'bad' {op} SELECT 1", "invalid", "22P02")
     return result
+
+
+def set_literal_inputs(psql):
+    cases = [
+        ("SELECT '3.4'::numeric UNION SELECT 'foo'", "22P02"),
+        ("SELECT '3.4'::numeric UNION SELECT '1.2'", "00000"),
+        ("SELECT 1 UNION SELECT '1.2'", "22P02"),
+        ("SELECT '0x_2a' UNION SELECT 1", "00000"),
+        ("SELECT 1::smallint INTERSECT ALL SELECT '40000'", "22003"),
+        ("SELECT 1, DATE '2024-02-29' UNION ALL SELECT 2, '2023-02-29'", "22008"),
+        ("SELECT 'not-a-uuid' UNION SELECT NULL::uuid", "22P02"),
+        ("SELECT NULL::jsonb UNION ALL SELECT '{'", "22P02"),
+        ("SELECT NULL::int[] EXCEPT SELECT '{1,no}'", "22P02"),
+        ("SELECT '1 2' UNION ALL SELECT INTERVAL '1' DAY TO HOUR", "22007"),
+        ("SELECT 'o' EXCEPT ALL SELECT true", "22P02"),
+        ("SELECT 1 UNION SELECT 'bad'::text::int", "00000"),
+        ("""SELECT 'bad' COLLATE "C" UNION ALL SELECT 1""", "00000"),
+        ("SELECT 1 UNION (SELECT 'bad' UNION SELECT 'bad')", "42804"),
+        ("SELECT 1 UNION SELECT 'bad'::text", "42804"),
+        ("SELECT 1 UNION SELECT 'foo', 2", "42601"),
+        ("WITH RECURSIVE t(x) AS (SELECT 1 UNION ALL SELECT 'bad' FROM t) SELECT x FROM t", "22P02"),
+    ]
+    spellings = []
+    for source, state in cases:
+        for sql in (source, replay("postgres", source)["sql"]):
+            spellings.append((sql, state))
+            report = assert_report(["--assurance", "contract", sql],
+                                   "valid" if state == "00000" else "invalid", "contract")
+            if state != "00000":
+                code = {"42804": "set_common_type", "42601": "set_width"}.get(state, "postgresql." + state)
+                assert report["diagnostic"]["code"] == code, (sql, report)
+    prepare_inputs(psql, spellings)
+    return len(spellings)
 
 
 def boundaries():
@@ -315,6 +347,7 @@ def main():
     descriptors_sql, descriptors = describe_script(rows, canonical)
     stages_sql, stages = analysis_script(boundary_canonical)
     with connection(args) as psql:
+        input_count = set_literal_inputs(psql)
         result = run([*psql, "-X", "-q", "-v", "ON_ERROR_STOP=1"], input=values_sql, timeout=120)
         observations = parse_results(result.stdout)
         validate_native(observations, values)
@@ -324,6 +357,7 @@ def main():
             assert result.stdout.splitlines() == expected, (result.stdout.splitlines(), expected)
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
     print(f"PASS: 150 authored and {len(registry)} fixed source certificates; 150 original source renderings")
+    print(f"PASS: {input_count} source/canonical set literal input comparisons at PREPARE")
     print(f"PASS: {static_count} static boundaries; PostgreSQL {version}: {len(values)} typed row observations, "
           f"{len(descriptors)} descriptor positions, {len(stages)} analysis/planning observations")
     print(f"PASS: SQLite {sqlite3.sqlite_version}: {sqlite_count} row/label observations, "

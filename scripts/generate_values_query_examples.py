@@ -117,7 +117,7 @@ def boundary_cases():
  ('limit-negative','VALUES (1) LIMIT -1','valid',None,'00000','00000','2201W',[column()]),
  ('offset-negative','VALUES (1) OFFSET -1','valid',None,'00000','00000','2201X',[column()]),
  ('division-runtime','VALUES (1/0)','valid',None,'00000','22012','22012',[column()]),
- ('literal-conversion',"VALUES ('bad'::INTEGER)",'valid',None,'22P02',None,None,[column()]),
+ ('literal-conversion',"VALUES ('bad'::INTEGER)",'invalid','postgresql.22P02','22P02',None,None,None),
  ('scalar-cardinality','SELECT (VALUES (1),(2)) AS v','valid',None,'00000','00000','21000',[column(nullable=True,name='v')]),
  ]
  return [{'id':name,'source_kind':'synthetic','sql':sql,'status':status,'diagnostic':diagnostic,

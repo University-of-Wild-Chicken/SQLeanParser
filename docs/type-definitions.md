@@ -113,3 +113,28 @@ and replays Lean proofs ruling out successor states for every rejection.
 ```bash
 python3 scripts/check_domain_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
 ```
+
+Domain defaults and CHECK expressions share an ordered transformation rule.
+After target lookup, kind and ownership checks, an illegal `DEFAULT` raises
+`42601`. A subquery raises `0A000` before its test expression is transformed.
+A column reference is forbidden in a default expression, while a CHECK may
+refer to `VALUE`. For `AT TIME ZONE`, the zone is processed first. A cast
+resolves its target before its argument. Named targets require a closed type
+inventory, and array targets need their element's registered array identity.
+Unresolved overloads, modifiers and missing inventories stay unsupported.
+Rejection evidence records the first failure of the ordered evaluator and
+rules out a successful transition from that same catalog.
+
+The production-pair gate covers 383 default-mode inputs and their canonical
+forms in a fresh database and three supplied catalogs. It compares an absent
+target, an integer domain and a same-named enum. It also verifies 33 precedence
+controls. Every native DDL command runs inside a rollback scope on a private
+PostgreSQL 16.15 instance. A tables-only snapshot supplies no domain facts.
+A shared snapshot applies independently to every statement. To model a
+sequence, pass the last successful `outputDomainState` as `domainState` in
+the next entry of `statementContexts`. A failed statement produces no
+successor. The gate rolls it back to a savepoint before reusing its input.
+
+```bash
+python3 scripts/check_domain_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
+```

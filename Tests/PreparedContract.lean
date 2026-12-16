@@ -1,9 +1,21 @@
-import SQLean.PreparedContract.Checker
+import SQLean.PreparedContract.Report
 import SQLean.AdvancedParser
 import Tests.Support
 
 namespace SQLean.Tests
 open Advanced SelectContract PreparedContract
+
+/-- Registry elaboration leaves the complete body and name intact. -/
+example (h : Elaboration (.prepare d) resolved) :
+    ∃ d', resolved = .prepare d' ∧ d'.name = d.name ∧ d'.body = d.body ∧
+      (d'.types = d.types ∨ ∃ t, inferNext? d = some t ∧ d'.types = d.types ++ [t]) := by
+  cases h with
+  | written => exact ⟨_,rfl,rfl,rfl,.inl rfl⟩
+  | inferred position => exact ⟨_,rfl,rfl,rfl,.inr ⟨_,position,rfl⟩⟩
+
+example : assignment (.decimal "1.4") (some ⟨.numeric [],false⟩) .int32 = .accepted := by decide
+example : assignment (.literal (.bool true)) (some ⟨.bool,false⟩) .text = .accepted := by decide
+example : assignment (.literal (.bool true)) (some ⟨.bool,false⟩) .int32 = .refused "42804" := by decide
 
 /-- An execution preserves the entire registry and returns its bound descriptor. -/
 example (step : Transition profile catalog reg (.execute name args) output after) :

@@ -24,9 +24,10 @@ private def observe (r : Result α) : Except Failure {x // r = .ok x} := do
   | .error e => throw (failure e)
 
 private def run (s : State) : (c : CallableDefinition) → Except Failure {after // Transition s c after}
-  | .operator r opts => do
+  | .operator path opts => do
+    let ⟨r,n⟩ ← observe (names s path)
     let ⟨after,h⟩ ← observe (operator s r opts)
-    return ⟨after,.operator h⟩
+    return ⟨after,.operator n h⟩
   | .aggregate repl path decl opts => do
     let ⟨r,n⟩ ← observe (names s path)
     let ⟨after,h⟩ ← observe (aggregate s repl r decl opts)

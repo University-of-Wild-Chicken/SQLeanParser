@@ -244,7 +244,7 @@ class NullPredicatesCliTests(unittest.TestCase):
         self.assertIn("DEALLOCATE null_boundary", sql)
         self.assertTrue(sql.endswith("ROLLBACK;"))
         failures = [r for r in checker.analysis_boundaries() if r[2] in {"22P02", "22003"}]
-        self.assertTrue(all(r[1] == "valid" for r in failures))
+        self.assertTrue(all(r[1] == "invalid" for r in failures))
 
     def test_postfix_labels_and_nonnull_bits_are_independent_of_operand_nullability(self):
         labels = checker.label_cases()
@@ -320,15 +320,19 @@ class NullPredicatesCliTests(unittest.TestCase):
     def test_boundaries_require_exact_outcomes_and_parser_diagnostics(self):
         failure = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
-        with patch.object(checker, "assert_report") as reports, \
+        diagnostic_report = {"diagnostic": {"code": "postgresql.42883"}}
+        with patch.object(checker, "assert_report", return_value=diagnostic_report) as reports, \
                 patch.object(checker, "invoke", return_value=failure) as invoke:
             self.assertEqual(checker.boundaries(), 3506)
         self.assertEqual(Counter(c.args[1] for c in reports.call_args_list),
-                         {"valid": 660, "invalid": 2828, "unsupported": 11})
+                         {"valid": 661, "invalid": 2831, "unsupported": 7})
+        reports.assert_any_call(["--assurance", "contract", checker.RECORD_PREDICATE],
+                                "valid", "contract", (("?column?", "bool", False),),
+                                profile="sqlean-pg16-record-v0.1")
         self.assertEqual(invoke.call_count, 7)
         for status, exit_, diagnostic in (("rendered", 0, "input.parse"),
                                          ("unsupported", 3, "input.parse"), ("invalid", 1, "coverage.other")):
-            with self.subTest(status=status), patch.object(checker, "assert_report"), \
+            with self.subTest(status=status), patch.object(checker, "assert_report", return_value=diagnostic_report), \
                     patch.object(checker, "invoke", return_value=subprocess.CompletedProcess(
                         [], exit_, json.dumps({"status": status, "diagnostic": {"code": diagnostic}}), "")), \
                     self.assertRaises(AssertionError):

@@ -34,6 +34,7 @@ private def optionFailure (s : State) (opts : List SequenceOption) : Failure :=
   | some (.ownedName [_]) | some (.sequenceName _) => invalid "postgresql.42601" "Invalid standalone sequence option"
   | some (.logged _) => invalid "postgresql.XX000" "PostgreSQL 16 rejects LOGGED or UNLOGGED as a standalone sequence option"
   | some (.numericLiteral ..) => invalid "sequence.numeric_literal" "Sequence options require a signed bigint integer"
+  | some (.asInterval _) => invalid "postgresql.22023" "An interval cannot be a sequence's integer type"
   | some (.asNamed ns) =>
     if ns.length > 2 then unsupported "sequence.type_lookup" "Qualified sequence type needs the current database"
     else

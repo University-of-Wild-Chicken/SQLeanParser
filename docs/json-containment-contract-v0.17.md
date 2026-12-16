@@ -39,11 +39,9 @@ and [containment description](https://www.postgresql.org/docs/16/datatype-json.h
 describe the native structural containment behavior.
 
 The certificate establishes static typing and conservative nullability.
-It does not prove the general JSONB containment evaluation algorithm,
-successful conversion of arbitrary strings, or successful execution.
-A contextually typed malformed JSON string can fail during PostgreSQL
-analysis when the input conversion is attempted; allocation and other
-value-dependent failures are also outside the proof.
+The selected JSONB input function must accept both bare string operands.
+For example, `'{}'::jsonb @> 'x'` fails with `22P02`. The containment
+algorithm and execution of typed expressions remain separate obligations.
 
 `ExprValid.containment` requires independent derivations for both
 operands and the exact admitted signature. The finite checker constructs

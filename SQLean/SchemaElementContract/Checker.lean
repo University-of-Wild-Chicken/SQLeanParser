@@ -31,15 +31,16 @@ private def one (p : Profile) (s : Objects) (fuel : Nat) :
     return ⟨_,.view visible c fresh fits free⟩
   | .sequence c => do
     let ⟨created⟩ ← need (c.create = true) gap
+    let ⟨opts⟩ ← need (c.options.all SequenceContract.regularOption = true) gap
+    let ⟨unique⟩ ← need (c.options.map SequenceContract.optionKey).Nodup (sql "42601")
+    let ⟨unowned⟩ ← need ((SequenceContract.ownedOption c.options).join = none) gap
+    unless c.options.all SequenceContract.numberInRange do throw gap
+    let ⟨bounds⟩ ← need ((SequenceContract.parameters none c.options).legal = true) (sql "22023")
     let ⟨persistence⟩ ← need (c.persistence ≠ .temporary) (sql "42P16")
     let ⟨name⟩ ← need (TableNamespace.idOK c.target.name = true) gap
     let ⟨fresh⟩ ← need ((s.ns.creationSchema,c.target.name) ∉ s.ns.relations)
       (if c.conditional then gap else sql "42P07")
     let ⟨free⟩ ← need ((s.ns.creationSchema,c.target.name) ∉ s.ns.types) gap
-    let ⟨opts⟩ ← need (c.options.all SequenceContract.regularOption = true) gap
-    let ⟨unique⟩ ← need (c.options.map SequenceContract.optionKey).Nodup (sql "42601")
-    let ⟨unowned⟩ ← need ((SequenceContract.ownedOption c.options).join = none) gap
-    let ⟨bounds⟩ ← need ((SequenceContract.parameters none c.options).legal = true) (sql "22023")
     return ⟨_,.sequence created persistence name fresh free opts unique unowned bounds⟩
   | .index i => do
     let ⟨ordinary⟩ ← need (i.concurrently = false) (sql "25001")

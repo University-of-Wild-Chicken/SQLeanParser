@@ -4,8 +4,9 @@ import argparse
 import json
 
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_open_calls
 from check_assurance_cli import assert_report, invoke
-from check_extended_types_cli import database_script
+from check_extended_types_cli import database_script, prepare_inputs
 from check_extract_cli import error_script, null_script
 from check_pagination_cli import ROOT, replay
 from check_postgresql_cli import connection, parse_results, run
@@ -13,6 +14,7 @@ from check_renderer_corpus import parameters
 from generate_interval_field_examples import FIELDS
 
 FIXTURES = ROOT / "fixtures/interval_fields"
+REJECTED_INPUTS = {108, 111, 114, 117, 120, 136, 140, 143}
 
 
 def load_cases():
@@ -50,6 +52,7 @@ def load_cases():
                                             and form["fields"].endswith("second"))
         seen.add(form["fields"])
     assert seen == set(FIELDS)
+    assert REJECTED_INPUTS <= {r["statement_index"] for r in source if r["source"] == "postgres"}
     return rows, source
 
 
@@ -145,15 +148,15 @@ def reject_sqlite(case):
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "interval_fields")
     invalid = [
         "SELECT 1::INTERVAL YEAR",
         "SELECT INTERVAL '1' YEAR = 1",
         "SELECT ARRAY[INTERVAL '1' YEAR] = ARRAY[1]",
     ]
-    unsupported = [
+    qualified = [
         "SELECT INTERVAL '1' SECOND(7)",
         'SELECT NULL::INTERVAL DAY TO SECOND(7)[]',
-        "SELECT unknown_function(INTERVAL '1' YEAR)",
         "SELECT INTERVAL '1' MONTH + TRUE",
     ]
     promoted = [
@@ -161,9 +164,18 @@ def boundaries():
     ]
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported)):
-        for sql in queries:
-            assert_report(["--assurance", "contract", sql], status, "contract")
+    for sql in invalid:
+        assert_report(["--assurance", "contract", sql], "invalid", "contract")
+    precise = "sqlean-pg16-initial-scalar-boundaries-v0.1"
+    for sql, (type_, nullable) in zip(qualified[:2], (("interval second(6)", False),
+                                                   ("interval day to second(6)[]", True)), strict=True):
+        assert_report(["--assurance", "contract", sql], "valid", "contract",
+                      (("interval", type_, nullable),), profile=precise)
+    failure = assert_report(["--assurance", "contract", qualified[2]], "invalid", "contract", profile=precise)
+    assert failure["diagnostic"]["code"] == "postgresql.42883", failure
+    for sql in qualified:
+        assert_report(["--assurance", "contract", "--schema", str(ROOT / "fixtures/crud/schema.json"), sql],
+                      "unsupported", "contract")
     syntax = [
         "SELECT INTERVAL YEAR '1'", "SELECT INTERVAL '1' YEAR(2)",
         "SELECT INTERVAL '1' DAY TO MONTH", "SELECT INTERVAL '1' MONTH TO YEAR",
@@ -177,7 +189,7 @@ def boundaries():
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), report
-    return len(invalid) + len(unsupported) + len(syntax) + len(promoted)
+    return open_count + len(invalid) + 2 * len(qualified) + len(syntax) + len(promoted)
 
 
 def main():
@@ -194,16 +206,22 @@ def main():
         replay("identity", row["sql"])
         postgres.append(replay("postgres", row["sql"])["sql"])
         reject_sqlite(row)
-    # Source statements are certified and rendered only, never sent to a database.
+    # Check analysis only for these source-free interval literals.
+    interval_inputs = []
     for row in source:
         form = row["observed_syntax"]["interval_fields"][0]
         type_ = "interval " + form["fields"]
         if form["precision"] is not None:
             type_ += f"({form['precision']})"
-        assert_report(["--assurance", "contract", row["sql"]], "valid", "contract",
-                      (("interval", type_, False),))
-        for profile in ("identity", "postgres"):
-            replay(profile, row["sql"])
+        replay("identity", row["sql"])
+        invalid = row["source"] == "postgres" and row["statement_index"] in REJECTED_INPUTS
+        for sql in (row["sql"], replay("postgres", row["sql"])["sql"]):
+            interval_inputs.append((sql, "22007" if invalid else "00000"))
+            if invalid:
+                result = assert_report(["--assurance", "contract", sql], "invalid", "contract")
+                assert result["diagnostic"]["code"] == "postgresql.22007", (row, result)
+            else:
+                assert_report(["--assurance", "contract", sql], "valid", "contract", (("interval", type_, False),))
     extra, errors, labels = parameter_cases(), runtime_cases(), label_cases()
     extra_rendered, error_rendered, label_rendered = [], [], []
     for population, rendered in ((extra, extra_rendered), (errors, error_rendered), (labels, label_rendered)):
@@ -217,6 +235,7 @@ def main():
     errors_sql, expected_errors = error_script(errors, error_rendered)
     typmods_sql, typmods = typmod_script()
     with connection(args) as psql:
+        prepare_inputs(psql, interval_inputs)
         for script, expected in ((values_sql, values), (nulls_sql, nulls), (errors_sql, expected_errors)):
             result = run([*psql, "-X", "-q", "-v", "ON_ERROR_STOP=1"], input=script, timeout=120)
             validate_results(parse_results(result.stdout), expected)
@@ -224,12 +243,12 @@ def main():
             result = run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"], input=script, timeout=120)
             assert result.stdout.splitlines() == expected, (result.stdout.splitlines(), expected)
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
-    print("PASS: 50 synthetic and 50 unchanged source interval qualifier certificates/renderings")
+    print("PASS: 50 synthetic interval certificates, 42 source certificates and 8 source input rejections")
     print(f"PASS: {boundary_count} boundaries, 8 parameter modifier cases and 50 SQLite exclusions")
     print(f"PASS: PostgreSQL {version}: {len(values)} values/OIDs, {len(nulls)} SQL-NULL observations, "
           f"{len(metadata)} exact prepared descriptors")
     print(f"PASS: {len(expected_errors)} expected errors and {len(typmods)} exact native typmod integers")
-    print("Scope: finite authored executions; interval input conversion remains a runtime obligation.")
+    print("Scope: source literals are prepared only. Typed TEXT and parameter conversions still require execution.")
 
 
 if __name__ == "__main__":

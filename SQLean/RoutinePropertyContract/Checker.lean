@@ -11,8 +11,9 @@ private def bound (v : Option α) (err : Failure) : Except Failure {x // v = som
   match v with | none => throw err | some x => return ⟨x,rfl⟩
 
 private def number (s : String) : Except Failure {n // exactNumber s = some n} := do
-  if (s.dropPrefix "+").toString.toInt?.any (· ≤ 0) then throw (invalid "postgresql.22023" "COST and ROWS require positive numbers")
-  bound (exactNumber s) (unsupported "routine_property.numeric" "Exact float4 storage is covered for positive integers through 16777216")
+  if Estimate.parse s == some 0 then
+    throw (invalid "postgresql.22023" "COST and ROWS must remain positive after float4 conversion")
+  bound (exactNumber s) (unsupported "routine_property.numeric" "Expected a bounded decimal COST or ROWS literal")
 
 private def property (objects : AlterObjectContract.State) (s : State) (r : Attributes) :
     (a : RoutineProperty) → Except Failure {after // Property objects s r a after}
@@ -43,9 +44,12 @@ private def property (objects : AlterObjectContract.State) (s : State) (r : Attr
     return ⟨_,.support addr auth ty⟩
   | .config c => do
     if let .set n (some v) := c then
-      if keys.contains n.toLower && !GucContract.accepts v true && !GucContract.accepts v false then
-        throw (invalid "postgresql.22023" "Invalid Boolean configuration value")
-    let ⟨after,h⟩ ← bound (configResult s r c) (unsupported "routine_property.config" "Routine settings cover registered Boolean USERSET keys and supplied current values")
+      if accepts (settingName n) v == some false then
+        throw (invalid "postgresql.22023" "Invalid value for the routine setting")
+    if let .configuration (.assign .implicit [n] (.values vals)) := c then
+      if knownKey (settingName n) && vals.length > 1 then
+        throw (invalid "postgresql.22023" "Routine setting takes one value")
+    let ⟨after,h⟩ ← bound (configResult s r c) (unsupported "routine_property.config" "Supply a supported Boolean or quantity setting and its current value when required")
     return ⟨after,.config h⟩
 
 private def properties (objects : AlterObjectContract.State) (s : State) (r : Attributes) :
@@ -55,6 +59,22 @@ private def properties (objects : AlterObjectContract.State) (s : State) (r : At
     let ⟨mid,h⟩ ← property objects s r a
     let ⟨after,rest⟩ ← properties objects s mid tail
     return ⟨after,.cons h rest⟩
+
+/-- ALTER FUNCTION validates singletons in execution order before
+processing the SET and RESET list. Successful independent singleton edits
+are still certified against the written action sequence. -/
+private def executionOrder (items : List RoutineProperty) : List RoutineProperty :=
+  let order := ["volatility","strict","security","leakproof","cost","rows","support","parallel"]
+  order.flatMap (fun t => items.filter (fun p => tag p == some t)) ++ items.filter (fun p => (tag p).isNone)
+
+private def checkActions (procedure : Bool) (items : List RoutineProperty) : Except Failure Unit := do
+  let mut seen := []
+  for p in items do
+    if procedure && !procOK p then
+      throw (invalid "postgresql.42P13" "Invalid attribute in a procedure definition")
+    if let some t := tag p then
+      if seen.contains t then throw (invalid "postgresql.42601" "Conflicting or redundant routine options")
+      seen := t :: seen
 
 def check (catalog : Option AlterObjectContract.State) (facts : Option State) (cmd : AlterRoutineProperties)
     (fuel : Nat) : Except Failure (Certificate catalog facts cmd) := do
@@ -66,17 +86,21 @@ def check (catalog : Option AlterObjectContract.State) (facts : Option State) (c
   let ref := AlterIdentity.routine cmd.kind cmd.identity
   let ⟨sig⟩ ← need (AlterObjectContract.signatureOK ref = true) (unsupported "routine_property.signature" "Input type outside the exact routine identity profile")
   let ⟨loc⟩ ← need (AlterObjectContract.locationOK objects ref = true) (unsupported "routine_property.namespace" "Inaccessible routine namespace")
-  match resolved : AlterObjectContract.candidates objects ref with
+  if cmd.identity.schema.any (!objects.schemas.contains ·) then
+    throw (invalid "postgresql.3F000" "The routine schema does not exist")
+  match resolved : routineCandidates objects cmd with
   | [] => throw (invalid "postgresql.42883" "No such routine")
-  | [_a,_b] | _ :: _ :: _ :: _ => throw (unsupported "routine_property.overload" "Supply argument types to identify an overloaded routine")
+  | [_a,_b] | _ :: _ :: _ :: _ => throw (invalid "postgresql.42725" "Omitting the signature leaves several visible overloads")
   | [target] =>
     let ⟨kind⟩ ← need (AlterObjectContract.rightKind ref target = true) (invalid "postgresql.42809" "Wrong routine kind")
     let ⟨owner⟩ ← need (AlterObjectContract.owns objects target = true) (invalid "postgresql.42501" "Routine ownership is required")
     let ⟨r,entry⟩ ← bound (s.attributes.find? (·.oid == target.oid)) missing
     let ⟨nonempty⟩ ← need (cmd.properties ≠ []) (invalid "routine_property.empty" "Expected at least one routine property")
+    checkActions (target.kind == .procedure) cmd.properties
     let ⟨applicable⟩ ← need (target.kind ≠ .procedure ∨ cmd.properties.all procOK = true)
       (invalid "postgresql.42P13" "Invalid attribute in a procedure definition")
     let ⟨unique⟩ ← need ((cmd.properties.filterMap tag).Nodup) (invalid "postgresql.42601" "Conflicting or redundant routine options")
+    let _ ← properties objects s r (executionOrder cmd.properties)
     let ⟨out,edits⟩ ← properties objects s r cmd.properties
     let ⟨post⟩ ← need (legal objects (updated s out) = true) (unsupported "routine_property.output" "Unrepresentable routine attribute result")
     return ⟨objects,addr,s,env,input,target,sig,loc,resolved,kind,owner,r,entry,nonempty,unique,applicable,out,edits,_,rfl,post⟩

@@ -13,7 +13,7 @@ example : SelectContract.ExprValid [⟨1, ⟨.jsonb, []⟩, false⟩] .empty
     (some ⟨.jsonb, true⟩) [.anonymous 1] :=
   .jsonAccess (selected := ⟨[.jsonb, .int32], .jsonb⟩)
     (.parameter (binding := ⟨1, ⟨.jsonb, []⟩, false⟩) (base := .jsonb)
-      (by simp) rfl rfl) (.int (by decide)) rfl
+      (by simp) rfl rfl) (.int (by decide)) rfl rfl
 
 example : SelectContract.jsonAccessSignature .field
     (.known ⟨.json, false⟩) (.unknown false) =
@@ -89,6 +89,12 @@ private def jsonOperatorInventoryTests : IO Nat := do
 
 def jsonExtractionContractTests : IO Nat := do
   let mut count ← jsonOperatorInventoryTests
+  let rejectedLiteral := "SELECT '{}'::JSON #> 'malformed array' AS v"
+  let rejectedQuery ← expectOk rejectedLiteral (Advanced.parseQuery rejectedLiteral)
+  match SelectContract.checkQuery .basicV32 [] [] rejectedQuery with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.22P02") rejectedLiteral
+  | _ => throw (IO.userError s!"expected invalid input for {rejectedLiteral}")
+  count := count + 1
   let declarations : List (String × Bool × Bool) := [
     ("SMALLINT", true, false), ("INTEGER", true, false), ("BIGINT", false, false),
     ("NUMERIC(8,2)", false, false), ("REAL", false, false), ("DOUBLE PRECISION", false, false),
@@ -118,8 +124,14 @@ def jsonExtractionContractTests : IO Nat := do
         count := count + 1
       for key in ["NULL", "'a'", "'{}'"] do
         let sql := s!"SELECT NULL::{source} {spelling} {key} AS v"
-        SQLean.Tests.assert (sameOutputTypes (← jsonOutput sql) [{name := "v", type := ⟨output, true⟩}])
-          s!"unknown RHS extraction context: {sql}"
+        if isPath && key == "'a'" then
+          let invalid ← expectOk sql (Advanced.parseQuery sql)
+          match SelectContract.checkQuery .basicV32 [] [] invalid with
+          | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.22P02") sql
+          | _ => throw (IO.userError s!"expected invalid path input for {sql}")
+        else
+          SQLean.Tests.assert (sameOutputTypes (← jsonOutput sql) [{name := "v", type := ⟨output, true⟩}])
+            s!"unknown RHS extraction context: {sql}"
         count := count + 1
       for leftNullable in [false, true] do
         for rightNullable in [false, true] do
@@ -171,7 +183,6 @@ def jsonExtractionContractTests : IO Nat := do
     ("SELECT '[10,20]'::JSONB #> '{999999999999999999999999}' AS v", .jsonb),
     ("SELECT 'null'::JSON #> '{}' AS v", .json),
     ("SELECT 'null'::JSON #>> '{}' AS v", .text),
-    ("SELECT '{}'::JSON #> 'malformed array' AS v", .json),
     ("SELECT '{\"a\":{\"b\":1}}'::JSONB -> 'a' ->> 'b' AS v", .text),
     ("SELECT '{\"a\":\"x\"}'::JSONB ->> 'a' || 'y' AS v", .text),
     ("SELECT '{\"a\":1}'::JSONB || '{}'::JSONB ->> 'a' AS v", .text),
@@ -196,8 +207,13 @@ def jsonExtractionContractTests : IO Nat := do
     SQLean.Tests.assert (sameOutputTypes (← jsonOutput sql)
       [{name := "?column?", type := ⟨.jsonb, true⟩}]) s!"nullable subquery JSON operand: {sql}"
     count := count + 1
-  for sql in ["SELECT unknown_function() -> 'a'",
-      "SELECT ROW(1,2) -> 'a'"] do
+  let rowSql := "SELECT ROW(1,2) -> 'a'"
+  let rowQuery ← expectOk rowSql (Advanced.parseQuery rowSql)
+  match SelectContract.checkQuery .basicV37 [] [] rowQuery with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "json_extraction_signature") rowSql
+  | _ => throw (IO.userError rowSql)
+  count := count + 1
+  for sql in ["SELECT unknown_function() -> 'a'"] do
     let query ← expectOk sql (Advanced.parseQuery sql)
     match SelectContract.checkQuery .basicV32 [] [] query with
     | .error (.unsupported _) => pure ()

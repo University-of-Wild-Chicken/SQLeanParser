@@ -52,7 +52,7 @@ private theorem nonnull_valid (containedBy : Bool) :
   .containment (selected := ⟨[.jsonb, .jsonb], .bool⟩)
     (.parameter (binding := ⟨1, ⟨.jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨2, ⟨.jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example (containedBy : Bool) :
     ExprValid params Scope.empty (.containment (numbered 1) (numbered 2) containedBy)
@@ -66,7 +66,7 @@ private theorem nullable_valid (containedBy : Bool) :
   .containment (selected := ⟨[.jsonb, .jsonb], .bool⟩)
     (.parameter (binding := ⟨1, ⟨.jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨3, ⟨.jsonb, []⟩, true⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example (containedBy : Bool) :
     ExprValid params Scope.empty (.containment (numbered 1) (numbered 3) containedBy)

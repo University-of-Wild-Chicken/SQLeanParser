@@ -50,9 +50,10 @@ SQLite VALUES-query rendering retains an explicit Unsupported boundary.
 The authored population contains fifty queries and thirteen boundary fixtures.
 Original and canonical PostgreSQL checks pass 100 row captures, 100 metadata
 captures, 116 exact descriptor positions and 24 separate stage controls. The
-controls distinguish static failures, unsupported coverage and excluded runtime
-conversion or arithmetic failures. Static validity does not establish successful
-literal conversion, scalar-subquery cardinality or arbitrary runtime evaluation.
+controls distinguish static failures, unsupported coverage and runtime errors.
+In particular, `VALUES ('bad'::INTEGER)` fails with `22P02` at analysis.
+Typed TEXT conversions, scalar-subquery cardinality and arithmetic evaluation
+still have runtime obligations.
 Only independently authored SQL is executed by the native harness.
 
 The [authentic source registry](../fixtures/values_queries/CONCRETE_SOURCES.md)

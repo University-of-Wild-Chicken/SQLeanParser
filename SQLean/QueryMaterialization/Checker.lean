@@ -12,7 +12,8 @@ private def observe (result : Result α) : Except Failure {v // result = .ok v} 
   | .error (.outside reason) => throw (gap reason)
   | .ok v => return ⟨v,h⟩
 
-def check (p : Profile) (st : Option State) (site : Option Site) (c : QueryInto) (mode : Mode) (fuel : Nat := 1024) :
+def check (p : Profile) (st : Option State) (site : Option Site) (c : QueryInto) (mode : Mode)
+    (fuel : Nat := 1024) (standalone : Bool := true) :
     Except Failure (Certificate p st site c mode) := do
   if fuel == 0 then throw exhausted
   if single : c.innerInto = none then
@@ -46,7 +47,14 @@ def check (p : Profile) (st : Option State) (site : Option Site) (c : QueryInto)
               throw (sql "42501")
         throw (sql "0A000")
       throw (invalid "query_materialization.catalog" "Inconsistent relation inventory or physical defaults")
-    | _, _ => throw (gap "Supply the relation inventory and effective physical defaults")
+    | _, _ =>
+      if view : c.materialized = true then
+        if persist : c.destination.persistence = .unlogged then
+          if standalone && mode == .create && standaloneSource c.query then
+            if let .ok _ := checkQuery p [] [] c.query fuel then
+              have _refuted : ¬ Nonempty (Certificate p st site c mode) := unlogged_no_certificate view persist
+              throw (sql "0A000")
+      throw (gap "Supply the relation inventory and effective physical defaults")
   throw (sql "42601")
 
 end SQLean.QueryMaterialization

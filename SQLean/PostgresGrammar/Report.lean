@@ -32,7 +32,8 @@ def GrammarTree.statementFamilies (grammar : Grammar) (names : Array (String × 
 
 /-- JSON is an inspectable report of an in-process proof-carrying result,
 not an independently serialized proof object. -/
-def reportMode (mode : RawParseMode) (source : String) (fuel : Nat := 1000000) (proveRejection := false) : Lean.Json × UInt32 :=
+def reportMode (mode : RawParseMode) (source : String) (fuel : Nat := 1000000) (proveRejection := false)
+    (includePreorder := false) : Lean.Json × UInt32 :=
   let common : List (String × Lean.Json) := [
     ("profile", toJson "postgresql-16.15-grammar-v0.1"),
     ("postgresqlCommit", toJson "f0595c3d839debdb140903621c1b44a4f4d86256"),
@@ -50,10 +51,12 @@ def reportMode (mode : RawParseMode) (source : String) (fuel : Nat := 1000000) (
         parsed.grammatical.tree.statementFamilies Generated.grammar Generated.nonterminals
         else []
       let root := if mode == .default then [] else [("fragmentRoot", toJson mode.fragmentName)]
-      (Lean.Json.mkObj (common ++ root ++ [
+      let ids := parsed.grammatical.tree.productionIds
+      let preorder := if includePreorder then [("productionPreorder", toJson ids)] else []
+      (Lean.Json.mkObj (common ++ root ++ preorder ++ [
         ("status", toJson "grammar-accepted"),
         ("evidence", toJson "context-free-derivation"),
-        ("productionIds", toJson parsed.grammatical.tree.productionIds.eraseDups),
+        ("productionIds", toJson ids.eraseDups),
         ("statementFamilies", toJson families),
         ("sourcePreservation", toJson "exact"),
         ("sql", toJson parsed.render), ("tokens", toJson tokens)]), 0)

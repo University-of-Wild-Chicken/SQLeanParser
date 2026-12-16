@@ -26,12 +26,20 @@ CASES = [
     ("ALTER OPERATOR app.%++% (integer,integer) SET (RESTRICT = eqsel)","invalid","42P13"),
     ("ALTER OPERATOR app.%~% (NONE,integer) SET (JOIN = eqjoinsel)","invalid","42P13"),
     ("ALTER OPERATOR app.=== (integer,bigint) SET (RESTRICT = NONE)","invalid","42883"),
+    ("DROP OPERATOR a.b.~ (NONE,integer)","invalid","0A000"),
+    ("DROP OPERATOR a.b.c.~ (NONE,integer)","invalid","42601"),
+    ("ALTER OPERATOR a.b.~ (NONE,integer) SET (JOIN = NONE)","invalid","0A000"),
     ("DROP OPERATOR app.=== (integer, integer)","invalid","42501",READER),
     ("DROP OPERATOR app.=== (integer,integer)","invalid","2BP01",ADMIN,"CREATE VIEW app.dep_op AS SELECT 1 OPERATOR(app.===) 2 AS flag"),
     ("DROP OPERATOR app.=== (integer,integer) CASCADE","unsupported",None),
     ("DROP OPERATOR app.=== (integer,integer)","valid",None,OWNER,"DROP VIEW app.dep_op"),
     ("DROP OPERATOR IF EXISTS app.=== (integer,integer), app.%~% (NONE,integer)","valid",None),
     ("DROP OPERATOR app.!== (integer,integer), app.%++% (integer,integer) RESTRICT","valid",None),
+    ("DROP OPERATOR app.%~% (NONE,SETOF int)","valid",None,ADMIN,
+     "CREATE OPERATOR app.%~% (RIGHTARG=int,FUNCTION=int4um)"),
+    ("DROP OPERATOR app.!== (SETOF int,int), app.%++% (int,SETOF int)","valid",None,ADMIN,
+     "CREATE OPERATOR app.!== (LEFTARG=int,RIGHTARG=int,FUNCTION=int4ne);"
+     "CREATE OPERATOR app.%++% (LEFTARG=int,RIGHTARG=int,FUNCTION=int4pl)"),
     ("DROP AGGREGATE app.total(integer)","invalid","42501",READER),
     ("DROP AGGREGATE app.plain(integer)","invalid","42809"),
     ("DROP AGGREGATE IF EXISTS app.missing_aggr(integer)","valid",None),
@@ -58,12 +66,14 @@ def bootstrap(db):
 def names(values):
     return "("+",".join("'"+v+"'" for v in values)+")"
 
-def snapshot(db,actor,*,routine_names=FUNCS,type_names=TYPES):
+def snapshot(db,actor,*,routine_names=FUNCS,type_names=TYPES,with_database=False):
     def q(sql):
         return json.loads(native(db,PATH+f"SET ROLE {actor};"+sql))
     s=q("""SELECT json_build_object('superuser',rolsuper,'searchPath',current_schemas(true),
         'usableSchemas',ARRAY(SELECT nspname FROM pg_namespace WHERE has_schema_privilege(oid,'USAGE') ORDER BY 1))
         FROM pg_roles WHERE rolname=current_user""")
+    if with_database:
+        s["identityScope"] = {"database":native(db,"SELECT current_database()"),"anchors":[]}
     s.update(closedTypes=type_names, closedFunctions=routine_names, casts=[], transforms=[], languages=[])
     s["types"]=q(f"""SELECT json_agg(json_build_object('oid',t.oid::bigint,'schema',nspname,'name',typname,'kind',typtype,
         'owned',pg_has_role(typowner,'USAGE'),'usage',has_type_privilege(t.oid,'USAGE'),'defined',typisdefined,'pinned',t.oid<12000,
@@ -100,14 +110,15 @@ def main():
                 for case in CASES:
                     source,status,code=case[:3];actor=case[3] if len(case)>3 else ADMIN
                     if len(case)>4: native(db,case[4])
-                    before=snapshot(db,actor); path.write_text(json.dumps({"tables":[],"operatorObjectState":before}))
+                    before=snapshot(db,actor,with_database=True)
+                    path.write_text(json.dumps({"tables":[],"operatorObjectState":before}))
                     sql=canonical(source) if render else source
                     proc=invoke(["--assurance","contract","--schema",str(path)],stdin=sql)
                     assert proc.stdout,(sql,proc.stderr)
                     report=json.loads(proc.stdout)
                     assert (report["status"],report.get("profile"),proc.returncode)==(status,PROFILE,EXIT_CODES[status]),(sql,report)
                     native(db,PATH+f"SET ROLE {actor};"+("BEGIN;" if status=="unsupported" else "")+sql+(";ROLLBACK" if status=="unsupported" else ""),code)
-                    after=snapshot(db,actor)
+                    after=snapshot(db,actor,with_database=True)
                     expected=report["outputOperatorObjectState"] if status=="valid" else before
                     for k,v in after.items(): assert expected[k]==v,(sql,k,expected[k],v)
                     count+=1

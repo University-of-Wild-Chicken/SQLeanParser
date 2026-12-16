@@ -101,7 +101,9 @@ class DerivedContractTests(unittest.TestCase):
             self.assertEqual(checker.boundaries(), 18)
         calls = check.call_args_list
         self.assertEqual([sum(call.args[1] == status for call in calls)
-                          for status in ("invalid", "unsupported", "valid")], [8, 4, 6])
+                          for status in ("invalid", "unsupported", "valid")], [8, 1, 9])
+        self.assertEqual(sum(call.kwargs.get("profile") == "sqlean-pg16-derived-query-v0.1"
+                             for call in calls), 3)
         count = next(call for call in calls if call.args[0][-1] == checker.COUNT_DERIVED)
         self.assertEqual(count.args[1:], ("valid", "contract", (("n", "bigint", False),)))
         self.assertEqual(count.kwargs["profile"], "sqlean-pg16-nested-aggregates-v0.1")

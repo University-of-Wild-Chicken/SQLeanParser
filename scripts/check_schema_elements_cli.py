@@ -82,6 +82,7 @@ def main():
             (header+"CREATE TABLE account(id int) CREATE VIEW public.v AS SELECT 1 AS v","42P15"),
             (header+"CREATE SEQUENCE seq CREATE SEQUENCE seq","42P07"),
             (header+"CREATE SEQUENCE seq INCREMENT 0","22023"),
+            (header+"CREATE TEMP SEQUENCE seq START -10","22023"),
             (header+"CREATE SEQUENCE seq CACHE 2 CACHE 3","42601"),
             (header+"CREATE INDEX CONCURRENTLY ix ON account(id) CREATE TABLE account(id int)","25001"),
         ]:
@@ -92,7 +93,7 @@ def main():
         outer["relations"]=[["pg_temp_9","account"]]
         path.write_text(json.dumps({"tables":[],"schemaState":schema,"tableNamespace":outer}))
         check(pg,path,header+"CREATE VIEW v AS SELECT id FROM account CREATE TABLE account(id int)","unsupported")
-    print("Checked seven multistatement schema creations and seven native errors in original and canonical SQL, "
+    print("Checked seven multistatement schema creations and eight native errors in original and canonical SQL, "
           "including child execution order, owners, columns, indexes, and sequence parameters.")
 
 

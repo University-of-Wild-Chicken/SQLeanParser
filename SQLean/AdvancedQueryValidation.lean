@@ -1,6 +1,6 @@
 import SQLean.AdvancedSyntax
 import SQLean.AdvancedCatalog
-import SQLean.SelectContract.ScalarSignatures
+import SQLean.SelectContract.PgScalarSignatures
 
 /-! Bounded, schema-aware checks for the advanced query syntax. Certificates in
 this module certify the stated executable static checks. They do not establish
@@ -105,8 +105,15 @@ private def commonType (left right : ExprType) : Except ValidationError ExprType
 private def contextual (type : ExprType) (expected : SqlType) : SqlType :=
   type.getD expected.asNullable
 
-private def boolean (type : ExprType) : Bool :=
-  type.isNone || (finishType type).base == .bool
+private def booleanPredicate (expr : Expr) (type : ExprType) : Bool :=
+  match expr with
+  | .literal (.text raw) => SelectContract.LiteralInput.boolean raw
+  | _ => type.isNone || (finishType type).base == .bool
+
+private def rowCount (expr : Expr) (type : ExprType) : Bool :=
+  match expr with
+  | .literal (.text raw) => SelectContract.LiteralInput.classify .int64 raw == .accepted
+  | _ => type.isNone || (finishType type).numeric
 
 /-- The compatibility tier retains its old numeric families, while preserving
 the new opaque built-ins. Consult the independent scalar signatures for their
@@ -197,7 +204,7 @@ private def expressionName : Expr → Name
   | .aggregate .max _ _ => "max"
   | .subscript base _ => expressionName base
   | .array _ | .arrayQuery _ => "array"
-  | .pgScalar (.treat target) _ => SelectContract.typeNameLabel target.base.name
+  | .pgScalar (.treat target) _ | .pgScalar (.modifiedTreat target _) _ => SelectContract.typeNameLabel target.base.name
   | .pgScalar (.modifiedTypeLiteral target ..) _ => SelectContract.typeNameLabel target
   | .pgScalar (.groupingValue _) _ => "grouping"
   | .pgScalar (.jsonArrayQuery ..) _ => "json_array"
@@ -358,24 +365,25 @@ private def distinctOrder (keys order : List Expr) : Bool := Id.run do
   return true
 
 mutual
-  private def queryTables : Nat → Query → List Name
+  /-- Syntactic relation references, before CTE or catalog lookup. -/
+  def queryTableReferences : Nat → Query → List (Option Name × Name)
     | 0, _ => []
     | fuel + 1, query =>
-      query.ctes.flatMap (fun c => queryTables fuel c.query) ++
+      query.ctes.flatMap (fun c => queryTableReferences fuel c.query) ++
       query.orderBy.flatMap (fun o => exprTables fuel o.expr) ++
       query.limit.toList.flatMap (exprTables fuel) ++
       query.offset.toList.flatMap (exprTables fuel) ++
       match query.body with
-      | .namedWindows s _ es => queryTables fuel {body := .select s} ++ es.flatMap (exprTables fuel)
-      | .fetchWithTies q => queryTables fuel q
+      | .namedWindows s _ es => queryTableReferences fuel {body := .select s} ++ es.flatMap (exprTables fuel)
+      | .fetchWithTies q => queryTableReferences fuel q
       | .values rows => rows.flatMap (fun row => row.flatMap (exprTables fuel))
-      | .set _ _ left right => queryTables fuel left ++ queryTables fuel right
+      | .set _ _ left right => queryTableReferences fuel left ++ queryTableReferences fuel right
       | .select select =>
         (select.source.toList.flatMap (fromTables fuel)) ++
         (select.items.flatMap fun item => match item with | .all .. => [] | .expression e _ => exprTables fuel e) ++
         select.whereClause.toList.flatMap (exprTables fuel) ++
         select.having.toList.flatMap (exprTables fuel) ++ select.groupBy.flatMap (exprTables fuel)
-  private def exprTables : Nat → Expr → List Name
+  private def exprTables : Nat → Expr → List (Option Name × Name)
     | 0, _ => []
     | fuel + 1, expr => match expr with
       | .distinctFrom l r _ | .overlap l r | .containment l r _ | .jsonExistence _ l r | .jsonAccess _ l r | .regex l r _ _ | .concat l r | .quantifiedComparison _ _ l r | .binary _ l r | .pattern l r _ | .filteredAggregate l r | .nullIf l r => exprTables fuel l ++ exprTables fuel r
@@ -388,22 +396,25 @@ mutual
           otherwise.toList.flatMap (exprTables fuel)
       | .inList arg values => exprTables fuel arg ++ values.flatMap (exprTables fuel)
       | .between arg lower upper _ => exprTables fuel arg ++ exprTables fuel lower ++ exprTables fuel upper
-      | .inQuery arg query | .quantifiedQuery _ _ arg query => exprTables fuel arg ++ queryTables fuel query
-      | .exists query | .scalarQuery query | .arrayQuery query => queryTables fuel query
+      | .inQuery arg query | .quantifiedQuery _ _ arg query => exprTables fuel arg ++ queryTableReferences fuel query
+      | .exists query | .scalarQuery query | .arrayQuery query => queryTableReferences fuel query
       | _ => []
-  private def fromTables : Nat → From → List Name
+  private def fromTables : Nat → From → List (Option Name × Name)
     | 0, _ => []
     | fuel + 1, source => match source with
       | .decorated base _ args => fromTables fuel base ++ args.flatMap (exprTables fuel)
-      | .table name _ _ schema => if schema.isNone then [name] else []
+      | .table name _ _ schema => [(schema,name)]
       | .xmlTable _ args .. => args.flatMap (exprTables fuel)
       | .functionTable _ calls => calls.flatMap (exprTables fuel)
       | .rangeFunction call .. => exprTables fuel call
-      | .derivedAnonymous query _ => queryTables fuel query
-      | .derived query _ _ _ => queryTables fuel query
+      | .derivedAnonymous query _ => queryTableReferences fuel query
+      | .derived query _ _ _ => queryTableReferences fuel query
       | .join _ left right condition => fromTables fuel left ++ fromTables fuel right ++
         match condition with | .on expr => exprTables fuel expr | _ => []
 end
+
+private def queryTables (fuel : Nat) (q : Query) : List Name :=
+  (queryTableReferences fuel q).filterMap fun (ns,n) => if ns.isNone then some n else none
 
 private def simpleRecursiveSource : Nat → From → Bool
   | 0, _ => false
@@ -558,6 +569,11 @@ mutual
         (checkCTELockExpr fuel names)
 end
 
+private def checkContextInputs : SelectContract.LiteralInput.Outcome → Except ValidationError Unit
+  | .refused code => invalid ("PostgreSQL " ++ code ++ " in literal input conversion")
+  | .outside => invalid "This contextual literal needs a type-specific input rule"
+  | .accepted => pure ()
+
 mutual
   /-- Infer an expression under inner-to-outer lexical scopes. Fuel exhaustion is
 an explicit validation error. Parameter declarations are supplied by the caller. -/
@@ -584,7 +600,14 @@ an explicit validation error. Parameter declarations are supplied by the caller.
         ensure sourceSchema.isNone "schema-qualified columns require the independent SELECT contract"
         pure (some (← resolveColumn scopes qualifier name).1.type)
       | .binary op left right =>
-        let left ← inferExpr fuel schema params scopes aggregates left
+        let lhs ← inferExpr fuel schema params scopes aggregates left
+        if op == .and || op == .or then
+          ensure (booleanPredicate left lhs) "Boolean operator requires a Boolean left operand"
+          let rhs ← inferExpr fuel schema params scopes aggregates right
+          ensure (booleanPredicate right rhs) "Boolean operator requires a Boolean right operand"
+          return some (if (contextual lhs .bool).isNullable || (contextual rhs .bool).isNullable
+            then .nullable .bool else .bool)
+        let left := lhs
         let right ← inferExpr fuel schema params scopes aggregates right
         ensure (!((left.toList ++ right.toList).any SqlType.isArray))
           "array operators require exact element identities; use the independent contract tier"
@@ -603,6 +626,9 @@ an explicit validation error. Parameter declarations are supplied by the caller.
           match SelectContract.binarySignature op (some (← familyExact left)) (some (← familyExact right)) with
           | some type => pure (familyResult type)
           | none => invalid "incompatible binary operand types"
+      | .unary .not (.literal (.text raw)) =>
+        ensure (SelectContract.LiteralInput.boolean raw) "Invalid input syntax for type boolean"
+        pure (some .bool)
       | .unary op arg =>
         let arg ← inferExpr fuel schema params scopes aggregates arg
         ensure (!(arg.isNone && op == .neg)) "ambiguous negation of untyped NULL; add a cast"
@@ -629,6 +655,10 @@ an explicit validation error. Parameter declarations are supplied by the caller.
         | none => invalid "LIKE/ILIKE requires text operands"
       | .cast arg target =>
         ensure (validDataType target) "invalid type modifiers"
+        if let .literal (.text spelling) := arg then
+          if let some base := SelectContract.concreteType target then
+            if let .refused code := SelectContract.LiteralInput.classify base spelling then
+              invalid ("PostgreSQL " ++ code ++ " in literal input conversion")
         let arg ← inferExpr fuel schema params scopes aggregates arg
         let type := target.sqlType
         match arg with
@@ -649,7 +679,10 @@ an explicit validation error. Parameter declarations are supplied by the caller.
         invalid "containment requires exact operator-family resolution; use the independent contract tier"
       | .extract .. =>
         invalid "EXTRACT requires exact temporal overload resolution; use the independent contract tier"
-      | .pgScalar (.operatorCall ..) _ | .pgScalar (.quantifiedOperator ..) _ => invalid rangeRequiresDescriptor
+      -- AT TIME ZONE changes its result type with the exact temporal input.
+      -- Use the same descriptor bridge as explicit PostgreSQL operators.
+      | .pgScalar .atTimeZone _ | .pgScalar (.operatorCall ..) _ | .pgScalar (.quantifiedOperator ..) _ =>
+        invalid rangeRequiresDescriptor
       | .pgScalar .. | .substring .. =>
         invalid "SUBSTRING requires exact argument normalization and overload resolution; use the independent contract tier"
       | .overlap .. =>
@@ -674,27 +707,37 @@ an explicit validation error. Parameter declarations are supplied by the caller.
         invalid "named functions require exact binding and default metadata; use the independent contract tier"
       | .call name args =>
         let types ← args.mapM (inferExpr fuel schema params scopes aggregates)
-        match SelectContract.callSignature name (SelectContract.scalarInputs args (← types.mapM (Option.mapM familyExact))) with
-        | some result => pure (familyResult (some result))
+        let inputs := SelectContract.scalarInputs args (← types.mapM (Option.mapM familyExact))
+        match SelectContract.callSignature name inputs with
+        | some result => do
+            checkContextInputs (SelectContract.functionLiteralInputs name inputs
+              (args.map SelectContract.functionStringLiteral) (args.all SelectContract.castOperand))
+            pure (familyResult (some result))
         | none => invalid "unsupported scalar function/conditional signature"
       | .coalesce args =>
         let types ← args.mapM (inferExpr fuel schema params scopes aggregates)
         match SelectContract.coalesceSignature (SelectContract.scalarInputs args (← types.mapM (Option.mapM familyExact))) with
-        | some result => pure (familyResult (some result))
+        | some result => do
+            checkContextInputs (SelectContract.commonLiteralInputs result.base (args.map SelectContract.pgStringLiteral))
+            pure (familyResult (some result))
         | none => invalid "unsupported scalar function/conditional signature"
       | .greatest args =>
         let types ← args.mapM (inferExpr fuel schema params scopes aggregates)
         ensure (!(types.filterMap id).any SqlType.isArray)
           "array ordering requires exact element identities; use the independent contract tier"
         match SelectContract.extremumSignature (SelectContract.scalarInputs args (← types.mapM (Option.mapM familyExact))) with
-        | some result => pure (familyResult (some result))
+        | some result => do
+            checkContextInputs (SelectContract.commonLiteralInputs result.base (args.map SelectContract.pgStringLiteral))
+            pure (familyResult (some result))
         | none => invalid "unsupported scalar function/conditional signature"
       | .least args =>
         let types ← args.mapM (inferExpr fuel schema params scopes aggregates)
         ensure (!(types.filterMap id).any SqlType.isArray)
           "array ordering requires exact element identities; use the independent contract tier"
         match SelectContract.extremumSignature (SelectContract.scalarInputs args (← types.mapM (Option.mapM familyExact))) with
-        | some result => pure (familyResult (some result))
+        | some result => do
+            checkContextInputs (SelectContract.commonLiteralInputs result.base (args.map SelectContract.pgStringLiteral))
+            pure (familyResult (some result))
         | none => invalid "unsupported scalar function/conditional signature"
       | .nullIf left right =>
         let ta ← inferExpr fuel schema params scopes aggregates left
@@ -703,7 +746,9 @@ an explicit validation error. Parameter declarations are supplied by the caller.
           "array equality requires exact element identities; use the independent contract tier"
         match SelectContract.nullIfSignature (SelectContract.scalarInput left (← ta.mapM familyExact))
             (SelectContract.scalarInput right (← tb.mapM familyExact)) with
-        | some result => pure (familyResult (some result))
+        | some result => do
+            checkContextInputs (SelectContract.commonLiteralInputs result.base ([left, right].map SelectContract.pgStringLiteral))
+            pure (familyResult (some result))
         | none => invalid "unsupported NULLIF equality signature"
       | .caseExpr operand branches otherwise =>
         let operandType ← match operand with
@@ -725,7 +770,13 @@ an explicit validation error. Parameter declarations are supplied by the caller.
             (SelectContract.scalarInputs (branches.map Prod.fst) conditions)
             (SelectContract.scalarInputs (branches.map Prod.snd) results)
             ((otherwise.map fun expr => SelectContract.scalarInput expr elseExact).getD (.unknown true)) with
-        | some result => pure (familyResult (some result))
+        | some result => do
+            checkContextInputs (SelectContract.caseLiteralInputs
+              (operand.map fun expr => SelectContract.scalarInput expr operandExact)
+              (branches.map fun pair => SelectContract.pgStringLiteral pair.1) result.base
+              (otherwise.bind SelectContract.pgStringLiteral)
+              (branches.map fun pair => SelectContract.pgStringLiteral pair.2))
+            pure (familyResult (some result))
         | none => invalid "incompatible CASE conditions or results"
       | .rowNumber _ => invalid "ROW_NUMBER requires the window projection contract"
       | .countAll =>
@@ -743,8 +794,8 @@ an explicit validation error. Parameter declarations are supplied by the caller.
       | .filteredAggregate aggregate predicate =>
         ensure (aggregates && aggregateCall aggregate) "FILTER requires one aggregate call"
         let type ← inferExpr fuel schema params scopes true aggregate
-        let predicate ← inferExpr fuel schema params (aggregateScopes scopes) false predicate
-        ensure (boolean predicate) "FILTER requires a Boolean predicate"
+        let cond ← inferExpr fuel schema params (aggregateScopes scopes) false predicate
+        ensure (booleanPredicate predicate cond) "FILTER requires a Boolean predicate"
         pure type
       | .inList arg values =>
         ensure (!values.isEmpty) "IN requires a nonempty list"
@@ -819,7 +870,7 @@ an explicit validation error. Parameter declarations are supplied by the caller.
         | .on predicate =>
           ensure (kind != .cross) "CROSS JOIN cannot have ON"
           let type ← inferExpr fuel schema params (unextended :: outer) false predicate
-          ensure (boolean type) "JOIN ON requires Boolean predicate"
+          ensure (booleanPredicate predicate type) "JOIN ON requires Boolean predicate"
           appendScopes (if kind == .right || kind == .full then nullableScope left else left)
             (if kind == .left || kind == .full then nullableScope right else right)
         | .none =>
@@ -888,7 +939,7 @@ an explicit validation error. Parameter declarations are supplied by the caller.
       let scopes := scope :: outer
       if let some predicate := select.whereClause then
         let type ← inferExpr fuel schema params scopes false predicate
-        ensure (boolean type) "WHERE requires Boolean predicate"
+        ensure (booleanPredicate predicate type) "WHERE requires Boolean predicate"
       let items ← select.items.flatMapM fun item => do
         match item with
         | .expression expr alias =>
@@ -919,7 +970,7 @@ an explicit validation error. Parameter declarations are supplied by the caller.
         ensure (finishType type).equalityComparable "DISTINCT ON requires an equality-comparable type"
       if let some predicate := select.having then
         let type ← inferExpr fuel schema params scopes true predicate
-        ensure (boolean type) "HAVING requires Boolean predicate"
+        ensure (booleanPredicate predicate type) "HAVING requires Boolean predicate"
       let grouped := !groups.isEmpty || select.having.isSome ||
         items.any (fun item => hasAggregate fuel item.expr) || order.any (hasAggregate fuel) || keys.any (hasAggregate fuel)
       checkRowLocks fuel select grouped locking
@@ -983,7 +1034,7 @@ an explicit validation error. Parameter declarations are supplied by the caller.
       -- Negative values and NULL behavior are execution/dialect obligations.
       for bound in query.limit.toList ++ query.offset.toList do
         let type ← inferExpr fuel schema params outer false bound
-        ensure (type.isNone || (finishType type).numeric)
+        ensure (rowCount bound type)
           "pagination requires a numeric or NULL expression outside local row scope"
       match query.body with
       | .namedWindows s ds es =>

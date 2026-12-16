@@ -14,19 +14,6 @@ structure RegistryValid (profile : Profile) (catalog : Catalog) (reg : Registry)
   inventory : reg.wellFormed = true
   definitions : ∀ r ∈ reg.definitions, RoutineContract.Certificate profile catalog r {registry := some reg}
 
-/-- PostgreSQL disallows subqueries, aggregates and set-returning calls at a
-CALL argument site. This operand fragment includes bound parameters. -/
-def operand : Advanced.Expr → Bool
-  | .null | .literal _ | .decimal _ | .parameter _ => true
-  | .unary _ e | .cast e _ => operand e
-  | .binary _ a b => operand a && operand b
-  | .array es => es.attach.all (fun e =>
-      have : sizeOf e.val < sizeOf es := List.sizeOf_lt_of_mem e.property
-      operand e.val)
-  | _ => false
-termination_by e => sizeOf e
-decreasing_by all_goals (simp_all <;> omega)
-
 /-- These expressions reach SetToDefault before routine lookup. AT TIME ZONE
 passes the zone to timezone() first. The cast case uses the grammar's built-in
 integer name, whose target lookup succeeds independently of user types. -/
@@ -50,6 +37,17 @@ inductive ArgumentsValid (profile : Profile) (catalog : Catalog) (params : Selec
       (tail : ArgumentsValid profile catalog params args inputs refs) :
       ArgumentsValid profile catalog params (arg :: args) (scalarInput arg t :: inputs) (uses ++ refs)
 
+theorem ArgumentAnalysis.Fails.excludesArguments (bad : ArgumentAnalysis.Fails free args issue) :
+    ¬ ArgumentsValid p catalog params args inputs uses := by
+  intro valid
+  induction bad generalizing inputs uses with
+  | here _ excluded =>
+    cases valid with
+    | cons allowed _ _ _ => simp [excluded] at allowed
+  | later _ _ ih =>
+    cases valid with
+    | cons _ _ _ tail => exact ih tail
+
 inductive Valid (profile : Profile) (catalog : Catalog) (params : SelectContract.ParameterEnv)
     (reg : Registry) (cmd : ProcedureCall) : Routine → List Parameter → List OutputColumn → Prop where
   | invoke (first : rejectsDefault cmd = false) (arity : cmd.arguments.length ≤ 100) (environment : WellFormedEnvironment catalog params)
@@ -67,6 +65,12 @@ structure Certificate (profile : Profile) (catalog : Catalog) (params : SelectCo
   uses : List Parameter
   output : List OutputColumn
   valid : Valid profile catalog params registry cmd definition uses output
+
+theorem ArgumentAnalysis.Fails.excludesCall (bad : ArgumentAnalysis.Fails free cmd.arguments issue) :
+    ¬ Nonempty (Certificate p catalog params env cmd) := by
+  rintro ⟨cert⟩
+  cases cert.valid with
+  | invoke _ _ _ _ _ _ args _ _ _ _ => exact bad.excludesArguments args
 
 theorem defaultHasNoCertificate (bad : rejectsDefault cmd = true) :
     ¬ Nonempty (Certificate p catalog params env cmd) := by

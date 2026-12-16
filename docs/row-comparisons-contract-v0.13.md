@@ -41,10 +41,10 @@ attempt value-dependent refinement. The native examples exercise these
 [distinct row-comparison behaviors](https://www.postgresql.org/docs/16/functions-comparisons.html#ROW-WISE-COMPARISON),
 without claiming a general evaluation theorem.
 
-Bare string and NULL fields receive the scalar operator's context. That
-establishes admissible type conversion, not successful input parsing:
-malformed literal contents can fail when PostgreSQL analyzes or evaluates
-the query. Other runtime failures remain outside the static certificate.
+Each field pair selects a scalar operator. A bare string must pass the
+selected input function for its field. For example, `ROW('x', 2) = ROW(1, 2)`
+fails with `22P02` during analysis. The same check applies to row-valued
+`IS DISTINCT FROM`. Typed expressions can still fail during execution.
 
 Standalone row values, nested composite fields, row-valued IN, composite
 columns and quantified row subqueries require a separate record-type

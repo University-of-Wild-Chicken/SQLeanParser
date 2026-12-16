@@ -2,13 +2,29 @@ import SQLean.WrittenDomainContract.Spec
 namespace SQLean.WrittenDomainContract
 open Advanced
 
-def check (s : State) (cmd : WrittenDomain) : Evaluation (Certificate s cmd) := do
+/-- Both positive and negative results refer to the same ordered evaluation.
+Unknown input facts cannot produce a rejection certificate. -/
+inductive Decision (s : State) (cmd : WrittenDomain) where
+  | accepted (cert : Certificate s cmd)
+  | rejected (code : String) (consistent : legal s = true)
+      (first : evaluate s cmd = .error (.rejected code))
+      (impossible : ¬ ∃ after, Transition s cmd after)
+  | uncovered (obligation : String)
+
+def decideDomain (s : State) (cmd : WrittenDomain) : Decision s cmd :=
   if h₀ : legal s = true then
     match h : evaluate s cmd with
-    | .error issue => throw issue
+    | .error (.rejected code) => .rejected code h₀ h (noSuccessor h)
+    | .error (.uncovered why) => .uncovered why
     | .ok after =>
-      if h₁ : legal after = true then return ⟨after,h₀,h,h₁⟩ else .error (.uncovered "consistent successor")
-  else .error (.uncovered "consistent catalog")
+      if h₁ : legal after = true then .accepted ⟨after,h₀,h,h₁⟩ else .uncovered "consistent successor"
+  else .uncovered "consistent catalog"
+
+def check (s : State) (cmd : WrittenDomain) : Evaluation (Certificate s cmd) :=
+  match decideDomain s cmd with
+  | .accepted cert => .ok cert
+  | .rejected code _ _ _ => .error (.rejected code)
+  | .uncovered why => .error (.uncovered why)
 
 def Registered (cmd : WrittenDomain) : Option State → Type
   | none => Empty

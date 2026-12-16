@@ -8,7 +8,8 @@ against pg_catalog. Explicit user-schema type names keep their identity. -/
 private def builtinRoutineName : TypeName → TypeName
   | .named none "refcursor" => .named (some "pg_catalog") "refcursor"
   | .named none "bpchar" => .named (some "pg_catalog") "bpchar"
-  | .named none n => if ["int4range","int8range","numrange","tsrange","tstzrange","daterange"].contains n then
+  | .named none n =>
+    if SelectContract.stockRanges.any (fun (r,m) => r.name == n || m.name == n) then
       .named (some "pg_catalog") n else .named none n
   | .array t => .array (builtinRoutineName t)
   | other => other
@@ -110,9 +111,8 @@ def candidates (reg : Registry) (cmd : ProcedureCall) := visibleBy callSignature
 def exact (args : List ScalarInput) (r : Routine) : Bool :=
   args.map (fun a => a.base.map ScalarType.unmodified) == (callSignature r).map some
 
-/-- Only known exact signatures win in an overloaded set. A sole candidate
-also accepts implicit casts, untyped NULL, and string inputs to string types.
-Other literal input functions and non-exact overload rankings remain open. -/
+/-- These conversions apply without running a target input function.
+Unknown strings for other target types are checked after overload selection. -/
 def coerces : ScalarInput → ScalarType → Bool
   | .known t, target => implicitCast t.base target
   | .unknown true, _ => true
@@ -174,7 +174,141 @@ def defaultCall (r : Routine) (cmd : ProcedureCall) (args : List ScalarInput) : 
   return (args.zip types).all (fun (v,t) => coerces v t) &&
     ((List.range types.length).drop args.length).all (fun i => (r.defaults.lookup i).isSome)
 
+/-- A CALL candidate has pg_proc input identity and a possibly different
+list of effective types at the written operand positions. -/
+structure Offered where
+  routine : Routine
+  types : List ScalarType
+  expanded : Bool
+
+private def stockAtom : ScalarType → Bool
+  | .smallInt | .int32 | .int64 | .numeric _ | .real | .doublePrecision
+  | .text | .varchar _ | .bool => true
+  | _ => false
+
+private def stockType (t : ScalarType) : Bool :=
+  match t.unmodified with
+  | .array a => stockAtom a
+  | a => stockAtom a
+
+private def canRank (r : Routine) : Bool :=
+  r.arguments.all RoutineContract.inputOnly &&
+  (r.defaults.isEmpty || !r.arguments.any (·.mode == .variadic)) &&
+  r.typeColumns.isEmpty && r.writtenTypes.isEmpty && (signature r).length == r.arguments.length &&
+  (signature r).all stockType && (RoutineContract.variadicElement r).isOk
+
+private def offer (cmd : ProcedureCall) (r : Routine) : Option Offered := do
+  let types := signature r
+  let .ok var := RoutineContract.variadicElement r | none
+  if let some elem := var then
+    if !cmd.variadic then
+      -- A named call cannot address unnamed expanded elements.
+      guard cmd.namedArguments.isEmpty
+      let fixed := types.dropLast
+      guard (cmd.arguments.length > fixed.length)
+      return ⟨r, fixed ++ List.replicate (cmd.arguments.length - fixed.length) elem, true⟩
+  let positions ← namedPositions? r cmd
+  let offered ← positions.mapM (fun i => types[i]?)
+  return ⟨r, offered, false⟩
+
+/-- Earlier namespaces take precedence on equal effective argument lists.
+Within one namespace an explicit fixed signature hides one that expanded
+a variadic array to that same list. -/
+private def offers (reg : Registry) (cmd : ProcedureCall) : List Offered := Id.run do
+  let path := cmd.schema.map List.singleton |>.getD reg.searchPath
+  let named := (visibleNamed reg cmd).filterMap (offer cmd)
+  return named.filter fun o =>
+    let same := named.filter (·.types == o.types)
+    let first := path.find? (fun ns => same.any (·.routine.schema == some ns))
+    o.routine.schema == first &&
+      (!o.expanded || !(same.any (fun c => c.routine.schema == first && !c.expanded)))
+
+/-- Keep the largest count of matches at known positions. The second
+pass may count a preferred target in the same type category. -/
+private def strongest (args : List ScalarInput) (choices : List Offered)
+    (preferred : Bool) : List Offered :=
+  let score := fun (c : Offered) => ((args.zip c.types).filter fun (a,t) =>
+    a.base.any fun b => b.unmodified == t ||
+      (preferred && typeCategory b == typeCategory t && preferredType t)).length
+  let best := (choices.map score).foldl max 0
+  choices.filter (score · == best)
+
+/-- Resolve all unknown positions against the same remaining candidates.
+A category conflict, or an empty intersection of slot preferences, leaves
+the whole set for PostgreSQL's common-known-type tie breaker. -/
+private def narrowUnknown (args : List ScalarInput) (choices : List Offered) : List Offered :=
+  let fits := fun (i : Nat) (t : ScalarType) =>
+    let slot := choices.filterMap (fun o => o.types[i]?)
+    let category := typeCategory t
+    let compatible := if slot.any ScalarType.isString then t.isString
+      else slot.all (fun s => typeCategory s == category)
+    compatible && (preferredType t || !(slot.any (fun s => typeCategory s == category && preferredType s)))
+  let retained := choices.filter fun c => (args.zip c.types).zipIdx.all fun ((a,t),i) =>
+    a.base.isSome || fits i t
+  if retained.isEmpty then choices else retained
+
+private def choose (args : List ScalarInput) (choices : List Offered) : Option Offered := do
+  let best := strongest args (strongest args choices false) true
+  let filtered := narrowUnknown args best
+  if let [winner] := filtered then return winner
+  let known := args.filterMap (fun a => a.base.map ScalarType.unmodified)
+  let first :: rest := known | none
+  guard (known.length < args.length && rest.all (· == first))
+  let [winner] := filtered.filter (fun c => c.types.all (implicitCast first)) | none
+  return winner
+
+inductive Ranking where
+  | selected (r : Routine)
+  | absent
+  | ambiguous
+  | badInput (code : String)
+  | outside
+
+/-- Input-only procedure lookup in the stock cast matrix. Conversion to
+a selected target must still admit each operand. In particular unknown
+non-NULL strings cannot skip the target's literal input check. -/
+private def rankWhen (kind : Routine → Bool) (reg : Registry) (cmd : ProcedureCall) (inputs : List ScalarInput) : Ranking := Id.run do
+  let named := visibleNamed reg cmd
+  unless namesInOrder cmd && ordinaryCall cmd && inputs.length == cmd.arguments.length &&
+      !named.isEmpty && named.all (fun r => kind r && canRank r) && inputs.all (fun i => i.base.all stockType) do return .outside
+  let eligible := (offers reg cmd).filter fun o =>
+    (inputs.zip o.types).all fun (arg,t) => acceptsInput arg t
+  if eligible.isEmpty then return .absent
+  let some winner := choose inputs eligible | return .ambiguous
+  -- parse_func.c checks the position of a named VARIADIC argument
+  -- after selecting the best signature, before coercing its inputs.
+  if cmd.variadic && !cmd.namedArguments.isEmpty then
+    let some slots := namedPositions? winner.routine cmd | return .outside
+    if slots.getLast? != some (inputs.length - 1) then return .absent
+  for ((arg,t),expr) in (inputs.zip winner.types).zip cmd.arguments do
+    unless coerces arg t do
+      let .unknown false := arg | return .outside
+      let .literal (.text text) := expr | return .outside
+      match LiteralInput.classify t text with
+      | .accepted => pure ()
+      | .refused state => return .badInput state
+      | .outside => return .outside
+  return .selected winner.routine
+
+/-- A same-named scalar overload whose parameter list excludes a
+supplied named slot cannot compete with the procedure. Restrict this
+elimination to fixed input-only signatures with a known argument map. -/
+def rank (reg : Registry) (cmd : ProcedureCall) :=
+  rankWhen (fun r => r.result == .procedure ||
+    (!cmd.namedArguments.isEmpty && !cmd.variadic && r.defaults.isEmpty &&
+      r.arguments.all (·.mode == .input) && (namedPositions? r cmd).isNone)) reg cmd
+
+/-- A scalar expression shares the ordinary overload search with CALL.
+Restrict the entire candidate set before ranking, so a hidden procedure
+or a function with output parameters cannot be silently dropped. -/
+def rankScalar := rankWhen fun r => (r.result matches .scalar _) && r.arguments.all (·.mode == .input)
+
+theorem rankedUnique {reg cmd inputs r other}
+    (a : rank reg cmd inputs = .selected r) (b : rank reg cmd inputs = .selected other) : r = other :=
+  Ranking.selected.inj (a.symm.trans b)
+
 inductive Binding (reg : Registry) (cmd : ProcedureCall) (inputs : List ScalarInput) : Routine → Prop where
+  | ranked (selected : rank reg cmd inputs = .selected r) : Binding reg cmd inputs r
   | named (present : cmd.namedArguments ≠ []) (ordering : namesInOrder cmd = true)
       (sole : visibleNamed reg cmd = [r]) (ordinary : cmd.variadic = false ∧ r.arguments.any (·.mode == .variadic) = false)
       (bound : namedPositions? r cmd = some positions) (coercions : namedCoercions r positions inputs = true) :
@@ -220,4 +354,91 @@ structure FunctionBinding (reg : Registry) (names : List Name) (args : List Adva
   /-- Arguments with distinct explicit collations require collation reconciliation. -/
   ordinaryCollation : args.length ≤ 1 ∨ uniformDefaultExprs args = true
 
+end SQLean.CallContract
+
+/-! Errors in the argument expression precede lookup of the CALL target.
+Top-level SQL, SQL routines and PL/pgSQL use different variable scopes.
+Only traverse expressions whose first transformed operand is known. -/
+namespace SQLean.CallContract
+open Advanced SelectContract
+
+/-- PostgreSQL disallows subqueries, aggregates and set-returning calls at a
+CALL argument site. This operand fragment includes bound parameters. -/
+def operand : Advanced.Expr → Bool
+  | .null | .literal _ | .decimal _ | .parameter _ => true
+  | .unary _ e | .cast e _ => operand e
+  | .binary _ a b => operand a && operand b
+  | .array es => es.attach.all (fun e =>
+      have : sizeOf e.val < sizeOf es := List.sizeOf_lt_of_mem e.property
+      operand e.val)
+  | _ => false
+termination_by e => sizeOf e
+decreasing_by all_goals (simp_all <;> omega)
+
+namespace ArgumentAnalysis
+
+inductive Issue where
+  | defaultValue | subquery | column | logicalType
+  deriving BEq, DecidableEq
+
+def Issue.diagnostic : Issue → Diagnostic
+  | .defaultValue => ⟨"postgresql.42601","DEFAULT is not allowed in a CALL argument"⟩
+  | .subquery => ⟨"postgresql.0A000","A CALL argument cannot contain a subquery"⟩
+  | .column => ⟨"postgresql.42703","The CALL argument name has no visible binding"⟩
+  | .logicalType => ⟨"postgresql.42804","A Boolean operand is required"⟩
+
+/-- These literals transform without resolving a user-defined type,
+operator or function. Their coercion to a formal type happens later. -/
+def literal : Advanced.Expr → Bool
+  | .null | .literal (.bool _) => true
+  | .literal (.int n) => n ≤ 2147483647
+  | .literal (.text s) => !s.contains (Char.ofNat 0)
+  | _ => false
+
+/-- SubLink checks placement before transforming either argument.
+ANY(array) is a scalar-array operator, so its left input is processed first.
+Type name lookup can precede transformation of an explicit cast input. -/
+def first (unbound : Name → Bool) : Advanced.Expr → Option Issue
+  | .setToDefault => some .defaultValue
+  | .column none n none =>
+    if !n.isEmpty && n.utf8ByteSize ≤ 63 && unbound n then some .column else none
+  | .scalarQuery _ | .arrayQuery _ | .exists _ | .inQuery .. | .quantifiedQuery ..
+  | .pgScalar (.quantifiedOperator _ _ true) [_,.scalarQuery _] => some .subquery
+  | .between .setToDefault .. | .pgScalar (.symmetricBetween _) [.setToDefault,_,_] =>
+    some .defaultValue
+  | .binary op a b =>
+    if op == .and || op == .or then
+      match a with
+      | .literal (.int n) => if n ≤ 2147483647 then some .logicalType else none
+      | .literal (.bool _) | .null => first unbound b
+      | _ => first unbound a
+    else if literal a then first unbound b else first unbound a
+  | .unary _ a | .isNull a _ | .collate a _ | .fieldSelect a _
+  | .pattern a .. | .regex a .. | .concat a _ | .distinctFrom a .. | .inList a _
+  | .quantifiedComparison _ _ a _ | .pgScalar (.booleanTest ..) [a]
+  | .pgScalar (.document _) [a] | .pgScalar (.jsonTest ..) [a]
+  | .pgScalar (.normalized ..) [a] | .pgScalar (.quantifiedOperator _ _ false) [a,_] =>
+    first unbound a
+  | _ => none
+
+inductive Fails (unbound : Name → Bool) : List Advanced.Expr → Issue → Prop where
+  | here (error : first unbound a = some issue) (excluded : operand a = false) :
+      Fails unbound (a :: rest) issue
+  | later (ok : literal a = true) (next : Fails unbound rest issue) :
+      Fails unbound (a :: rest) issue
+
+def check? (unbound : Name → Bool) :
+    (args : List Advanced.Expr) → Option {why // Fails unbound args why}
+  | [] => none
+  | a :: rest => do
+    if ok : literal a = true then
+      let next ← check? unbound rest
+      return ⟨_,.later ok next.property⟩
+    match h : first unbound a with
+    | some why =>
+      if excluded : operand a = false then return ⟨why,.here h excluded⟩
+      none
+    | none => none
+
+end ArgumentAnalysis
 end SQLean.CallContract

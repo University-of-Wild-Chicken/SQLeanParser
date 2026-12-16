@@ -478,4 +478,6 @@ instance : DecidableEq QueryBody := exactQueryBodyDecEq
 instance : DecidableEq Query := exactQueryDecEq
 instance : DecidableEq CTE := exactCTEDecEq
 
+deriving instance DecidableEq for RenameArgumentMode, RoutineTargetType, RoutineTargetArg, LabelTarget, SecurityLabel
+
 end SQLean.Advanced

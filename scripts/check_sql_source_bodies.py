@@ -11,7 +11,10 @@ import subprocess
 
 from check_assurance_cli import EXE
 from check_typed_raw_modes_cli import EXITS
-from check_postgresql_cli import connection
+from tempfile import TemporaryDirectory
+from check_postgresql_cli import connection, sql_literal
+from check_language_routines_cli import PROC_ROW, SNAPSHOT_SQL
+from check_plpgsql_source_bodies import language_catalog, checked_statement
 from check_procedure_call_cli import native
 from check_plpgsql_source_bodies import LANGUAGE, ROUTINE, SOURCES
 from check_vendored_postgresql_cli import select_definitions
@@ -44,12 +47,18 @@ def definitions():
                 yield str(path.relative_to(SOURCES)), index, text.count("\n", 0, start) + 1, sql
 
 
-def replay(binary, item):
-    path, index, line, sql = item
+def typed_script(binary, sql):
     proc = subprocess.run([binary, "--postgres-typed"], input=sql, capture_output=True, text=True, timeout=45)
     report = json.loads(proc.stdout)
+    assert proc.returncode == EXITS[report["status"]] and not proc.stderr, (sql, proc)
+    return report
+
+
+def replay(binary, item):
+    path, index, line, sql = item
+    report = typed_script(binary, sql)
     status = report["status"]
-    assert proc.returncode == EXITS[status] and not proc.stderr, (path, line, proc)
+    initial = {}
     if status == "typed":
         (item,) = report["statements"]
         ast = item["ast"]
@@ -62,14 +71,23 @@ def replay(binary, item):
         else:
             node = ast["routineDeclaration"]["definition"]["parsedBody"]
         body = "typed" if isinstance(node, dict) and SQL_BODIES.intersection(node) else "declaration-only"
+        routine = next(iter(ast.values()))
+        name = routine.get("definition", routine)["name"]
         canonical = item["canonical"]
         result = item["static"]
         stage = item.get("definitionBody", {}).get("stage")
+        if "bodyAssurance" in result:
+            # Keep the invocation cohort independent of the CREATE verdict.
+            printed, = typed_script(binary, canonical)["statements"]
+            assert printed["definitionBody"] == item["definitionBody"]
+            initial = {"source": result, "canonical": printed["static"]}
+            result = result["bodyAssurance"]
     else:
         body, result, stage, canonical = "rejected", {"status": status}, None, None
     return {"source": path, "statement": index, "line": line, "sqlSha256": hashlib.sha256(sql.encode()).hexdigest(),
-            "body": body, "contract": result["status"], "contractProfile": result.get("profile"),
+            "name": name if status == "typed" else None, "body": body, "contract": result["status"], "contractProfile": result.get("profile"),
             **({"definitionBody": stage} if stage else {}),
+            **({"initialCreationContract": initial} if initial else {}),
             **({"diagnostic": result["diagnostic"]["code"]} if result.get("diagnostic") else {}),
             **({"parseError": report.get("diagnostic", status)} if body == "rejected" else {})}, canonical
 
@@ -117,12 +135,57 @@ def client_bodies(args, templates):
     return expanded, evidence
 
 
-def creation_states(args, declarations):
-    # The server receives source text as data. EXECUTE sends exactly the selected
-    # CREATE to PostgreSQL, including its normal validator. Each attempt rolls back.
-    setup = """SELECT current_setting('server_version_num'), current_setting('check_function_bodies');
+# Every system relation column referenced by these SQL bodies. Only expose
+# this projection when none of its consumers requests a complete row. Obtain
+# names, types and nullability from the native cluster before any CREATE.
+SYSTEM_COLUMNS = {
+    "pg_roles": ["oid", "rolname", "rolcanlogin", "rolreplication"],
+    "pg_db_role_setting": ["setdatabase", "setrole", "setconfig"],
+    "pg_database": ["oid", "datname"],
+    "pg_user_mapping": ["umuser", "umserver", "umoptions"],
+    "pg_foreign_server": ["oid", "srvname"],
+    "pg_class": ["oid", "relname"],
+}
+
+
+def projection_sql(declarations):
+    used = {name: fields for name, fields in SYSTEM_COLUMNS.items()
+            if any(re.search(rf"(?i)\b{name}\b", sql) for sql in declarations)}
+    for name in used:
+        assert all("*" not in sql for sql in declarations if re.search(rf"(?i)\b{name}\b", sql)), name
+    return f"""
+        WITH requested AS (SELECT key AS rel, jsonb_array_elements_text(value) AS col
+                           FROM jsonb_each({sql_literal(json.dumps(used))}::jsonb)),
+        projected AS (
+            SELECT c.relname AS name, json_agg(json_build_object(
+                'name', a.attname, 'nullable', NOT a.attnotnull,
+                'type', CASE t.typname WHEN 'oid' THEN 'pg_catalog.oid' WHEN '_text' THEN 'text[]'
+                                       ELSE t.typname::text END) ORDER BY a.attnum) AS columns
+            FROM requested r JOIN pg_class c ON c.relname=r.rel AND c.relnamespace='pg_catalog'::regnamespace
+            JOIN pg_attribute a ON a.attrelid=c.oid AND a.attname=r.col AND NOT a.attisdropped
+            JOIN pg_type t ON t.oid=a.atttypid AND t.typnamespace='pg_catalog'::regnamespace
+            GROUP BY c.relname
+        ) SELECT COALESCE(jsonb_agg(projected ORDER BY name),'[]') FROM projected;"""
+
+
+def creation_states(args, declarations, names):
+    # Take the pg_proc and namespace snapshot in the same backend as each
+    # rolled-back CREATE. The observation never calls the created routine.
+    values = ",".join(map(sql_literal, names))
+    snapshot = SNAPSHOT_SQL.format(existing=f"p.proname IN ({values})")
+    setup = f"""SELECT current_setting('server_version_num'), current_setting('check_function_bodies');
         CREATE FUNCTION pg_temp.observe_sql_declaration(command text) RETURNS text LANGUAGE plpgsql AS $body$
-        BEGIN EXECUTE command; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $body$;"""
+        BEGIN
+            BEGIN EXECUTE command; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE || '|'; END;
+            RETURN '00000|' || (SELECT encode(convert_to(details::text, 'UTF8'), 'hex') FROM (
+                {PROC_ROW} WHERE NOT EXISTS
+                (SELECT 1 FROM before_create old WHERE old.oid=p.oid AND old.version=p.xmin)
+            ) AS added(details));
+        END $body$;
+        CREATE TEMP TABLE before_create AS SELECT oid, xmin AS version FROM pg_proc;
+        CREATE UNIQUE INDEX ON before_create(oid);
+        {snapshot};
+        {projection_sql(declarations)}"""
     script = [setup]
     for index, sql in enumerate(declarations):
         assert is_sql_routine(sql), (index, sql)
@@ -132,14 +195,177 @@ def creation_states(args, declarations):
     with connection(args) as pg:
         result = subprocess.run([*pg, "-XqAt", "-v", "ON_ERROR_STOP=1"], input="\n".join(script),
                                 text=True, capture_output=True, check=True, timeout=150)
-    header, *lines = result.stdout.splitlines()
+    header, snapshot, projection, *lines = result.stdout.splitlines()
     assert header == "160015|on" and len(lines) == len(declarations), (header, len(lines), result.stderr)
-    states = []
+    catalog = language_catalog(snapshot, names)
+    catalog["tables"] = json.loads(projection)
+    for table in catalog["tables"]:
+        assert sorted(c["name"] for c in table["columns"]) == sorted(SYSTEM_COLUMNS[table["name"]]), table
+    catalog["languageRoutineState"].update(closedLanguages=["sql"], registerSql=True)
+    states, records = [], []
     for index, line in enumerate(lines):
-        ordinal, state = line.split("|")
+        ordinal, state, stored = line.split("|")
         assert int(ordinal) == index and re.fullmatch(r"[0-9A-Z]{5}", state), line
+        assert bool(stored) == (state == "00000"), (line, declarations[index])
         states.append(state)
-    return states
+        records.append(json.loads(bytes.fromhex(stored)) if stored else None)
+    return states, records, catalog
+
+
+def compare_creations(binary, sqls, states, records, catalog, rows):
+    with TemporaryDirectory() as directory, ThreadPoolExecutor(6) as pool:
+        path = Path(directory) / "creation.json"
+        path.write_text(json.dumps(catalog))
+        def registration(sql):
+            return checked_statement(binary, path, sql)["static"]
+        results = list(pool.map(registration, sqls))
+    counts = Counter()
+    for index, (result, state, observed) in enumerate(zip(results, states, records, strict=True)):
+        form = "source" if index < len(rows) else "canonical"
+        row = rows[index % len(rows)]
+        if result.get("stage") == "sql-creation" or result.get("profile") == "sqlean-pg16-language-routines-v0.1":
+            status = result["status"]
+            comparison = {"status": status, "diagnostic": result.get("diagnostic")}
+            if status == "valid":
+                assert state == "00000" and result["outputRoutine"] == observed, (sqls[index], result, state, observed)
+                comparison["matchedProcRow"] = observed
+            elif status == "invalid":
+                assert state != "00000" and result["diagnostic"]["code"] == "postgresql." + state, (sqls[index], result, state)
+            else:
+                assert status == "unsupported", result
+        else:
+            status = "unsupported"
+            comparison = {"status": status, "diagnostic": {"code": "sql.inline_registration"}}
+        if row.get("diagnostic") == "routine_polymorphic_invocation":
+            # The implicit fresh-cluster registration and the explicit
+            # snapshot must independently reproduce the same pg_proc row.
+            fresh = row["initialCreationContract"][form]
+            assert row["definitionBody"] == "polymorphic-raw-body" and state == "00000"
+            assert fresh["stage"] == result["stage"] == "sql-creation"
+            assert fresh["status"] == status == "valid" and fresh["outputRoutine"] == observed
+            assert fresh["profile"] == result["profile"] and fresh["evidence"] == result["evidence"]
+            body = dict(fresh["bodyAssurance"])
+            # The invocation judgment and explicit creation catalog remain
+            # unchanged. Compare the conditional type derivation separately.
+            obligation = body.pop("staticContract")
+            if form == "source":
+                rendered = row["initialCreationContract"]["canonical"]["bodyAssurance"]
+                assert obligation == rendered.get("staticContract"), (sqls[index], obligation, rendered)
+            assert obligation["kind"] == "polymorphic" and obligation["stage"] == "conditional-sql-body"
+            assert obligation["conditions"] and obligation["obligations"]
+            assert obligation["specialization"]["callerSupplied"] is False
+            family = body.pop("polymorphicFamily")
+            assert obligation["resultTypes"] == family["outputShape"]["resultTypes"]
+            assert len(obligation["inputs"]) == len(observed["args"])
+            assert "staticContract" not in result["bodyAssurance"]
+            assert family["count"] == len(family["vectors"]) > 0
+            row.setdefault("initialPolymorphicFamily", {})[form] = family
+            if form == "canonical":
+                assert family == row["initialPolymorphicFamily"]["source"]
+            assert body == result["bodyAssurance"] and body["stage"] == "sql-body"
+            assert body["status"] == row["contract"] == "unsupported"
+            assert body["profile"] == row["contractProfile"] and body["diagnostic"]["code"] == row["diagnostic"]
+            row["initialCreationContract"][form] = {
+                k: fresh.get(k) for k in ("stage", "status", "profile", "evidence", "diagnostic")}
+        else:
+            assert "initialCreationContract" not in row
+        row.setdefault("creationContracts", {})[form] = comparison
+        counts[form + "/" + status] += 1
+        if form == "canonical":
+            assert status == row["creationContracts"]["source"]["status"], row
+    return counts
+
+
+# The polymorphic and concrete declarations have identical body SQL. Only
+# the concrete validator must resolve the missing relation during creation.
+CONTROL_CASES = [
+    ("CREATE FUNCTION sqlean_poly(anyelement) RETURNS anyelement LANGUAGE SQL "
+     "AS $$SELECT a FROM sqlean_missing_relation$$", "00000"),
+    ("CREATE FUNCTION sqlean_concrete(int) RETURNS int LANGUAGE SQL "
+     "AS $$SELECT a FROM sqlean_missing_relation$$", "42P01"),
+    ("CREATE FUNCTION sqlean_plain(int) RETURNS int LANGUAGE SQL AS $$SELECT $1$$", "00000"),
+    ("CREATE FUNCTION sqlean_default(a int DEFAULT 1) RETURNS int LANGUAGE SQL AS $$SELECT a$$", "00000"),
+    ("CREATE FUNCTION sqlean_no_fn(int) RETURNS int LANGUAGE SQL AS $$SELECT sqlean_missing_fn($1)$$", "42883"),
+    ("CREATE FUNCTION sqlean_no_type(sqlean_missing_type) RETURNS int LANGUAGE SQL AS $$SELECT 1$$", "42704"),
+    ("CREATE FUNCTION sqlean_inline(a int) RETURNS int RETURN a + 1", "00000"),
+    ("CREATE FUNCTION sqlean_inline_poly(a anyelement) RETURNS anyelement RETURN a", "42P13"),
+    ("CREATE FUNCTION sqlean_inline_atomic(a int) RETURNS int BEGIN ATOMIC SELECT a; END", "00000"),
+    ("CREATE FUNCTION sqlean_cte() RETURNS int LANGUAGE SQL "
+     "AS $$WITH sqlean_missing_relation AS (SELECT 1 AS a) SELECT a FROM sqlean_missing_relation$$", "00000"),
+    ("CREATE FUNCTION sqlean_limit(a int) RETURNS int LANGUAGE SQL AS $$SELECT a LIMIT 1$$", "00000"),
+    ("CREATE FUNCTION sqlean_window(a int) RETURNS int LANGUAGE SQL WINDOW AS $$SELECT $1$$", "00000"),
+    ("CREATE FUNCTION sqlean_row(OUT a int, OUT b numeric) LANGUAGE SQL AS $$SELECT (1, 2.5)$$", "00000"),
+    ("CREATE FUNCTION sqlean_wrong_result() RETURNS int LANGUAGE SQL AS $$SELECT 'untyped'$$", "42P13"),
+    ("CREATE FUNCTION sqlean_missing_operand(text) RETURNS void LANGUAGE SQL "
+     "AS $$SELECT sqlean_missing_fn('test', 'v' || $1)$$", "42883"),
+    ("CREATE FUNCTION sqlean_page(a int, n int) RETURNS int LANGUAGE SQL "
+     "AS $$SELECT a LIMIT n + 1 OFFSET sqlean_page.n::bigint$$", "00000"),
+    ("CREATE FUNCTION sqlean_shadow(n int) RETURNS int LANGUAGE SQL "
+     "AS $$SELECT n FROM generate_series(1, 5) g(n) LIMIT sqlean_shadow.n$$", "00000"),
+    ("CREATE FUNCTION sqlean_tx() RETURNS void LANGUAGE SQL AS $$BEGIN; COMMIT$$", "00000"),
+    ("CREATE FUNCTION sqlean_tx() RETURNS void LANGUAGE SQL AS $$SELECT 1; ROLLBACK$$", "00000"),
+    ("CREATE FUNCTION sqlean_tx() RETURNS int LANGUAGE SQL AS $$COMMIT; SELECT 1$$", "00000"),
+    ("CREATE FUNCTION sqlean_tx() RETURNS void LANGUAGE SQL BEGIN ATOMIC COMMIT; END", "0A000"),
+    ("CREATE FUNCTION sqlean_values() RETURNS int LANGUAGE SQL AS $$VALUES (1), ('23')$$", "00000"),
+    ("CREATE FUNCTION sqlean_values() RETURNS int LANGUAGE SQL AS $$VALUES (1), ('x')$$", "22P02"),
+    ("CREATE FUNCTION sqlean_values() RETURNS int LANGUAGE SQL BEGIN ATOMIC VALUES ('x'), (2); END", "22P02"),
+    ("CREATE FUNCTION sqlean_values() RETURNS void LANGUAGE SQL AS $$VALUES (1), ('2147483648')$$", "22003"),
+    ("CREATE FUNCTION sqlean_default(a boolean DEFAULT 'yes') RETURNS boolean LANGUAGE SQL AS $$SELECT a$$", "00000"),
+    ("CREATE FUNCTION sqlean_default(a int DEFAULT 'abc') RETURNS int RETURN a", "22P02"),
+    ("CREATE FUNCTION sqlean_default(a int DEFAULT '2147483648') RETURNS int LANGUAGE SQL AS $$SELECT a$$", "22003"),
+    ("CREATE FUNCTION sqlean_default(a int DEFAULT FALSE) RETURNS int LANGUAGE SQL ROWS 3 AS $$SELECT a$$", "42804"),
+    ("CREATE FUNCTION sqlean_default(a int DEFAULT 1) RETURNS int LANGUAGE SQL ROWS 3 RETURN a", "22023"),
+    ("CREATE FUNCTION sqlean_default(a int, b int DEFAULT a) RETURNS int RETURN a", "42703"),
+    ("CREATE FUNCTION sqlean_cast(bigint) RETURNS int LANGUAGE SQL AS $$SELECT $1$$", "00000"),
+    ("CREATE FUNCTION sqlean_cast(a int) RETURNS text RETURN a", "00000"),
+    ("CREATE FUNCTION sqlean_cast(a numeric) RETURNS smallint BEGIN ATOMIC SELECT a; END", "00000"),
+    ("CREATE FUNCTION sqlean_cast(a numeric[]) RETURNS int[] LANGUAGE SQL AS $$SELECT a$$", "00000"),
+    ("CREATE FUNCTION sqlean_cast(OUT x int, OUT y text) LANGUAGE SQL AS $$SELECT 1::bigint, 2$$", "00000"),
+    ("CREATE FUNCTION sqlean_cast() RETURNS boolean LANGUAGE SQL AS $$SELECT 1$$", "42P13"),
+    ("CREATE FUNCTION sqlean_cast() RETURNS int LANGUAGE SQL AS $$SELECT false$$", "42P13"),
+]
+
+
+def control_comparisons(args, binary):
+    # The numeric result rule needs all 30 directed pairs. The two Boolean
+    # casts are explicit-only. String destinations use the I/O fallback.
+    with connection(args) as pg:
+        casts = native(pg, """
+            WITH nums AS (SELECT unnest(ARRAY[20,21,23,700,701,1700]) AS id)
+            SELECT (SELECT count(*) FROM pg_cast c JOIN nums a ON a.id = c.castsource
+                    JOIN nums b ON b.id = c.casttarget WHERE a.id <> b.id AND c.castcontext IN ('a','i')),
+                   (SELECT count(*) FROM pg_cast WHERE (castsource,casttarget) IN ((16,23),(23,16))
+                    AND castcontext = 'e'),
+                   (SELECT count(*) FROM pg_type WHERE oid IN (19,25,1042,1043) AND typcategory = 'S')
+        """)
+        assert casts == "30|2|4", casts
+    sqls, wanted = map(list, zip(*CONTROL_CASES, strict=True))
+    names = sorted({word for sql in sqls for word in re.findall(r"\bsqlean_\w+", sql)})
+    states, records, catalog = creation_states(args, sqls, names)
+    assert states == wanted, (states, wanted)
+    with TemporaryDirectory() as directory:
+        path = Path(directory) / "controls.json"
+        path.write_text(json.dumps(catalog))
+        for sql, state, record in zip(sqls, states, records, strict=True):
+            result = checked_statement(binary, path, sql)["static"]
+            if " WINDOW AS " in sql:
+                assert result["profile"] == "sqlean-pg16-language-routines-v0.1", result
+            else:
+                assert result["stage"] == "sql-creation" and result["bodyAssurance"]["stage"] == "sql-body", result
+            if state == "00000":
+                assert result["status"] == "valid" and result["outputRoutine"] == record, (sql, result, record)
+            else:
+                assert result["status"] == "invalid" and result["diagnostic"]["code"] == "postgresql." + state, (sql, result)
+        # An open inventory cannot establish absence. Exercise the exact same SQL.
+        snapshot = catalog["languageRoutineState"]
+        snapshot["closedTypes"] = False
+        snapshot["visibleRelations"] = None
+        snapshot["closedRoutines"].remove("sqlean_missing_fn")
+        path.write_text(json.dumps(catalog))
+        for case in [1, 4, 5]:
+            result = checked_statement(binary, path, sqls[case])["static"]
+            assert result["status"] == "unsupported", (sqls[case], result)
+    return {"nativeComparisons": len(sqls), "openCatalogDeferrals": 3}
 
 
 def main():
@@ -150,6 +376,7 @@ def main():
     args = parser.parse_args()
     binary = args.binary.resolve()
     digest = hashlib.sha256(binary.read_bytes()).hexdigest()
+    controls = control_comparisons(args, binary)
     templates = []
     commit, files, selected = select_definitions(definitions(), is_sql_routine, client_templates=templates)
     expanded, clients = client_bodies(args, templates)
@@ -162,7 +389,17 @@ def main():
         observations = list(pool.map(lambda item: replay(binary, item), items))
     rows, canonical = map(list, zip(*observations, strict=True))
     assert all(canonical), "a declaration lacks a typed canonical form"
-    states = creation_states(args, [entry[3] for entry in items] + canonical)
+    sqls = [entry[3] for entry in items] + canonical
+    # Extra names only widen the native overload inventory. The checker
+    # establishes each referenced name independently from the SQL AST.
+    names = sorted({row["name"] for row in rows} |
+                   {word.lower() for text in sqls for word in re.findall(r"\b([a-zA-Z_][a-zA-Z_0-9]*)\s*\(", text)})
+    states, records, catalog = creation_states(args, sqls, names)
+    registration = compare_creations(binary, sqls, states, records, catalog, rows)
+    assert sum("initialCreationContract" in row for row in rows) == 90
+    assert {t["name"] for t in catalog["tables"]} == SYSTEM_COLUMNS.keys()
+    assert registration == {f"{form}/{status}": count for form in ("source", "canonical")
+                            for status, count in (("valid", 255), ("invalid", 179))}, registration
     changes = []
     for row, form, source_state, canonical_state in zip(rows, canonical, states[:len(rows)], states[len(rows):], strict=True):
         row.update(canonicalSha256=hashlib.sha256(form.encode()).hexdigest(), nativeCreateSqlstate=source_state,
@@ -184,11 +421,12 @@ def main():
               "definitionReplay": {"serverVersion": "160015", "postgresSha256": hashlib.sha256(
                   (args.local_bin / "postgres").read_bytes()).hexdigest(), "driverSha256": hashlib.sha256(
                   Path(__file__).read_bytes()).hexdigest(),
+                  "registrationControls": controls, "registrationCounts": registration, "registrationCatalog": catalog,
                   "environment": "Fresh initdb catalog, stock search path and check_function_bodies=on. "
                                  "Each CREATE is rolled back. Routine bodies are never invoked.",
-                  "staticComparison": "Each SQLean result uses its reported contract profile with the CLI's empty "
-                                      "table catalog. Native CREATE also resolves the destination schema and "
-                                      "uses the cluster's built-in system relations.",
+                  "staticComparison": "The contract field preserves the separate body verdict when present. "
+                                      "Initial creation checks and explicit registration use independent catalogs. "
+                                      "Native CREATE resolves the destination schema and built-in relations.",
                   "sourceSqlstates": dict(sorted(Counter(r["nativeCreateSqlstate"] for r in rows).items())),
                   "canonicalSqlstates": dict(sorted(Counter(r["nativeCanonicalCreateSqlstate"] for r in rows).items())),
                   "contractAndNativeCreate": dict(sorted(Counter(
@@ -208,6 +446,7 @@ def main():
         args.report_json.parent.mkdir(parents=True, exist_ok=True)
         args.report_json.write_text(json.dumps(report, indent=2) + "\n")
     assert not changes, changes
+    print(f"SQL creation comparisons: {dict(registration)}")
     print(f"PostgreSQL 16.15 CREATE validated {len(rows)} source and {len(rows)} canonical forms: "
           f"{report['definitionReplay']['sourceSqlstates']}")
     print(f"{len(rows)} SQL routine declarations, {report['bodies']}, empty catalog {report['emptyCatalogContracts']}")

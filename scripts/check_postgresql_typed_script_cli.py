@@ -78,10 +78,11 @@ REDUCTION_CONTROLS = [
     ("COPY t TO PROGRAM STDIN WHERE x=1", "42601", 402, 0),
     ("COPY t TO STDOUT WHERE x=1", "42601", 402, 0),
     ("SELECT '雪'; DROP OPERATOR ~ (int); CREATE EXTENSION e FROM pre", "42601", 1206, 1),
-    ("CREATE ROLE CURRENT_USER; CREATE EXTENSION e FROM pre", "42939", None, 0),
+    ("CREATE ROLE CURRENT_USER; CREATE EXTENSION e FROM pre", "42939", 2352, 0),
     ("CREATE EXTENSION e FROM pre; DROP OPERATOR + (int)", "0A000", 665, 0),
 ]
 RAW_ACCEPTANCE_CONTROLS = [
+    "CREATE FUNCTION f() RETURNS void[] LANGUAGE plpgsql AS $$BEGIN RETURN NULL; END$$",
     'CREATE SCHEMA s AUTHORIZATION "NONE"', 'GRANT EXECUTE ON FUNCTION f(integer) TO PUBLIC',
     'SELECT f(ALL a) WITHIN GROUP (ORDER BY b) FROM t', 'SELECT f(a ORDER BY b) FROM t',
     'SELECT n FROM t ORDER BY n FETCH FIRST ROW WITH TIES',
@@ -210,6 +211,18 @@ def check_static_snapshots(exe):
         block, function = [item["ast"] for item in bodies["statements"]]
         assert isinstance(block["doBlock"]["body"], dict) and isinstance(function["routine"]["definition"]["body"], dict)
 
+        # An invocation can fail on a reference that the PL compiler defers.
+        for body, verdict in [("BEGIN PERFORM 1 FROM missing_table; RETURN 7; END", "invalid"),
+                              ("BEGIN RETURN 7; END", "valid")]:
+            sql = f"CREATE FUNCTION f() RETURNS int LANGUAGE plpgsql AS $b${body}$b$"
+            direct = json.loads(invoke(sql, "--assurance", "contract").stdout)
+            assert (direct["stage"], direct["status"]) == ("plpgsql-body", verdict), direct
+            declaration = direct.pop("creationAssurance")
+            assert declaration["stage"] == "plpgsql-creation" and declaration["status"] == "unsupported"
+            assert declaration["diagnostic"]["code"] == "plpgsql.creation_catalog"
+            item, = json.loads(invoke(sql, "--postgres-typed").stdout)["statements"]
+            assert item["static"] == {**declaration, "bodyAssurance": direct}, item
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -220,7 +233,15 @@ def main():
     check_static_snapshots(args.binary)
     rows = [r for r in map(json.loads, WITNESSES.read_text().splitlines()) if r["mode"] == "default"]
     assert len(rows) == 1305
-    sources = list(dict.fromkeys([r["sql"] for r in rows] + [s for s, _ in CONTROLS]
+    # Bare ColId keywords after NOT exercise both lookahead and special
+    # expression forms such as EXISTS that require '(' to introduce a call.
+    inventory = WITNESSES.with_name("inventory.json")
+    columns = ["SELECT NOT " + k["spelling"] for k in json.loads(inventory.read_text())["keywords"]
+               if k["category"] in ("UNRESERVED_KEYWORD", "COL_NAME_KEYWORD")]
+    assert len(set(columns)) == len(columns) == 370
+    batches = [columns[i:i+50] for i in range(0, len(columns), 50)]
+    controls = CONTROLS + [("; ".join(group), group) for group in batches]
+    sources = list(dict.fromkeys([r["sql"] for r in rows] + [s for s, _ in controls]
                                  + [s for s, *_ in REDUCTION_CONTROLS] + RAW_ACCEPTANCE_CONTROLS))
     with ThreadPoolExecutor(4) as pool:
         reports = dict(zip(sources, pool.map(lambda s: typed(args.binary, s), sources), strict=True))
@@ -230,9 +251,10 @@ def main():
         with connection(args) as pg:
             check_nested_placement(pg, args.binary)
             version, states = native_counts(pg, library, list(dict.fromkeys(sources + list(renders.values()))))
-    for sql, wanted in CONTROLS:
+    for sql, wanted in controls:
         assert reports[sql]["status"] == "typed" and states[sql] == "00000|" + str(len(wanted)), (sql, reports[sql], states[sql])
         assert [s["source"] for s in reports[sql]["statements"]] == wanted
+        assert states[renders[sql]] == states[sql], sql
     check_reduction_controls(reports, states)
     gaps = []
     raw_gaps = []
@@ -274,6 +296,7 @@ def main():
         static_gaps = [issue for issues in pool.map(static_check, refutations.items()) for issue in issues]
     lost = sorted(TYPED_REFUTATIONS - refuted)
     report = {"server_version_num": version, "witnesses": len(rows), "controls": len(CONTROLS),
+              "columnKeywordControls": len(columns), "inventorySha256": digest(inventory),
               "outcomes": dict(sorted(counts.items())), "canonicalChanges": changes, "native_accepted_typed_gaps": gaps,
               "rawReductionGaps": raw_gaps, "reductionControls": len(REDUCTION_CONTROLS),
               "reductionAcceptanceControls": len(RAW_ACCEPTANCE_CONTROLS),

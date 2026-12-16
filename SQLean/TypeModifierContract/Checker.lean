@@ -21,7 +21,7 @@ def checkQuery (p : Profile) (c : Catalog) (ps : SelectContract.ParameterEnv)
     Except Failure (QueryCertificate p c ps snap q) := do
   if fuel == 0 then throw exhausted
   let ⟨h⟩ ← checkCatalog snap
-  match eq : query snap q with
+  match eq : query snap q p with
   | .ok normalized => return ⟨normalized,h,eq,← SelectContract.checkQuery p c ps normalized fuel⟩
   | .error e => throw (failure e)
 

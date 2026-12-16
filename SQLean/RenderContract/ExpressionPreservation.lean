@@ -36,6 +36,40 @@ set_option maxHeartbeats 1000000
 termination_by sizeOf expr
 decreasing_by all_goals (simp_all <;> omega)
 
+@[simp] theorem row_constructor_translated (expr : Advanced.Expr) :
+    rowConstructor (translateExpr expr) = rowConstructor expr := by
+  cases expr <;> simp only [translateExpr, translateExpr_case, rowConstructor]
+
+@[simp] theorem row_comparison_right_translated (expr : Advanced.Expr) :
+    rowComparisonRight (translateExpr expr) = rowComparisonRight expr := by
+  cases expr <;> simp only [translateExpr, translateExpr_case, rowComparisonRight]
+
+@[simp] theorem possible_row_source_translated (expr : Advanced.Expr) :
+    possibleRowSource (translateExpr expr) = possibleRowSource expr := by
+  cases expr <;> simp only [translateExpr, translateExpr_case, possibleRowSource]
+
+@[simp] theorem identity_row_cast_translated (expr : Advanced.Expr) :
+    identityRowCast (translateExpr expr) = identityRowCast expr := by
+  cases expr <;> simp only [translateExpr, translateExpr_case, identityRowCast, possible_row_source_translated]
+
+@[simp] theorem row_integer_literal_translated (expr : Advanced.Expr) :
+    rowIntegerLiteral (translateExpr expr) = rowIntegerLiteral expr := by
+  cases expr <;> simp only [translateExpr, translateExpr_case, rowIntegerLiteral]
+
+@[simp] theorem integer_row_field_translated (expr : Advanced.Expr) :
+    integerRowField (translateExpr expr) = integerRowField expr := by
+  cases expr <;> simp only [translateExpr, translateExpr_case, integerRowField, row_integer_literal_translated] <;> rfl
+
+@[simp] theorem integer_row_width_translated (expr : Advanced.Expr) :
+    integerRowWidth (translateExpr expr) = integerRowWidth expr := by
+  cases expr <;> simp only [translateExpr, translateExpr_case, integerRowWidth]
+  simp only [List.attach_map_val, List.length_map, List.isEmpty_map, List.all_map,
+    Function.comp_def, integer_row_field_translated]
+
+@[simp] theorem comparison_list_shape_translated (es : List Advanced.Expr) (types : List ExprType) :
+    comparisonListShape (es.map translateExpr) types = comparisonListShape es types := by
+  simp only [comparisonListShape, List.map_map, Function.comp_def, integer_row_width_translated]
+
 @[simp] theorem ordinary_unary_translated (op : UnOp) (expr : Advanced.Expr) :
     OrdinaryUnary op (translateExpr expr) ↔ OrdinaryUnary op expr := by
   cases op <;> simp only [OrdinaryUnary, raw_integer_value_translated]
@@ -55,6 +89,25 @@ decreasing_by all_goals (simp_all <;> omega)
 @[simp] theorem scalar_input_translated (expr : Advanced.Expr) (type : ExprType) :
     scalarInput (translateExpr expr) type = scalarInput expr type := by
   exact collation_scalar_input_translated expr type
+
+@[simp] theorem function_string_literal_translated (e : Advanced.Expr) :
+    functionStringLiteral (translateExpr e) = functionStringLiteral e := by
+  cases e <;> simp only [translateExpr, translateExpr_case, functionStringLiteral, pgStringLiteral]
+  exact function_string_literal_translated _
+termination_by sizeOf e
+decreasing_by all_goals (simp_all <;> omega)
+
+@[simp] theorem function_string_literals_translated (es : List Advanced.Expr) :
+    (es.map translateExpr).map functionStringLiteral = es.map functionStringLiteral := by
+  simp only [List.map_map, Function.comp_def, function_string_literal_translated]
+
+@[simp] theorem cast_operands_translated (es : List Advanced.Expr) :
+    (es.map translateExpr).all castOperand = es.all castOperand := by
+  have h (e : Advanced.Expr) : castOperand (translateExpr e) = castOperand e := by
+    cases e <;> simp only [translateExpr, translateExpr_case, castOperand]
+  induction es with
+  | nil => rfl
+  | cons e es ih => simp only [List.map_cons, List.all_cons, h, ih]
 
 @[simp] theorem scalar_inputs_translated (exprs : List Advanced.Expr) (types : List ExprType) :
     scalarInputs (exprs.map translateExpr) types = scalarInputs exprs types := by
@@ -87,6 +140,10 @@ decreasing_by all_goals (simp_all <;> omega)
     optionalSubscriptBoundSignature (expr.map translateExpr) type =
       optionalSubscriptBoundSignature expr type := by
   cases expr <;> simp only [Option.map, optionalSubscriptBoundSignature, scalar_input_translated]
+
+@[simp] theorem optional_bound_literal_translated (expr : Option Advanced.Expr) :
+    (expr.map translateExpr).bind functionStringLiteral = expr.bind functionStringLiteral := by
+  cases expr <;> simp
 
 private theorem call_arguments_size (args : List CallArgument) :
     sizeOf (args.map CallArgument.expression) ≤ sizeOf args := by
@@ -134,45 +191,77 @@ mutual
             (identity.trans (translateParameter_index _).symm) supported
     | column resolved =>
         simpa only [translateExpr, List.map_nil] using ExprValid.column resolved
-    | binary left right signature =>
+    | wholeRow binding =>
+        simpa only [translateExpr, List.map_nil] using ExprValid.wholeRow binding
+    | constructedRow args width =>
+        simpa only [translateExpr, List.attach_map_val] using
+          ExprValid.constructedRow (expr_list_valid_translated_core preserved args) (by simpa using width)
+    | constructorProjection args width field =>
+        simpa only [translateExpr, List.attach_map_val] using
+          ExprValid.constructorProjection (expr_list_valid_translated_core preserved args) (by simpa using width)
+            (by simpa only [scalar_inputs_translated] using field)
+    | binary left right ordinary signature =>
         simpa only [translateExpr, List.map_append] using
-          ExprValid.binary (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right) signature
-    | concat left right signature =>
+          ExprValid.binary (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
+            (by simpa only [row_constructor_translated,row_comparison_right_translated] using ordinary) signature
+    | logical opValid left right first second =>
+        simpa only [translateExpr, List.map_append] using
+          ExprValid.logical opValid (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
+            (by simpa only [function_string_literal_translated] using first)
+            (by simpa only [function_string_literal_translated] using second)
+    | notLiteral admitted =>
+        simp only [translateExpr, List.map]
+        exact .notLiteral admitted
+    | literalArithmetic left right signature =>
+        simpa only [translateExpr, List.map_append] using
+          ExprValid.literalArithmetic (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
+            (by simpa only [pg_string_literal_translated] using signature)
+    | literalComparison left right signature =>
+        simpa only [translateExpr, List.map_append] using
+          ExprValid.literalComparison (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
+            (by simpa only [pg_string_literal_translated] using signature)
+    | concat left right signature literals =>
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.concat (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
             (by simpa only [scalar_input_translated] using signature)
-    | arrayConcat left right signature =>
+            (by simpa only [pg_string_literal_translated] using literals)
+    | arrayConcat left right signature literals =>
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.arrayConcat (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
             (by simpa only [scalar_input_translated] using signature)
-    | rowComparison left right signature =>
+          (by simpa only [scalar_inputs_translated, pg_string_literals_translated, pg_string_literal_translated] using literals)
+    | rowComparison left right signature literals =>
         simpa only [translateExpr, List.attach_map_val, List.map_append] using
           ExprValid.rowComparison (expr_list_valid_translated_core preserved left) (expr_list_valid_translated_core preserved right)
             (by simpa only [scalar_inputs_translated] using signature)
-    | distinctScalar left right ordinaryLeft ordinaryRight signature =>
+            (by simpa only [function_string_literals_translated] using literals)
+    | distinctScalar left right ordinaryLeft ordinaryRight signature literals =>
         simpa only [translateExpr, List.map_append] using
           ExprValid.distinctScalar (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
             ((ordinary_distinct_operand_translated _).mpr ordinaryLeft)
             ((ordinary_distinct_operand_translated _).mpr ordinaryRight)
-            (by simpa only [scalar_input_translated] using signature)
+            (by simpa only [distinctScalarOperator,identity_row_cast_translated,scalar_input_translated] using signature)
+            (by simpa only [function_string_literal_translated] using literals)
     | distinctNullLeft arg =>
         simpa only [translateExpr] using ExprValid.distinctNullLeft (expr_valid_translated_core preserved arg)
     | distinctNullRight arg =>
         simpa only [translateExpr] using ExprValid.distinctNullRight (expr_valid_translated_core preserved arg)
-    | distinctRows left right signature =>
+    | distinctRows left right signature literals =>
         simpa only [translateExpr, List.attach_map_val, List.map_append] using
           ExprValid.distinctRows (expr_list_valid_translated_core preserved left) (expr_list_valid_translated_core preserved right)
             (by simpa only [scalar_inputs_translated] using signature)
+            (by simpa only [function_string_literals_translated] using literals)
     | distinctRowNullLeft args =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.distinctRowNullLeft (expr_list_valid_translated_core preserved args)
     | distinctRowNullRight args =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.distinctRowNullRight (expr_list_valid_translated_core preserved args)
-    | quantifiedComparison left right signature =>
+    | quantifiedComparison left right signature literals =>
         simpa only [translateExpr, List.map_append] using
           ExprValid.quantifiedComparison (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
             (by simpa only [scalar_input_translated] using signature)
+            (by simpa only [pg_string_literal_translated] using literals)
     | subscript base bounds nonempty dimensions =>
         simpa only [translateExpr, List.attach_map_val, List.map_append,
           subscripts_any_slice_translated] using
@@ -197,47 +286,66 @@ mutual
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.regex (expr_valid_translated_core preserved arg) (expr_valid_translated_core preserved pattern)
             (by simpa only [scalar_input_translated] using signature)
-    | jsonAccess arg key signature =>
+    | jsonAccess arg key signature literals =>
         simpa only [translateExpr, List.map_append] using
           ExprValid.jsonAccess (expr_valid_translated_core preserved arg) (expr_valid_translated_core preserved key)
             (by simpa only [scalar_input_translated] using signature)
-    | jsonExistence arg key signature =>
+            (by simpa only [pg_string_literal_translated] using literals)
+    | jsonExistence arg key signature literals =>
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.jsonExistence (expr_valid_translated_core preserved arg) (expr_valid_translated_core preserved key)
             (by simpa only [scalar_input_translated] using signature)
-    | containment left right signature =>
+            (by simpa only [pg_string_literal_translated] using literals)
+    | containment left right signature literals =>
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.containment (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
             (by simpa only [scalar_input_translated] using signature)
-    | arrayContainment left right signature =>
+            (by simpa only [pg_string_literal_translated] using literals)
+    | arrayContainment left right signature literals =>
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.arrayContainment (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
             (by simpa only [scalar_input_translated] using signature)
-    | overlap left right signature =>
+            (by simpa only [pg_string_literal_translated] using literals)
+    | overlap left right signature literals =>
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.overlap (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
             (by simpa only [scalar_input_translated] using signature)
+            (by simpa only [pg_string_literal_translated] using literals)
     | extract arg signature =>
         simpa only [translateExpr, scalar_input_translated] using
           ExprValid.extract (expr_valid_translated_core preserved arg)
             (by simpa only [scalar_input_translated] using signature)
+    | regclassCast arg typed declaration stock =>
+        simpa only [translateExpr] using ExprValid.regclassCast (expr_valid_translated_core preserved arg)
+          (by simpa only [scalar_input_translated] using typed) declaration stock
     | cast arg supported declaration allowed ordinary =>
         simpa only [translateExpr] using ExprValid.cast (expr_valid_translated_core preserved arg)
-          supported declaration allowed ((ordinary_cast_translated _ _).mpr ordinary)
+          supported declaration (by simpa only [scalar_input_translated] using allowed)
+          ((ordinary_cast_translated _ _).mpr ordinary)
     | collate arg =>
         simpa only [translateExpr] using ExprValid.collate (expr_valid_translated_core preserved arg)
-    | array args signature =>
+    | array args signature literals =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.array (expr_list_valid_translated_core preserved args) (by simpa using signature)
+          (by simpa only [scalar_inputs_translated, pg_string_literals_translated, pg_string_literal_translated] using literals)
     | castArray args supported declaration =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.castArray (array_valid_translated_core preserved args) supported declaration
-    | defaultCall args callee binding signature =>
+    | defaultCall args callee binding signature literals =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.defaultCall (expr_list_valid_translated_core preserved args) callee
             (by simpa only [List.map_map, Function.comp_def, scalar_inputs_translated] using binding)
             signature
-    | @namedCall _ _ ts uses name callInputs result arguments args callee binding signature =>
+            (by simpa only [pg_string_literals_translated, List.map_map, Function.comp_def, pg_string_literal_translated] using literals)
+    | @pathNamed _ _ ts uses name functionName selected arguments args callee signature literals =>
+        have sizeBound := call_arguments_size arguments
+        simpa only [translateExpr, List.attach_map_val] using
+          ExprValid.pathNamed
+            (by simpa only [translated_call_expressions] using expr_list_valid_translated_core preserved args)
+            callee
+            (by simpa only [translated_call_names, translated_call_expressions, scalar_inputs_translated] using signature)
+            (by simpa only [translated_call_expressions, pg_string_literals_translated] using literals)
+    | @namedCall _ _ ts uses name callInputs result arguments args callee binding signature literals =>
         have sizeBound := call_arguments_size arguments
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.namedCall
@@ -245,32 +353,40 @@ mutual
             callee
             (by simpa only [translated_call_names, translated_call_expressions,
               scalar_inputs_translated] using binding) signature
-    | call args signature =>
+            (by simpa only [translated_call_names, translated_call_expressions, pg_string_literals_translated] using literals)
+    | call args signature literals =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.call (expr_list_valid_translated_core preserved args) (by simpa using signature)
+            (by simpa only [scalar_inputs_translated, function_string_literals_translated,
+              cast_operands_translated] using literals)
     | pgScalar args signature =>
         simpa only [translateExpr,List.attach_map_val] using
           ExprValid.pgScalar (expr_list_valid_translated_core preserved args)
             (by simpa only [scalar_inputs_translated,pg_string_literals_translated,pg_column_names_translated] using signature)
-    | substring args arguments signature =>
+    | substring args arguments signature literals =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.substring (expr_list_valid_translated_core preserved args)
             (by simpa only [scalar_inputs_translated] using arguments) signature
-    | coalesce args signature =>
+            (by simpa only [pg_string_literals_translated] using literals)
+    | coalesce args signature literals =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.coalesce (expr_list_valid_translated_core preserved args) (by simpa using signature)
-    | greatest args signature =>
+          (by simpa only [scalar_inputs_translated, pg_string_literals_translated, pg_string_literal_translated] using literals)
+    | greatest args signature literals =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.greatest (expr_list_valid_translated_core preserved args) (by simpa using signature)
-    | least args signature =>
+          (by simpa only [scalar_inputs_translated, pg_string_literals_translated, pg_string_literal_translated] using literals)
+    | least args signature literals =>
         simpa only [translateExpr, List.attach_map_val] using
           ExprValid.least (expr_list_valid_translated_core preserved args) (by simpa using signature)
-    | nullIf left right signature =>
+          (by simpa only [scalar_inputs_translated, pg_string_literals_translated, pg_string_literal_translated] using literals)
+    | nullIf left right signature literals =>
         simpa only [translateExpr, List.map_append] using
           ExprValid.nullIf (expr_valid_translated_core preserved left) (expr_valid_translated_core preserved right)
             (by simpa using signature)
+          (by simpa only [scalar_inputs_translated, pg_string_literals_translated, pg_string_literal_translated] using literals)
     | @caseExpr _ _ operand ta ua branches conditions results ub otherwise te ue result
-        operandValid branchesValid otherwiseValid signature =>
+        operandValid branchesValid otherwiseValid signature literals =>
         have transformedSignature :
             caseSignature ((operand.map translateExpr).map fun expr => scalarInput expr ta)
               (scalarInputs ((branches.map fun pair => (translateExpr pair.1, translateExpr pair.2)).map Prod.fst) conditions)
@@ -288,11 +404,14 @@ mutual
         have resultValid := ExprValid.caseExpr
           (optional_expr_valid_translated_core preserved operandValid) (branches_valid_translated_core preserved branchesValid)
           (optional_expr_valid_translated_core preserved otherwiseValid) transformedSignature
+          (by cases operand <;> cases otherwise <;> simpa only [Option.map_map, Option.map, Option.bind, Function.comp_def,
+              List.map_map, scalar_input_translated, pg_string_literal_translated] using literals)
         simpa only [translateExpr_case, List.map_append] using resultValid
-    | inList arg values nonempty signature =>
+    | inList arg values nonempty shape signature =>
         simpa only [translateExpr, List.attach_map_val, List.map_append] using
           ExprValid.inList (expr_valid_translated_core preserved arg) (expr_list_valid_translated_core preserved values)
-            (by simpa using nonempty) signature
+            (by simpa using nonempty)
+            (by rw [← comparison_list_shape_translated] at shape; simpa only [List.map_cons] using shape) signature
     | «exists» child =>
         simpa only [translateExpr] using
           ExprValid.exists (preserved _ _ _ _ (by simp_all; omega) child)
@@ -302,32 +421,45 @@ mutual
     | arrayQuery child =>
         simpa only [translateExpr] using
           ExprValid.arrayQuery (preserved _ _ _ _ (by simp_all; omega) child)
-    | quantifiedRowQuery args child nonempty arity signature =>
+    | rowSubLink operation args child nonempty arity signature literals =>
+        simpa only [translateExpr, List.attach_map_val, List.map_append] using
+          ExprValid.rowSubLink operation (expr_list_valid_translated_core preserved args)
+            (preserved _ _ _ _ (by simp_all; omega) child)
+            (by simpa using nonempty) (by simpa using arity)
+            (by simpa only [scalar_inputs_translated] using signature)
+            (by simpa only [List.map_map, Function.comp_def, function_string_literal_translated] using literals)
+    | quantifiedRowQuery args child nonempty arity signature literals =>
         simpa only [translateExpr, List.attach_map_val, List.map_append] using
           ExprValid.quantifiedRowQuery (expr_list_valid_translated_core preserved args)
             (preserved _ _ _ _ (by simp_all; omega) child)
             (by simpa using nonempty) (by simpa using arity)
             (by simpa only [scalar_inputs_translated] using signature)
-    | quantifiedQuery arg child signature =>
+            (by simpa only [List.map_map, Function.comp_def, function_string_literal_translated] using literals)
+    | quantifiedQuery arg child signature literals =>
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.quantifiedQuery (expr_valid_translated_core preserved arg)
             (preserved _ _ _ _ (by simp_all; omega) child)
-            (by simpa only [scalar_input_translated] using signature)
-    | inQuery arg child signature =>
+            (by simpa only [scalarSubqueryOperator,row_constructor_translated,identity_row_cast_translated,scalar_input_translated] using signature)
+            (by simpa only [function_string_literal_translated] using literals)
+    | inQuery arg child signature literals =>
         simpa only [translateExpr, List.map_append, scalar_input_translated] using
           ExprValid.inQuery (expr_valid_translated_core preserved arg)
             (preserved _ _ _ _ (by simp_all; omega) child)
-            (by simpa only [scalar_input_translated] using signature)
-    | inRowQuery args child nonempty arity signature =>
+            (by simpa only [scalarSubqueryOperator,row_constructor_translated,identity_row_cast_translated,scalar_input_translated] using signature)
+            (by simpa only [function_string_literal_translated] using literals)
+    | inRowQuery args child nonempty arity signature literals =>
         simpa only [translateExpr, List.attach_map_val, List.map_append] using
           ExprValid.inRowQuery (expr_list_valid_translated_core preserved args)
             (preserved _ _ _ _ (by simp_all; omega) child)
             (by simpa using nonempty) (by simpa using arity)
             (by simpa only [scalar_inputs_translated] using signature)
-    | between arg lower upper signature =>
+            (by simpa only [List.map_map, Function.comp_def, function_string_literal_translated] using literals)
+    | between arg lower upper shape signature =>
         simpa only [translateExpr, List.map_append] using
           ExprValid.between (expr_valid_translated_core preserved arg) (expr_valid_translated_core preserved lower)
-            (expr_valid_translated_core preserved upper) signature
+            (expr_valid_translated_core preserved upper)
+            (by rw [← comparison_list_shape_translated] at shape
+                simpa only [List.map_cons, List.map_nil] using shape) signature
   termination_by sizeOf expr
   decreasing_by all_goals subst_vars; all_goals (try simp); all_goals omega
 
@@ -354,9 +486,10 @@ mutual
       ArrayValidCore sq params env scope target (exprs.map translateExpr)
         (uses.map translateParameter) := by
     cases valid with
-    | targeted args signature =>
+    | targeted args signature literals =>
         exact ArrayValid.targeted (array_elements_valid_translated_core preserved args)
           (by simpa only [scalar_inputs_translated] using signature)
+          (by simpa only [scalar_inputs_translated, pg_string_literals_translated, pg_string_literal_translated] using literals)
   termination_by sizeOf exprs + 1
   decreasing_by subst_vars; omega
 
@@ -400,17 +533,20 @@ mutual
         (uses.map translateParameter) := by
     cases valid with
     | nil => exact SubscriptsValid.nil
-    | index bound signature tail =>
+    | index bound signature literal tail =>
         simpa only [List.map_cons, translateSubscript, List.map_append] using
           SubscriptsValid.index (expr_valid_translated_core preserved bound)
             (by simpa only [scalar_input_translated] using signature)
+            (by simpa only [function_string_literal_translated] using literal)
             (subscripts_valid_translated_core preserved tail)
-    | slice lower upper lowerSignature upperSignature tail =>
+    | slice lower upper lowerSignature upperSignature loInput hiInput tail =>
         simpa only [List.map_cons, translateSubscript_slice, List.map_append] using
           SubscriptsValid.slice (optional_expr_valid_translated_core preserved lower)
             (optional_expr_valid_translated_core preserved upper)
             (by simpa only [optional_subscript_bound_translated] using lowerSignature)
             (by simpa only [optional_subscript_bound_translated] using upperSignature)
+            (by simpa only [optional_bound_literal_translated] using loInput)
+            (by simpa only [optional_bound_literal_translated] using hiInput)
             (subscripts_valid_translated_core preserved tail)
   termination_by sizeOf subscripts
   decreasing_by all_goals subst_vars; all_goals (try simp); all_goals omega

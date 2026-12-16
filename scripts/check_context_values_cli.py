@@ -5,6 +5,7 @@ import json
 
 from check_advanced_cli import question_parameters
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_json_containment_cli import error_script
@@ -51,8 +52,14 @@ def source_registry():
     return result
 
 
-def unsupported_source_free():
-    return {"context_values:pgweb:pkg/statements/sql/info.sql:whole-file"}
+def initial_registry():
+    """Describe-only statements requiring a fresh PostgreSQL catalog."""
+    return {"context_values:pgweb:pkg/statements/sql/info.sql:whole-file": (
+        ("session_user", "name", True), ("current_user", "name", True),
+        ("current_database", "name", True), ("current_schemas", "name[]", True),
+        ("inet_client_addr", "inet", True), ("inet_client_port", "int32", True),
+        ("inet_server_addr", "inet", True), ("inet_server_port", "int32", True),
+        ("version", "text", True))}
 
 
 def load_cases():
@@ -96,8 +103,8 @@ def load_cases():
         assert question_parameters(row["sql"]) == row["postgres_input"]
     assert all(type(r["observed_syntax"]["source_free"]) is bool for r in sources)
     assert {r["id"] for r in sources if r["observed_syntax"]["source_free"]} == (
-        source_registry().keys() | unsupported_source_free())
-    assert not (source_registry().keys() & unsupported_source_free())
+        source_registry().keys() | initial_registry().keys())
+    assert not (source_registry().keys() & initial_registry().keys())
     return rows, sources
 
 
@@ -281,6 +288,7 @@ def analysis_script():
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "context_values")
     for sql, status, state in analysis_boundaries():
         if state == "42601":
             result = assert_report(["--assurance", "contract", sql], status, "contract",
@@ -288,17 +296,11 @@ def boundaries():
             assert result["diagnostic"]["code"] == "postgresql." + state, result
         else:
             assert_report(["--assurance", "contract", sql], status, "contract")
-    unsupported = [
-        'SELECT "CURRENT_USER"()',
-        'SELECT app.current_schema()',
-    ]
     promoted = [
         ('SELECT CURRENT_SCHEMA = (SELECT CURRENT_SCHEMA)', (('?column?', 'bool', True),)),
     ]
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    for sql in unsupported:
-        assert_report(["--assurance", "contract", sql], "unsupported", "contract")
     malformed = ["SELECT " + word + "()" for word in (
         "CURRENT_CATALOG", "CURRENT_USER", "USER", "CURRENT_ROLE", "SESSION_USER", "SYSTEM_USER")]
     for sql in malformed:
@@ -309,7 +311,7 @@ def boundaries():
     # The expanded tier retains NAME as its own opaque family for direct
     # context results; it does not erase the value to TEXT.
     assert_report(["--assurance", "checked", "SELECT CURRENT_SCHEMA"], "checked", "checked")
-    return len(analysis_boundaries()) + len(unsupported) + len(malformed) + 1 + len(promoted)
+    return open_count + len(analysis_boundaries()) + len(malformed) + 1 + len(promoted)
 
 
 def main():
@@ -330,8 +332,9 @@ def main():
     for source in sources:
         if source["id"] in registry:
             assert_report(["--assurance", "contract", source["sql"]], "valid", "contract", registry[source["id"]])
-        elif source["id"] in unsupported_source_free():
-            assert_report(["--assurance", "contract", source["sql"]], "unsupported", "contract")
+        elif source["id"] in initial_registry():
+            assert_report(["--assurance", "contract", source["sql"]], "valid", "contract",
+                          initial_registry()[source["id"]], profile="sqlean-pg16-initial-describe-v0.1")
         for profile in ("identity", "postgres"):
             replay(profile, source["sql"])
     errors, labels = runtime_cases(), label_cases()
@@ -359,7 +362,7 @@ def main():
         from context_values_native_states import check_states
         state_count = check_states(psql)
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
-    print("PASS: 50 authored full-query certificates; 50 source renderings and 21 fixed source certificates")
+    print("PASS: 50 authored full-query certificates; 50 source renderings and 21 fixed plus 1 fresh-catalog certificate")
     print(f"PASS: {boundary_count} static/parser boundaries; 50 exact SQLite exclusions/input boundaries")
     print(f"PASS: PostgreSQL {version}: {len(values)} value/OID, {len(nulls)} SQL NULL, "
           f"{len(metadata)} descriptor, {len(error_states)} expected-error observations")

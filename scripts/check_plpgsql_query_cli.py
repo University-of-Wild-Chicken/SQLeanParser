@@ -62,7 +62,19 @@ def main():
            "SELECT f(11)","3"),
           (function("",sets,"DECLARE x int := 1; BEGIN RETURN QUERY SELECT x+1 WHERE x=1; END"),
            "SELECT array_agg(i) FROM f() i","{2}"),
-          (function("","integer","DECLARE x int; BEGIN SELECT 7 INTO STRICT x; RETURN x; END"),"SELECT f()","7")
+          (function("","integer","DECLARE x int; BEGIN SELECT 7 INTO STRICT x; RETURN x; END"),"SELECT f()","7"),
+          (function("","integer","DECLARE r record; BEGIN SELECT 1 AS a INTO r; "
+                    "RAISE NOTICE '%',r USING HINT='seen'; RETURN r.a; END"),"SELECT f()","1"),
+          (function("","integer","DECLARE a int[] := '{10,20,30}'; BEGIN "
+                    "RAISE NOTICE '% %',ROW(10,'aaa',NULL,30),a; RETURN a[2]; END"),"SELECT f()","20"),
+          (function("","text[]","DECLARE a text[]; BEGIN a := '{1.23, 4.56}'::numeric[]; RETURN a; END"),
+           "SELECT f()","{1.23,4.56}"),
+          (function("x real[]","real[]","BEGIN x[1] := x[1] + 1; RETURN x; END"),
+           "SELECT f(ARRAY[3.5,4.5]::real[])","{4.5,4.5}"),
+          (function("","boolean","BEGIN RETURN 1; END"),"SELECT f()","t"),
+          (function("","boolean","BEGIN RETURN 0; END"),"SELECT f()","f"),
+          *[(function("", "text", f"DECLARE o {ty}; BEGIN GET DIAGNOSTICS o = PG_ROUTINE_OID; RETURN o::text; END"),
+             "SELECT f() = 'f()'::regprocedure::oid::text", "t") for ty in ("oid", "pg_catalog.oid")],
         ]
         for sql,query,expected in pairs:
             for spelling in (sql,canonical(sql)):
@@ -73,6 +85,12 @@ def main():
             for input_,code in [(9,"P0002"),(1,"P0003")]:
                 native(psql,"BEGIN;" + spelling + f"; SELECT f({input_});",code)
         controls = [
+          (function("","integer","DECLARE a text[] := 'bad'; BEGIN RETURN 1; END"),
+           "invalid","postgresql.22P02","SELECT f()","22P02"),
+          (function("","boolean","BEGIN RETURN 2; END"),
+           "invalid","postgresql.22P02","SELECT f()","22P02"),
+          (function("","integer","BEGIN RAISE NOTICE '%',ROW(1,missing); RETURN 1; END"),
+           "invalid","column_binding","SELECT f()","42703"),
           (function("id int",sets,"BEGIN RETURN QUERY SELECT id FROM samples; END"),"invalid","postgresql.42702","SELECT * FROM f(2)","42702"),
           (function("id int",sets,"BEGIN RETURN QUERY SELECT f.id FROM samples f; END"),"invalid","postgresql.42702","SELECT * FROM f(2)","42702"),
           (function("samples int",sets,"BEGIN RETURN QUERY SELECT samples FROM samples; END"),"invalid","postgresql.42702","SELECT * FROM f(2)","42702"),
@@ -84,9 +102,9 @@ def main():
           (function("","integer","BEGIN FOR missing IN SELECT id FROM samples LOOP NULL;END LOOP;RETURN 1;END"),
            "invalid","plpgsql_query_target","SELECT f()","42601"),
           (function("","integer","DECLARE x int NOT NULL := 0; BEGIN FOR x IN SELECT id FROM samples WHERE false LOOP NULL; END LOOP; RETURN x; END"),
-           "unsupported","plpgsql_query_null","SELECT f()","22004"),
+           "invalid","postgresql.22004","SELECT f()","22004"),
           (function("","integer","DECLARE x int; BEGIN FOR x IN SELECT id FROM samples WHERE false LOOP RETURN x; END LOOP; END"),
-           "unsupported","routine_plpgsql_fallthrough","SELECT f()","2F005"),
+           "invalid","postgresql.2F005","SELECT f()","2F005"),
           (function("","integer","DECLARE x int NOT NULL := 0; BEGIN SELECT reading INTO STRICT x FROM samples WHERE id=2; RETURN x; END"),
            "unsupported","plpgsql_query_null","SELECT f()","22004"),
         ]
@@ -95,8 +113,132 @@ def main():
                 report(path,spelling,status,reason)
                 native(psql,"BEGIN;"+spelling+";"+query+";",code)
         multi = function("","integer","DECLARE x int; BEGIN FOR x IN SELECT id,reading FROM samples ORDER BY id LOOP NULL;END LOOP;RETURN x;END")
-        report(path,multi,"unsupported","plpgsql_query_width")
-        assert native(psql,"BEGIN;"+multi+";SELECT f();ROLLBACK;") == "3"
+        # The complete source query is checked before positional movement.
+        # A short row supplies NULL. A long row loses the unconsumed suffix.
+        base=json.loads(path.read_text())
+        for ddl,result in [
+            (multi,"3"),
+            (function("","int","DECLARE x int; y int := 7; BEGIN FOR x,y IN SELECT id FROM samples ORDER BY id LOOP NULL; END LOOP; RETURN y; END"),""),
+            (function("","int","DECLARE x int; BEGIN SELECT id,reading INTO x FROM samples WHERE id=1; RETURN x; END"),"1"),
+            (function("","int","DECLARE x int; y int := 7; BEGIN SELECT id INTO STRICT x,y FROM samples WHERE id=2; RETURN y; END"),""),
+        ]:
+            for spelling in (ddl,canonical(ddl)):
+                path.write_text(json.dumps(base))
+                report(path,spelling)
+                assert native(psql,"BEGIN;"+spelling+";SELECT f();ROLLBACK;")==result
+                # Schema alone does not guarantee any source rows. In strict
+                # mode the same statement can fail or never move a row.
+                path.write_text(json.dumps(dict(base,plpgsqlStrictMultiAssignment=True)))
+                report(path,spelling,"unsupported","plpgsql_query_width")
+                native(psql,"BEGIN;SET LOCAL plpgsql.extra_errors='strict_multi_assignment';"+
+                       spelling+";SELECT f();ROLLBACK;","42804")
+        path.write_text(json.dumps(base))
+        for body,reason in [
+            ("DECLARE x int; BEGIN SELECT id,missing INTO x FROM samples; RETURN x; END","column_binding"),
+            ("DECLARE x int; y int NOT NULL := 7; BEGIN SELECT id INTO x,y FROM samples; RETURN y; END","plpgsql_query_width"),
+        ]:
+            ddl=function("","int",body)
+            for spelling in (ddl,canonical(ddl)):
+                state="42703" if reason=="column_binding" else "22004"
+                report(path,spelling,"invalid" if state=="42703" else "unsupported",reason)
+                native(psql,"BEGIN;"+spelling+";SELECT f();ROLLBACK",state)
+        # A known literal row distinguishes assignment width from
+        # SELECT's own STRICT cardinality rule.
+        for enabled,decl,stmt,state in [
+            (False,"x int NOT NULL := 1;", "SELECT NULL::int INTO STRICT x;", "22004"),
+            (False,"x int NOT NULL := 1;", "SELECT NULL::int AS n INTO STRICT x;", "22004"),
+            (False,"x int NOT NULL := 1;", "FOR x IN SELECT NULL::int LOOP NULL; END LOOP;", "22004"),
+            (True,"x int;", "FOR x IN SELECT 1,2 LOOP NULL; END LOOP;", "42804"),
+            (True,"x int;", "FOR x IN SELECT 1,2 WHERE false LOOP NULL; END LOOP;", None),
+            (True,"x int;", "SELECT 1,2 INTO STRICT x WHERE false;", "P0002"),
+            (True,"x int;", "SELECT 1,2 INTO x WHERE false;", None),
+            (True,"x int;", "SELECT 1,2 INTO x;", "42804"),
+        ]:
+            ddl=function("","int","DECLARE "+decl+" BEGIN "+stmt+" RETURN x; END")
+            path.write_text(json.dumps(dict(base,plpgsqlStrictMultiAssignment=enabled)))
+            setup="SET LOCAL plpgsql.extra_errors='strict_multi_assignment';" if enabled else ""
+            for spelling in (ddl,canonical(ddl)):
+                doc=report(path,spelling,"invalid" if state else "valid","postgresql."+state if state else None)
+                if stmt=="SELECT 1,2 INTO x;":
+                    # The unconditional singleton failure is proven directly
+                    # by the block checker, even without invocation metadata.
+                    assert "assignmentEntry" not in doc,doc
+                else:
+                    assert doc["assignmentEntry"]["rule"]==("strict-width" if enabled else "select-into"),doc
+                actual=native(psql,"BEGIN;"+setup+spelling+";SELECT f();ROLLBACK",state)
+                if not state:
+                    assert actual=="",actual
+        # Give the analyzer the exact same committed ordinary relation as
+        # the fresh transaction. NULL, zero rows and duplicate keys differ.
+        actor=native(psql,"SELECT current_user")
+        identity={"schema":"public","name":"samples"}
+        columns=[dict(c,collation=None) for c in base["tables"][0]["columns"]]
+        store={"id":identity,"owner":actor,"readers":[],"columns":columns,"rows":[],
+               "definition":None,"aliases":[],"populated":True,"indexes":[]}
+        inventory={"actor":actor,"superuser":True,"ownedRoles":[],"schemas":["public","pg_catalog"],
+            "usableSchemas":["public","pg_catalog"],"createSchemas":["public"],"creationSchema":"public",
+            "searchPath":["pg_catalog","public"],"closedNames":["samples"],"otherRelations":[],
+            "types":[identity],"stores":[store]}
+        shape=controls[-1][0]
+        for strict,entries,value,state in [
+            (True,[(2,None)],None,"22004"), (True,[(2,20)],"20",None),
+            (True,[],None,"P0002"), (True,[(2,None),(2,25)],None,"P0003"),
+            (False,[(2,None),(2,None)],None,"22004"), (False,[(2,5),(2,5)],"5",None),
+            (False,[],None,"22004"), (False,[(2,-2)],"-2",None),
+        ]:
+            setup="DELETE FROM samples WHERE id=2;"
+            if entries:
+                setup+="INSERT INTO samples VALUES "+",".join(
+                    f"({i},{'NULL' if val is None else val})" for i,val in entries)+";"
+            native(psql,setup)
+            store["rows"]=json.loads(native(psql,"SELECT json_agg(json_build_array(id::text,reading::text)) FROM samples"))
+            path.write_text(json.dumps(dict(base,materializationState=inventory)))
+            ddl=shape if strict else shape.replace("INTO STRICT x","INTO x")
+            for spelling in (ddl,canonical(ddl)):
+                doc=report(path,spelling,"invalid" if state else "valid","postgresql."+state if state else None)
+                assert doc["assignmentEntry"]=={"rule":"select-into","matches":len(entries),"strict":strict},doc
+                actual=native(psql,"BEGIN;"+spelling+";SELECT f();ROLLBACK",state)
+                if not state:
+                    assert actual==value,(spelling,actual,value)
+        # Width is evaluated only for a row actually moved. The
+        # materialized table snapshot discharges the cardinality guard.
+        path.write_text(json.dumps(dict(base,materializationState=inventory,plpgsqlStrictMultiAssignment=True)))
+        for ddl,width,targets,count,strict,state in [
+            (multi,2,1,3,False,"42804"),
+            (function("","int","DECLARE x int; y int; BEGIN SELECT id INTO x,y FROM samples WHERE id=1; RETURN y; END"),1,2,1,False,"42804"),
+            (function("","int","DECLARE x int; BEGIN SELECT id,reading INTO STRICT x FROM samples; RETURN x; END"),2,1,3,True,"P0003"),
+            (function("","int","DECLARE x int; BEGIN SELECT id,reading INTO STRICT x FROM samples WHERE id=0; RETURN x; END"),2,1,0,True,"P0002"),
+            (function("","int","DECLARE x int; BEGIN SELECT id,reading INTO x FROM samples WHERE id=0; RETURN x; END"),2,1,0,False,None),
+        ]:
+            for spelling in (ddl,canonical(ddl)):
+                doc=report(path,spelling,"invalid" if state else "valid","postgresql."+state if state else None)
+                assert doc["assignmentEntry"]=={"rule":"strict-width","columns":width,"targets":targets,"matches":count,"strict":strict},doc
+                result=native(psql,"BEGIN;SET LOCAL plpgsql.extra_errors='strict_multi_assignment';"+
+                              spelling+";SELECT f();ROLLBACK;",state)
+                if not state:
+                    assert result=="",result
+        # Neither a conflicting schema nor noncanonical text proves a cell.
+        for field,bad in [
+            ("columns",[dict(columns[0],nullable=True),columns[1]]),
+            ("rows",[["02","0"]]), ("rows",[["2"]]), ("rows",[["2","0","1"]]),
+            ("rows",[[None,"1"]]), ("rows",[["2","5"],["1","2147483648"]]),
+        ]:
+            meta=dict(inventory,stores=[dict(store,**{field:bad})])
+            path.write_text(json.dumps(dict(base,materializationState=meta)))
+            for src in (shape,canonical(shape)):
+                report(path,src,"unsupported","plpgsql_query_null")
+            path.write_text(json.dumps(dict(base,materializationState=meta,plpgsqlStrictMultiAssignment=True)))
+            for src in (multi,canonical(multi)):
+                report(path,src,"unsupported","plpgsql_query_width")
+        # With no ORDER BY, two possible first rows give different
+        # outcomes. Keep the obligation until an order is supplied.
+        meta=dict(inventory,stores=[dict(store,rows=[["2",None],["2","2"]])])
+        path.write_text(json.dumps(dict(base,materializationState=meta)))
+        unordered=shape.replace("INTO STRICT x","INTO x")
+        for src in (unordered,canonical(unordered)):
+            report(path,src,"unsupported","plpgsql_query_null")
+        native(psql,"UPDATE samples SET reading=NULL WHERE id=2")
+        path.write_text(json.dumps(base))
         joined = function("",sets,"BEGIN RETURN QUERY SELECT a.id FROM samples a JOIN samples b ON a.id=b.id ORDER BY a.id; END")
         for ddl in (joined, canonical(joined)):
             report(path,ddl)
@@ -104,14 +246,17 @@ def main():
         bound_join = function("threshold int",sets,"BEGIN RETURN QUERY SELECT a.id FROM samples a "
             "JOIN samples b ON a.id=b.id AND a.id>threshold ORDER BY a.id; END")
         for ddl in (bound_join, canonical(bound_join)):
-            report(path,ddl,"unsupported")
+            report(path,ddl)
             assert native(psql,"BEGIN;"+ddl+";SELECT array_agg(i) FROM f(1) i;ROLLBACK;") == "{2,3}"
-        do = "DO $$DECLARE x int; BEGIN SELECT id INTO STRICT x FROM samples WHERE id=1; ASSERT x=1; END$$"
-        for spelling in (do,canonical(do)):
-            assert report(path,spelling)["profile"] == "sqlean-pg16-plpgsql-block-v0.1"
-            native(psql,spelling)
-    print(f"Passed {len(pairs)} original/canonical PL/pgSQL routine call pairs and a table-backed DO block, "
-          f"{len(controls)} native SQLSTATE pairs, STRICT empty/multiple-row outcomes, and two profile boundaries.")
+        for do in (
+            "DO $$DECLARE x int; BEGIN SELECT id INTO STRICT x FROM samples WHERE id=1; ASSERT x=1; END$$",
+            "DO $$DECLARE o oid; BEGIN GET DIAGNOSTICS o = PG_ROUTINE_OID; ASSERT o::text='0'; END$$",
+        ):
+            for spelling in (do, canonical(do)):
+                assert report(path, spelling)["profile"] == "sqlean-pg16-plpgsql-block-v0.1"
+                native(psql, spelling)
+    print(f"Passed {len(pairs)} original/canonical PL/pgSQL routine call pairs and two DO blocks, "
+          f"{len(controls)} native SQLSTATE pairs, STRICT empty/multiple-row outcomes, and exact row movement, width and cardinality controls.")
 
 
 if __name__ == "__main__":

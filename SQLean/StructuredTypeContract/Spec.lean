@@ -270,6 +270,12 @@ def range (s : State) (path : List Name) (opts : List DefinitionOption) : Result
   let s5 := insertType s4 r
   let (mns,mname) ← match options.multi with | some x => pure x | none => do pure (ns,← multiName n)
   covered (s.catalog.closedTypes.contains mname) "multirange type namespace"
+  -- Names reserved within one command are invisible to its initial
+  -- catalog lookup. A collision among the fresh pair and their implicit
+  -- arrays reaches pg_type's unique index rather than the duplicate
+  -- object check for a type that existed before this command.
+  if prior.isNone && ns == mns && (BaseTypeContract.existing s.catalog ns mname).isNone then
+    need (n != mname && "_" ++ n != mname && "_" ++ mname != n) "23505"
   if let some old := BaseTypeContract.existing s5.catalog mns mname then
     covered (options.multi.isNone || (old.defined && !s.catalog.types.any (·.arrayOid == old.oid))) "multirange shell or implicit array collision"
     throw (.sql "42710")
@@ -324,9 +330,9 @@ def composite (s : State) (path : List Name) (fields : List CompositeAttributeDe
   let (ns,n) ← creation s path
   covered (s.closedRelations.contains n && !s.existingRelations.contains (ns,n) &&
     (BaseTypeContract.existing s.catalog ns n).isNone) "fresh composite relation/type names"
+  need (fields.length ≤ 1600) "54011"
+  need (fields.map (·.name)).Nodup "42701"
   let attrs ← fields.mapM (fun a => resolveAttribute s a)
-  need (attrs.map (·.name)).Nodup "42701"
-  need (attrs.length ≤ 1600) "54011"
   let (rel,s1) ← reserve s
   let (arr,s2) ← typeOid s1
   let (oid,s3) ← typeOid s2

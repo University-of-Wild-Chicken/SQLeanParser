@@ -21,6 +21,8 @@ def main():
         active.write_text('{"phase":"active"}')
         increment = "CREATE PROCEDURE public.bump(INOUT x int) LANGUAGE plpgsql AS $$BEGIN x:=x+3; END$$"
         report_out = "CREATE PROCEDURE public.set_answer(OUT x int) LANGUAGE plpgsql AS $$BEGIN x:=42; END$$"
+        move = ("CREATE PROCEDURE public.moveit(step int, INOUT x int, OUT y int) LANGUAGE plpgsql AS "
+                "$$BEGIN x:=x+step; y:=x; END$$")
         put = "CREATE PROCEDURE public.put(x int) LANGUAGE SQL BEGIN ATOMIC INSERT INTO public.trace VALUES (x); END"
         finish = "CREATE PROCEDURE public.finish() LANGUAGE plpgsql AS $$BEGIN COMMIT; END$$"
         wrong = "CREATE FUNCTION public.wrong() RETURNS int LANGUAGE sql RETURN 1"
@@ -75,10 +77,22 @@ def main():
             native(pg,"SELECT pick(9)","20000")
         fall = scalar.replace("33; END CASE", "33; ELSE END CASE")
         check(fall,"unsupported","routine_plpgsql_fallthrough")
+        snapshot = json.loads(path.read_text())
+        for spelling in (fall,canonical(fall)):
+            path.write_text(json.dumps({**snapshot,"routineInvocationArguments":[9]}))
+            check(spelling,"invalid","postgresql.2F005")
+            path.write_text(json.dumps({**snapshot,"routineInvocationArguments":[4]}))
+            assert check(spelling)["invocationFlow"]["value"]==33
+            setup = "BEGIN;DROP FUNCTION public.pick(int);"+spelling+";"
+            native(pg,setup+"SELECT pick(9)","2F005")
+            assert native(pg,setup+"SELECT pick(4);ROLLBACK")=="33"
+        path.write_text(json.dumps(snapshot))
         nested_return = ("CREATE FUNCTION public.needs_outer_return() RETURNS int LANGUAGE plpgsql AS "
                          "$$BEGIN DO 'BEGIN RETURN; END'; END$$")
-        check(nested_return,"unsupported","routine_plpgsql_fallthrough")
-        native(pg,nested_return+"; SELECT needs_outer_return()","2F005")
+        for spelling in (nested_return,canonical(nested_return)):
+            check(spelling,"invalid","postgresql.2F005")
+            native(pg,"BEGIN;"+spelling+";ROLLBACK")
+            native(pg,"BEGIN;"+spelling+"; SELECT needs_outer_return()","2F005")
 
         for body in ["BEGIN COMMIT; END","BEGIN ROLLBACK AND CHAIN; END"]:
             sql = anon(body)
@@ -106,8 +120,43 @@ def main():
         native(pg,anon("BEGIN CALL wrong(); END"),"42809")
         check(anon("BEGIN CALL missing(); END"),"invalid","call_missing")
         native(pg,anon("BEGIN CALL missing(); END"),"42883")
-        check(anon("BEGIN CALL bump(1); END"),"unsupported","plpgsql_call_output")
-        native(pg,anon("BEGIN CALL bump(1); END"),"42601")
+
+        expanded = {**registry, "definitions": registry["definitions"] + [move]}
+        path.write_text(json.dumps({"tables": tables, "routineRegistry": expanded}))
+
+        def output_check(sql, status, code):
+            direct = check(sql, status, code)
+            result = invoke(["--postgres-typed", "--schema", str(path)], stdin=sql)
+            assert result.returncode == 0 and not result.stderr, (sql, result.stderr)
+            item, = json.loads(result.stdout)["statements"]
+            typed = item["static"]
+            compiled = typed.pop("inlineCompilation")
+            assert compiled["status"] == "valid" and compiled["stage"] == "plpgsql-inline-compilation", compiled
+            assert typed == direct, (sql, typed, direct)
+
+        # Procedure invocation inspects output arguments in formal order,
+        # even if named notation supplies them in another order. Registration
+        # succeeds before an invalid write-back target is reached.
+        for body, state in [
+            ("BEGIN CALL bump(1); END", "42601"),
+            ("BEGIN CALL bump(x => 1 + 2); END", "42601"),
+            ("BEGIN CALL set_answer(NULL); END", "42601"),
+            ("DECLARE k CONSTANT int := 3; BEGIN CALL bump(k); END", "22005"),
+            ("DECLARE k CONSTANT int := 3; BEGIN CALL moveit(y => 1, x => k, step => 2); END", "22005"),
+            ("DECLARE k CONSTANT int := 3; BEGIN CALL moveit(y => k, x => 1, step => 2); END", "42601"),
+            ("DECLARE a int := 3; b int; BEGIN CALL moveit(y => b, x => a, step => 2); "
+             "ASSERT a = 5 AND b = 5; END", None),
+        ]:
+            source = anon(body)
+            for sql in (source, canonical(source)):
+                output_check(sql, "invalid" if state else "valid", "postgresql." + state if state else None)
+                native(pg, "BEGIN;" + move + ";" + sql + ";ROLLBACK", state)
+        guarded = anon("DECLARE k int NOT NULL := 2; BEGIN CALL bump(k); END")
+        for sql in (guarded, canonical(guarded)):
+            output_check(sql, "unsupported", "plpgsql_call_output")
+            native(pg, "BEGIN;" + move + ";" + sql + ";ROLLBACK")
+        path.write_text(json.dumps({"tables": tables, "routineRegistry": registry}))
+
         # Registration and execution are separate PostgreSQL phases for SQL routines.
         for command in ["COMMIT","ROLLBACK AND CHAIN"]:
             stored = f"CREATE PROCEDURE public.sqltx() LANGUAGE SQL AS '{command}'"

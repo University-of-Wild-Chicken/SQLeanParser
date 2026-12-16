@@ -1,0 +1,5262 @@
+{
+  "calls": [
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "unnest",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "unnest": 4
+          },
+          {
+            "unnest": 5
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 434,
+      "native": {
+        "fields": [
+          [
+            "unnest",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "unnest": 4
+          },
+          {
+            "unnest": 5
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "contrib/dblink/sql/dblink.sql",
+      "sqlSha256": "c124e48813087b0cf5a2d5f000123c50e205bae9366a6cb2afa99a9e55724f5f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "least_accum",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "least_accum": 3
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2277
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 926,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "least_accum": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "unnest1",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "unnest1": 4
+          },
+          {
+            "unnest1": 5
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 549,
+      "native": {
+        "fields": [
+          [
+            "unnest1",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "unnest1": 4
+          },
+          {
+            "unnest1": 5
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "3a3da02e11594e6f7b09115a29e8943a31bff5e7211be91826f2c5464df7f56e",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "unnest2",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "unnest2": 4
+          },
+          {
+            "unnest2": 5
+          },
+          {
+            "unnest2": 6
+          },
+          {
+            "unnest2": 7
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 554,
+      "native": {
+        "fields": [
+          [
+            "unnest2",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "unnest2": 4
+          },
+          {
+            "unnest2": 5
+          },
+          {
+            "unnest2": 6
+          },
+          {
+            "unnest2": 7
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "48517fb0face326d8cb4921caa7df41b10e5b1ac90ec9b1de445c257798a0c6d",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "dup",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "dup": 3
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 324,
+      "native": {
+        "fields": [
+          [
+            "dup",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "dup": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "dup",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "dup": 3
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 335,
+      "native": {
+        "fields": [
+          [
+            "dup",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "dup": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/collate.linux.utf8.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "dup",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "dup": 3
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 193,
+      "native": {
+        "fields": [
+          [
+            "dup",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "dup": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/collate.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "least_accum",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "least_accum": 3
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 85,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "least_accum": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "017b6e192f6c22d06090c12a83ec4628b7e67b6d2d401dbf2bf30933783a5eb2",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "least_accum",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "least_accum": 3
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2277
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 100,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "least_accum": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "cleast_accum",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "cleast_accum": 3
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5078
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 108,
+      "native": {
+        "fields": [
+          [
+            "cleast_accum",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "cleast_accum": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "double_append",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "double_append": [
+              4,
+              5,
+              3,
+              4,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277,
+        2283
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 394,
+      "native": {
+        "fields": [
+          [
+            "double_append",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "double_append": [
+              4,
+              5,
+              3,
+              4,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/create_function_sql.sql",
+      "sqlSha256": "80afd1e0fd5e8f7220442b907b3f4aac865c0cc1e4f235f53fc50ffb3c74e391",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "callOutput": ""
+      },
+      "formalOids": [
+        23,
+        2283
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 126,
+      "native": {
+        "callOutput": ""
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "e49e8bb2e9449cb36ba6fcd0af296be7d5472985791e9bbc91157505203126c1",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "callOutput": "3|3"
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 134,
+      "native": {
+        "callOutput": "3|3"
+      },
+      "outputs": [
+        {
+          "name": "a",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "int32"
+        }
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "9d914aa1d15633e81ef5578b4d9a9ab1eed7c7f748afd4dcd5e4fb4e5ca88914",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "callOutput": "3|{3}"
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 143,
+      "native": {
+        "callOutput": "3|{3}"
+      },
+      "outputs": [
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "740dfeddb2e71baea70dee7ccc60a7be0db22e303d56ed34e99f201d4addc93d",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "callOutput": "3|1"
+      },
+      "formalOids": [
+        2283,
+        2283
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 152,
+      "native": {
+        "callOutput": "3|1"
+      },
+      "outputs": [
+        {
+          "name": "a",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "int32"
+        }
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "039ab33d81d538c9288b402deee8973a6e19196e5fbf35565450edf005b1875c",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "sql_is_distinct_from",
+            "boolean"
+          ]
+        ],
+        "rows": [
+          {
+            "sql_is_distinct_from": false
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2283
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 775,
+      "native": {
+        "fields": [
+          [
+            "sql_is_distinct_from",
+            "boolean"
+          ]
+        ],
+        "rows": [
+          {
+            "sql_is_distinct_from": false
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/domain.sql",
+      "sqlSha256": "6d4dfbeb5671ab7623c95b9a2ca492e9594e3c7061c6da889a6033e991e3a234",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyarray_anymultirange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyarray_anymultirange_func": 6
+          }
+        ]
+      },
+      "formalOids": [
+        2277,
+        4537
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 723,
+      "native": {
+        "fields": [
+          [
+            "anyarray_anymultirange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyarray_anymultirange_func": 6
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "39676044c50bf2d8ea258c6c4525db068d5fbe65405528453e72ba053b5ab2b0",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "range_add_bounds",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "range_add_bounds": 9
+          }
+        ]
+      },
+      "formalOids": [
+        4537
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 741,
+      "native": {
+        "fields": [
+          [
+            "range_add_bounds",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "range_add_bounds": 9
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "d2466823079d8ca9d4874758f55402c6b44ea80bfd1ef6e29b58b51aa1128ff1",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "c",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "c": 11
+          }
+        ]
+      },
+      "formalOids": [
+        4537,
+        2277
+      ],
+      "invocationTypes": [
+        "int4multirange",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 747,
+      "native": {
+        "fields": [
+          [
+            "c",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "c": 11
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "int32"
+        }
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "76cfbe938802cf1cf15c965c989e4b5f9f8fc0d361ed102fe7efefe90fb8d0a1",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anycompatiblearray_anycompatiblemultirange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anycompatiblearray_anycompatiblemultirange_func": 6
+          }
+        ]
+      },
+      "formalOids": [
+        5078,
+        4538
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 754,
+      "native": {
+        "fields": [
+          [
+            "anycompatiblearray_anycompatiblemultirange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anycompatiblearray_anycompatiblemultirange_func": 6
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "63282e1e50a8b1786c2e0960e614a402b3294c72e03317e2130a5515f28eaabe",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anycompatiblerange_anycompatiblemultirange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anycompatiblerange_anycompatiblemultirange_func": 4
+          }
+        ]
+      },
+      "formalOids": [
+        5080,
+        4538
+      ],
+      "invocationTypes": [
+        "int4range",
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 766,
+      "native": {
+        "fields": [
+          [
+            "anycompatiblerange_anycompatiblemultirange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anycompatiblerange_anycompatiblemultirange_func": 4
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "74162d213dbd2267e599c4326040e7a5a8a67a54423889ee31dc3fe80e465a65",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "r",
+            "int4multirange"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": "{[2,4),[5,7)}",
+            "t": "foo"
+          }
+        ]
+      },
+      "formalOids": [
+        4537
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 833,
+      "native": {
+        "fields": [
+          [
+            "r",
+            "int4multirange"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": "{[2,4),[5,7)}",
+            "t": "foo"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int4multirange"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "e86a74e38cd0a97a99b624021d397c200582764b75d7829635d40aae941866e1",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "r",
+            "integer[]"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": [
+              7
+            ],
+            "t": "foo"
+          }
+        ]
+      },
+      "formalOids": [
+        4537
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 839,
+      "native": {
+        "fields": [
+          [
+            "r",
+            "integer[]"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": [
+              7
+            ],
+            "t": "foo"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "integer[]"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "1df62c0ab1eeb28eb4a243b1b26b196bc10d8756013fd21fdbef13f24136614f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "r",
+            "int4range"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": "[2,7)",
+            "t": "foo"
+          }
+        ]
+      },
+      "formalOids": [
+        4537
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 845,
+      "native": {
+        "fields": [
+          [
+            "r",
+            "int4range"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": "[2,7)",
+            "t": "foo"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int4range"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "b1659d30918c28c2d2c766bf4e575c4b59e2bf7b32ac1def62278c2f343c2685",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "r",
+            "int4multirange"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": "{[2,7)}",
+            "t": "foo"
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 850,
+      "native": {
+        "fields": [
+          [
+            "r",
+            "int4multirange"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": "{[2,7)}",
+            "t": "foo"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int4multirange"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "ea8fb0503890cee456a5161f8f51db35f182062b9ce2fcb54c9e291cb24ed451",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "i",
+            "integer"
+          ],
+          [
+            "r",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "i": 7,
+            "r": "{[2,4),[5,7)}"
+          }
+        ]
+      },
+      "formalOids": [
+        4537
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 856,
+      "native": {
+        "fields": [
+          [
+            "i",
+            "integer"
+          ],
+          [
+            "r",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "i": 7,
+            "r": "{[2,4),[5,7)}"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int4multirange"
+        }
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "bbe25a4d399598637e5a313c94110e0335315b1a6c586c01ab6cc55d0714c32d",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "i",
+            "integer"
+          ],
+          [
+            "r",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "i": 3,
+            "r": "{[2,4),[5,7)}"
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        4537
+      ],
+      "invocationTypes": [
+        "integer",
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 862,
+      "native": {
+        "fields": [
+          [
+            "i",
+            "integer"
+          ],
+          [
+            "r",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "i": 3,
+            "r": "{[2,4),[5,7)}"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int4multirange"
+        }
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "8d508918b53795b1b1b6da7233ce05eb7481f5f4fed606bfbdb1213470303ba4",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": 4
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 6,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": 4
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 15,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": 4
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 23,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": 4
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "131c363cbe3d8b2148aefa44f2492af1c647a2167d7bc6d69e080ff276c5c6f5",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 33,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "088589e1cbc98a64c518cc18951a89baffac05d73f0759af8f685e6d076676ce",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 48,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9fa48070d7f0a901cc8e17349ee6e2f7f1b8765df31423e38628245d06694e51",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 56,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "20b0bec334d8cc090479302c1ef37d016044a072ea9dbc8918d15cfe55d7ea0a",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              2,
+              7,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5080,
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "int4range",
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 64,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              2,
+              7,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "8e726819cf83d7a63a10b58299ddc7fa1f6b8fbe9ee7b75c09d10ed95cd6494f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              2,
+              7,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        4538,
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "int4multirange",
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 74,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": [
+              2,
+              7,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "409271c2d5dedfeb9def4ec9df63a4cab8ad515d8dcfd3f772157f31e7b7f0a8",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "[2,7)"
+          }
+        ]
+      },
+      "formalOids": [
+        5080,
+        5078
+      ],
+      "invocationTypes": [
+        "int4range",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 89,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "[2,7)"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cc3672ece8a4342bf1cac86156d11f7054db6398f4834f86b9769dd4c9acae4b",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "{[2,4),[5,7)}"
+          }
+        ]
+      },
+      "formalOids": [
+        4538,
+        5078
+      ],
+      "invocationTypes": [
+        "int4multirange",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 102,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "{[2,4),[5,7)}"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "263303b3ab4bb4cc5a2b66fc25581409211258048feb32578e39fdcc4794da88",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "x",
+            "integer[]"
+          ],
+          [
+            "y",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "x": [
+              3,
+              4,
+              5
+            ],
+            "y": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2277,
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]",
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 110,
+      "native": {
+        "fields": [
+          [
+            "x",
+            "integer[]"
+          ],
+          [
+            "y",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "x": [
+              3,
+              4,
+              5
+            ],
+            "y": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "x",
+          "nullable": true,
+          "type": "integer[]"
+        },
+        {
+          "name": "y",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cc2860ed8cc925f596ec391e81b5a72565126c856335aab660cb26ffc9cca564",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "{[2,7)}"
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 129,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "{[2,7)}"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a3cab7f149f0ab4e133f5388687a21f71979bc43752b423d0518824882f4823f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": 2
+          }
+        ]
+      },
+      "formalOids": [
+        4537
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 137,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": 2
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "f6decd4c1896ef9b918031dc560b67a170d47570bb6bffb9499852917f84def7",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "{[2,7)}"
+          }
+        ]
+      },
+      "formalOids": [
+        5080
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 145,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "{[2,7)}"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "09ffd78bbb2455d4eda8c22f96997e95a60ac5328a380a8d3bc9c2772f77005f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "[2,7)"
+          }
+        ]
+      },
+      "formalOids": [
+        4537
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 153,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "[2,7)"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ff18ad412cfc31e3f5df881f87eab4560e0b44719e5a0eaf04c61f75c48ea109",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "[2,7)"
+          }
+        ]
+      },
+      "formalOids": [
+        4538
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 161,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": "[2,7)"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "961a89e487ffdc051a9cc6a0be6210aaee1f2c88e0b83e6c304bd0a416fa27da",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "polyf",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": 2
+          }
+        ]
+      },
+      "formalOids": [
+        4538
+      ],
+      "invocationTypes": [
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 169,
+      "native": {
+        "fields": [
+          [
+            "polyf",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "polyf": 2
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5fc1fb8c0523cecd08e4aa4be55ef0001f79cf36951531a4badc6ff829ddfbb6",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "stfp",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "stfp": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 216,
+      "native": {
+        "fields": [
+          [
+            "stfp",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "stfp": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "7c44b2542c040a22c65c01e920b16efae17e4d49268a048a9af13c8d34063da2",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "tfp",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "tfp": [
+              4,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277,
+        2283
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 223,
+      "native": {
+        "fields": [
+          [
+            "tfp",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "tfp": [
+              4,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "52fa0e7a629837c5cc885346627ce9105856081257166da284c9ee6f2cafc878",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "tf1p",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "tf1p": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277,
+        23
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 230,
+      "native": {
+        "fields": [
+          [
+            "tf1p",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "tf1p": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "22b31bd9c2920cf72f080f6ee46b765fb0662a92558a0e7303ca0a86121af553",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "tf2p",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "tf2p": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        1007,
+        2283
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 233,
+      "native": {
+        "fields": [
+          [
+            "tf2p",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "tf2p": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cf3b208dc3a6d4100009d6acab8eed5478f3798f3c4417afae3176646324ebba",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "sum3",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "sum3": 9
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2283,
+        2283
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 237,
+      "native": {
+        "fields": [
+          [
+            "sum3",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "sum3": 9
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9b07cd08df327aab965f9707e73b0c0aac1c01eae2a5d2e2cd46d30cc4fd380a",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "ffp",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "ffp": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 241,
+      "native": {
+        "fields": [
+          [
+            "ffp",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "ffp": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "dae7bdab08a85378b5915a98f2c127329e93545b864c9134abdb40f3e261ab2a",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "sql_if",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "sql_if": 3
+          }
+        ]
+      },
+      "formalOids": [
+        16,
+        2283,
+        2283
+      ],
+      "invocationTypes": [
+        "boolean",
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 561,
+      "native": {
+        "fields": [
+          [
+            "sql_if",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "sql_if": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "697c52394e0cc804a2d97793a0439fadf168d5901963b732315582fb72377846",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "first_el_transfn",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "first_el_transfn": [
+              4,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277,
+        2283
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 623,
+      "native": {
+        "fields": [
+          [
+            "first_el_transfn",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "first_el_transfn": [
+              4,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a3036ca4bcf75cb1ec8a6f8bdaf9e9a6eea2e07d7588f6aee6465e8bae6ac96a",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "first_el",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "first_el": 4
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 626,
+      "native": {
+        "fields": [
+          [
+            "first_el",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "first_el": 4
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a50ffa9e98d06ea08318a6a2c12f01d28a8d90a8193b4f77ca16ed96780cb268",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "myleast",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "myleast": 4
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 661,
+      "native": {
+        "fields": [
+          [
+            "myleast",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "myleast": 4
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "d8783ca6e61873d6a29ab2749ad741309ad335cc748847351b7b7eda5d8ef38c",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "concat",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "concat": "4a5"
+          }
+        ]
+      },
+      "formalOids": [
+        25,
+        2277
+      ],
+      "invocationTypes": [
+        "text",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 678,
+      "native": {
+        "fields": [
+          [
+            "concat",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "concat": "4a5"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "2a7421f30abe7b37c7d2024c47f91ed3eb42e4a1fbaa476ac5474279e5281bac",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "formarray",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "formarray": [
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2277
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 690,
+      "native": {
+        "fields": [
+          [
+            "formarray",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "formarray": [
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5ae79dcf80b65328adca6c95cdfe6f3dfc57e9f3755f7bbe027bf437cc3a68fd",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "dfunc",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "dfunc": "Hello, 3"
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 791,
+      "native": {
+        "fields": [
+          [
+            "dfunc",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "dfunc": "Hello, 3"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ad7950d1e3d5e93a7504f51156677d43c23c3734555c7fafc368fdc46009eaad",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "dfunc",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "dfunc": 3
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2283,
+        16
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer",
+        "boolean"
+      ],
+      "language": "sql",
+      "line": 934,
+      "native": {
+        "fields": [
+          [
+            "dfunc",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "dfunc": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "39299894869bb42deb9392e28ec79d70030fa97122666ea751b14bb590e188eb",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": 3
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1005,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": 3
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5aa0befd401599cc4191d63bf9dfe2149247cf2d8573e07860f928710f8d46b7",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1017,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "20f5b24c249edd47ee2ead34efad4c202cac5684e6a0befabe998b6dc1e46466",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5078
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 1028,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "b630022ba0002e7a819db99535a777e2b816ee0b8849dd57fe4f3ada91d16c99",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": "[2,7)"
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5080
+      ],
+      "invocationTypes": [
+        "integer",
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 1042,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": "[2,7)"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ad8c3de6370d5221a8363b24f31844da29bac555cd9cce367d9bb20d69d03f29",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": 9
+          }
+        ]
+      },
+      "formalOids": [
+        5080,
+        5080
+      ],
+      "invocationTypes": [
+        "int4range",
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 1055,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": 9
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "74ae2204f59c5169d7f4949d3f1698da74e61a1d1b1464a3a3eda1a6c155f491",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": "{[2,4),[5,7)}"
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        4538
+      ],
+      "invocationTypes": [
+        "integer",
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 1071,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": "{[2,4),[5,7)}"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "dff3e020e98a5f7630d272a1a6fed6fc393666c15ce543e5adc65ca57caf433e",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": 9
+          }
+        ]
+      },
+      "formalOids": [
+        4538,
+        4538
+      ],
+      "invocationTypes": [
+        "int4multirange",
+        "int4multirange"
+      ],
+      "language": "sql",
+      "line": 1084,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": 9
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "8cfdf25c1a19da6b9e26d933ff64eba5fe78df0dac9297b453bef28d4808af1a",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5079,
+        5079
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1100,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4520cd0927f113d0ff00052b112558c9f38b94f84f16782334637a4fb4e49437",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2277,
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]",
+        "integer",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1111,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "f2c491cea9775980d4f587f8ef64981f682c221ec5dd9dcde8a52b905cc9d177",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5078
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 1125,
+      "native": {
+        "fields": [
+          [
+            "anyctest",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "anyctest": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "7a9975dfb2eea5441080f757c3dd46337ff876d40d2d4c9c78e6b0ab9ab9dec0",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f2",
+            "integer"
+          ],
+          [
+            "f3",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f2": 3,
+            "f3": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 386,
+      "native": {
+        "fields": [
+          [
+            "f2",
+            "integer"
+          ],
+          [
+            "f3",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f2": 3,
+            "f3": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "fddec781d7c0e460706166cf7992bf6074def948d706fd97b2bd2147d2545bb7",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f2",
+            "integer"
+          ],
+          [
+            "f3",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f2": 3,
+            "f3": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 394,
+      "native": {
+        "fields": [
+          [
+            "f2",
+            "integer"
+          ],
+          [
+            "f3",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f2": 3,
+            "f3": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "f138981f338732c929b25f06fc465b50b3800d7e3918ea9ededee2c42fe6b875",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f2",
+            "integer"
+          ],
+          [
+            "f3",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f2": 3,
+            "f3": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "sql",
+      "line": 400,
+      "native": {
+        "fields": [
+          [
+            "f2",
+            "integer"
+          ],
+          [
+            "f3",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f2": 3,
+            "f3": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "f138981f338732c929b25f06fc465b50b3800d7e3918ea9ededee2c42fe6b875",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f3",
+            "integer"
+          ],
+          [
+            "f4",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f3": 3,
+            "f4": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5078
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 410,
+      "native": {
+        "fields": [
+          [
+            "f3",
+            "integer"
+          ],
+          [
+            "f4",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f3": 3,
+            "f4": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "f4",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "44ae9fe32fe0006336da9b3403fdb38c34bf2a040355edcb93303fe022adeb16",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f2",
+            "integer"
+          ],
+          [
+            "f3",
+            "integer[]"
+          ],
+          [
+            "f4",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "f2": 2,
+            "f3": [
+              2,
+              7
+            ],
+            "f4": "[2,7)"
+          }
+        ]
+      },
+      "formalOids": [
+        5080
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 419,
+      "native": {
+        "fields": [
+          [
+            "f2",
+            "integer"
+          ],
+          [
+            "f3",
+            "integer[]"
+          ],
+          [
+            "f4",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "f2": 2,
+            "f3": [
+              2,
+              7
+            ],
+            "f4": "[2,7)"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "integer[]"
+        },
+        {
+          "name": "f4",
+          "nullable": true,
+          "type": "int4range"
+        }
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "132aacef87817a3f2bbe89346272039b0907231e44f3f3bbadc946d7dbf83e35",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "index",
+            "integer"
+          ],
+          [
+            "value",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "index": 1,
+            "value": 4
+          },
+          {
+            "index": 2,
+            "value": 5
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 532,
+      "native": {
+        "fields": [
+          [
+            "index",
+            "integer"
+          ],
+          [
+            "value",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "index": 1,
+            "value": 4
+          },
+          {
+            "index": 2,
+            "value": 5
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "index",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "value",
+          "nullable": true,
+          "type": "int32"
+        }
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "8ac5fa4bcb9d4b0365d4ec19ad4b74b6d60d9460deff3c0bc060a0e294283eea",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "index",
+            "integer"
+          ],
+          [
+            "value",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "index": 1,
+            "value": 4
+          },
+          {
+            "index": 2,
+            "value": 5
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 550,
+      "native": {
+        "fields": [
+          [
+            "index",
+            "integer"
+          ],
+          [
+            "value",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "index": 1,
+            "value": 4
+          },
+          {
+            "index": 2,
+            "value": 5
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "index",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "value",
+          "nullable": true,
+          "type": "int32"
+        }
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "8a193b76b0789a47c0ed6d658678c5e558bf81632a92cd1f90936d572284d3b1",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anyarray_anyrange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyarray_anyrange_func": 6
+          }
+        ]
+      },
+      "formalOids": [
+        2277,
+        3831
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 501,
+      "native": {
+        "fields": [
+          [
+            "anyarray_anyrange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anyarray_anyrange_func": 6
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "1034daabd5d84f8eda70d4ca42dfc736130eb810a71ee0af3fe83101db2299f6",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "range_add_bounds",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "range_add_bounds": 9
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 519,
+      "native": {
+        "fields": [
+          [
+            "range_add_bounds",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "range_add_bounds": 9
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "0c70ae9292702adb64434ace98602bbfd6ca0f0548503adeeb697f3084f01688",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "c",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "c": 11
+          }
+        ]
+      },
+      "formalOids": [
+        3831,
+        2277
+      ],
+      "invocationTypes": [
+        "int4range",
+        "integer[]"
+      ],
+      "language": "sql",
+      "line": 525,
+      "native": {
+        "fields": [
+          [
+            "c",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "c": 11
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "int32"
+        }
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b4002256f3bae65b72116c148e229cab1e12ed20ea0af9f948ddc521f2511c41",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "anycompatiblearray_anycompatiblerange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anycompatiblearray_anycompatiblerange_func": 6
+          }
+        ]
+      },
+      "formalOids": [
+        5078,
+        5080
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 532,
+      "native": {
+        "fields": [
+          [
+            "anycompatiblearray_anycompatiblerange_func",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "anycompatiblearray_anycompatiblerange_func": 6
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "a0443c4f389729a6e71d065c01a12660095e63e65a1b674c7d35d1bcc733b21e",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "r",
+            "int4range"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": "[2,7)",
+            "t": "foo"
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 605,
+      "native": {
+        "fields": [
+          [
+            "r",
+            "int4range"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": "[2,7)",
+            "t": "foo"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int4range"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b95c7529af5305af477daba51b95d9a92675335d587f569e5caa047184531537",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "lu",
+            "integer[]"
+          ],
+          [
+            "ul",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "lu": [
+              2,
+              7
+            ],
+            "ul": [
+              7,
+              2
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 610,
+      "native": {
+        "fields": [
+          [
+            "lu",
+            "integer[]"
+          ],
+          [
+            "ul",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "lu": [
+              2,
+              7
+            ],
+            "ul": [
+              7,
+              2
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "lu",
+          "nullable": true,
+          "type": "integer[]"
+        },
+        {
+          "name": "ul",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b0dfd4a02b8dc025c37ba5f2e38c8d59194c5ed24c3f19e79ea15de7c5a9c9aa",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "r",
+            "integer[]"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": [
+              7
+            ],
+            "t": "foo"
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 617,
+      "native": {
+        "fields": [
+          [
+            "r",
+            "integer[]"
+          ],
+          [
+            "t",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "r": [
+              7
+            ],
+            "t": "foo"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "integer[]"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "629b8c4fd2031cd7f8e2767b5a534ec0eea064114a4384d6bd159f861010511a",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "i",
+            "integer"
+          ],
+          [
+            "r",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "i": 7,
+            "r": "[2,7)"
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 623,
+      "native": {
+        "fields": [
+          [
+            "i",
+            "integer"
+          ],
+          [
+            "r",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "i": 7,
+            "r": "[2,7)"
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int4range"
+        }
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "db8d50382d54259c3267d892e8ea6b6ae6f21e75c5f526a88379d67643284fe6",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "l",
+            "integer"
+          ],
+          [
+            "u",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "l": 2,
+            "u": 7
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "sql",
+      "line": 628,
+      "native": {
+        "fields": [
+          [
+            "l",
+            "integer"
+          ],
+          [
+            "u",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "l": 2,
+            "u": 7
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "l",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "u",
+          "nullable": true,
+          "type": "int32"
+        }
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "183aee92823dffe4b44f734a3dced003501e2660299364705b263cfb5bd5e27d",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "logging_sfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_sfunc_nonstrict": "a*'3'"
+          }
+        ]
+      },
+      "formalOids": [
+        25,
+        2283
+      ],
+      "invocationTypes": [
+        "text",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1551,
+      "native": {
+        "fields": [
+          [
+            "logging_sfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_sfunc_nonstrict": "a*'3'"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "32b65cf637f23f54dd31473214f2ffcc292c73276af360ac08d172bef3eb1199",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "logging_msfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_msfunc_nonstrict": "a+'3'"
+          }
+        ]
+      },
+      "formalOids": [
+        25,
+        2283
+      ],
+      "invocationTypes": [
+        "text",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1555,
+      "native": {
+        "fields": [
+          [
+            "logging_msfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_msfunc_nonstrict": "a+'3'"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "4b940e3a140d48ceabde67c09ffaa549b34755c291961488679ba66435d4573f",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "logging_minvfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_minvfunc_nonstrict": "a-'3'"
+          }
+        ]
+      },
+      "formalOids": [
+        25,
+        2283
+      ],
+      "invocationTypes": [
+        "text",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1559,
+      "native": {
+        "fields": [
+          [
+            "logging_minvfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_minvfunc_nonstrict": "a-'3'"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "7bcc93e8bf7f6973fdde23d437581409379bb8e8174de5f9bbe7e0a4fbdfba64",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "logging_sfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_sfunc_strict": "a*'3'"
+          }
+        ]
+      },
+      "formalOids": [
+        25,
+        2283
+      ],
+      "invocationTypes": [
+        "text",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1583,
+      "native": {
+        "fields": [
+          [
+            "logging_sfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_sfunc_strict": "a*'3'"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "4a315be75f006b8598b152d438f3ed66b1f2bd49332935f16e7b6a90bd1f2c18",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "logging_msfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_msfunc_strict": "a+'3'"
+          }
+        ]
+      },
+      "formalOids": [
+        25,
+        2283
+      ],
+      "invocationTypes": [
+        "text",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1587,
+      "native": {
+        "fields": [
+          [
+            "logging_msfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_msfunc_strict": "a+'3'"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "8cc17592a5d30009d28d6ed707d7aa2b66e36f162707be1bb2549322b8b07310",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "logging_minvfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_minvfunc_strict": "a-'3'"
+          }
+        ]
+      },
+      "formalOids": [
+        25,
+        2283
+      ],
+      "invocationTypes": [
+        "text",
+        "integer"
+      ],
+      "language": "sql",
+      "line": 1591,
+      "native": {
+        "fields": [
+          [
+            "logging_minvfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "logging_minvfunc_strict": "a-'3'"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "2c610bde677cda0d5611c8f2b8892dc1c3a80d5759f394dec5a8c61e8f100432",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "rwagg_sfunc",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "rwagg_sfunc": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277,
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "integer[]"
+      ],
+      "language": "plpgsql",
+      "line": 1256,
+      "native": {
+        "fields": [
+          [
+            "rwagg_sfunc",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "rwagg_sfunc": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "d79a119062c423f7daeb3475fa4c1ad4a69ae969bddcb8ea0ee5330b91affe33",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "rwagg_finalfunc",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "rwagg_finalfunc": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "plpgsql",
+      "line": 1263,
+      "native": {
+        "fields": [
+          [
+            "rwagg_finalfunc",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "rwagg_finalfunc": [
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "49c4db4986c06f45c6faeb128fa669493c8f29de77a00f5b0a537dc286425ae8",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "echo_me",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "echo_me": "greenomg"
+          }
+        ]
+      },
+      "formalOids": [
+        3500
+      ],
+      "invocationTypes": [
+        "public.polymorphic_test_enum"
+      ],
+      "language": "plpgsql",
+      "line": 229,
+      "native": {
+        "fields": [
+          [
+            "echo_me",
+            "text"
+          ]
+        ],
+        "rows": [
+          {
+            "echo_me": "greenomg"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/enum.sql",
+      "sqlSha256": "34007497a080a73071a79116271069d43aeb868e0c9620286225a79015a7d9c3",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "mr_polymorphic",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "mr_polymorphic": "{[2,7)}"
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "plpgsql",
+      "line": 868,
+      "native": {
+        "fields": [
+          [
+            "mr_polymorphic",
+            "int4multirange"
+          ]
+        ],
+        "rows": [
+          {
+            "mr_polymorphic": "{[2,7)}"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "e1900abd4bd1f551ee2d6c07599cbe15ba2aed49fdc289db5deeabbf68f6c8e7",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f1",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": 4
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 1565,
+      "native": {
+        "fields": [
+          [
+            "f1",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": 4
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "eb2dbcdf80b29557be2d02c27a56c491156f8ade31a1e4302fbe62ed775aae83",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 1575,
+      "native": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "cf26c720e98a9ac25f7827c5f76fda42a3a34c2d86b7ac82fc1c1e8b19e57a00",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f1",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": 4
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "plpgsql",
+      "line": 1584,
+      "native": {
+        "fields": [
+          [
+            "f1",
+            "integer"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": 4
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "74f4fc7e5247c896a130ced57b972150e4bbb8937f4417a273b149c194506559",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277
+      ],
+      "invocationTypes": [
+        "integer[]"
+      ],
+      "language": "plpgsql",
+      "line": 1595,
+      "native": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "04539f22d805dff02a32dfa30ca1db7c2a1c42e45f23cce6bd92ce648a0e7ff6",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        3831
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "plpgsql",
+      "line": 1612,
+      "native": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "33585276d5107aa4ab6020ee8da0e835d4c4e52e95949ad59759e9eec6cb9010",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 1621,
+      "native": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "888c9975bfffc7475bcb2c3994915f5df557e37f61458ddbce740777cdd8feb5",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              2,
+              7,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5080,
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "int4range",
+        "integer",
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 1630,
+      "native": {
+        "fields": [
+          [
+            "f1",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": [
+              2,
+              7,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "ca859a83aba7a34cfc90345b279d01a9ebcc14c00edf2d4ff25654e675f79678",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "f1",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": "[2,7)"
+          }
+        ]
+      },
+      "formalOids": [
+        5080,
+        5078
+      ],
+      "invocationTypes": [
+        "int4range",
+        "integer[]"
+      ],
+      "language": "plpgsql",
+      "line": 1647,
+      "native": {
+        "fields": [
+          [
+            "f1",
+            "int4range"
+          ]
+        ],
+        "rows": [
+          {
+            "f1": "[2,7)"
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "0fa1faf59ca5c429fbd2dced9041b41cc69ae1fbe4384ccc3dfee9b245d0279b",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "x",
+            "integer[]"
+          ],
+          [
+            "y",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "x": [
+              3,
+              4,
+              5
+            ],
+            "y": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283,
+        2277,
+        5077,
+        5077
+      ],
+      "invocationTypes": [
+        "integer",
+        "integer[]",
+        "integer",
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 1656,
+      "native": {
+        "fields": [
+          [
+            "x",
+            "integer[]"
+          ],
+          [
+            "y",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "x": [
+              3,
+              4,
+              5
+            ],
+            "y": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "x",
+          "nullable": true,
+          "type": "integer[]"
+        },
+        {
+          "name": "y",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "dbcb978571e606486a5261262d5b5a6c7efbd7253fc268dc72486258fc60c793",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "j",
+            "integer"
+          ],
+          [
+            "k",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "j": 3,
+            "k": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 1746,
+      "native": {
+        "fields": [
+          [
+            "j",
+            "integer"
+          ],
+          [
+            "k",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "j": 3,
+            "k": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "j",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "k",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "40c39330def0203e182a2e990ffd994c962e043d3563c99e6bdd68baadbfe23e",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "j",
+            "integer"
+          ],
+          [
+            "k",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "j": 2,
+            "k": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        5080
+      ],
+      "invocationTypes": [
+        "int4range"
+      ],
+      "language": "plpgsql",
+      "line": 1758,
+      "native": {
+        "fields": [
+          [
+            "j",
+            "integer"
+          ],
+          [
+            "k",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "j": 2,
+            "k": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "name": "j",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "k",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "f2326974c49b492011ddfba9538529f298b493eb95fa29a5f9222fbde547e3f0",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "add_group",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "add_group": [
+              4,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "formalOids": [
+        2277,
+        2283,
+        23
+      ],
+      "invocationTypes": [
+        "integer[]",
+        "integer",
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 587,
+      "native": {
+        "fields": [
+          [
+            "add_group",
+            "integer[]"
+          ]
+        ],
+        "rows": [
+          {
+            "add_group": [
+              4,
+              5,
+              3
+            ]
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "795bf086e1e821e32ea420dd47fce7fe04c23b274c442c418cfa98a2d9c70aca",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "snoop",
+            "boolean"
+          ]
+        ],
+        "rows": [
+          {
+            "snoop": true
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 1192,
+      "native": {
+        "fields": [
+          [
+            "snoop",
+            "boolean"
+          ]
+        ],
+        "rows": [
+          {
+            "snoop": true
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/updatable_views.sql",
+      "sqlSha256": "03eb9c34131dffe7619a93deed76d683fbc0838021e66fcc2784526b2835c033",
+      "status": "valid"
+    },
+    {
+      "canonicalNative": {
+        "fields": [
+          [
+            "leakproof",
+            "boolean"
+          ]
+        ],
+        "rows": [
+          {
+            "leakproof": true
+          }
+        ]
+      },
+      "formalOids": [
+        2283
+      ],
+      "invocationTypes": [
+        "integer"
+      ],
+      "language": "plpgsql",
+      "line": 1202,
+      "native": {
+        "fields": [
+          [
+            "leakproof",
+            "boolean"
+          ]
+        ],
+        "rows": [
+          {
+            "leakproof": true
+          }
+        ]
+      },
+      "outputs": [],
+      "source": "src/test/regress/sql/updatable_views.sql",
+      "sqlSha256": "77d7dde133b1148ce1e62a5be4f3a0eb58409576b7619657e4a3e639098e2935",
+      "status": "valid"
+    }
+  ],
+  "comparison": {
+    "certifiedSha256": "4ae28a15d4438fe906cf4595db6ff35a7ece6f133b6150785faf951a5acbfcd2",
+    "nativeControls": 38,
+    "nativeControlsSha256": "8f57303c8a0750fc93c376d58fb7bddc52f3a4abed42158027ff5e093245b619",
+    "newlyCertified": 38,
+    "preserved": 70,
+    "priorCertifiedSha256": "31d5fd0863fec24f8319e9b9b95144d0040a41a6cd12e9e111cf9a91cc29d728",
+    "priorParserSha256": "236263fdddb210869b3824631bb2a0de9c697a79d9036bd8e3fdf9873a608633",
+    "priorReportSha256": "30daa01747a3af2ecebbc6ff5b72891127c24e360083cdb681aebe41851cc982",
+    "receiptsSha256": "acb4efe467bbbd694dc052ce9c6a64897a1b1785a60f4307b9d22856cc62b23b",
+    "transitions": {
+      "plpgsql/unsupported/valid": 4,
+      "plpgsql/valid/valid": 14,
+      "sql/unsupported/valid": 34,
+      "sql/valid/valid": 56
+    }
+  },
+  "counts": {
+    "plpgsql/valid": 18,
+    "sql/valid": 90
+  },
+  "inputsSha256": {
+    "plpgsql-source-bodies.json": "9a9dccf0a113c1b2390c39cbe855d2dbbf0c37b2aa905fe4915b0fb315287ece",
+    "sql-source-bodies.json": "88e76188ab8d531286a24e6f9504ca06b2c47e7b2f8e98f137f0c6eeb76e0e1e"
+  },
+  "parserSha256": "c021715e4d43c29d778128e4deb3d49e30d2a957fa340e797aab4c8af09d0759",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722"
+}

@@ -129,6 +129,16 @@ private theorem expr_collation_transport
     intro bound preserved small
     simpa only [translateExpr] using
       ExprCollationValidCore.arrayQuery (preserved _ _ _ _ (by simp_all; omega) query) reentry
+  case rowSubLink operation typed left query selected pairs ihLeft =>
+    intro bound preserved small
+    simpa only [translateExpr, List.attach_map_val] using
+      ExprCollationValidCore.rowSubLink operation
+        (by simpa only [translateExpr, List.attach_map_val] using
+          expr_valid_translated_core preserved typed (by collation_small))
+        (ihLeft bound preserved (by collation_small))
+        (preserved _ _ _ _ (by simp_all; omega) query)
+        (by simpa only [scalar_inputs_translated] using selected)
+        (subquery_comparison_collations_translated pairs)
   case quantifiedRowQuery typed left query selected pairs ihLeft =>
     intro bound preserved small
     simpa only [translateExpr, List.attach_map_val] using
@@ -254,6 +264,14 @@ private theorem expr_collation_transport
       ExprCollationValidCore.defaultCall (by simpa only [translateExpr, List.attach_map_val] using expr_valid_translated_core preserved typed (by collation_small))
         (ihChildren bound preserved (by collation_small)) callee
         (by simpa only [List.map_map, Function.comp_def, scalar_inputs_translated] using arguments)
+  case pathNamed typed children callee signature ihChildren =>
+    intro bound preserved small
+    simpa only [translateExpr, List.attach_map_val] using
+      ExprCollationValidCore.pathNamed (by simpa only [translateExpr, List.attach_map_val] using expr_valid_translated_core preserved typed (by collation_small))
+        (by simpa only [translated_call_expressions] using
+          (ihChildren bound preserved (by collation_small))) callee
+        (by simpa only [translated_call_names, translated_call_expressions,
+          scalar_inputs_translated] using signature)
   case namedCall typed children callee arguments ihChildren =>
     intro bound preserved small
     simpa only [translateExpr, List.attach_map_val] using

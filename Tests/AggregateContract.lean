@@ -21,8 +21,14 @@ def aggregateContractTests : IO Nat := do
   SQLean.Tests.assert (c.output == [countColumn, ⟨"total", ⟨.int64,true⟩,none⟩]) "wrong aggregate result"
   for sql in ["SELECT count(*) FROM items WHERE count(*)>0", "SELECT sum(count(*)) FROM items",
        "SELECT count(*) FILTER (WHERE sum(id)>0) FROM items",
-       "SELECT id,count(*) FROM items GROUP BY 1", "SELECT min(missing) FROM items"] do
+       "SELECT id AS count,count(*) FROM items GROUP BY count", "SELECT min(missing) FROM items"] do
     expectError sql (AggregateContract.check .basicV37 tables [] (← readQuery sql))
+  for sql in ["SELECT id,count(*) FROM items GROUP BY 1",
+       "SELECT id AS k,count(*) FROM items GROUP BY k",
+       "SELECT id AS k,count(*) FROM items GROUP BY k HAVING true ORDER BY 1+1"] do
+    let a ← readQuery sql
+    let proof ← expectOk sql ((AggregateContract.check .basicV37 tables [] a).mapError reprStr)
+    SQLean.Tests.assert (proof.output.map (·.type) == [⟨.int32,false⟩,⟨.int64,false⟩]) sql
   let g ← readQuery "SELECT i.id AS key, count(*) FROM items i GROUP BY i.id"
   let grouped ← expectOk "grouped projection" ((AggregateContract.check .basicV37 tables [] g).mapError reprStr)
   SQLean.Tests.assert (grouped.output == [⟨"key", ⟨.int32,false⟩,none⟩,countColumn]) "wrong GROUP BY output"
@@ -38,6 +44,16 @@ def aggregateContractTests : IO Nat := do
        "SELECT id AS n,count(*) AS n FROM items GROUP BY id ORDER BY n",
        "SELECT count(*) FROM items ORDER BY 0"] do
     expectError sql (AggregateContract.check .basicV37 tables [] (← readQuery sql))
-  return 13
+  for name in ["rank","dense_rank","percent_rank","cume_dist"] do
+    let direct := "'a'::text COLLATE \"C\", 'z'::text COLLATE \"POSIX\""
+    let statement := fun (last : String) =>
+      s!"SELECT {name}({direct}) WITHIN GROUP (ORDER BY x COLLATE \"C\", x COLLATE {last}) FROM (VALUES ('a'),('b')) v(x)"
+    let good ← readQuery (statement "\"POSIX\"")
+    let _ ← expectOk name ((AggregateContract.check .basicV37 [] [] good).mapError reprStr)
+    let bad ← readQuery (statement "\"C\"")
+    let .error (.invalid diagnostic) := AggregateContract.check .basicV37 [] [] bad
+      | throw (IO.userError s!"{name}: expected collation mismatch on second argument")
+    SQLean.Tests.assert (diagnostic.code == "postgresql.42P21") s!"{name}: wrong collation failure"
+  return 24
 
 end SQLean.Tests

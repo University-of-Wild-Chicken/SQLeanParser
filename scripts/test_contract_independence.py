@@ -16,7 +16,7 @@ ALLOWED = {
     'SQLean.SelectContract.ScalarSignatures', 'SQLean.SelectContract.PgScalarSignatures',
     'SQLean.SelectContract.ExactBuiltinCatalog', 'SQLean.SelectContract.StockOperators',
     'SQLean.SelectContract.Recursion',
-    'SQLean.SelectContract.ExpressionSpec',
+    'SQLean.SelectContract.ExpressionSpec', 'SQLean.SelectContract.LiteralInput', 'SQLean.SelectContract.JsonPathInput',
     'SQLean.SelectContract.Collation',
     'SQLean.SelectContract.CollationApplications',
     'SQLean.SelectContract.CollationRules',

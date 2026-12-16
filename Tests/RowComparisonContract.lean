@@ -15,17 +15,47 @@ example : SelectContract.ExprValid [] .empty
   .rowComparison (op := .le)
     (selected := [⟨[.int32, .int32], .bool⟩, ⟨[.int32, .int32], .bool⟩])
     (.cons (.int (by decide)) (.cons (.int (by decide)) .nil))
-    (.cons (.int (by decide)) (.cons (.int (by decide)) .nil)) rfl
+    (.cons (.int (by decide)) (.cons (.int (by decide)) .nil)) rfl rfl
 
 example : SelectContract.rowComparisonSignature .eq [] [] = none := rfl
 
-/-- The generic binary rule cannot bypass the specialized constructor rule. -/
+/-- The scalar result of a ROW is a non-null composite even if all fields
+are NULL. The generic binary rule cannot bypass the field-by-field rule. -/
 example (params : SelectContract.ParameterEnv) (scope : SelectContract.Scope)
-    (fields : List Advanced.Expr) (type : SelectContract.ExprType) (uses : List Advanced.Parameter) :
-    ¬ SelectContract.ExprValid params scope (.row fields) type uses := by
-  intro valid
+    (fields : List Advanced.Expr) (type : SelectContract.ExprType) (uses : List Advanced.Parameter)
+    (valid : SelectContract.ExprValid params scope (.row fields) type uses) :
+    type = some ⟨.catalogAtom .anonymousRecord,false⟩ ∧ fields.length ≤ 1664 := by
   cases valid with
   | foldedInteger folded => simp [SelectContract.rawIntegerValue] at folded
+  | constructedRow _ width => exact ⟨rfl,width⟩
+
+example (a b : List Advanced.Expr) :
+    (SelectContract.rowConstructor (.row a) && SelectContract.rowConstructor (.row b)) ≠ false := by simp [SelectContract.rowConstructor]
+
+example : SelectContract.ExprValid [] .empty (.row [.null,.null])
+    (some ⟨.catalogAtom .anonymousRecord,false⟩) [] :=
+  .constructedRow (.cons .null (.cons .null .nil)) (by decide)
+
+/-- RECORD is transient and the checked NULL supplies no text to record_in. -/
+example : SelectContract.ExprValid [] .empty (.cast .null ⟨.named none "record",[]⟩)
+    (some ⟨.catalogAtom .anonymousRecord,true⟩) [] :=
+  .cast .null rfl (by decide) rfl (by trivial)
+
+example : SelectContract.concreteType ⟨.named none "record",[]⟩ = none := by decide
+
+example : SelectContract.recordInput (.unknown false) (.catalogAtom .anonymousRecord) = false := rfl
+
+/-- A subquery on the right is compared field by field. A scalar
+signature must never certify a constructor-to-sublink comparison. -/
+example (fields : List Advanced.Expr) (child : Advanced.Query) :
+    (SelectContract.rowConstructor (.row fields) &&
+      SelectContract.rowComparisonRight (.scalarQuery child)) ≠ false := by
+  simp [SelectContract.rowConstructor,SelectContract.rowComparisonRight]
+
+example (arg : Advanced.Expr) (selected : Option SelectContract.FunctionOverload)
+    (h : SelectContract.identityRowCast arg = true) :
+    SelectContract.scalarSubqueryOperator arg selected = none := by
+  simp [SelectContract.scalarSubqueryOperator,h]
 
 private def rowCertificate (query : Advanced.Query)
     (params : SelectContract.ParameterEnv := []) :
@@ -101,6 +131,12 @@ private def rowOperatorInventoryTests : IO Nat := do
 
 def rowComparisonContractTests : IO Nat := do
   let mut count ← rowOperatorInventoryTests
+  let rejectedLiteral := "SELECT ROW('bad',1) = ROW(1,1) AS v"
+  let rejectedQuery ← expectOk rejectedLiteral (Advanced.parseQuery rejectedLiteral)
+  match SelectContract.checkQuery .basicV32 [] [] rejectedQuery with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.22P02") rejectedLiteral
+  | _ => throw (IO.userError s!"expected invalid input for {rejectedLiteral}")
+  count := count + 1
   for op in ["=", "<>", "<", "<=", ">", ">="] do
     for (left, right) in [("ROW(1)", "ROW(2)"), ("ROW(1,NULL)", "ROW(2,3)"),
         ("(1,2)", "(2,3)"), ("ROW(1,2)", "(2,3)"), ("(1,2)", "ROW(2,3)")] do
@@ -109,6 +145,8 @@ def rowComparisonContractTests : IO Nat := do
       SQLean.Tests.assert (sameOutputTypes actual [{name := "?column?", type := ⟨.bool, true⟩}]) s!"row form/operator: {sql}"
       count := count + 1
   let valid := [
+    "SELECT ROW(1) = (SELECT 1) AS v",
+    "SELECT ROW(1,2) < (SELECT 1,3) AS v",
     "SELECT ROW(NULL,NULL) = ROW(NULL,NULL) AS v",
     "SELECT ROW(NULL,1) <> ROW(NULL,2) AS v",
     "SELECT ROW(NULL,1) < ROW(NULL,2) AS v",
@@ -124,7 +162,6 @@ def rowComparisonContractTests : IO Nat := do
     "SELECT ROW(NULL::INTEGER[],1) = ROW(NULL::INTEGER[],1) AS v",
     "SELECT ROW(ARRAY[[1,2],[3,4]],1) = ROW(ARRAY[[1,2],[3,4]],1) AS v",
     "SELECT ROW('a'::CHAR(5),1) <= ROW('b'::VARCHAR(4),1) AS v",
-    "SELECT ROW('bad',1) = ROW(1,1) AS v",
     "SELECT NOT (ROW(1,2) = ROW(1,3)) AS v",
     "SELECT (ROW(1,2) < ROW(2,1)) AND TRUE AS v",
     "SELECT (1,2) < (2,1) AS v WHERE (3,4) > (2,1)",
@@ -141,6 +178,16 @@ def rowComparisonContractTests : IO Nat := do
     | .error (.invalid _) => pure ()
     | _ => throw (IO.userError s!"empty row comparison must be Invalid: {sql}")
     count := count + 1
+  for (sql,state) in [
+      ("SELECT ROW(1) = (SELECT ROW(1))","42883"),
+      ("SELECT ROW(1,2) = (SELECT ROW(1,2))","42601"),
+      ("SELECT ROW('bad' COLLATE \"C\") = (SELECT 1)","22P02"),
+      ("SELECT 'foo'::record","0A000"), ("SELECT 1::record","42846")] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    match SelectContract.checkQuery .basicV37 [] [] query with
+    | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql." ++ state) sql
+    | _ => throw (IO.userError s!"wrong record diagnostic: {sql}")
+    count := count + 1
   let invalid := [
     "SELECT ROW(1,2) = ROW(1)", "SELECT ROW() = ROW(1)",
     "SELECT ROW('1'::JSON,1) = ROW('1'::JSON,1)",
@@ -154,10 +201,23 @@ def rowComparisonContractTests : IO Nat := do
     | .error (.invalid _) => pure ()
     | _ => throw (IO.userError s!"expected Invalid row query: {sql}")
     count := count + 1
+  for sql in ["SELECT ROW()", "SELECT ROW(1)", "SELECT ROW(1,2)", "SELECT (1,2)"] do
+    SQLean.Tests.assert (sameOutputTypes (← rowOutput sql)
+      [{name := "row", type := ⟨.catalogAtom .anonymousRecord,false⟩}]) sql
+    count := count + 1
+  for sql in ["SELECT ROW(ROW(1,NULL::INTEGER),1) = ROW(ROW(1,NULL::INTEGER),1)",
+      "SELECT ROW(1,2) = NULL"] do
+    SQLean.Tests.assert (sameOutputTypes (← rowOutput sql)
+      [{name := "?column?", type := ⟨.bool,true⟩}]) sql
+    count := count + 1
+  for sql in ["SELECT ROW(1,2) IN (ROW(1))", "SELECT ROW(1,2) IN (ROW(1,true))",
+      "SELECT ROW(1) BETWEEN ROW(1) AND ROW(1,2)"] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    match SelectContract.checkQuery .basicV37 [] [] query with
+    | .error (.unsupported d) => SQLean.Tests.assert (d.code == "record_comparison") sql
+    | _ => throw (IO.userError s!"record identity bypassed field comparisons: {sql}")
+    count := count + 1
   let unsupported := [
-    "SELECT ROW()", "SELECT ROW(1)", "SELECT ROW(1,2)", "SELECT (1,2)",
-    "SELECT ROW(ROW(1,NULL::INTEGER),1) = ROW(ROW(1,NULL::INTEGER),1)",
-    "SELECT ROW(1,2) = NULL",
     "SELECT ROW(ARRAY['1'::JSON],1) = ROW(ARRAY['1'::JSON],1)",
     "SELECT ROW(unknown_function(),1) = ROW(1,1)",
     "SELECT ROW(COUNT(*),1) = ROW(1,1)"]

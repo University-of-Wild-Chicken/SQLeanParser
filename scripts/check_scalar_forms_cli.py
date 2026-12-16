@@ -4,6 +4,7 @@ import argparse
 import json
 
 from check_assurance_cli import assert_report
+from initial_catalog_calls import check_open_calls
 from check_extended_types_cli import assurance, database_script
 from check_pagination_cli import ROOT, replay
 from check_postgresql_cli import connection, parse_results, run, sql_literal
@@ -23,9 +24,7 @@ def load_cases(factor):
 
 
 def boundaries():
-    # Unknown function environments are unsupported, never certified by guessing.
-    for sql in ("SELECT application_function(1)", "SELECT private.abs(1)"):
-        assert_report(["--assurance", "contract", sql], "unsupported", "contract")
+    open_count = check_open_calls(assert_report, "scalar_forms")
     invalid = [
         "SELECT lower(1)", "SELECT abs(true)", "SELECT substr('a')",
         "SELECT CASE WHEN 1 THEN 2 ELSE 3 END",
@@ -36,13 +35,13 @@ def boundaries():
     ]
     for sql in invalid:
         assert_report(["--assurance", "contract", sql], "invalid", "contract")
-    return len(invalid) + 2
+    return len(invalid) + open_count
 
 
 def catalog_script():
     """Independently compare the Lean-linked finite table to PostgreSQL pg_proc."""
     signatures = json.loads((ROOT / "fixtures/functions/signatures.json").read_text())
-    assert len(signatures) == 96
+    assert len(signatures) == 100
     assert len({(c["name"], tuple(c["inputs"])) for c in signatures}) == len(signatures)
     statements = []
     for index, case in enumerate(signatures):
@@ -125,7 +124,7 @@ def main():
     print("PASS: 50 synthetic full SELECT certificates plus 50 unchanged source renderings per factor")
     print(f"PASS: {count} validity boundaries; PostgreSQL {version}: "
           f"{len(expected)} separately bound source/rendered value and native-type observations")
-    print("PASS: 96 callable argument/return signatures and strictness rules match PostgreSQL pg_proc")
+    print("PASS: 100 callable argument/return signatures and strictness rules match PostgreSQL pg_proc")
     print("PASS: 8 original/rendered array and default-argument resolutions, native OIDs and runtime values")
     print("Scope: fixed built-in function environment; downloaded source statements are never executed.")
 

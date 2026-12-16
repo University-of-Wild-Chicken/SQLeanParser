@@ -47,6 +47,8 @@ CONTROLS = [
     ("ALTER TABLE tab ATTACH PARTITION missing DEFAULT", "42P17"),
     ("ALTER TABLE ALL IN TABLESPACE pg_default SET TABLESPACE pg_default", "00000"),
     ("ALTER TABLE ONLY tab ADD COLUMN IF NOT EXISTS extra integer", "00000"),
+    ("ALTER TABLE tab ADD extra SETOF int", "00000"),
+    ("ALTER TABLE tab ADD extra SETOF int ARRAY[1]", "00000"),
     ("ALTER TABLE ONLY tab ADD COLUMN IF NOT EXISTS x int", "00000"),
     ("ALTER FOREIGN TABLE ft OPTIONS (ADD tag 'one')", "00000"),
     ("ALTER FOREIGN TABLE ft OPTIONS (DROP missing)", "42704"),

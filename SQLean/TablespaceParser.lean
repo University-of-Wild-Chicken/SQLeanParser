@@ -13,6 +13,9 @@ private def argument (eof : Nat) : Parser String := do
     set rest
     return (if neg && !(kind p "ICONST" && val == "0") then "-" else "") ++ val
   if neg || pos then errorAt eof "expected numerical tablespace option"
+  if kind p "Op" then
+    set rest
+    return p.token.lexeme
   if kind p "SCONST" then
     let some v := p.value? | errorAt eof "missing decoded option text"
     set rest; return v

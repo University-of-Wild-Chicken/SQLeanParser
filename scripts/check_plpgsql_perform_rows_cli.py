@@ -40,9 +40,37 @@ def main():
         ambiguous = function("parent_no int","boolean","BEGIN PERFORM FROM transition_table_level1 p "
             "JOIN transition_table_level2 c ON p.level1_no=parent_no; RETURN FOUND; END")
         for ddl in (ambiguous, canonical(ambiguous)):
-            report(path,ddl,"unsupported")
+            report(path,ddl,"invalid","postgresql.42702")
             native(pg,"BEGIN;"+ddl+"; SELECT f(1)","42702")
 
+        # The inner ON cannot see a column contributed by a later join.
+        # use_column and use_variable must give observably distinct results.
+        left = "FROM transition_table_level1 p "
+        join = left + "JOIN transition_table_level2 c ON p.level1_no="
+        for mode, source, outcome, state in [
+            ("error", join + "f.parent_no", "t|f", None),
+            ("error", join + "$1", "t|f", None),
+            ("use_column", join + "parent_no", "t|t", None),
+            ("use_variable", join + "parent_no", "t|f", None),
+            ("error", left + "JOIN transition_table_level1 r ON p.level1_no=parent_no "
+             "JOIN transition_table_level2 c ON c.parent_no=r.level1_no", "t|f", None),
+            ("error", left + "JOIN transition_table_level1 r USING (level1_no) "
+             "JOIN transition_table_level2 c ON level1_no=parent_no", None, "42702"),
+            ("error", left + "JOIN transition_table_level2 p ON true=parent_no", None, "42712"),
+            ("error", left + "JOIN transition_table_level2 c ON missing=parent_no", None, "42703"),
+            ("error", left + "JOIN transition_table_level2 c ON parent_no=missing", None, "42702"),
+            ("error", left + "JOIN transition_table_level2 c ON f.parent_no", None, "42804"),
+        ]:
+            definition = function("parent_no int", "boolean", "#variable_conflict " + mode +
+                           "\nBEGIN PERFORM " + source + "; RETURN FOUND; END")
+            for sql in (definition,canonical(definition)):
+                code = {"42804":"join_predicate_type", "42703":"column_binding"}.get(
+                    state, "postgresql."+state if state else None)
+                report(path,sql,"invalid" if state else "valid",code)
+                native(pg,"BEGIN;"+sql+";ROLLBACK")
+                got = native(pg,"BEGIN;"+sql+";SELECT f(1),f(9);ROLLBACK",state)
+                if state is None:
+                    assert got == outcome, (sql, got)
         for i, table_name, op, alias, proc, noerror, failure in [
             (880,parent,"delete","old","transition_table_level1_ri_parent_del_func",
              "DELETE FROM transition_table_level1 WHERE level1_no=2", "DELETE FROM transition_table_level1 WHERE level1_no=1"),

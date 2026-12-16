@@ -4,6 +4,7 @@ import argparse
 import json
 
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_call_context, check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_pagination_cli import ROOT, replay, prepare_capture
@@ -127,6 +128,7 @@ def label_cases():
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "pattern_matching")
     invalid = [
         f"SELECT {left} {operator} {right}"
         for operator in ("ILIKE", "~", "~*", "!~", "!~*")
@@ -136,11 +138,8 @@ def boundaries():
             ("ARRAY['x']", "'x'"),
         )
     ]
-    unsupported = [
-        "SELECT ROW('x') ~ 'x'",
-        "SELECT unknown_function() ILIKE 'x'",
-        "SELECT ~ 'x'",
-    ]
+    invalid.append("SELECT ROW('x') ~ 'x'")
+    check_call_context(assert_report, "SELECT ~ 'x'", "42725")
     promoted = [
         ("SELECT 'x' ILIKE 'y' ESCAPE '#'", (('?column?', 'bool', False),)),
         ("SELECT (SELECT 'x') ~ 'x'", (('?column?', 'bool', True),)),
@@ -153,9 +152,8 @@ def boundaries():
         result = invoke(["--render-assurance", "identity", sql])
         assert result.returncode == 0 and json.loads(result.stdout)["status"] == "rendered", (sql, result.stdout)
     syntax = ["SELECT 'x' ~", "SELECT 'x' !~*"]
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported)):
-        for sql in queries:
-            assert_report(["--assurance", "contract", sql], status, "contract")
+    for sql in invalid:
+        assert_report(["--assurance", "contract", sql], "invalid", "contract")
     for sql in syntax:
         result = invoke(["--render-assurance", "identity", sql])
         report = json.loads(result.stdout)
@@ -163,7 +161,7 @@ def boundaries():
             1, "invalid", "input.parse"), report
     # Coarse expanded typing must not silently erase the exact regex signature.
     assert_report(["--assurance", "checked", "SELECT 'x' ~ 'x'"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(syntax) + len(operator_forms) + 1 + len(promoted)
+    return open_count + len(invalid) + len(syntax) + len(operator_forms) + 2 + len(promoted)
 
 
 def main():

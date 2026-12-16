@@ -13,14 +13,14 @@ example : SelectContract.ExprValid [⟨1, ⟨.jsonb, []⟩, false⟩] .empty
     (some ⟨.bool, false⟩) [.anonymous 1] :=
   .containment (selected := ⟨[.jsonb, .jsonb], .bool⟩)
     (.parameter (binding := ⟨1, ⟨.jsonb, []⟩, false⟩) (base := .jsonb)
-      (by simp) rfl rfl) .text rfl
+      (by simp) rfl rfl) .text rfl rfl
 
 example : SelectContract.ExprValid [⟨1, ⟨.jsonb, []⟩, false⟩] .empty
     (.containment .null (.parameter (.anonymous 1)) true)
     (some ⟨.bool, true⟩) [.anonymous 1] :=
   .containment (selected := ⟨[.jsonb, .jsonb], .bool⟩) .null
     (.parameter (binding := ⟨1, ⟨.jsonb, []⟩, false⟩) (base := .jsonb)
-      (by simp) rfl rfl) rfl
+      (by simp) rfl rfl) rfl rfl
 
 example : SelectContract.jsonContainmentSignature
     (.unknown false) (.unknown true) = none := rfl
@@ -93,6 +93,12 @@ private def containmentInventoryTests : IO Nat := do
 
 def jsonContainmentContractTests : IO Nat := do
   let mut count ← containmentInventoryTests
+  let rejectedLiteral := "SELECT '{}'::JSONB @> 'malformed JSON' AS v"
+  let rejectedQuery ← expectOk rejectedLiteral (Advanced.parseQuery rejectedLiteral)
+  match SelectContract.checkQuery .basicV32 [] [] rejectedQuery with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.22P02") rejectedLiteral
+  | _ => throw (IO.userError s!"expected invalid input for {rejectedLiteral}")
+  count := count + 1
   for direction in SelectContract.jsonContainmentDirections do
     let spelling := SelectContract.jsonContainmentSpelling direction
     for leftNullable in [false, true] do
@@ -162,7 +168,6 @@ def jsonContainmentContractTests : IO Nat := do
     ("SELECT 'null'::JSONB @> 'null' AS v", .bool, false),
     ("SELECT '[null]'::JSONB @> 'null' AS v", .bool, false),
     ("SELECT NULL::JSONB <@ '{}' AS v", .bool, true),
-    ("SELECT '{}'::JSONB @> 'malformed JSON' AS v", .bool, false),
     ("SELECT '{\"a\":1}'::JSONB @> '{}'::JSONB || 'x' AS v", .text, false),
     ("SELECT '{}'::JSONB || '{\"a\":1}'::JSONB @> '{\"a\":1}' AS v", .bool, false),
     ("SELECT '{\"a\":{\"b\":1}}'::JSONB -> 'a' @> '{\"b\":1}' AS v", .bool, true),
@@ -181,8 +186,13 @@ def jsonContainmentContractTests : IO Nat := do
     SQLean.Tests.assert (sameOutputTypes (← containmentOutput sql)
       [{name := "?column?", type := ⟨.bool, true⟩}]) s!"nullable subquery containment operand: {sql}"
     count := count + 1
-  for sql in ["SELECT unknown_function() @> '{}'",
-      "SELECT ROW(1,2) <@ '{}'::JSONB"] do
+  let rowSql := "SELECT ROW(1,2) <@ '{}'::JSONB"
+  let rowQuery ← expectOk rowSql (Advanced.parseQuery rowSql)
+  match SelectContract.checkQuery .basicV37 [] [] rowQuery with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "json_containment_signature") rowSql
+  | _ => throw (IO.userError rowSql)
+  count := count + 1
+  for sql in ["SELECT unknown_function() @> '{}'"] do
     let query ← expectOk sql (Advanced.parseQuery sql)
     match SelectContract.checkQuery .basicV32 [] [] query with
     | .error (.unsupported _) => pure ()

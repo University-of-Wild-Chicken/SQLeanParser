@@ -1,0 +1,1478 @@
+{
+  "assignmentControls": [
+    {
+      "call": "SELECT * FROM public.sqlean_shape((3)::integer)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT \"x\"';",
+      "native": {
+        "primary": "return type mismatch in function declared to return integer[]",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyarray LANGUAGE SQL AS $$SELECT x$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((4)::bigint)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT \"x\"';",
+      "native": {
+        "primary": "return type mismatch in function declared to return bigint[]",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyarray LANGUAGE SQL AS $$SELECT x$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((3.25)::numeric)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT \"x\"';",
+      "native": {
+        "primary": "return type mismatch in function declared to return numeric[]",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyarray LANGUAGE SQL AS $$SELECT x$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape(('abc')::text)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT \"x\"';",
+      "native": {
+        "primary": "return type mismatch in function declared to return text[]",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyarray LANGUAGE SQL AS $$SELECT x$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "text"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape(('42')::json)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT \"x\"';",
+      "native": {
+        "primary": "return type mismatch in function declared to return json[]",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyarray LANGUAGE SQL AS $$SELECT x$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "json"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape(('2020-01-12')::date)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT \"x\"';",
+      "native": {
+        "primary": "return type mismatch in function declared to return date[]",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyarray LANGUAGE SQL AS $$SELECT x$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "date"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((TRUE)::boolean)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT \"x\"';",
+      "native": {
+        "primary": "return type mismatch in function declared to return boolean[]",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyarray LANGUAGE SQL AS $$SELECT x$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "boolean"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((3)::integer)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT TRUE';",
+      "native": {
+        "primary": "return type mismatch in function declared to return integer",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT TRUE$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((3)::integer)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"x\"; SELECT TRUE';",
+      "native": {
+        "primary": "return type mismatch in function declared to return integer",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT x; SELECT TRUE$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((4)::bigint)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT TRUE';",
+      "native": {
+        "primary": "return type mismatch in function declared to return bigint",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT TRUE$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((4)::bigint)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"x\"; SELECT TRUE';",
+      "native": {
+        "primary": "return type mismatch in function declared to return bigint",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT x; SELECT TRUE$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((3.25)::numeric)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT TRUE';",
+      "native": {
+        "primary": "return type mismatch in function declared to return numeric",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT TRUE$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((3.25)::numeric)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"x\"; SELECT TRUE';",
+      "native": {
+        "primary": "return type mismatch in function declared to return numeric",
+        "sqlstate": "42P13"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT x; SELECT TRUE$$;",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((TRUE)::boolean)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT TRUE';",
+      "native": {
+        "fields": [
+          [
+            "sqlean_shape",
+            "boolean"
+          ]
+        ],
+        "rows": [
+          [
+            "t"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT TRUE$$;",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "boolean"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((3)::integer)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT TRUE; SELECT \"x\"';",
+      "native": {
+        "fields": [
+          [
+            "sqlean_shape",
+            "integer"
+          ]
+        ],
+        "rows": [
+          [
+            "3"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT TRUE; SELECT x$$;",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((3)::integer)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT CAST(TRUE AS INTEGER)';",
+      "native": {
+        "fields": [
+          [
+            "sqlean_shape",
+            "integer"
+          ]
+        ],
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT TRUE::integer$$;",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "call": "SELECT * FROM public.sqlean_shape((TRUE)::boolean)",
+      "canonical": "CREATE FUNCTION \"sqlean_shape\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT ARRAY[\"x\"]';",
+      "native": {
+        "fields": [
+          [
+            "sqlean_shape",
+            "boolean[]"
+          ]
+        ],
+        "rows": [
+          [
+            "{t}"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "CREATE FUNCTION sqlean_shape(x anyelement) RETURNS anyarray LANGUAGE SQL AS $$SELECT ARRAY[x]$$;",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "boolean"
+      ]
+    }
+  ],
+  "counts": {
+    "00000": 18,
+    "42725": 1,
+    "42883": 24,
+    "42P13": 5
+  },
+  "invocations": [
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('12345678-1234-1234-1234-123456789abc')::uuid, VARIADIC ARRAY[('12345678-1234-1234-1234-123456789abc')::uuid,('12345678-1234-1234-1234-123456789abc')::uuid]::uuid[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 926,
+      "native": {
+        "primary": "function min(uuid) does not exist",
+        "sqlstate": "42883"
+      },
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "uuid",
+        "uuid[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('12:34:56')::time, VARIADIC ARRAY[('12:34:56')::time,('12:34:56')::time]::time[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 926,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "time without time zone"
+          ]
+        ],
+        "rows": [
+          [
+            "12:34:56"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "time",
+        "time[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('3 days')::interval, VARIADIC ARRAY[('3 days')::interval,('3 days')::interval]::interval[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 926,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "interval"
+          ]
+        ],
+        "rows": [
+          [
+            "3 days"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "interval",
+        "interval[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('42')::jsonb, VARIADIC ARRAY[('42')::jsonb,('42')::jsonb]::jsonb[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 926,
+      "native": {
+        "primary": "function min(jsonb) does not exist",
+        "sqlstate": "42883"
+      },
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "jsonb",
+        "jsonb[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('vx')::varchar, VARIADIC ARRAY[('vx')::varchar,('vx')::varchar]::varchar[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 926,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "character varying"
+          ]
+        ],
+        "rows": [
+          [
+            "vx"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "varchar",
+        "varchar[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('2020-01-02 12:34:56+00')::timestamp with time zone, VARIADIC ARRAY[('2020-01-02 12:34:56+00')::timestamp with time zone,('2020-01-02 12:34:56+00')::timestamp with time zone]::timestamp with time zone[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 926,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "timestamp with time zone"
+          ]
+        ],
+        "rows": [
+          [
+            "2020-01-02 12:34:56+00"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "timestamp with time zone",
+        "timestamp with time zone[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('12345678-1234-1234-1234-123456789abc')::uuid, VARIADIC ARRAY[('12345678-1234-1234-1234-123456789abc')::uuid,('12345678-1234-1234-1234-123456789abc')::uuid]::uuid[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 100,
+      "native": {
+        "primary": "function min(uuid) does not exist",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "uuid",
+        "uuid[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('12:34:56')::time, VARIADIC ARRAY[('12:34:56')::time,('12:34:56')::time]::time[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 100,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "time without time zone"
+          ]
+        ],
+        "rows": [
+          [
+            "12:34:56"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "time",
+        "time[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('3 days')::interval, VARIADIC ARRAY[('3 days')::interval,('3 days')::interval]::interval[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 100,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "interval"
+          ]
+        ],
+        "rows": [
+          [
+            "3 days"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "interval",
+        "interval[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('42')::jsonb, VARIADIC ARRAY[('42')::jsonb,('42')::jsonb]::jsonb[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 100,
+      "native": {
+        "primary": "function min(jsonb) does not exist",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "jsonb",
+        "jsonb[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('vx')::varchar, VARIADIC ARRAY[('vx')::varchar,('vx')::varchar]::varchar[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 100,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "character varying"
+          ]
+        ],
+        "rows": [
+          [
+            "vx"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "varchar",
+        "varchar[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"least_accum\"(('2020-01-02 12:34:56+00')::timestamp with time zone, VARIADIC ARRAY[('2020-01-02 12:34:56+00')::timestamp with time zone,('2020-01-02 12:34:56+00')::timestamp with time zone]::timestamp with time zone[])",
+      "canonicalSha256": "d7891cb0acb15385636f09f302c7e59518062d8f5961e58ee884beccdb6b8b2b",
+      "line": 100,
+      "native": {
+        "fields": [
+          [
+            "least_accum",
+            "timestamp with time zone"
+          ]
+        ],
+        "rows": [
+          [
+            "2020-01-02 12:34:56+00"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "timestamp with time zone",
+        "timestamp with time zone[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"cleast_accum\"(('12345678-1234-1234-1234-123456789abc')::uuid, VARIADIC ARRAY[('12345678-1234-1234-1234-123456789abc')::uuid,('12345678-1234-1234-1234-123456789abc')::uuid]::uuid[])",
+      "canonicalSha256": "b49132bcc807c6cd4e2855e779ee039e14ba69f78726a9eac868abdacbd99c52",
+      "line": 108,
+      "native": {
+        "primary": "function min(uuid) does not exist",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "uuid",
+        "uuid[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"cleast_accum\"(('12:34:56')::time, VARIADIC ARRAY[('12:34:56')::time,('12:34:56')::time]::time[])",
+      "canonicalSha256": "b49132bcc807c6cd4e2855e779ee039e14ba69f78726a9eac868abdacbd99c52",
+      "line": 108,
+      "native": {
+        "fields": [
+          [
+            "cleast_accum",
+            "time without time zone"
+          ]
+        ],
+        "rows": [
+          [
+            "12:34:56"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "time",
+        "time[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"cleast_accum\"(('3 days')::interval, VARIADIC ARRAY[('3 days')::interval,('3 days')::interval]::interval[])",
+      "canonicalSha256": "b49132bcc807c6cd4e2855e779ee039e14ba69f78726a9eac868abdacbd99c52",
+      "line": 108,
+      "native": {
+        "fields": [
+          [
+            "cleast_accum",
+            "interval"
+          ]
+        ],
+        "rows": [
+          [
+            "3 days"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "interval",
+        "interval[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"cleast_accum\"(('42')::jsonb, VARIADIC ARRAY[('42')::jsonb,('42')::jsonb]::jsonb[])",
+      "canonicalSha256": "b49132bcc807c6cd4e2855e779ee039e14ba69f78726a9eac868abdacbd99c52",
+      "line": 108,
+      "native": {
+        "primary": "function min(jsonb) does not exist",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "jsonb",
+        "jsonb[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"cleast_accum\"(('vx')::varchar, VARIADIC ARRAY[('vx')::varchar,('vx')::varchar]::varchar[])",
+      "canonicalSha256": "b49132bcc807c6cd4e2855e779ee039e14ba69f78726a9eac868abdacbd99c52",
+      "line": 108,
+      "native": {
+        "fields": [
+          [
+            "cleast_accum",
+            "character varying"
+          ]
+        ],
+        "rows": [
+          [
+            "vx"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "varchar",
+        "varchar[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"cleast_accum\"(('2020-01-02 12:34:56+00')::timestamp with time zone, VARIADIC ARRAY[('2020-01-02 12:34:56+00')::timestamp with time zone,('2020-01-02 12:34:56+00')::timestamp with time zone]::timestamp with time zone[])",
+      "canonicalSha256": "b49132bcc807c6cd4e2855e779ee039e14ba69f78726a9eac868abdacbd99c52",
+      "line": 108,
+      "native": {
+        "fields": [
+          [
+            "cleast_accum",
+            "timestamp with time zone"
+          ]
+        ],
+        "rows": [
+          [
+            "2020-01-02 12:34:56+00"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "timestamp with time zone",
+        "timestamp with time zone[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"myleast\"(VARIADIC ARRAY[('12345678-1234-1234-1234-123456789abc')::uuid,('12345678-1234-1234-1234-123456789abc')::uuid]::uuid[])",
+      "canonicalSha256": "efedbef9a791684df0fd63a0836741f7e4548446d52e4f48ccb9102859d12cdb",
+      "line": 661,
+      "native": {
+        "primary": "function min(uuid) does not exist",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "d8783ca6e61873d6a29ab2749ad741309ad335cc748847351b7b7eda5d8ef38c",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "uuid[]"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"myleast\"(VARIADIC ARRAY[('42')::jsonb,('42')::jsonb]::jsonb[])",
+      "canonicalSha256": "efedbef9a791684df0fd63a0836741f7e4548446d52e4f48ccb9102859d12cdb",
+      "line": 661,
+      "native": {
+        "primary": "function min(jsonb) does not exist",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "d8783ca6e61873d6a29ab2749ad741309ad335cc748847351b7b7eda5d8ef38c",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "jsonb[]"
+      ]
+    },
+    {
+      "call": "CALL \"public\".\"ptest6c\"(('12345678-1234-1234-1234-123456789abc')::uuid, ('12345678-1234-1234-1234-123456789abc')::uuid)",
+      "canonicalSha256": "dba988be1afbdccf38d86d094075a4db6748c19004fe8151f1f09670d8f4b5ad",
+      "line": 152,
+      "native": {
+        "primary": "return type mismatch in function declared to return record",
+        "sqlstate": "42P13"
+      },
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "039ab33d81d538c9288b402deee8973a6e19196e5fbf35565450edf005b1875c",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "uuid",
+        "uuid"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('12345678-1234-1234-1234-123456789abc')::uuid)",
+      "canonicalSha256": "daa8253fad9a60bd29bb3477bdc68a64158804bc62397cf7634db38daf9561fa",
+      "line": 6,
+      "native": {
+        "primary": "operator does not exist: uuid + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "uuid"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('12345678-1234-1234-1234-123456789abc')::uuid)",
+      "canonicalSha256": "c4ef11ad6b12e6034bc6f9fc4cc391343979aaf9f68cef57783401bcc8ffd16a",
+      "line": 15,
+      "native": {
+        "primary": "operator does not exist: uuid + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "uuid"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"sum3\"(('12345678-1234-1234-1234-123456789abc')::uuid, ('12345678-1234-1234-1234-123456789abc')::uuid, ('12345678-1234-1234-1234-123456789abc')::uuid)",
+      "canonicalSha256": "134af2711e271968b4bf0f125e1bcfc18b4e5e6a714dcd9ece7d57388d8ff1db",
+      "line": 237,
+      "native": {
+        "primary": "operator does not exist: uuid + uuid",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9b07cd08df327aab965f9707e73b0c0aac1c01eae2a5d2e2cd46d30cc4fd380a",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid"
+      ]
+    },
+    {
+      "call": "CALL \"public\".\"ptest6c\"(('12:34:56')::time, ('12:34:56')::time)",
+      "canonicalSha256": "dba988be1afbdccf38d86d094075a4db6748c19004fe8151f1f09670d8f4b5ad",
+      "line": 152,
+      "native": {
+        "primary": "return type mismatch in function declared to return record",
+        "sqlstate": "42P13"
+      },
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "039ab33d81d538c9288b402deee8973a6e19196e5fbf35565450edf005b1875c",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "time",
+        "time"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('12:34:56')::time)",
+      "canonicalSha256": "daa8253fad9a60bd29bb3477bdc68a64158804bc62397cf7634db38daf9561fa",
+      "line": 6,
+      "native": {
+        "primary": "operator does not exist: time without time zone + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "time"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('12:34:56')::time)",
+      "canonicalSha256": "c4ef11ad6b12e6034bc6f9fc4cc391343979aaf9f68cef57783401bcc8ffd16a",
+      "line": 15,
+      "native": {
+        "primary": "operator does not exist: time without time zone + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "time"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"sum3\"(('12:34:56')::time, ('12:34:56')::time, ('12:34:56')::time)",
+      "canonicalSha256": "134af2711e271968b4bf0f125e1bcfc18b4e5e6a714dcd9ece7d57388d8ff1db",
+      "line": 237,
+      "native": {
+        "primary": "operator is not unique: time without time zone + time without time zone",
+        "sqlstate": "42725"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9b07cd08df327aab965f9707e73b0c0aac1c01eae2a5d2e2cd46d30cc4fd380a",
+      "typed": {
+        "code": "postgresql.42725",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "time",
+        "time",
+        "time"
+      ]
+    },
+    {
+      "call": "CALL \"public\".\"ptest6c\"(('3 days')::interval, ('3 days')::interval)",
+      "canonicalSha256": "dba988be1afbdccf38d86d094075a4db6748c19004fe8151f1f09670d8f4b5ad",
+      "line": 152,
+      "native": {
+        "primary": "return type mismatch in function declared to return record",
+        "sqlstate": "42P13"
+      },
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "039ab33d81d538c9288b402deee8973a6e19196e5fbf35565450edf005b1875c",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "interval",
+        "interval"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('3 days')::interval)",
+      "canonicalSha256": "daa8253fad9a60bd29bb3477bdc68a64158804bc62397cf7634db38daf9561fa",
+      "line": 6,
+      "native": {
+        "primary": "operator does not exist: interval + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "interval"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('3 days')::interval)",
+      "canonicalSha256": "c4ef11ad6b12e6034bc6f9fc4cc391343979aaf9f68cef57783401bcc8ffd16a",
+      "line": 15,
+      "native": {
+        "primary": "operator does not exist: interval + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "interval"
+      ]
+    },
+    {
+      "call": "CALL \"public\".\"ptest6c\"(('42')::jsonb, ('42')::jsonb)",
+      "canonicalSha256": "dba988be1afbdccf38d86d094075a4db6748c19004fe8151f1f09670d8f4b5ad",
+      "line": 152,
+      "native": {
+        "primary": "return type mismatch in function declared to return record",
+        "sqlstate": "42P13"
+      },
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "039ab33d81d538c9288b402deee8973a6e19196e5fbf35565450edf005b1875c",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "jsonb",
+        "jsonb"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('42')::jsonb)",
+      "canonicalSha256": "daa8253fad9a60bd29bb3477bdc68a64158804bc62397cf7634db38daf9561fa",
+      "line": 6,
+      "native": {
+        "primary": "operator does not exist: jsonb + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "jsonb"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('42')::jsonb)",
+      "canonicalSha256": "c4ef11ad6b12e6034bc6f9fc4cc391343979aaf9f68cef57783401bcc8ffd16a",
+      "line": 15,
+      "native": {
+        "primary": "operator does not exist: jsonb + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "jsonb"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"sum3\"(('42')::jsonb, ('42')::jsonb, ('42')::jsonb)",
+      "canonicalSha256": "134af2711e271968b4bf0f125e1bcfc18b4e5e6a714dcd9ece7d57388d8ff1db",
+      "line": 237,
+      "native": {
+        "primary": "operator does not exist: jsonb + jsonb",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9b07cd08df327aab965f9707e73b0c0aac1c01eae2a5d2e2cd46d30cc4fd380a",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "jsonb",
+        "jsonb",
+        "jsonb"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('vx')::varchar)",
+      "canonicalSha256": "daa8253fad9a60bd29bb3477bdc68a64158804bc62397cf7634db38daf9561fa",
+      "line": 6,
+      "native": {
+        "primary": "operator does not exist: character varying + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "varchar"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('vx')::varchar)",
+      "canonicalSha256": "c4ef11ad6b12e6034bc6f9fc4cc391343979aaf9f68cef57783401bcc8ffd16a",
+      "line": 15,
+      "native": {
+        "primary": "operator does not exist: character varying + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "varchar"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"sum3\"(('vx')::varchar, ('vx')::varchar, ('vx')::varchar)",
+      "canonicalSha256": "134af2711e271968b4bf0f125e1bcfc18b4e5e6a714dcd9ece7d57388d8ff1db",
+      "line": 237,
+      "native": {
+        "primary": "operator does not exist: character varying + character varying",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9b07cd08df327aab965f9707e73b0c0aac1c01eae2a5d2e2cd46d30cc4fd380a",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "varchar",
+        "varchar",
+        "varchar"
+      ]
+    },
+    {
+      "call": "CALL \"public\".\"ptest6c\"(('2020-01-02 12:34:56+00')::timestamp with time zone, ('2020-01-02 12:34:56+00')::timestamp with time zone)",
+      "canonicalSha256": "dba988be1afbdccf38d86d094075a4db6748c19004fe8151f1f09670d8f4b5ad",
+      "line": 152,
+      "native": {
+        "primary": "return type mismatch in function declared to return record",
+        "sqlstate": "42P13"
+      },
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "039ab33d81d538c9288b402deee8973a6e19196e5fbf35565450edf005b1875c",
+      "typed": {
+        "code": "postgresql.42P13",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "timestamp with time zone",
+        "timestamp with time zone"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('2020-01-02 12:34:56+00')::timestamp with time zone)",
+      "canonicalSha256": "daa8253fad9a60bd29bb3477bdc68a64158804bc62397cf7634db38daf9561fa",
+      "line": 6,
+      "native": {
+        "primary": "operator does not exist: timestamp with time zone + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "timestamp with time zone"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"polyf\"(('2020-01-02 12:34:56+00')::timestamp with time zone)",
+      "canonicalSha256": "c4ef11ad6b12e6034bc6f9fc4cc391343979aaf9f68cef57783401bcc8ffd16a",
+      "line": 15,
+      "native": {
+        "primary": "operator does not exist: timestamp with time zone + integer",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "timestamp with time zone"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"sum3\"(('2020-01-02 12:34:56+00')::timestamp with time zone, ('2020-01-02 12:34:56+00')::timestamp with time zone, ('2020-01-02 12:34:56+00')::timestamp with time zone)",
+      "canonicalSha256": "134af2711e271968b4bf0f125e1bcfc18b4e5e6a714dcd9ece7d57388d8ff1db",
+      "line": 237,
+      "native": {
+        "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+        "sqlstate": "42883"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9b07cd08df327aab965f9707e73b0c0aac1c01eae2a5d2e2cd46d30cc4fd380a",
+      "typed": {
+        "code": "postgresql.42883",
+        "outputs": [],
+        "status": "invalid"
+      },
+      "types": [
+        "timestamp with time zone",
+        "timestamp with time zone",
+        "timestamp with time zone"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"logging_sfunc_nonstrict\"(('abc')::text, ('vx')::varchar)",
+      "canonicalSha256": "126ac1d6c2dfdd20683ca3ab3843c11be2be5f0f518a99114df495a0fdce150c",
+      "line": 1551,
+      "native": {
+        "fields": [
+          [
+            "logging_sfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          [
+            "abc*'vx'"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "32b65cf637f23f54dd31473214f2ffcc292c73276af360ac08d172bef3eb1199",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "text",
+        "varchar"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"logging_msfunc_nonstrict\"(('abc')::text, ('vx')::varchar)",
+      "canonicalSha256": "adc90e823b5d62d63cb43cbcce99e10d79cad6a6be6711bc9af33cf45d7b1d88",
+      "line": 1555,
+      "native": {
+        "fields": [
+          [
+            "logging_msfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          [
+            "abc+'vx'"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "4b940e3a140d48ceabde67c09ffaa549b34755c291961488679ba66435d4573f",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "text",
+        "varchar"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"logging_minvfunc_nonstrict\"(('abc')::text, ('vx')::varchar)",
+      "canonicalSha256": "b441cd7548f1dfab00a66ff73a8682464b0888db7aedb3645de05e12898464e6",
+      "line": 1559,
+      "native": {
+        "fields": [
+          [
+            "logging_minvfunc_nonstrict",
+            "text"
+          ]
+        ],
+        "rows": [
+          [
+            "abc-'vx'"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "7bcc93e8bf7f6973fdde23d437581409379bb8e8174de5f9bbe7e0a4fbdfba64",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "text",
+        "varchar"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"logging_sfunc_strict\"(('abc')::text, ('vx')::varchar)",
+      "canonicalSha256": "56b607b2209c16a6a6eb2b9ada4a76ccf6098f446bfcd130891bdbac5d9c7a90",
+      "line": 1583,
+      "native": {
+        "fields": [
+          [
+            "logging_sfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          [
+            "abc*'vx'"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "4a315be75f006b8598b152d438f3ed66b1f2bd49332935f16e7b6a90bd1f2c18",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "text",
+        "varchar"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"logging_msfunc_strict\"(('abc')::text, ('vx')::varchar)",
+      "canonicalSha256": "aca3255d2796defd9b3ddcb7c2c1337f029e08203ab47e5355e09f7145e09449",
+      "line": 1587,
+      "native": {
+        "fields": [
+          [
+            "logging_msfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          [
+            "abc+'vx'"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "8cc17592a5d30009d28d6ed707d7aa2b66e36f162707be1bb2549322b8b07310",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "text",
+        "varchar"
+      ]
+    },
+    {
+      "call": "SELECT * FROM \"public\".\"logging_minvfunc_strict\"(('abc')::text, ('vx')::varchar)",
+      "canonicalSha256": "74b833b6d8dd3388041a5be6608401e8573db09f23b58bad2ac2ec37d6aff525",
+      "line": 1591,
+      "native": {
+        "fields": [
+          [
+            "logging_minvfunc_strict",
+            "text"
+          ]
+        ],
+        "rows": [
+          [
+            "abc-'vx'"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "2c610bde677cda0d5611c8f2b8892dc1c3a80d5759f394dec5a8c61e8f100432",
+      "typed": {
+        "code": null,
+        "outputs": [],
+        "status": "valid"
+      },
+      "types": [
+        "text",
+        "varchar"
+      ]
+    }
+  ],
+  "nativeSha256": "bfed2f0474f513a45696c23ce13d5b5ee024022d4bbec477d44e76e50947b635",
+  "parserSha256": "180ce2d591ee41c5b0694a85148b8591f69b78cf10f52796da2036e89bae9747",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reviewedSha256": "c4da140083955d651bafc84c672fdabc55a4e2252c27421611e2f0fc1e87804c",
+  "serverVersion": 160015
+}

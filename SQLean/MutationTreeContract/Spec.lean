@@ -114,6 +114,7 @@ def targetIssue (catalog : Catalog) (target : MutationRelation) : Option String 
 Function and lateral expression analysis can require a separate resolver. -/
 private def firstRange : From → Option (Name × Option Name)
   | .table n _ _ ns => some (n,ns)
+  | .decorated _ (.database _) _ => none
   | .decorated base _ _ => firstRange base
   | .join _ left _ _ => firstRange left
   | _ => none

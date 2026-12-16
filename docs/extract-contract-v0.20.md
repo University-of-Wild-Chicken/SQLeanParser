@@ -40,8 +40,10 @@ declaration during analysis but fails when evaluated. Unknown or empty
 field names likewise analyze; a NULL temporal argument can short-circuit
 without a field error. Consequently, a static certificate is allowed for
 arbitrary decoded field strings, including such runtime-error cases.
-It does not assert successful execution of arbitrary values. Temporal
-input conversion, overflow, evaluated child-expression errors, time-zone
+An explicit temporal cast from an unknown string must pass its input rule
+during analysis, even if EXTRACT would discard the value. For instance,
+`EXTRACT(year FROM CAST('not a date' AS DATE))` fails with `22007`.
+Conversions of typed TEXT, overflow, evaluated child-expression errors, time-zone
 settings, and resource availability are also separate from this static
 contract. The TIMESTAMPTZ declaration depends on the session time zone;
 the implementation does not treat its values as immutable across settings.

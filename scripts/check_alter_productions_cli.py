@@ -18,6 +18,13 @@ from check_relation_alterations_cli import RELS, SETUP, normalize, snapshot as r
 
 IDS = {280,281,295,296,297,298,322,383,385,402,427,428,430,432,455,469}
 CONTROLS = {
+    **{"ALTER TABLE witness_1 ALTER witness_1 SET " + option + " 1.25": "22P02"
+       for option in ("CACHE", "INCREMENT BY", "START WITH", "MAXVALUE", "MINVALUE")},
+    "ALTER TABLE witness_1 ALTER witness_1 SET SEQUENCE NAME somewhere": "42601",
+    "ALTER TABLE witness_1 ALTER witness_1 SET LOGGED": "XX000",
+    "ALTER TABLE witness_1 ALTER witness_1 SET UNLOGGED": "XX000",
+    "CREATE DOMAIN fresh INT UNIQUE WITH (fillfactor)": "42601",
+    "ALTER DOMAIN dom ADD PRIMARY KEY (x) WITH (fillfactor=80)": "42601",
     'ALTER TABLE witness_1 CLUSTER ON idx1':'00000',
     'ALTER TABLE witness_1 CLUSTER ON partial_idx':'0A000',
     'ALTER TABLE witness_1 CLUSTER ON hash_idx':'0A000',

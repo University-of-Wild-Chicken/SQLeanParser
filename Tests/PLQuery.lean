@@ -16,6 +16,16 @@ example (q : Advanced.Query) : ¬ PLpgSQL.FallsThrough
   have := path.noReturn
   contradiction
 
+example {ctx locals cols targets} (h : ProjectedTargets ctx locals true cols targets)
+    (enabled : ctx.strictMultiAssignment = true) : RowTargets locals true cols targets :=
+  h.strict enabled
+
+example : singletonMismatch (.selectInto [.literal (.int 1)] false ["x","y"] none .done) := by
+  decide
+
+example : ¬ singletonMismatch (.selectInto [.literal (.int 1)] false ["x","y"]
+    (some (.literal (.bool false))) .done) := by decide
+
 def plQueryTests : IO Unit := do
   let catalog : Catalog := [{name := "t", schema := some "public", columns := [
     {name := "id", type := ⟨.int, []⟩, nullable := some false},
@@ -33,6 +43,10 @@ def plQueryTests : IO Unit := do
       ("SETOF int", "BEGIN RETURN QUERY SELECT t.id AS id FROM t ORDER BY id; END"),
       ("text", "DECLARE n int; s text; BEGIN <<rows>> FOR n,s IN SELECT * FROM t LOOP EXIT rows; END LOOP rows; RETURN s; END"),
       ("text", "DECLARE note text; BEGIN SELECT t.note FROM t INTO STRICT note; RETURN note; END"),
+      ("int", "DECLARE x int; BEGIN SELECT t.id,t.note INTO x FROM t; RETURN x; END"),
+      ("text", "DECLARE x int; y text; BEGIN SELECT t.id INTO x,y FROM t; RETURN y; END"),
+      ("int", "DECLARE x int; BEGIN FOR x IN SELECT t.id,t.note FROM t LOOP NULL; END LOOP; RETURN x; END"),
+      ("text", "DECLARE x int; y text; BEGIN FOR x,y IN SELECT t.id FROM t LOOP NULL; END LOOP; RETURN y; END"),
       ("int", "DECLARE n int NOT NULL := 0; BEGIN SELECT INTO STRICT n t.id FROM t; RETURN n; END"),
       ("int", "BEGIN SELECT INTO $1 t.id FROM t ORDER BY t.id; RETURN f.id; END")] do
     let _ ← expectOk body ((← run ty body).mapError reprStr)

@@ -290,22 +290,24 @@ def define (s : State) (old : TypeRow) (opts : List DefinitionOption) : Result T
   need (old.owner == s.actor) "42501"
   return t
 
+def supportSetting (name : Name) :=
+  ["receive","send","typmod_in","typmod_out","analyze","subscript"].contains name
+
+def settingStep (s : State) (old : TypeRow) (acc : TypeRow × Bool) (o : DefinitionOption) :
+    Result (TypeRow × Bool) := do
+  if o.name == "storage" then
+    need (o.value != some .noneKeyword) "42601"
+    let v ← storage (← text o)
+    need (v == "p" || old.length == -1) "42P17"
+    need (v != "p" || old.storage == "p") "42P17"
+    return ({acc.1 with storage := v}, acc.2 || (v != "p" && old.storage == "p"))
+  if supportSetting o.name then
+    let oid ← if o.value == some .noneKeyword then pure 0 else lookupProc s o old.oid
+    return (setFunction acc.1 o.name oid, true)
+  throw (.sql "42601")
+
 def settings (s : State) (old : TypeRow) (opts : List DefinitionOption) : Result TypeRow := do
-  let mut t := old
-  let mut requiresSuper := false
-  for o in opts do
-    if o.name == "storage" then
-      need (o.value != some .noneKeyword) "42601"
-      let v ← storage (← text o)
-      need (v == "p" || old.length == -1) "42P17"
-      need (v != "p" || old.storage == "p") "42P17"
-      requiresSuper := requiresSuper || (v != "p" && old.storage == "p")
-      t := {t with storage := v}
-    else if ["receive","send","typmod_in","typmod_out","analyze","subscript"].contains o.name then
-      let oid ← if o.value == some .noneKeyword then pure 0 else lookupProc s o old.oid
-      requiresSuper := true
-      t := setFunction t o.name oid
-    else throw (.sql "42601")
+  let (t,requiresSuper) ← opts.foldlM (settingStep s old) (old,false)
   need (s.superuser || (!requiresSuper && (old.owner == s.actor || s.owned.contains old.owner))) "42501"
   need (old.kind == "b" && !(old.subscript == 6179 && old.element != 0)) "42809"
   covered (!s.pinnedTypes.contains old.oid) "unmodified PostgreSQL builtin types"

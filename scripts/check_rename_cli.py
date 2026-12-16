@@ -71,6 +71,10 @@ MEMBERS = """SELECT coalesce(json_agg(json_build_object('catalog',cat,'oid',id::
 # transactions before rolling back and verifies the SQLSTATE for errors.
 CASES = [
     ("FUNCTION fun(IN x integer) RENAME TO new_fun", None),
+    ("FUNCTION f(numeric(5,'2')) RENAME TO g", None),
+    ("ROUTINE app.f(IN x numeric(5,'2')) RENAME TO g", None),
+    ("FUNCTION f(numeric(5,1+1)) RENAME TO g", "42601"),
+    ("FUNCTION f(numeric(0,'2')) RENAME TO g", "22023"),
     ("FUNCTION fun(text) RENAME TO fun", "42723"),
     ("PROCEDURE p() RENAME TO new_p", None),
     ("PROCEDURE mixed(IN i int,OUT answer text) RENAME TO returned", None),
@@ -184,7 +188,8 @@ def stable_queries(rows):
 
 def replay(psql, path):
     session = native(psql, "SELECT session_user")
-    objects = json.loads(native(psql, objects_sql(OBJECT_QUERIES)))
+    queries = [q.replace("23,25,2276", "23,25,2276,1700") for q in OBJECT_QUERIES]
+    objects = json.loads(native(psql, objects_sql(queries)))
     rels = json.loads(native(psql, RELATIONS))
     members_sql = MEMBERS
     for key, cat in (("CLASSES","pg_class"),("TYPES","pg_type")):
@@ -226,7 +231,7 @@ def main():
     registry()
     with connection(args) as psql, TemporaryDirectory() as tmp:
         assert int(native(psql, "SHOW server_version_num")) // 10000 == 16
-        native(psql, SETUP + SEARCH + EXTRA)
+        native(psql, SETUP + SEARCH + EXTRA + "CREATE FUNCTION app.f(numeric) RETURNS numeric RETURN $1;")
         replay(psql, Path(tmp)/"rename.json")
     print(f"PASS: 50 unchanged and 55 generated RenameStmt round trips; {2*(len(CASES)+len(LIMITED))} native OID, member, privilege and SQLSTATE comparisons")
 

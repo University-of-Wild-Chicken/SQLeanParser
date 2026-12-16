@@ -1,3 +1,4 @@
+import SQLean.SystemAttributeContract.Checker
 import SQLean.Assurance
 import SQLean.SchemaJson
 import SQLean.RenderContract.Checker
@@ -35,6 +36,27 @@ private def leftNamespace : SelectContract.Scope :=
 
 private def rightNamespace : SelectContract.Scope :=
   .ofTable ⟨some "s2", "t"⟩ none [{name := "id", type := ⟨.int64, true⟩}]
+
+/-- System fields and named composite identities are separate from
+the regular exposed row used for wildcard expansion. -/
+example : SystemAttributeContract.resolve? leftNamespace (.expression (.column none "xmin")) =
+    some (.system ⟨some "s1","t"⟩ "xmin" "xmin" .xid false) := by rfl
+
+example : SystemAttributeContract.resolve? leftNamespace (.expression (.column none "t")) =
+    some (.composite "s1" "t" "t" false) := by rfl
+
+example : SystemAttributeContract.resolve? (leftNamespace ++ rightNamespace)
+    (.expression (.column (some "t") "cmin" (some "s2"))) =
+    some (.system ⟨some "s2","t"⟩ "cmin" "cmin" .cid false) := by rfl
+
+example : SystemAttributeContract.resolve? (leftNamespace ++ rightNamespace)
+    (.expression (.column none "ctid")) = none := by rfl
+
+example : SystemAttributeContract.fits? (.row "s1" "t" 2) [.composite "s2" "t" "r" true] = some false :=
+  by rfl
+
+example : SystemAttributeContract.fits? (.row "s1" "t" 1) [.composite "s2" "t" "r" true] = none :=
+  by rfl
 
 /-- These namespace and locking witnesses do not call a checker. -/
 example : SelectContract.CollationEnvironment .basicV32 qualifiedCatalog := by decide
@@ -188,6 +210,11 @@ def qualifiedNamesContractTests : IO Nat := do
     discard <| qualifiedOutput sql qualifiedCatalog
       (if sql.startsWith "SELECT ?" then "INTEGER,BOOLEAN,BOOLEAN" else "")
     count := count + 1
+  SQLean.Tests.assert ((← qualifiedOutput "SELECT q FROM (SELECT 1 AS id) q") ==
+    [⟨"q",⟨.catalogAtom .anonymousRecord,false⟩,none⟩]) "derived rows are anonymous records"
+  SQLean.Tests.assert ((← qualifiedOutput "SELECT q FROM (SELECT 1 AS q) q") ==
+    [⟨"q",⟨.int32,false⟩,none⟩]) "a visible column takes precedence over the whole row"
+  count := count + 2
   for (sql, code) in [
       ("SELECT * FROM s1.legacy", "relation_schema_metadata"),
       ("SELECT s1.legacy.id FROM legacy", "relation_schema_metadata"),
@@ -196,7 +223,6 @@ def qualifiedNamesContractTests : IO Nat := do
       ("SELECT x.to_json FROM s1.t x", "whole_row_function"),
       ("SELECT q.missing FROM (SELECT 1 AS id) q", "whole_row_function"),
       ("SELECT t FROM s1.t", "whole_row_reference"),
-      ("SELECT q FROM (SELECT 1 AS id) q", "whole_row_reference"),
       ("SELECT ctid FROM s1.t", "system_column"),
       ("SELECT tableoid FROM s1.t", "system_column"),
       ("SELECT xmin FROM s1.t", "system_column"),
@@ -213,6 +239,32 @@ def qualifiedNamesContractTests : IO Nat := do
     match SelectContract.checkQuery .basicV32 qualifiedCatalog [] query with
     | .error (.unsupported diagnostic) => SQLean.Tests.assert (diagnostic.code == code) s!"{sql}: explicit gap"
     | _ => throw (IO.userError s!"qualified coverage boundary mislabeled: {sql}")
+    count := count + 1
+  -- The core scalar checker still exposes the boundary above. The
+  -- ordinary-table judgment can discharge a strictly larger class.
+  for sql in ["SELECT t FROM s1.t", "SELECT ctid, xmin, xmax, cmin, cmax, tableoid FROM s1.t",
+      "SELECT l,r,r.ctid,l.xmin,l.*,r.* FROM s1.t l LEFT JOIN s2.t r ON TRUE"] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    let some proof := SystemAttributeContract.check? 1024 .basicV37 qualifiedCatalog [] query
+      | throw (IO.userError s!"physical projection missing for {sql}")
+    SQLean.Tests.assert proof.output.isSome s!"physical projection failed for {sql}"
+    count := count + 1
+  for (sql,code) in [
+      ("SELECT ctid FROM s1.t WHERE 1","42804"),
+      ("SELECT xmin FROM s1.t WHERE 'invalid'","22P02"),
+      ("SELECT xmax FROM s1.t WHERE $1","42P02")] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    let some proof := SystemAttributeContract.check? 1024 .basicV37 qualifiedCatalog [] query
+      | throw (IO.userError s!"physical predicate did not bind for {sql}")
+    let .predicate state := proof.outcome
+      | throw (IO.userError s!"bad predicate accepted for {sql}")
+    SQLean.Tests.assert (state == code) s!"predicate failure order for {sql}"
+    count := count + 1
+  for sql in ["SELECT legacy FROM legacy", "SELECT ctid FROM (SELECT 1 AS ctid) q CROSS JOIN s1.t",
+      "SELECT ctid FROM s1.t, (SELECT 1 AS ctid) q", "SELECT s1.t.to_json FROM s1.t"] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    SQLean.Tests.assert (SystemAttributeContract.check? 1024 .basicV37 qualifiedCatalog [] query).isNone
+      s!"missing identity or namespace evidence for {sql}"
     count := count + 1
   for sql in [
       "SELECT ctid FROM (SELECT 1 AS ctid) q",

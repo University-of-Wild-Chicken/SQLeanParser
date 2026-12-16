@@ -44,6 +44,31 @@ QUERIES=[
     "SELECT sum(a) AS n FROM t GROUP BY GROUPING SETS(GROUPING SETS(ROLLUP(a),GROUPING SETS(CUBE(a)))) ORDER BY 1 DESC",
     "SELECT json_arrayagg(a RETURNING integer) FROM t",
 ]
+
+def hypothetical_collations():
+    """Pair direct arguments with ordering keys, independently for each key."""
+    source=" FROM (VALUES ('fred'),('jim')) v(x)"
+    grouped=""" FROM (SELECT 'bar'::text COLLATE "C" AS c,'foo'::text COLLATE "POSIX" AS p) v GROUP BY c,p"""
+    one="'adam'::text COLLATE \"C\""
+    two="'a'::text COLLATE \"C\",'z'::text COLLATE \"POSIX\""
+    cases={}
+    for function in ("rank","dense_rank","percent_rank","cume_dist"):
+        for direct,keys,relation,state in [
+            (one, 'x COLLATE "POSIX"', source, "42P21"),
+            (one, 'x COLLATE "C"', source, "00000"),
+            (two, 'x COLLATE "C",x COLLATE "POSIX"', source, "00000"),
+            (two, 'x COLLATE "C",x COLLATE "C"', source, "42P21"),
+            ("c", "p", grouped, "42P21"),
+            ("c", 'p COLLATE "C"', grouped, "00000"),
+            ('c COLLATE "POSIX"', "p", grouped, "00000"),
+        ]:
+            cases[f"SELECT {function}({direct}) WITHIN GROUP (ORDER BY {keys}){relation}"]=state
+    return cases
+
+
+HYPOTHETICAL_COLLATIONS=hypothetical_collations()
+QUERIES.extend(HYPOTHETICAL_COLLATIONS)
+
 BAD=[
     'SELECT rank(DISTINCT 1) WITHIN GROUP (ORDER BY a) FROM t',
     'SELECT rank(VARIADIC a) WITHIN GROUP (ORDER BY a) FROM t',
@@ -93,6 +118,8 @@ def main():
                         ';SELECT json_agg(to_jsonb(v) ORDER BY to_jsonb(v)::text) FROM agg_view v;ROLLBACK;',
                     capture_output=True,text=True)
                 code=re.search(r'ERROR:\s+([A-Z0-9]{5}):',run.stderr)
+                if sql in HYPOTHETICAL_COLLATIONS:
+                    assert (code[1] if code else '00000')==HYPOTHETICAL_COLLATIONS[sql],(form,run.stderr)
                 observations=[json.loads(s) for s in run.stdout.splitlines()]
                 for tier,good,bad in [('contract','valid','invalid'),('checked','checked','rejected')]:
                     proc=invoke(exe,['--assurance',tier,'--schema',str(schema)],form)

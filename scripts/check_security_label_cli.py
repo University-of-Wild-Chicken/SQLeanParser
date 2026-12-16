@@ -20,6 +20,7 @@ SETUP="""CREATE SCHEMA app; CREATE ROLE reader; CREATE ROLE outsider;
  CREATE TABLE app."between"(x int); CREATE FUNCTION app."authorization"() RETURNS int LANGUAGE SQL RETURN 1;
  CREATE INDEX ix ON app.t(a); CREATE DOMAIN app.grade AS integer;
  CREATE FUNCTION app.f(i int) RETURNS int AS 'SELECT $1' LANGUAGE SQL;
+ CREATE FUNCTION app.mod_f(numeric) RETURNS numeric RETURN $1;
  CREATE PROCEDURE app.p(text) AS 'SELECT 1' LANGUAGE SQL;
  CREATE PUBLICATION label_pub; SELECT lo_create(120001);"""
 # Build the object catalog by identity. Labels are queried independently, including shared objects.
@@ -31,7 +32,8 @@ OBJECTS="""WITH o(cl,id,ns,n,k,owner,args,arr,cols) AS (
  UNION ALL SELECT 'pg_proc',oid,'app',proname,prokind::text,proowner,proargtypes::oid[],NULL,'[]'::json
  FROM pg_proc WHERE pronamespace='app'::regnamespace
  UNION ALL SELECT 'pg_type',t.oid,n.nspname,t.typname,t.typtype::text,t.typowner,'{}',nullif(t.typarray,0),'[]'::json
- FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace WHERE t.oid IN ('integer'::regtype,'int[]'::regtype,'text'::regtype,'app.grade'::regtype)
+ FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace WHERE t.oid IN ('integer'::regtype,'int[]'::regtype,'text'::regtype,'app.grade'::regtype,
+ 'numeric'::regtype,'numeric[]'::regtype)
  UNION ALL SELECT 'pg_namespace',oid,NULL,nspname,'',nspowner,'{}',NULL,'[]'::json FROM pg_namespace WHERE nspname='app'
  UNION ALL SELECT 'pg_database',oid,NULL,datname,'',datdba,'{}',NULL,'[]'::json FROM pg_database WHERE datname=current_database()
  UNION ALL SELECT 'pg_publication',oid,NULL,pubname,'',pubowner,'{}',NULL,'[]'::json FROM pg_publication
@@ -53,8 +55,17 @@ CASES=[
     ("SECURITY LABEL ON SCHEMA app IS 'top secret'",None),
     ("SECURITY LABEL ON VIEW app.v IS 'classified'",None),
     ("SECURITY LABEL ON TYPE app.grade IS 'classified'",None),
+    ("SECURITY LABEL ON TYPE numeric(5,'2') IS 'classified'",None),
+    ("SECURITY LABEL ON TYPE numeric(5,2) IS NULL",None),
+    ("SECURITY LABEL ON TYPE SETOF numeric(5,'2') ARRAY[1] IS 'secret'",None),
+    ("SECURITY LABEL ON TYPE numeric(5,1+1) IS NULL","42601"),
+    ("SECURITY LABEL ON TYPE numeric(0,'2') IS NULL","22023"),
+    ("SECURITY LABEL ON DOMAIN numeric(5,'2') IS NULL","42809"),
     ("SECURITY LABEL ON DOMAIN app.grade IS NULL",None),
     ("SECURITY LABEL ON FUNCTION app.f(int) IS 'classified'",None),
+    ("SECURITY LABEL ON FUNCTION app.mod_f(numeric(5,'2')) IS 'classified'",None),
+    ("SECURITY LABEL ON ROUTINE mod_f(IN numeric(5,'2')) IS NULL",None),
+    ("SECURITY LABEL ON FUNCTION app.mod_f(numeric(5,1+1)) IS NULL","42601"),
     ("SECURITY LABEL ON ROUTINE f IS NULL",None),
     ("SECURITY LABEL ON PROCEDURE p(text) IS 'top secret'",None),
     ("SECURITY LABEL ON ROLE reader IS 'classified'",None),

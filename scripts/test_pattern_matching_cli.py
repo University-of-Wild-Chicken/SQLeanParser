@@ -349,11 +349,17 @@ class PatternMatchingCliTests(unittest.TestCase):
         def render(args, *, stdin=None):
             return good if (stdin or args[-1]) in malformed else rendered
 
-        with patch.object(checker, "assert_report") as reports, \
+        diagnostic_report = {"diagnostic": {"code": "postgresql.42725"}}
+        with patch.object(checker, "assert_report", return_value=diagnostic_report) as reports, \
                 patch.object(checker, "invoke", side_effect=render) as invoke:
             self.assertEqual(checker.boundaries(), 41)
-        self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 30)
-        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 3)
+        query = "SELECT ~ 'x'"
+        reports.assert_any_call(["--assurance", "contract", query], "invalid", "contract",
+                                profile="sqlean-pg16-initial-call-contexts-v0.1")
+        self.assertTrue(any("--schema" in call.args[0] and query in call.args[0] and
+                            call.args[1] == "unsupported" for call in reports.call_args_list))
+        self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 32)
+        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 2)
         self.assertEqual(sum(call.args[1:] == ("rejected", "checked") for call in reports.call_args_list), 1)
         self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 3)
         self.assertEqual(len(invoke.call_args_list), 4)
@@ -362,7 +368,7 @@ class PatternMatchingCliTests(unittest.TestCase):
                                          (3, "unsupported", "input.parse")):
             result = subprocess.CompletedProcess([], code, json.dumps({
                 "status": status, "diagnostic": {"code": diagnostic}}), "")
-            with self.subTest(status=status), patch.object(checker, "assert_report"), \
+            with self.subTest(status=status), patch.object(checker, "assert_report", return_value=diagnostic_report), \
                     patch.object(checker, "invoke", return_value=result), self.assertRaises(AssertionError):
                 checker.boundaries()
 

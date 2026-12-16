@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from check_assurance_cli import EXIT_CODES, ROOT
+from check_assurance_cli import BASIC_SCHEMA, EXIT_CODES, ROOT
 from check_create_schema_cli import native
 from check_postgresql_cli import connection
 from check_prepared_materialization_cli import canon, invoke
@@ -17,7 +17,8 @@ TYPE_NAMES = dict(int2=".smallInt", int4=".int32", int8=".int64", float4=".real"
     interval=".interval []", bool=".bool", name=".name", bytea=".bytea", date=".date", text=".text",
     uuid=".uuid", json=".json", jsonb=".jsonb")
 TYPE_NAMES.update({n: ".catalogAtom ." + n for n in
-    ("point", "line", "lseg", "box", "path", "polygon", "circle", "oid", "tid", "xid", "inet", "regclass", "xml", "refcursor")})
+    ("point", "line", "lseg", "box", "path", "polygon", "circle", "oid", "tid", "xid", "inet", "regclass", "xml", "refcursor",
+     "tsvector", "tsquery")})
 VALID = [
     ("SELECT 5 & 3 AS x", "integer", "1"),
     ("SELECT 2 | 5 AS x", "integer", "7"),
@@ -33,6 +34,10 @@ VALID = [
     ("SELECT 7 OPERATOR(pg_catalog.>) ALL(SELECT 6) AS x", "boolean", "t"),
     ("SELECT 5 OPERATOR(pg_catalog.=) ANY(ARRAY[1,5]) AS x", "boolean", "t"),
     ("SELECT 8 OPERATOR(pg_catalog.<) SOME(ARRAY[0,2]) AS x", "boolean", "f"),
+    ("SELECT 8 OPERATOR(pg_catalog.<) SOME('{0,9}') AS x", "boolean", "t"),
+    ("SELECT TO_TSVECTOR('simple','fox') @@ WEBSEARCH_TO_TSQUERY('simple','fox')", "boolean", "t"),
+    ("SELECT TO_TSQUERY('simple','fox') @@ TO_TSVECTOR('simple','fox')", "boolean", "t"),
+    ("SELECT !! TO_TSQUERY('simple','fox')", "tsquery", "!'fox'"),
     ("SELECT v FROM (VALUES (2),(4),(1)) t(v) ORDER BY v USING OPERATOR(pg_catalog.>)", "integer", "4\n2\n1"),
     ("SELECT v FROM (VALUES (2),(4),(1)) t(v) ORDER BY v USING <", "integer", "1\n2\n4"),
     ("SELECT 2 AS v UNION ALL SELECT 7 ORDER BY 1 USING >", "integer", "7\n2"),
@@ -42,6 +47,8 @@ ERRORS = [
     ("SELECT 1 OPERATOR(pg_catalog.=) ANY(2)", "42809"),
     ("SELECT 1 OPERATOR(pg_catalog.+) ANY(ARRAY[2])", "42809"),
     ("SELECT 1 OPERATOR(pg_catalog.+) ALL(SELECT 2)", "42804"),
+    ("SELECT 3 * ANY('{1,2}')", "42809"),
+    ("SELECT 3 * ALL('malformed')", "42809"),
 ]
 UNREGISTERED = ["SELECT 4 === 4", "SELECT OPERATOR(public.@!) 5", "SELECT 1 ORDER BY 1 USING OPERATOR(public.<^)"]
 ORIGINALS = {
@@ -109,11 +116,20 @@ def main():
                 assert (result.returncode, doc["status"], doc["diagnostic"]["code"]) == (
                     EXIT_CODES["invalid"], "invalid", "postgresql."+code), (text, doc)
                 native(pg, text, code)
+        # A fresh namespace excludes these two operators. An explicitly
+        # supplied application snapshot still leaves the namespace open.
+        for sql in UNREGISTERED:
+            for text in (sql, canon(exe, sql)):
+                result = invoke(exe, ["--assurance","contract"], text)
+                doc = json.loads(result.stdout)
+                assert (result.returncode, doc["status"], doc["diagnostic"]["code"]) == (
+                    EXIT_CODES["invalid"], "invalid", "postgresql.42883"), (text, doc)
+                native(pg, text, "42883")
         for sql in UNREGISTERED:
             rendered = canon(exe, sql)
             assert canon(exe, rendered) == rendered
             for text in (sql, rendered):
-                result = invoke(exe, ["--assurance","contract"], text)
+                result = invoke(exe, ["--assurance","contract","--schema",str(BASIC_SCHEMA)], text)
                 assert json.loads(result.stdout)["status"] == "unsupported", (text,result.stdout)
     print(f"PASS: {count} exact pg_operator signatures, {len(recovered)} upstream inputs and "
           f"{2*(len(VALID)+len(ERRORS))} native descriptor, result and SQLSTATE comparisons")

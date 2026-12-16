@@ -82,7 +82,7 @@ def table (c : CreateTable) : Option String :=
 
 private def domainClause (create : Bool) : WrittenDomainClause → Option String
   | .rule r => clause r (!create)
-  | .key _ _ _ _ attrs _ _ =>
+  | .key _ _ _ _ attrs _ _ _ =>
     if create then (if attrs.contains .notValid || attrs.contains .noInherit then some "42601" else none)
     else attributes .indexKey attrs
 

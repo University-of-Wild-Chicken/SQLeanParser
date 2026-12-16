@@ -6,6 +6,7 @@ import json
 
 from check_advanced_cli import question_parameters
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_json_containment_cli import error_script
@@ -183,34 +184,31 @@ def boundary_script():
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "json_existence")
     for sql, status, _ in analysis_boundaries():
         assert_report(["--assurance", "contract", sql], status, "contract")
-    unsupported = [
-        "SELECT unknown_function() ?& ARRAY['a']",
-    ]
     promoted = [
         ("SELECT (SELECT '{}'::JSONB) ? 'a'", (('?column?', 'bool', True),)),
     ]
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    for sql in unsupported:
-        assert_report(["--assurance", "contract", sql], "unsupported", "contract")
     native_operators = [
         "SELECT ?| ARRAY['a']", "SELECT ?& ARRAY['a']",
         "SELECT '{}'::JSONB ?- 'a'", "SELECT '{}'::JSONB ?! 'a'",
         "SELECT '{}'::JSONB ?|| 'a'", "SELECT '{}'::JSONB ?&& ARRAY['a']",
     ]
+    native_operators.append("SELECT ?1")
     for sql in native_operators:
         result = invoke(["--render-assurance", "identity"], stdin=sql)
         assert result.returncode == 0, (sql, result.stdout)
-    malformed = ["SELECT '{}'::JSONB ?", "SELECT ?1", "SELECT ?::JSONB ? $1", "SELECT $1 ? ?"]
+    malformed = ["SELECT '{}'::JSONB ?", "SELECT ?::JSONB ? $1", "SELECT $1 ? ?"]
     for sql in malformed:
         result = invoke(["--render-assurance", "identity"], stdin=sql)
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), (sql, report)
     assert_report(["--assurance", "checked", "SELECT '{}'::JSONB ? 'a'"], "rejected", "checked")
-    return len(analysis_boundaries()) + len(unsupported) + len(malformed) + len(native_operators) + 1 + len(promoted)
+    return open_count + len(analysis_boundaries()) + len(malformed) + len(native_operators) + 1 + len(promoted)
 
 
 def main():

@@ -98,24 +98,29 @@ def boundaries():
         "SELECT (ARRAY[1])[1:'2'::VARCHAR]", "SELECT (ARRAY[1])[FALSE:1]",
         "SELECT ((ARRAY[[1,2],[3,4]])[1])[2]",
     ]
-    unsupported = [
-        "SELECT ('[1,2]'::JSONB)[1]",
-        "SELECT (ARRAY[1])[1][1][1][1][1][1][1]",
-    ]
+    jsonb = "SELECT ('[1,2]'::JSONB)[1]"
+    assert_report(["--assurance", "contract", jsonb], "valid", "contract", (("jsonb", "jsonb", True),),
+                  profile="sqlean-pg16-initial-scalar-boundaries-v0.1")
+    assert_report(["--assurance", "contract", "--schema", str(ROOT / "fixtures/crud/schema.json"), jsonb],
+                  "unsupported", "contract")
     syntax = [
         "SELECT (ARRAY[1])[]", "SELECT (ARRAY[1])[1:2:3]",
         "SELECT ARRAY[1,2][1]", "SELECT CAST('{1,2}' AS INTEGER[])[1]",
         "SELECT COALESCE(ARRAY[1],ARRAY[2])[1]",
     ]
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported)):
-        for sql in queries:
-            assert_report(["--assurance", "contract", sql], status, "contract")
+    for sql in invalid:
+        assert_report(["--assurance", "contract", sql], "invalid", "contract")
+    # Source-free constant-array limits remain independent of ordinary
+    # table names. The supplied proof has no fresh-catalog assumption.
+    assert_report(["--assurance", "contract", "--schema", str(ROOT / "fixtures/crud/schema.json"),
+                   "SELECT (ARRAY[1])[1][1][1][1][1][1][1]"], "invalid", "contract",
+                  profile="sqlean-pg16-supplied-expression-boundaries-v0.1")
     bounded_cast = replay("postgres", "SELECT '{1,2}'::INTEGER[][1]")["sql"]
     assert "INTEGER[][1]" in bounded_cast, bounded_cast
     for sql in syntax:
         parse_failure(sql)
     assert_report(["--assurance", "checked", "SELECT (ARRAY[1])[1]"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(syntax) + 2
+    return len(invalid) + len(syntax) + 5
 
 
 def main():

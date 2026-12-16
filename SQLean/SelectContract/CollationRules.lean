@@ -7,7 +7,14 @@ recorded even when an operator's Boolean result has no collation. -/
 namespace SQLean.SelectContract
 open Advanced
 
+/-- In the supported named scalar families only parse_ident returns a
+collatable type. Only its str slot supplies a collation. -/
+def namedScalarCollation (type : ExprType) (inputs : List CollationDerivation) : CollationDerivation :=
+  resultCollation type ((inputs.find? fun d => d != .none).getD .none)
+
 inductive CollationAtom : Advanced.Expr → ExprType → CollationDerivation → Prop where
+  | wholeRow : CollationAtom (.column qualifier name schema)
+      (some ⟨.catalogAtom .anonymousRecord,nullable⟩) .none
   | int : CollationAtom (.literal (.int value)) type .none
   | decimal : CollationAtom (.decimal value) type .none
   | bool : CollationAtom (.literal (.bool value)) type .none
@@ -18,6 +25,8 @@ inductive CollationAtom : Advanced.Expr → ExprType → CollationDerivation →
       (.stored (contextValueType value).base.defaultCollation)
 
 inductive IndependentCollationChildren : Advanced.Expr → List Advanced.Expr → Prop where
+  | constructedRow : IndependentCollationChildren (.row fields) fields
+  | constructorProjection : IndependentCollationChildren (.fieldSelect (.row fields) name) fields
   | isNull : IndependentCollationChildren (.isNull arg negated) [arg]
   | isNullRow : IndependentCollationChildren (.isNull (.row fields) negated) fields
   | distinctNullLeft : IndependentCollationChildren (.distinctFrom .null arg negated) [arg]
@@ -137,6 +146,16 @@ mutual
           (some ⟨column.type.base.asArray, false⟩) (.stored column.collation)
     /-- PARAM_SUBLINK reentry is a stored child identity, independently of
     scalar SubLink's implicit-invalid collation boundary. -/
+    | rowSubLink (operation : rowComparisonOperator binary = some op)
+        (typed : ExprValidCore subqueries params env scope
+          (.binary binary (.row fields) (.scalarQuery child)) result uses)
+        (left : ExprCollationListValidCore subqueries profile params env scope fields types derivations)
+        (query : subqueries (CTEEnv.nested env) child output queryUses)
+        (selected : quantifiedRowSignature op (scalarInputs fields types)
+          (output.map (fun column => ScalarInput.known column.type)) = some signatures)
+        (pairs : SubqueryComparisonCollations fields types derivations output signatures) :
+        ExprCollationValidCore subqueries profile params env scope
+          (.binary binary (.row fields) (.scalarQuery child)) result .none
     | quantifiedRowQuery (typed : ExprValidCore subqueries params env scope
           (.quantifiedQuery op quantifier (.row fields) child) result uses)
         (left : ExprCollationListValidCore subqueries profile params env scope fields types derivations)
@@ -190,7 +209,7 @@ mutual
         ExprCollationValidCore subqueries profile params env scope expr type .none
     | cast (typed : ExprValidCore subqueries params env scope (.cast arg target) type uses)
         (child : ExprCollationValidCore subqueries profile params env scope arg input derivation)
-        (supported : concreteType target = some base) :
+        (supported : collationCastTarget target = some base) :
         ExprCollationValidCore subqueries profile params env scope (.cast arg target) type
           (coercedCollation arg input base derivation)
     | collate (typed : ExprValidCore subqueries params env scope (.collate arg name) type uses)
@@ -200,7 +219,7 @@ mutual
           (scalarInput arg type).base.any ScalarType.collatable = true) :
         ExprCollationValidCore subqueries profile params env scope (.collate arg name) type (.explicit entry.id)
     | castArray (typed : ExprValidCore subqueries params env scope (.cast (.array es) target) type uses)
-        (supported : concreteType target = some base)
+        (supported : transientType target = some base)
         (elements : ArrayCollationValidCore subqueries profile params env scope base es derivation) :
         ExprCollationValidCore subqueries profile params env scope (.cast (.array es) target) type derivation
     | subscript (typed : ExprValidCore subqueries params env scope (.subscript arg indices) type uses)
@@ -243,6 +262,14 @@ mutual
         (arguments : ArgumentsBound makeIntervalParameters (es.map fun _ => none)
           (scalarInputs es types) inputs) :
         ExprCollationValidCore subqueries profile params env scope (.call name es) type .none
+    | pathNamed (typed : ExprValidCore subqueries params env scope (.namedCall name args) type uses)
+        (children : ExprCollationListValidCore subqueries profile params env scope
+          (args.map CallArgument.expression) types derivations)
+        (callee : builtinName name = some functionName)
+        (signature : namedScalarSignature functionName (args.map CallArgument.name?)
+          (scalarInputs (args.map CallArgument.expression) types) = some selected) :
+        ExprCollationValidCore subqueries profile params env scope (.namedCall name args) type
+          (namedScalarCollation type derivations)
     | namedCall (typed : ExprValidCore subqueries params env scope (.namedCall name args) type uses)
         (children : ExprCollationListValidCore subqueries profile params env scope
           (args.map CallArgument.expression) types derivations)
@@ -303,7 +330,7 @@ mutual
         (coercions : coercedCollations es ts ds
           (List.replicate es.length
             (if (scalarInputs es ts).any (fun input => input.base.any ScalarType.isArray)
-             then target else target.arrayElement)) = some coerced)
+             then target else constructorElement target)) = some coerced)
         (merge : CollationDerivation.mergeList coerced = some input) :
         ArrayCollationValidCore subqueries profile params env scope target es (target.collationResult input)
 
@@ -327,7 +354,7 @@ abbrev ExprCollationValid (profile : Profile) (params : ParameterEnv) (scope : S
   ExprCollationValidCore subqueries profile params env scope expr type derivation
 
 namespace ExprCollationValid
-export ExprCollationValidCore (atom foldedInteger «exists» scalarQuery arrayQuery inQuery quantifiedQuery quantifiedRowQuery inRowQuery parameter column application independent cast collate castArray subscript rowComparison rowDistinct inList between extract defaultCall namedCall substring searchedCase simpleCase rec)
+export ExprCollationValidCore (atom foldedInteger «exists» scalarQuery arrayQuery inQuery quantifiedQuery quantifiedRowQuery rowSubLink inRowQuery parameter column application independent cast collate castArray subscript rowComparison rowDistinct inList between extract defaultCall pathNamed namedCall substring searchedCase simpleCase rec)
 end ExprCollationValid
 
 abbrev ExprCollationListValid (profile : Profile) (params : ParameterEnv) (scope : Scope) (exprs : List Advanced.Expr) (types : List ExprType) (derivations : List CollationDerivation)

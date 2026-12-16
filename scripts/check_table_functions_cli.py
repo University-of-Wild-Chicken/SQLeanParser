@@ -95,6 +95,76 @@ def observe(pg, sql):
     return observation["fields"], [[row[n] for n in names] for row in observation["rows"]]
 
 
+def overloads(pg, exe, path):
+    choices = [
+        ("rf_pick", "integer", "integer", "7"),
+        ("rf_pick", "text", "text", "'word'::text"),
+        ("rf_num", "bigint", "integer", "8"),
+        ("rf_num", "double precision", "text", "'float'::text"),
+        ("rf_narrow", "integer", "integer", "9"),
+        ("rf_narrow", "bigint", "text", "'wide'::text"),
+        ("rf_only", "integer", "integer", "10"),
+    ]
+    # All declarations stand alone. No user function bodies are executed.
+    ddl = "".join(f"CREATE FUNCTION {name}({arg}) RETURNS {res} LANGUAGE SQL AS $$SELECT {expr}$$;"
+                  for name, arg, res, expr in choices)
+    native(pg, ddl)
+    entries = [entry(name, [arg], "scalar", type=res) for name, arg, res, _ in choices]
+    names = sorted({r[0] for r in choices})
+    path.write_text(json.dumps({"tables": [], "tableFunctions": entries,
+                               "closedTableFunctions": [[n] for n in names] + [["public", n] for n in names]}))
+    results = [
+        ("rf_pick(1)", "int32"),
+        ("rf_pick('3')", "text"),
+        ("rf_pick(NULL)", "text"),
+        ("rf_pick(1::smallint)", "int32"),
+        ("rf_pick('a'::varchar)", "text"),
+        ("rf_num(1)", "text"),
+        ("rf_num(1::bigint)", "int32"),
+        ("rf_num('2')", "text"),
+        ("rf_narrow('1')", "42725"),
+        ("rf_narrow(NULL)", "42725"),
+        ("rf_narrow(1::smallint)", "42725"),
+        ("rf_narrow(1)", "int32"),
+        ("rf_narrow(1::bigint)", "text"),
+        ("rf_only('t')", "22P02"),
+        ("rf_only('2147483648')", "22003"),
+        ("rf_only(NULL)", "int32"),
+        ("rf_only(FALSE)", "42883"),
+        ("rf_only(1, NULL)", "42883"),
+    ]
+    seen = 0
+    for spelling, value in results:
+        for qualifier in ("", "public."):
+            source = "SELECT * FROM " + qualifier + spelling + " AS f"
+            for sql in (source, canon(exe, source)):
+                fail = value not in ("int32", "text")
+                if fail:
+                    native(pg, "BEGIN; CREATE TEMP VIEW rf_check AS " + sql + "; ROLLBACK", value)
+                else:
+                    desc = native(pg, "BEGIN; CREATE TEMP VIEW rf_check AS " + sql + "; "
+                                  "SELECT attname,atttypid,attcollation FROM pg_attribute "
+                                  "WHERE attrelid='rf_check'::regclass AND attnum=1; ROLLBACK")
+                    assert desc.strip() == ("f|23|0" if value == "int32" else "f|25|100"), (sql, desc)
+                for tier in ("contract", "checked"):
+                    output = invoke(exe, ["--assurance",tier,"--schema",str(path)], sql)
+                    report = json.loads(output.stdout)
+                    expected = (("invalid" if fail else "valid") if tier == "contract" else
+                                ("rejected" if fail else "checked"))
+                    assert (report["status"],output.returncode) == (expected,EXIT_CODES[expected]), (sql,report)
+                    if fail:
+                        assert report["diagnostic"]["code"] == "postgresql." + value, (sql,report)
+                    elif tier == "contract":
+                        assert report["outputColumns"] == [{"name":"f","type":value,"nullable":True}], report
+                        assert report["outputCollations"] == (["default"] if value == "text" else [None]), report
+                    else:
+                        family = "int" if value == "int32" else value
+                        assert report["typePrecision"] == "family", report
+                        assert report["outputColumns"] == [{"name":"f","type":family,"nullable":True}], report
+                seen += 1
+    return seen
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--sqlean", type=Path, default=ROOT/".lake/build/bin/sqlean")
@@ -127,7 +197,8 @@ def main():
                     observed = [[c["name"], types.get(c["type"], c["type"]), coll]
                                 for c, coll in zip(doc["outputColumns"], doc["outputCollations"], strict=True)]
                     assert (fields, rows) == (observed, expected), (text, observed, fields, rows)
-    print(f"PASS: 5 upstream statement families and {2*(len(POSITIVE)+len(NEGATIVE))} native FROM-function comparisons")
+        extra = overloads(pg, exe, path)
+    print(f"PASS: {extra} closed overload spellings, 5 upstream statement families and {2*(len(POSITIVE)+len(NEGATIVE))} native FROM-function comparisons")
 
 
 if __name__ == "__main__":

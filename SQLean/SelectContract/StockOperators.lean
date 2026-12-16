@@ -20,6 +20,8 @@ def stockOperatorNames : List String := [
   "~~", "~~*"]
 
 def exactOperatorCatalog : String → List FunctionOverload
+  | "!!" => [
+      ⟨[.catalogAtom .tsquery], .catalogAtom .tsquery⟩]
   | "!~" => [
       ⟨[.name, .text], .bool⟩,
       ⟨[.text, .text], .bool⟩,
@@ -69,7 +71,8 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.catalogAtom .polygon, .catalogAtom .polygon], .bool⟩,
       ⟨[.catalogAtom .box, .catalogAtom .box], .bool⟩,
       ⟨[.catalogAtom .circle, .catalogAtom .circle], .bool⟩,
-      ⟨[.catalogAtom .inet, .catalogAtom .inet], .bool⟩]
+      ⟨[.catalogAtom .inet, .catalogAtom .inet], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .catalogAtom .tsquery⟩]
   | "&<" => [
       ⟨[.catalogAtom .polygon, .catalogAtom .polygon], .bool⟩,
       ⟨[.catalogAtom .box, .catalogAtom .box], .bool⟩,
@@ -263,7 +266,9 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.timestampTZ [], .timestamp []], .bool⟩,
       ⟨[.catalogAtom .tid, .catalogAtom .tid], .bool⟩,
       ⟨[.uuid, .uuid], .bool⟩,
-      ⟨[.jsonb, .jsonb], .bool⟩]
+      ⟨[.jsonb, .jsonb], .bool⟩,
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsvector], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .bool⟩]
   | "<->" => [
       ⟨[.catalogAtom .point, .catalogAtom .point], .doublePrecision⟩,
       ⟨[.catalogAtom .box, .catalogAtom .point], .doublePrecision⟩,
@@ -289,7 +294,8 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.catalogAtom .circle, .catalogAtom .polygon], .doublePrecision⟩,
       ⟨[.catalogAtom .point, .catalogAtom .polygon], .doublePrecision⟩,
       ⟨[.catalogAtom .polygon, .catalogAtom .point], .doublePrecision⟩,
-      ⟨[.catalogAtom .circle, .catalogAtom .point], .doublePrecision⟩]
+      ⟨[.catalogAtom .circle, .catalogAtom .point], .doublePrecision⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .catalogAtom .tsquery⟩]
   | "<<" => [
       ⟨[.catalogAtom .polygon, .catalogAtom .polygon], .bool⟩,
       ⟨[.catalogAtom .box, .catalogAtom .box], .bool⟩,
@@ -351,7 +357,9 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.timestampTZ [], .timestamp []], .bool⟩,
       ⟨[.catalogAtom .tid, .catalogAtom .tid], .bool⟩,
       ⟨[.uuid, .uuid], .bool⟩,
-      ⟨[.jsonb, .jsonb], .bool⟩]
+      ⟨[.jsonb, .jsonb], .bool⟩,
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsvector], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .bool⟩]
   | "<>" => [
       ⟨[.int32, .int64], .bool⟩,
       ⟨[.bool, .bool], .bool⟩,
@@ -397,7 +405,9 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.uuid, .uuid], .bool⟩,
       ⟨[.jsonb, .jsonb], .bool⟩,
       ⟨[.catalogAtom .xid, .catalogAtom .xid], .bool⟩,
-      ⟨[.catalogAtom .xid, .int32], .bool⟩]
+      ⟨[.catalogAtom .xid, .int32], .bool⟩,
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsvector], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .bool⟩]
   | "<@" => [
       ⟨[.catalogAtom .polygon, .catalogAtom .polygon], .bool⟩,
       ⟨[.catalogAtom .box, .catalogAtom .box], .bool⟩,
@@ -410,7 +420,8 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.catalogAtom .point, .catalogAtom .lseg], .bool⟩,
       ⟨[.catalogAtom .lseg, .catalogAtom .line], .bool⟩,
       ⟨[.catalogAtom .lseg, .catalogAtom .box], .bool⟩,
-      ⟨[.jsonb, .jsonb], .bool⟩]
+      ⟨[.jsonb, .jsonb], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .bool⟩]
   | "<^" => [
       ⟨[.catalogAtom .point, .catalogAtom .point], .bool⟩,
       ⟨[.catalogAtom .box, .catalogAtom .box], .bool⟩]
@@ -461,7 +472,9 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.timestamp [], .timestampTZ []], .bool⟩,
       ⟨[.timestampTZ [], .timestamp []], .bool⟩,
       ⟨[.uuid, .uuid], .bool⟩,
-      ⟨[.jsonb, .jsonb], .bool⟩]
+      ⟨[.jsonb, .jsonb], .bool⟩,
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsvector], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .bool⟩]
   | ">" => [
       ⟨[.bool, .bool], .bool⟩,
       ⟨[.int32, .int64], .bool⟩,
@@ -506,7 +519,9 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.timestampTZ [], .timestamp []], .bool⟩,
       ⟨[.catalogAtom .tid, .catalogAtom .tid], .bool⟩,
       ⟨[.uuid, .uuid], .bool⟩,
-      ⟨[.jsonb, .jsonb], .bool⟩]
+      ⟨[.jsonb, .jsonb], .bool⟩,
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsvector], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .bool⟩]
   | ">=" => [
       ⟨[.int32, .int64], .bool⟩,
       ⟨[.name, .text], .bool⟩,
@@ -551,7 +566,9 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.timestampTZ [], .timestamp []], .bool⟩,
       ⟨[.catalogAtom .tid, .catalogAtom .tid], .bool⟩,
       ⟨[.uuid, .uuid], .bool⟩,
-      ⟨[.jsonb, .jsonb], .bool⟩]
+      ⟨[.jsonb, .jsonb], .bool⟩,
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsvector], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .bool⟩]
   | ">>" => [
       ⟨[.catalogAtom .polygon, .catalogAtom .polygon], .bool⟩,
       ⟨[.catalogAtom .box, .catalogAtom .box], .bool⟩,
@@ -609,13 +626,20 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.catalogAtom .polygon, .catalogAtom .point], .bool⟩,
       ⟨[.catalogAtom .circle, .catalogAtom .point], .bool⟩,
       ⟨[.catalogAtom .circle, .catalogAtom .circle], .bool⟩,
-      ⟨[.jsonb, .jsonb], .bool⟩]
+      ⟨[.jsonb, .jsonb], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .bool⟩]
   | "@@" => [
       ⟨[.catalogAtom .box], .catalogAtom .point⟩,
       ⟨[.catalogAtom .lseg], .catalogAtom .point⟩,
       ⟨[.catalogAtom .polygon], .catalogAtom .point⟩,
       ⟨[.catalogAtom .circle], .catalogAtom .point⟩,
-      ⟨[.text, .text], .bool⟩]
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsquery], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsvector], .bool⟩,
+      ⟨[.text, .text], .bool⟩,
+      ⟨[.text, .catalogAtom .tsquery], .bool⟩]
+  | "@@@" => [
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsquery], .bool⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsvector], .bool⟩]
   | "^" => [
       ⟨[.doublePrecision, .doublePrecision], .doublePrecision⟩,
       ⟨[.numeric [], .numeric []], .numeric []⟩]
@@ -642,7 +666,9 @@ def exactOperatorCatalog : String → List FunctionOverload
       ⟨[.text, .text], .text⟩,
       ⟨[.varbit [], .varbit []], .varbit []⟩,
       ⟨[.bytea, .bytea], .bytea⟩,
-      ⟨[.jsonb, .jsonb], .jsonb⟩]
+      ⟨[.jsonb, .jsonb], .jsonb⟩,
+      ⟨[.catalogAtom .tsvector, .catalogAtom .tsvector], .catalogAtom .tsvector⟩,
+      ⟨[.catalogAtom .tsquery, .catalogAtom .tsquery], .catalogAtom .tsquery⟩]
   | "||/" => [
       ⟨[.doublePrecision], .doublePrecision⟩]
   | "~" => [

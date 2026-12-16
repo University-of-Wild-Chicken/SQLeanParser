@@ -121,7 +121,7 @@ class SetOperationStructureTests(unittest.TestCase):
                             checker.rejected("SELECT 1", mode, status, code)
                 self.assertEqual(invoke.call_args.kwargs["input"], "SELECT 1")
 
-    def test_parameter_transport_preserves_lexical_order_and_wrapper_gaps(self):
+    def test_parameter_transport_preserves_lexical_order_and_parenthesized_forms(self):
         queries = [
             {"sql": "SELECT ? UNION ALL SELECT ?"},
             {"sql": "SELECT $3 EXCEPT (SELECT $1 UNION ALL SELECT $3) LIMIT $2"},
@@ -135,9 +135,9 @@ class SetOperationStructureTests(unittest.TestCase):
             canonical = checker.postgres_renderings(queries, self.gaps)
         self.assertEqual(canonical[0], "SELECT $1 UNION ALL SELECT $2")
         self.assertEqual([call.args for call in replay.call_args_list],
-                         [(mode, row["sql"]) for row in queries for mode in ("identity", "postgres")])
-        self.assertEqual([call.args for call in rejected.call_args_list],
-                         [(r["sql"], "postgres", "invalid", "input.parse") for r in self.gaps])
+                         [(mode, row["sql"]) for row in queries + self.gaps for mode in ("identity", "postgres")])
+        self.assertEqual(canonical[2:], [r["sql"] for r in self.gaps])
+        rejected.assert_not_called()
         with patch.object(checker, "replay", return_value={"sql": "SELECT $2 UNION ALL SELECT $1"}), \
                 self.assertRaises(AssertionError):
             checker.postgres_renderings(queries[:1], [])
@@ -173,22 +173,22 @@ class SetOperationStructureTests(unittest.TestCase):
                 checker.check_postgres_ast([{"id": "wrong", "sql": "source"}], ["canonical"], self.gaps)
 
     def test_native_pg16_wrapper_and_value_evidence_is_exact_and_not_pg17(self):
-        script = checker.native_script(self.gaps, [source for source, _, _ in checker.ANCHORS])
-        self.assertEqual(script.count("SELECT pg_temp.set_analysis("), 4)
+        script = checker.native_script(self.gaps, ["SELECT 1"] * 4, [source for source, _, _ in checker.ANCHORS])
+        self.assertEqual(script.count("SELECT pg_temp.set_analysis("), 8)
         self.assertEqual(script.count("SELECT COALESCE(json_agg"), 4)
         self.assertIn("EXECUTE 'PREPARE set_probe AS ' || q", script)
         self.assertNotIn("EXECUTE set_probe", script)
         self.assertTrue(script.endswith("ROLLBACK;"))
-        expected = ["00000"] * 4 + ["[1,2]", "[1,2]", "[1]", "[1]"]
+        expected = ["00000"] * 8 + ["[1,2]", "[1,2]", "[1]", "[1]"]
         checker.validate_native("\n".join(expected) + "\n", self.gaps)
         for changed in (expected[:-1], expected + ["[]"], ["42601"] + expected[1:],
-                        expected[:4] + ["[2]"] + expected[5:],
-                        expected[:4] + ["[true,2]"] + expected[5:],
-                        expected[:4] + ["[1.0,2]"] + expected[5:]):
+                        expected[:8] + ["[2]"] + expected[9:],
+                        expected[:8] + ["[true,2]"] + expected[9:],
+                        expected[:8] + ["[1.0,2]"] + expected[9:]):
             with self.assertRaises(AssertionError):
                 checker.validate_native("\n".join(changed), self.gaps)
         with self.assertRaises(AssertionError):
-            checker.native_script(self.gaps, [])
+            checker.native_script(self.gaps, [], [])
 
     def test_default_main_requires_all_tree_and_sqlite_observations_without_pg_dependency(self):
         output = io.StringIO()
@@ -201,7 +201,7 @@ class SetOperationStructureTests(unittest.TestCase):
         sqlite.assert_called_once_with()
         connection.assert_not_called()
         self.assertIn("126 authored PostgreSQL tree roundtrips", output.getvalue())
-        self.assertIn("4 explicit typed-parser wrapper gaps", output.getvalue())
+        self.assertIn("4 parenthesized query roundtrips", output.getvalue())
         self.assertIn("32 source/canonical observations", output.getvalue())
         self.assertIn("no cross-dialect semantic equivalence claim", output.getvalue())
         for failure in ("postgres_renderings", "check_sqlite"):

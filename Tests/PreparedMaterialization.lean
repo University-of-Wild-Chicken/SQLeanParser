@@ -6,6 +6,26 @@ import Tests.Support
 namespace SQLean.Tests
 open Advanced PreparedMaterialization
 
+private def evalInteger (op : BinOp) (a b : Int) (ty : TypeName) : Option Int × Option String :=
+  let num := fun n : Int => if n < 0 then Advanced.Expr.unary .neg (.literal (.int n.natAbs))
+    else Advanced.Expr.literal (.int n.natAbs)
+  match inputValue (.binary op (num a) (num b)) ⟨ty,[]⟩ with
+  | .ok (.literal (.int k)) => (some k,none)
+  | .ok (.unary .neg (.literal (.int k))) => (some (-Int.ofNat k),none)
+  | .error (.sql code) => (none,some code)
+  | _ => (none,none)
+
+example : evalInteger .mul 256 128 .smallInt = (none,some "22003") := by decide
+example : evalInteger .mul 256 128 .int = (some 32768,none) := by decide
+example : evalInteger .add 2147483647 1 .bigInt = (none,some "22003") := by decide
+example : evalInteger .sub 2147483648 1 .int = (some 2147483647,none) := by decide
+example : evalInteger .add 9223372036854775807 1 .bigInt = (none,some "22003") := by decide
+example : evalInteger .div (-7) 3 .int = (some (-2),none) := by decide
+example : evalInteger .mod (-7) 3 .int = (some (-1),none) := by decide
+example : evalInteger .mod (-2147483648) (-1) .int = (some 0,none) := by decide
+example : evalInteger .div (-2147483648) (-1) .int = (none,some "22003") := by decide
+example : evalInteger .div 1 0 .int = (none,some "22012") := by decide
+
 private def store : MaterializationContract.State where
   actor := "owner"
   superuser := true

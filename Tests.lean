@@ -1,3 +1,11 @@
+import Tests.PLTriggerTransfer
+import Tests.StoredPredicate
+import Tests.CallArgumentOrder
+import Tests.PLCursorTransfer
+import Tests.PLForeachEntry
+import Tests.PLPolymorphicEntry
+import Tests.ClosedTableCalls
+import Tests.CommandFormatting
 import Tests.UtilityContract
 import Tests.TransactionContract
 import Tests.PLQuery
@@ -27,6 +35,7 @@ import Tests.SessionGuc
 import Tests.PgCatalogContract
 import Tests.SystemViewContract
 import Tests.AggregateContract
+import Tests.GroupingContract
 import Tests.WindowContract
 import Tests.ExplainContract
 import Tests.RoutineContract
@@ -77,6 +86,7 @@ import Tests.CrudAPI
 import Tests.RelationalParsing
 import Tests.RelationalValidation
 import Tests.NestedValidation
+import Tests.OrderedAggregateContract
 import Tests.RelationalCorpus
 import Tests.IndustrialParsing
 import Tests.IndustrialValidation
@@ -122,6 +132,7 @@ import Tests.ArrayQuantifiedRendering
 import Tests.QuantifiedSubqueryContract
 import Tests.ArraySubscriptContract
 import Tests.ArraySubscriptRendering
+import Tests.LateralContract
 import Tests.RowComparisonContract
 import Tests.RowComparisonRendering
 import Tests.ConcatenationContract
@@ -162,6 +173,7 @@ import Tests.SetOperationsRendering
 import Tests.RecursiveContract
 import Tests.RecursiveContractRendering
 import Tests.CollationContract
+import Tests.BoundaryContract
 import Tests.CollationCorpus
 import Tests.CollationRendering
 import Tests.SubqueryCorpus
@@ -288,6 +300,8 @@ private def runPostgresContracts : IO Unit := do
   IO.println s!"PASS: {systemCatalog} PostgreSQL catalog binding and visibility checks"
   let systemViews ← systemViewTests
   IO.println s!"PASS: {systemViews} information_schema domain and base-wire checks"
+  let grouping ← groupingContractTests
+  IO.println s!"PASS: {grouping} grouping sets, masks and scalar subquery checks"
   let aggregates ← aggregateContractTests
   IO.println s!"PASS: {aggregates} typed aggregate and grouped-query projections"
   let windows ← windowContractTests
@@ -328,6 +342,8 @@ def run : IO Unit := do
   IO.println s!"PASS: {relationalParsing} relational parser and round-trip cases"
   let relationalValidation ← relationalValidationTests
   IO.println s!"PASS: {relationalValidation} join/group/type validity cases"
+  let orderedAggregates ← orderedAggregateContractTests
+  IO.println s!"PASS: {orderedAggregates} aggregate levels and ordered-set checks"
   let nested ← nestedValidationTests
   IO.println s!"PASS: {nested} nested query scope and certificate cases"
   let relationalCorpus ← relationalCorpusTests
@@ -420,6 +436,8 @@ def run : IO Unit := do
   IO.println s!"PASS: {arraySubscriptCorpus} array subscript/slice full-query certificates"
   let arraySubscriptRendering ← arraySubscriptRenderingTests
   IO.println s!"PASS: {arraySubscriptRendering} array subscript/slice parsing and rendering checks"
+  let lateral ← lateralContractTests
+  IO.println s!"PASS: {lateral} lateral and correlated binding checks"
   let rowComparisonContract ← rowComparisonContractTests
   IO.println s!"PASS: {rowComparisonContract} row comparison validity and operator checks"
   let rowComparisonCorpus ← rowComparisonCorpusTests
@@ -483,7 +501,7 @@ def run : IO Unit := do
   let intervalFieldsCorpus ← intervalFieldsCorpusTests
   IO.println s!"PASS: {intervalFieldsCorpus} interval field full-query certificates"
   let intervalFieldsConcrete ← intervalFieldsConcreteContractTests
-  IO.println s!"PASS: {intervalFieldsConcrete} unchanged interval field source certificates"
+  IO.println s!"PASS: {intervalFieldsConcrete} unchanged interval field source judgments"
   let intervalFieldsRendering ← intervalFieldsRenderingTests
   IO.println s!"PASS: {intervalFieldsRendering} interval field parsing and rendering checks"
   let substringContract ← substringContractTests
@@ -568,6 +586,8 @@ def run : IO Unit := do
   IO.println s!"PASS: {recursiveConcrete} unchanged recursive CTE certificates (all 50 rendered)"
   let recursiveRendering ← recursiveContractRenderingTests
   IO.println s!"PASS: {recursiveRendering} recursive CTE parsing and rendering checks"
+  let boundaries ← boundaryContractTests
+  IO.println s!"PASS: {boundaries} mixed IN, array limits and initial function lookup checks"
   let collationContract ← collationContractTests
   IO.println s!"PASS: {collationContract} independent collation environment and derivation checks"
   let collationCorpus ← collationCorpusTests

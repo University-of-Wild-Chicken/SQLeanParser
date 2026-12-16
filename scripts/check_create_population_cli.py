@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay every fixed CREATE TABLE source in a fresh session/transaction on PostgreSQL 16.15."""
 import argparse
+from datetime import date, timedelta
 import hashlib
 import json
 import re
@@ -13,7 +14,7 @@ from tempfile import TemporaryDirectory
 from application_index_catalog import nodes
 from check_assurance_cli import EXIT_CODES, ROOT
 from check_postgresql_cli import connection, sql_literal
-from table_creation_catalog import NAMESPACE_SQL
+from table_creation_catalog import NAMESPACE_SQL, namespace_sql
 
 INITIAL = """BEGIN; SET search_path=ddl,pg_catalog; CREATE TEMP TABLE warm(); DROP TABLE warm;
 CREATE FUNCTION pg_temp.observe_create(src text) RETURNS text LANGUAGE plpgsql AS $$
@@ -35,8 +36,8 @@ PHYSICAL = """SELECT json_build_object('schemas',(SELECT json_agg(nspname ORDER 
  'indexAccessMethods',(SELECT json_agg(amname ORDER BY amname) FROM pg_am WHERE amtype='i'),
  'tablespaces',(SELECT json_agg(spcname ORDER BY spcname) FROM pg_tablespace),'simpleParents','[]'::json,
  'partitionTrees','[]'::json,'compositeTypes','[]'::json,'stored','[]'::json)"""
-RELATIONS = """SELECT coalesce(json_agg(json_build_object('id',json_build_array(nspname,relname),
- 'persistence',relpersistence,'kind',relkind,'bound',pg_get_expr(r.relpartbound,r.oid),'rowType',r.reltype::int,'options',r.reloptions,
+_RELATION_FIELDS = """SELECT coalesce(json_agg(json_build_object('id',json_build_array(nspname,relname),
+ 'persistence',relpersistence,'kind',relkind,'bound',pg_get_expr(r.relpartbound,r.oid),'rowType',r.reltype::int,'relOid',r.oid::int,'options',r.reloptions,
  'toastOptions',(SELECT aux.reloptions FROM pg_class aux WHERE aux.oid=r.reltoastrelid),
  'partition',(SELECT json_build_object('strategy',CASE partstrat WHEN 'r' THEN 'range' WHEN 'l' THEN 'list' ELSE 'hash' END,
   'attrs',to_json(partattrs::int2[]),'nodes',partexprs::text,'classes',(SELECT json_agg(opcname ORDER BY ord) FROM unnest(partclass) WITH ORDINALITY h(oid,ord) JOIN pg_opclass c USING(oid)),
@@ -53,6 +54,10 @@ RELATIONS = """SELECT coalesce(json_agg(json_build_object('id',json_build_array(
    'referencedTable',(SELECT json_build_array(ns.nspname,fr.relname) FROM pg_class fr JOIN pg_namespace ns ON ns.oid=fr.relnamespace WHERE fr.oid=c.confrelid),
    'referencedColumns',(SELECT array_agg(fa.attname ORDER BY pos) FROM unnest(c.confkey) WITH ORDINALITY keys(num,pos) JOIN pg_attribute fa ON fa.attrelid=c.confrelid AND fa.attnum=keys.num),
    'referencedIndex',ir.relname,'match',c.confmatchtype,'update',c.confupdtype,'delete',c.confdeltype,'deleteColumns',c.confdelsetcols,
+   'equalityOps',json_build_array(c.conpfeqop::int[],c.conppeqop::int[],c.conffeqop::int[]),
+   'indexKind',ir.relkind,'unique',idx.indisunique,'indexValid',idx.indisvalid,'immediate',idx.indimmediate,
+   'indexClasses',(SELECT json_agg(json_build_array(opcname,opcintype::int) ORDER BY ord)
+      FROM unnest(idx.indclass) WITH ORDINALITY h(oid,ord) JOIN pg_opclass oc USING(oid)),
    'indexAttributes',idx.indkey::smallint[],'keyCount',idx.indnkeyatts,'nullsNotDistinct',idx.indnullsnotdistinct,
    'indexOptions',ir.reloptions,'operators',c.conexclop::int[],'method',am.amname,'expressions',idx.indexprs::text,'predicate',idx.indpred::text) ORDER BY c.conname)
    FROM pg_constraint c LEFT JOIN pg_index idx ON idx.indexrelid=c.conindid LEFT JOIN pg_class ir ON ir.oid=idx.indexrelid
@@ -66,7 +71,15 @@ RELATIONS = """SELECT coalesce(json_agg(json_build_object('id',json_build_array(
  'columnCollations',coalesce((SELECT json_object_agg(a.attname,co.collname) FROM pg_attribute a JOIN pg_collation co ON co.oid=a.attcollation WHERE a.attrelid=r.oid AND a.attnum>0 AND NOT a.attisdropped),'{}'),
  'columns',coalesce((SELECT json_agg(json_build_array(attname,format_type(atttypid,atttypmod),NOT attnotnull) ORDER BY attnum)
  FROM pg_attribute WHERE attrelid=r.oid AND attnum>0 AND NOT attisdropped),'[]')) ORDER BY nspname,relname),'[]')
- FROM pg_class r JOIN pg_namespace n ON n.oid=r.relnamespace WHERE (n.nspname='ddl' OR n.oid=pg_my_temp_schema()) AND relkind IN ('r','p')"""
+ FROM pg_class r JOIN pg_namespace n ON n.oid=r.relnamespace WHERE """
+
+
+def relation_sql(*, include_public=False):
+    names = "n.nspname IN ('ddl','public')" if include_public else "n.nspname='ddl'"
+    return _RELATION_FIELDS + f"({names} OR n.oid=pg_my_temp_schema()) AND relkind IN ('r','p')"
+
+
+RELATIONS = relation_sql()
 
 
 def pg(db, sql):
@@ -76,13 +89,34 @@ def pg(db, sql):
     return run.stdout.strip().splitlines()
 
 
-def observe(db,sql,initial=INITIAL):
-    lines = pg(db,initial+'\n'+NAMESPACE_SQL+';\n'+PHYSICAL+';\n'+RELATIONS+';\n SELECT pg_temp.observe_create('+sql_literal(sql)+');\n'+RELATIONS+';\n'+NAMESPACE_SQL+'; ROLLBACK;')
+def observation_sql(sql,initial=INITIAL,*,include_public=False):
+    namespace = namespace_sql(include_public=include_public)
+    relation_query = relation_sql(include_public=include_public)
+    return (initial+'\n'+namespace+';\n'+PHYSICAL+';\n'+relation_query+';\n SELECT pg_temp.observe_create('+sql_literal(sql)+');\n'+relation_query+';\n'+namespace+'; ROLLBACK;')
+
+
+def decode_observation(lines, *, include_public=False):
     before, physical, initial_relations, state, relations, after = lines
     tables=[]
+    if include_public:
+        assert not json.loads(initial_relations), "the expanded destination gate assumes no prior user tables"
     for r in json.loads(initial_relations):
         tables.append({'schema':r['id'][0],'name':r['id'][1],'exposeUnqualified':True,'columns':[{'name':n,'type':t,'nullable':v} for n,t,v in r['columns']]})
     return ({'tables':tables,'tableNamespace':json.loads(before),'tableStorage':json.loads(physical)},state,json.loads(relations),json.loads(after))
+
+
+def observe(db, sql, initial=INITIAL, *, include_public=False):
+    query = observation_sql(sql, initial, include_public=include_public)
+    return decode_observation(pg(db, query), include_public=include_public)
+
+
+def observe_pair(db, source, canonical):
+    # The namespace contains the backend slot number. Other connections
+    # (including autovacuum) may occupy that slot between psql invocations.
+    # Keep the backend fixed while rolling back each observation separately.
+    lines = pg(db, observation_sql(source) + "\n" + observation_sql(canonical))
+    assert len(lines) == 12, ("incomplete paired observation", len(lines))
+    return decode_observation(lines[:6]), decode_observation(lines[6:])
 
 
 def typed(binary, sql, args):
@@ -112,31 +146,214 @@ def prefix_expr(node, row_type):
     if tag == 'VAR':
         assert node[':varno'] == '1' and node[':varlevelsup'] == '0'
         return ['var', node[':varattno']]
+    if tag == 'COERCEVIAIO':
+        var = node[':arg']
+        assert node[':coerceformat'] == '1' and var['tag'] == 'VAR'
+        assert node[':resulttype'] == '23' and node[':resultcollid'] == '0'
+        assert var[':vartype'] == '25' and var[':varcollid'] == '100'
+        return ['text-to-int4'] + prefix_expr(var, row_type)
     if tag == 'CONST':
         if node[':constisnull'] == 'true' and node[':consttype'] == '23':
             return ['int4-null']
         raw = bytes.fromhex(node[':constvalue'])
         if node[':consttype'] == '23':
             return ['int', str(int.from_bytes(raw[:4], sys.byteorder, signed=True))]
+        if node[':consttype'] == '1082':
+            days = int.from_bytes(raw[:4], sys.byteorder, signed=True)
+            return ['date', (date(2000, 1, 1) + timedelta(days=days)).isoformat()]
         if node[':consttype'] == '25':
             return ['text', raw[4:].decode('utf-8')]
     children = [prefix_expr(part, row_type) for part in node.get(':args', [])]
+    if tag == 'NULLIFEXPR':
+        left, right = node[':args']
+        assert (node[':opno'], node[':opfuncid'], node[':opresulttype']) == ('96', '65', '23')
+        assert left[':vartype'] == right[':consttype'] == '23'
+        assert node[':inputcollid'] == node[':opcollid'] == '0'
+        return ['nullif-int4'] + sum(children, [])
     if tag == 'OPEXPR':
         if node[':opno'] == '2780':
             [left, right] = children
             assert left[0] == 'var' and right[0] == 'text'
             return ['int4-text-concat', left[1], right[1]]
+        if node[':opno'] == '654':
+            assert node[':opfuncid'] == '1258' and node[':opresulttype'] == '25'
+            assert node[':inputcollid'] == node[':opcollid'] == '100'
+            assert len(children) == 2
+            for arg in node[':args']:
+                field = {'VAR': ':vartype', 'CONST': ':consttype', 'OPEXPR': ':opresulttype'}[arg['tag']]
+                assert arg[field] == '25'
+            return ['text-concat'] + sum(children, [])
+        if node[':opno'] == '690':
+            left, right = node[':args']
+            assert node[':opfuncid'] == '1276' and node[':opresulttype'] == left[':vartype'] == '20'
+            assert right[':consttype'] == '23' and node[':inputcollid'] == node[':opcollid'] == '0'
+            return ['int84', '*'] + sum(children, [])
         op = {'551': '+', '555': '-', '514': '*', '528': '/', '530': '%'}[node[':opno']]
         assert node[':opresulttype'] == '23'
         return ['int4', op] + sum(children, [])
-    if tag == 'FUNCEXPR' and node[':funcid'] == '883':
-        [var, offset] = children
-        assert var[0] == 'var' and offset[0] == 'int'
-        return ['substr', var[1], offset[1]]
+    if tag == 'FUNCEXPR':
+        if node[':funcid'] == '3179':
+            var, = node[':args']
+            assert var['tag'] == 'VAR' and var[':vartype'] in ('1007', '1009')
+            assert node[':inputcollid'] == var[':varcollid'] == ('100' if var[':vartype'] == '1009' else '0')
+            assert node[':funccollid'] == '0' and node[':funcresulttype'] == '23'
+            assert node[':funcretset'] == node[':funcvariadic'] == 'false'
+            return ['cardinality', var[':varattno']]
+        # pg_proc identities, argument types and result types for PostgreSQL 16.
+        fn, types, result = {
+            '883': ('substr', ['25', '23'], '25'),
+            '877': ('substr', ['25', '23', '23'], '25'),
+            '875': ('ltrim', ['25', '25'], '25'),
+            '870': ('lower', ['25'], '25'),
+            '1317': ('length', ['25'], '23'),
+            '1381': ('char_length', ['25'], '23'),
+            '1397': ('abs', ['23'], '23'),
+        }[node[':funcid']]
+        var, *args = node[':args']
+        assert var['tag'] == 'VAR' and all(arg['tag'] == 'CONST' for arg in args)
+        assert [var[':vartype'], *(arg[':consttype'] for arg in args)] == types
+        assert node[':funcresulttype'] == result and node[':funcretset'] == node[':funcvariadic'] == 'false'
+        assert node[':inputcollid'] == var[':varcollid']
+        assert node[':funccollid'] == (var[':varcollid'] if result == '25' else '0')
+        if node[':funcid'] != '883':
+            assert var[':varcollid'] == ('100' if types[0] == '25' else '0')
+        for arg in args:
+            assert arg[':constcollid'] == ('100' if arg[':consttype'] == '25' else '0')
+            assert arg[':constisnull'] == 'false'
+        return [fn] + [value for _, value in children]
+    if tag == 'BOOLEXPR':
+        var, = node[':args']
+        assert node[':boolop'] == 'not' and var['tag'] == 'VAR'
+        assert var[':vartype'] == '16' and var[':varcollid'] == '0'
+        return ['not', var[':varattno']]
     if tag == 'ROWEXPR':
         assert node[':row_typeid'] == str(row_type) and all(c[0] == 'var' for c in children)
         return ['selfrow'] + [c[1] for c in children]
     raise AssertionError(node)
+
+
+# Class name, opclass input type and the same-type equality operator.
+BTREE_KEYS = {
+    'smallint': ('int2_ops', 21, 94), 'integer': ('int4_ops', 23, 96),
+    'bigint': ('int8_ops', 20, 410), 'text': ('text_ops', 25, 98),
+    'inet': ('inet_ops', 869, 1201),
+}
+
+
+def check_supporting_index(row, table, item):
+    name = item['referencedIndex']
+    members = item['indexAttributes'][:item['keyCount']]
+    assert item['unique'] and item['indexValid'] and item['method'] == 'btree', item
+    assert item['indexKind'] == ('I' if row['kind'] == 'p' else 'i')
+    assert not item['predicate'] and not item['expressions']
+    assert table['namedKeys'][name] == [row['columns'][i-1][0] for i in members]
+    for i, observed in zip(members, item['indexClasses'], strict=True):
+        ty = row['columns'][i-1][1]
+        if ty in BTREE_KEYS:
+            assert observed == list(BTREE_KEYS[ty][:2]), (name, ty, observed)
+    if item['kind'] != 'f':
+        assert name == item['name'] and members == item['keys']
+        return
+    assert item['immediate'] and row['id'] == item['referencedTable']
+    assert sorted(table['namedKeys'][name]) == sorted(item['referencedColumns'])
+    # REFERENCES can permute the key. The three pg_constraint operator
+    # arrays are in FOREIGN KEY order, independently of indkey.
+    types = {n: ty for n, ty, _ in row['columns']}
+    local = [row['columns'][i-1][1] for i in item['keys']]
+    assert local == [types[n] for n in item['referencedColumns']]
+    assert item['equalityOps'] == [[BTREE_KEYS[ty][2] for ty in local]] * 3
+
+
+# pg_operator OID -> pg_proc OID for exact stock CHECK signatures.
+CHECK_OPERATORS = {
+    ('23', '23'): ('int4-compare', {96: 65, 518: 144, 97: 66, 523: 149, 521: 147, 525: 150}),
+    ('20', '23'): ('int84-compare', {416: 474, 417: 475, 418: 476, 420: 478, 419: 477, 430: 479}),
+    ('1082', '1082'): ('date-compare', {1093: 1086, 1094: 1091, 1095: 1087, 1096: 1088, 1097: 1089, 1098: 1090}),
+    ('701', '701'): ('float8-compare', {i: i - 377 for i in range(670, 676)}),
+    ('25', '25'): ('text-compare', {98: 67, 531: 157, 664: 740, 665: 741, 666: 742, 667: 743}),
+}
+
+
+def numeric_float8(node):
+    # This profile accepts short nonnegative numeric constants only. Read
+    # the base-10000 digits, weight and scale before the implicit float8 cast.
+    assert node['tag'] == 'FUNCEXPR' and node[':funcid'] == '1746' and node[':funcformat'] == '2'
+    arg, = node[':args']
+    assert arg['tag'] == 'CONST' and arg[':consttype'] == '1700' and arg[':constisnull'] == 'false'
+    data = bytes.fromhex(arg[':constvalue'])
+    header, *digits = struct.unpack('=' + 'H' * ((len(data) - 4) // 2), data[4:])
+    assert header & 0xe000 == 0x8000 and all(d < 10000 for d in digits)
+    scale = (header >> 7) & 63
+    weight = (header & 63) - (header & 64)
+    value = sum(d * 10000 ** i for i, d in enumerate(reversed(digits)))
+    power = 4 * (weight + 1 - len(digits)) + scale
+    scaled, remainder = divmod(value * 10 ** max(power, 0), 10 ** max(-power, 0))
+    assert not remainder and scale > 0
+    whole, fraction = divmod(scaled, 10 ** scale)
+    return ['numeric-to-float8', f'{whole}.{fraction:0{scale}d}']
+
+
+def check_condition(item):
+    referenced = []
+
+    def operand(node):
+        if node['tag'] == 'CONST':
+            assert node[':constisnull'] == 'false'
+            return node[':consttype']
+        if node['tag'] == 'FUNCEXPR' and node[':funcid'] == '1746':
+            return node[':funcresulttype']
+        if node['tag'] == 'COERCEVIAIO':
+            cast = node[':arg']
+            assert cast['tag'] == 'RELABELTYPE' and cast[':resulttype'] == '2205'
+            var = cast[':arg']
+            assert var['tag'] == 'VAR' and (var[':varattno'], var[':vartype']) == ('-6','26')
+            assert node[':resulttype'] == '25' and node[':resultcollid'] == '100'
+            referenced.append(-6)
+            return '25'
+        var = node
+        if node['tag'] == 'FUNCEXPR':
+            var, = node[':args']
+            assert node[':funcid'] in ('1317', '1381', '3179')
+        assert var['tag'] == 'VAR'
+        referenced.append(int(var[':varattno']))
+        return node[':funcresulttype'] if node['tag'] == 'FUNCEXPR' else var[':vartype']
+
+    def walk(expr):
+        if expr['tag'] == 'VAR':
+            assert operand(expr) == '16'
+            return prefix_expr(expr, None)
+        if expr['tag'] == 'BOOLEXPR':
+            args = expr[':args']
+            if expr[':boolop'] == 'not':
+                arg, = args
+                return ['not'] + walk(arg)
+            assert expr[':boolop'] in ('and', 'or') and len(args) >= 2
+            return [expr[':boolop'], str(len(args))] + sum((walk(arg) for arg in args), [])
+        if expr['tag'] == 'BOOLEANTEST':
+            code = int(expr[':booltesttype'])
+            assert 0 <= code <= 5 and expr[':arg']['tag'] == 'VAR'
+            value = ('true', 'false', 'unknown')[code // 2]
+            return ['is-not' if code % 2 else 'is', value] + walk(expr[':arg'])
+        if expr['tag'] == 'NULLTEST':
+            var = expr[':arg']
+            assert expr[':argisrow'] == 'false' and var['tag'] == 'VAR' and var[':varno'] == '1'
+            operand(var)
+            return ['null-test', {'0': 'null', '1': 'not-null'}[expr[':nulltesttype']], var[':varattno']]
+        if expr['tag'] == 'OPEXPR':
+            left, right = expr[':args']
+            tag, operators = CHECK_OPERATORS[operand(left), operand(right)]
+            assert operators[int(expr[':opno'])] == int(expr[':opfuncid'])
+            assert expr[':opresulttype'] == '16' and expr[':opretset'] == 'false'
+            assert expr[':opcollid'] == '0' and expr[':inputcollid'] == ('100' if tag == 'text-compare' else '0')
+            lhs = ['oid-regclass-text', '-6'] if left['tag'] == 'COERCEVIAIO' else prefix_expr(left, None)
+            rhs = numeric_float8(right) if tag == 'float8-compare' else prefix_expr(right, None)
+            return [tag, expr[':opno']] + lhs + rhs
+        assert expr['tag'] == 'CONST' and expr[':consttype'] == '16' and expr[':constisnull'] == 'false'
+        return ['bool', 'false' if bytes.fromhex(expr[':constvalue'])[0] == 0 else 'true']
+
+    definition = walk(expression_nodes(item['check']))
+    assert list(dict.fromkeys(referenced)) == (item['keys'] or []), item
+    return definition
 
 
 def compare_constraints(properties, table, row):
@@ -157,27 +374,15 @@ def compare_constraints(properties, table, row):
                                        updateAction=item['update'],deleteAction=item['delete'],
                                        deleteColumns=item['deleteColumns'] or [])
         if item['kind'] in ('p','u','f'):
+            check_supporting_index(row, table, item)
             value['definition'] = [row['columns'][i-1][0] for i in item['keys']]
         elif item['kind']=='c':
-            expr = expression_nodes(item['check'])
-            if expr['tag'] == 'NULLTEST':
-                var = expr[':arg']
-                assert expr[':argisrow'] == 'false' and var['tag'] == 'VAR' and var[':varno'] == '1'
-                value['definition'] = ['null-test', {'0':'null','1':'not-null'}[expr[':nulltesttype']], var[':varattno']]
-            elif expr['tag'] == 'OPEXPR':
-                assert expr[':opresulttype'] == '16' and expr[':opno'] in ('96','518','97','523','521','525')
-                left, right = expr[':args']
-                var = left if left['tag'] == 'VAR' else right
-                assert var[':vartype'] == '23' and {left['tag'], right['tag']} == {'VAR','CONST'}
-                value['definition'] = ['int4-compare', expr[':opno']] + prefix_expr(left, None) + prefix_expr(right, None)
-            else:
-                assert expr['tag']=='CONST' and expr[':consttype']=='16' and expr[':constisnull']=='false'
-                value['definition'] = ['bool','false' if bytes.fromhex(expr[':constvalue'])[0]==0 else 'true']
+            value['definition'] = check_condition(item)
         elif item['kind']=='x':
             definition = [item['method']]
             exprs = iter(expression_nodes(item['expressions']) if item['expressions'] else [])
             for i,op in zip(item['keys'],item['operators'],strict=True):
-                operator = {96:'=',1513:'&&'}[op]
+                operator = {96:'=', 500:'&&', 1513:'&&', 3882:'=', 3888:'&&'}[op]
                 if i:
                     definition += ['var',str(i),operator]
                 else:
@@ -197,6 +402,12 @@ def compare_constraints(properties, table, row):
                 x,y=struct.unpack('=dd',bytes.fromhex(pt[':constvalue']))
                 assert x.is_integer() and y.is_integer()
                 definition+=['center-ne',var[':varattno'],str(int(x)),str(int(y))]
+            if len(item['indexAttributes']) > item['keyCount']:
+                definition += ['include'] + list(map(str, item['indexAttributes'][item['keyCount']:]))
+            assert item['keys'] == item['indexAttributes'][:item['keyCount']]
+            classes = {96: ['int4_ops',23], 500: ['box_ops',603], 1513: ['circle_ops',718],
+                       3882: ['range_ops',3831], 3888: ['range_ops',3831]}
+            assert item['indexClasses'] == [classes[oid] for oid in item['operators']]
             value['definition']=definition
         else:
             raise AssertionError(item)
@@ -226,6 +437,8 @@ def compare_properties(expected, row):
     else:
         raise AssertionError(bound)
     observed = {a[0]: a[1:] for a in row['physical']}
+    assert {name for name, data in observed.items() if data[3]} == {
+        attr['column'] for attr in expected['attributes'] if attr['generated']}
     for setting in expected['attributes']:
         storage, compression, identity, generated, expr = observed[setting['column']]
         if setting['storage'] is not None:
@@ -233,7 +446,25 @@ def compare_properties(expected, row):
         assert compression == (setting['compression'] or '') and identity == (setting['identity'] or '')
         if setting['generated']:
             assert generated == 's'
-            assert prefix_expr(expression_nodes(expr), row['rowType']) == setting['generated']
+            node = expression_nodes(expr)
+            if node['tag'] == 'VAR':
+                dest_type = next(c[1] for c in row['columns'] if c[0] == setting['column'])
+                assert node[':vartype'] == {'integer': '23', 'character varying': '1043'}[dest_type]
+                assert node[':vartypmod'] == '-1'
+            if setting['generated'] == ['tableoid-self'] or setting['generated'][:1] == ['tableoid-oid']:
+                assert node['tag'] == 'OPEXPR' and node[':opno'] == '607' and node[':opfuncid'] == '184'
+                var, relabel = node[':args']
+                assert var['tag'] == 'VAR' and var[':varattno'] == '-6' and var[':vartype'] == '26'
+                assert relabel['tag'] == 'RELABELTYPE' and relabel[':resulttype'] == '26'
+                const = relabel[':arg']
+                assert const['tag'] == 'CONST' and const[':consttype'] == '2205'
+                expected_oid = row['relOid']
+                if setting['generated'][0] == 'tableoid-oid':
+                    _, spelling = setting['generated']
+                    expected_oid = int(spelling)
+                assert int.from_bytes(bytes.fromhex(const[':constvalue'])[:4], sys.byteorder) == expected_oid
+            else:
+                assert prefix_expr(node, row['rowType']) == setting['generated']
     seqs=[]
     for observed in row['sequences']:
         summary=dict(observed)
@@ -256,6 +487,13 @@ def compare_properties(expected, row):
 
 def normalized(t):
     t=t.lower().replace('varchar(', 'character varying(').replace('"pg_catalog".', '')
+    # format_type spells SQL CHAR(n) as character(n). Preserve both the
+    # declared width and PostgreSQL's distinct quoted internal "char" type.
+    t=re.sub(r'^char\(', 'character(', t)
+    # PostgreSQL preserves the VARBIT width under the BIT VARYING spelling.
+    t=re.sub(r'^"varbit"(?=\(|$)', 'bit varying', t)
+    if t.endswith("[]"):
+        return normalized(t[:-2]) + "[]"
     if t.startswith('"') and t.endswith('"') and t != '"char"':
         t=t[1:-1]
     if t.startswith('bit varying'):
@@ -282,7 +520,12 @@ def compare(catalog,rels,native_namespace):
         actual=[[c['name'],normalized(c['type']),c.get('nullable',True)] for c in t['columns']]
         assert actual==r['columns'],(key,actual,r['columns'])
         for entry in t.get('columnCollations', []):
-            assert r['columnCollations'].get(entry['column']) == entry['collation'], (entry,r)
+            label = entry['collation']
+            if label.startswith('custom:'):
+                env, = [e for e in catalog['collations']['entries'] if e['id'] == label]
+                assert env['schema'] == 'pg_catalog' and env.get('deterministic', True)
+                label = env['name']
+            assert r['columnCollations'].get(entry['column']) == label, (entry,r)
         for seq in meta['properties']['sequences']:
             column=next(c for c in t['columns'] if c['name']==seq['column'])
             if seq['dependency']=='a':
@@ -383,7 +626,9 @@ def resolution_controls(db,path,binary):
         ("CREATE TABLE IF NOT EXISTS existing()",setup+"SET ROLE restricted_creator;",'invalid','42501'),
         ("CREATE TABLE missing_type_user(x no_type)",setup+"SET ROLE restricted_creator;",'invalid','42501'),
         ("CREATE TABLE missing_schema.t() PARTITION BY mystery(a)",setup,'invalid','22023'),
-        ("CREATE TABLE pg_temp.implicit_temporary()",setup,'unsupported','00000')]
+        ("CREATE TABLE pg_temp.implicit_temporary()",setup,'valid','00000'),
+        ("CREATE TEMP TABLE pg_temp.direct_temporary()",setup,'valid','00000'),
+        ("CREATE UNLOGGED TABLE pg_temp.conflicting()",setup,'invalid','42P16')]
     for sql,initial,status,code in controls:
         schema,native,rows,after=observe(db,sql,initial)
         path.write_text(json.dumps(schema))
@@ -392,7 +637,17 @@ def resolution_controls(db,path,binary):
         if status=='invalid':
             assert result['refutation']==('postgresql-raw-action' if raw_partition_error(sql) else 'table-storage-derivation') and result['diagnostic']['code']=='postgresql.'+code
         if status=='valid':
-            assert result['catalogUnchanged'] and result['outputCatalog']['tableNamespace']==after
+            if 'pg_temp.' in sql:
+                assert not result['catalogUnchanged']
+                # The existing table in setup is outside the stored registry.
+                created, = result['outputCatalog']['tableStorage']['stored']
+                assert created['persistence'] == 't' and created['id'][0] == schema['tableStorage']['tempSchema']
+                assert created['id'] in after['relations']
+                formal = result['outputCatalog']['tableNamespace']
+                assert all(sorted(formal[key]) == sorted(value) if key in ('relations','types') else
+                           formal[key] == value for key, value in after.items())
+            else:
+                assert result['catalogUnchanged'] and result['outputCatalog']['tableNamespace']==after
 
 
 def storage_write_controls(db,path,binary):
@@ -411,7 +666,23 @@ def storage_write_controls(db,path,binary):
         ("ALTER TABLE ids DROP COLUMN id",'00000'),
         ("DROP TABLE ids",'00000')]:
         result=contract(binary,path,mutation)
-        assert result['status']=='unsupported' and result['diagnostic']['code']=='ddl.storage_sensitive_target',(mutation,result)
+        assert result['profile']=='sqlean-pg16-table-storage-v0.1' and result['externalConditions'],(mutation,result)
+        if code=='428C9':
+            assert result['status']=='invalid' and result['diagnostic']['code']=='postgresql.428C9'
+            assert result['refutation']=='table-identity-derivation' and 'outputCatalog' not in result
+        elif mutation.startswith(('INSERT','DELETE')):
+            assert result['status']=='valid' and result['catalogUnchanged']
+            assert result['identityDefaults']==([['id']] if mutation.startswith('INSERT') else [])
+        else:
+            assert result['status']=='valid' and not result['catalogUnchanged']
+            if mutation.startswith('DROP TABLE'):
+                assert result['outputCatalog']==before
+            else:
+                table,=result['outputCatalog']['tables']
+                item,=result['outputCatalog']['tableStorage']['stored']
+                assert [c['name'] for c in table['columns']]==['note']
+                assert not item['properties']['sequences'] and not item['properties']['attributes']
+                assert ['ddl','ids_id_seq'] not in result['outputCatalog']['tableNamespace']['relations']
         got=pg(db,INITIAL+sql+"; SELECT pg_temp.observe_create("+sql_literal(mutation)+"); ROLLBACK;")
         assert got==[code],(mutation,got)
     query=contract(binary,path,'SELECT * FROM ids')
@@ -438,7 +709,13 @@ def main():
             for r in records:
                 sql=r['sql']; digest=hashlib.sha256(sql.encode()).hexdigest()
                 if cohort=='concrete': assert sql==r['raw_sql'] and digest==r['sql_sha256']
-                schema,native,relations,after=observe(db,sql);path.write_text(json.dumps(schema))
+                render=typed(binary,sql,['--postgres'])
+                if render.returncode:
+                    schema,native,relations,after=observe(db,sql)
+                else:
+                    spelling=render.stdout.strip()
+                    (schema,native,relations,after),printed=observe_pair(db,sql,spelling)
+                path.write_text(json.dumps(schema))
                 report=contract(binary,path,sql)
                 status=report['status'] if report else 'parse_error'
                 row={'id':r['id'],'cohort':cohort,'sha256':digest,'native_sqlstate':native,'status':status}
@@ -448,10 +725,10 @@ def main():
                 if status=='invalid':
                     assert report['refutation']==('postgresql-raw-action' if raw_partition_error(sql) else 'table-storage-derivation') and report['diagnostic']['code']=='postgresql.'+native,(r['id'],native,report)
                 if status in ('valid','invalid'):
-                    render=typed(binary,sql,['--postgres']);assert not render.returncode, (r['id'],render.stderr)
-                    spelling=render.stdout.strip();again=contract(binary,path,spelling)
+                    assert not render.returncode, (r['id'],render.stderr)
+                    again=contract(binary,path,spelling)
                     assert again==report,(r['id'],again,report)
-                    s,state,rels,ns=observe(db,spelling)
+                    s,state,rels,ns=printed
                     assert s==schema and state==native and ns==after,r['id']
                     if status=='valid': compare(again['outputCatalog'],rels,ns)
                 rows.append(row)

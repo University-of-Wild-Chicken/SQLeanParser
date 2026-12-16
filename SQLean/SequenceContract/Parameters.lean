@@ -26,10 +26,15 @@ def Parameters.legal (p : Parameters) : Bool :=
   p.min ≤ p.start && p.start ≤ p.max && p.min ≤ p.last && p.last ≤ p.max &&
   0 < p.cache && p.cache ≤ upper .bigint
 
+def numberInRange : SequenceOption → Bool
+  | .increment n | .minimum (some n) | .maximum (some n) | .start n | .restart (some n) | .cache n =>
+    lower .bigint ≤ n && n ≤ upper .bigint
+  | _ => true
+
 def optionKey : SequenceOption → Nat
   | .numericLiteral key _ => match key with
     | .increment => 1 | .min => 2 | .max => 3 | .start => 4 | .restart => 5 | .cache => 6
-  | .asType _ | .asNamed _ => 0 | .increment _ => 1 | .minimum _ => 2 | .maximum _ => 3
+  | .asType _ | .asNamed _ | .asInterval _ => 0 | .increment _ => 1 | .minimum _ => 2 | .maximum _ => 3
   | .start _ => 4 | .restart _ => 5 | .cache _ => 6 | .cycle _ => 7 | .owned _ | .ownedName _ => 8 | .logged _ => 9 | .sequenceName _ => 10
 
 /-- Computes the physical last_value/is_called pair separately from the saved START value.

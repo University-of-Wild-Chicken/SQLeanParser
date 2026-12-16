@@ -81,6 +81,37 @@ checking constructs these derivations; validity is not defined as checker
 success. Identity and PostgreSQL rendering continue to require their separate
 checked AST roundtrip and parameter-preservation contracts.
 
+## PostgreSQL 16 CYCLE mark bindings
+
+The current SELECT and SQL routine profiles also check explicit CYCLE
+constants. After checking recursive dependency shape, PostgreSQL transforms
+the mark and default in order, before analyzing the CTE body. For example,
+a malformed typed integer can fail even when a later traversal key is absent.
+A bare string stays unknown until common-type selection. A malformed typed
+default can therefore fail before conversion of an earlier bare string.
+
+The `CycleMark.Resolved` and `CycleMark.Blocked` judgments record the
+input, common type, contextual conversion and equality premises. A common
+typmod survives only when both inputs have it. Numeric promotion is
+directional. Two unknowns yield text. A NULL in either input makes the
+mark nullable. The recursive step and outer projection use the same
+generated mark descriptor, with a separate record-array path.
+
+An explicitly supplied table catalog leaves user type visibility open.
+The `sqlean-pg16-cycle-type-lookup-v0.1` refutation requires a complete
+`typeCatalog` with an effective search path starting at `pg_catalog` and
+every path entry in `closedNamespaces`. A matching enum, other type or
+relation row type prevents this absence proof. Unrecognized input formats,
+open lookup paths and unresolved recursive dependencies can still yield
+Unsupported.
+
+[The mark controls](../scripts/check_cycle_marks_cli.py) compare source
+and canonical output names, type identities, modifiers and first errors
+using PostgreSQL 16.15 Parse and Describe. They validate SQL function
+creation in rolled-back transactions, including BEGIN ATOMIC bodies.
+The checks make no claim about recursion termination, function invocation
+or the values of the generated paths.
+
 ## Verification populations
 
 The factor has [50 authored queries](../fixtures/recursive_contract/synthetic.json)

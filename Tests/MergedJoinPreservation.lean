@@ -136,7 +136,7 @@ private theorem nested_condition_valid :
     ExprValid (subqueries := QueryValid .basicV32 catalog params) params nestedScope nestedCondition (some ⟨.bool, true⟩) [.anonymous 2] :=
   .binary (.column (scope := nestedScope) (qualifier := none) (schema := none) (name := "k")
     (column := {name := "k", type := ⟨.int64, true⟩}) rfl)
-    (.parameter (binding := ⟨2, ⟨.bigInt, []⟩, false⟩) (by simp [params]) rfl rfl) rfl
+    (.parameter (binding := ⟨2, ⟨.bigInt, []⟩, false⟩) (by simp [params]) rfl rfl) rfl rfl
 
 private theorem nested_condition_collation :
     ExprCollationValid (subqueries := QueryValid .basicV32 catalog params) .basicV32 params nestedScope nestedCondition

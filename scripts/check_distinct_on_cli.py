@@ -17,6 +17,7 @@ class Case:
     sqlstate: str
     labels: tuple = ()
     rows: tuple = ()
+    profile: str | None = None
 
 
 TARGETS = "1 AS x, 2 AS y, 3 AS z"
@@ -38,8 +39,10 @@ CASES = [
     Case(f"SELECT DISTINCT ON (a + 0) {DATA}", "unsupported", "00000"),
     Case(f"SELECT DISTINCT ON (x) {DATA} ORDER BY x, b + 1", "unsupported", "00000"),
     # PostgreSQL can merge ambiguous aliases when the expressions are equal.
-    Case("SELECT DISTINCT ON (x) 1 AS x, 1 AS x", "unsupported", "00000"),
-    Case("SELECT DISTINCT ON (x) 1 AS x, 2 AS x", "unsupported", "42702"),
+    Case("SELECT DISTINCT ON (x) 1 AS x, 1 AS x", "valid", "00000", ("x", "x"),
+         profile="sqlean-pg16-query-scopes-v0.1"),
+    Case("SELECT DISTINCT ON (x) 1 AS x, 2 AS x", "invalid", "42702",
+         profile="sqlean-pg16-query-scopes-v0.1"),
 ]
 
 
@@ -56,7 +59,10 @@ def main():
         rendered.append(canonical)
         columns = tuple((label, "int32", False) for label in case.labels) if case.labels else None
         for sql in (case.sql, canonical):
-            assert_report(["--assurance", "contract", sql], case.status, "contract", columns)
+            result = assert_report(["--assurance", "contract", sql], case.status, "contract", columns,
+                                   profile=case.profile)
+            if case.profile and case.status == "invalid":
+                assert result["diagnostic"]["code"] == "postgresql." + case.sqlstate, (sql, result)
 
     records = [{"id": str(i), "sql": case.sql, "postgres_sqlstate": case.sqlstate,
                 "postgres_columns": [(label, "integer") for label in case.labels] if case.labels else None}

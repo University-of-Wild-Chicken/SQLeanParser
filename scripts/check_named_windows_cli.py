@@ -23,6 +23,23 @@ SELECTED = [
      [[1,1],[2,1],[4,1],[5,1]]),
     ("SELECT i, sum(i) OVER framed AS n FROM seq WINDOW base AS (ORDER BY i), framed AS (base ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
      [[1,1],[2,3],[4,7],[5,12]]),
+    ("SELECT i, first_value(i) OVER w AS a, last_value(i) OVER w AS b, lag(i) OVER w AS c, lead(i,1) OVER w AS d "
+     "FROM seq WINDOW base AS (PARTITION BY p), w AS (base ORDER BY i ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)",
+     [[1,1,2,None,2],[2,1,2,1,None],[4,4,5,None,5],[5,4,5,4,None]]),
+    ("SELECT i, last_value(i) OVER (ORDER BY i RANGE BETWEEN CURRENT ROW AND 2 FOLLOWING) AS b FROM seq",
+     [[1,2],[2,4],[4,5],[5,5]]),
+    ("SELECT i, first_value(i::numeric(5,2)) OVER w AS a, lead(i::numeric(5,2)) OVER w AS b, "
+     "array_agg(i::numeric(5,2)) OVER w AS c FROM seq WINDOW w AS (ORDER BY i ROWS CURRENT ROW)",
+     [[1,1,2,[1]],[2,2,4,[2]],[4,4,5,[4]],[5,5,None,[5]]]),
+    ("SELECT i, bool_and(i > 1) OVER w AS a, bool_or(i > 4) OVER w AS b, every(i < 5) OVER w AS c "
+     "FROM seq WINDOW w AS (PARTITION BY p)",
+     [[1,False,False,True],[2,False,False,True],[4,True,True,False],[5,True,True,False]]),
+    ("SELECT i, array_agg(i) OVER w AS a FROM seq WINDOW w AS (ORDER BY i ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)",
+     [[1,[1]],[2,[1,2]],[4,[2,4]],[5,[4,5]]]),
+    ("SELECT i, var_pop(i::smallint) OVER w AS a, stddev_pop(i::bigint) OVER w AS b, "
+     "variance(i::numeric) OVER w AS c, stddev(i) OVER w AS d, var_samp(i::real) OVER w AS e, "
+     "stddev_samp(i::double precision) OVER w AS f FROM seq WINDOW w AS (ORDER BY i ROWS CURRENT ROW)",
+     [[i,0,0,None,None,None,None] for i in (1,2,4,5)]),
 ]
 REFUSED = [
     ("SELECT 1 WINDOW w AS (), w AS ()", "42P20"),
@@ -31,6 +48,9 @@ REFUSED = [
     ("SELECT rank() OVER (w PARTITION BY p) FROM seq WINDOW w AS ()", "42P20"),
     ("SELECT rank() OVER (w ORDER BY i) FROM seq WINDOW w AS (ORDER BY p)", "42P20"),
     ("SELECT rank() OVER (w) FROM seq WINDOW w AS (ORDER BY i ROWS CURRENT ROW)", "42P20"),
+    ("SELECT last_value(i) OVER missing FROM seq", "42704"),
+    ("SELECT var_pop(i) OVER (w ORDER BY i) FROM seq WINDOW w AS (ORDER BY p)", "42P20"),
+    ("SELECT first_value(i) OVER (ORDER BY i ROWS BETWEEN p PRECEDING AND CURRENT ROW) FROM seq", "42P10"),
 ]
 SYNTHETIC = {
     ("CreateAsStmt",42),("CreateMatViewStmt",32),("ExplainStmt",35),
@@ -86,7 +106,7 @@ def main():
                     native(pg,text,expected)
                 else:
                     names, types, rows=observe(pg,text)
-                    pg_types={"int32":"integer","int64":"bigint"}
+                    pg_types={"int32":"integer","int64":"bigint","int32[]":"integer[]","bool":"boolean"}
                     assert types==[pg_types.get(c["type"],c["type"]) for c in doc["outputColumns"]],(text,doc,types)
                     assert names==[col["name"] for col in doc["outputColumns"]] and rows==expected,(text,doc,names,rows)
     print(f"PASS: 9 original/synthetic named WINDOW breakpoints, {2*(len(SELECTED)+len(REFUSED))} native source/canonical comparisons")

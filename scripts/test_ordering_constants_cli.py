@@ -88,34 +88,40 @@ class OrderingConstantsCliTests(unittest.TestCase):
 
     def test_static_calls_preserve_exact_queries_declarations_and_output_positions(self):
         for row in self.rows:
+            signed = row["id"] in {"ordering-constant-083", "ordering-constant-086", "ordering-constant-089"}
+            profile = "sqlean-pg16-initial-scalar-boundaries-v0.1" if signed else None
+            diagnostic = "postgresql.42725" if signed and row["postgres_sqlstate"] == "42725" else row["diagnostic"]
+            if signed:
+                self.assertEqual(checker.current_status(row), "invalid" if diagnostic else "valid")
             with patch.object(checker, "assert_report", return_value={
-                    "diagnostic": {"code": row["diagnostic"]}}) as report:
+                    "diagnostic": {"code": diagnostic}}) as report:
                 checker.static_check(row)
             arguments = ["--assurance", "contract"]
             if row["parameter_types"]:
                 arguments += ["--param-types", row["parameter_types"]]
             columns = (("x", "int32", False), ("y", "int32", False)) \
-                if row["expected_status"] == "valid" else None
+                if checker.current_status(row) == "valid" else None
             report.assert_called_once_with(
-                [*arguments, row["sql"]], row["expected_status"], "contract", columns)
+                [*arguments, row["sql"]], checker.current_status(row), "contract", columns, profile=profile)
 
     def test_static_reports_require_exact_status_evidence_metadata_and_diagnostic(self):
-        for expression in ("+0", "0", "NULL", "ROW(1,2)"):
+        for expression in ("+0", "0", "NULL", "ROW(1,2)", "-'1'", "+'1'", "-(-'1')"):
             row = self.case(expression)
-            status = row["expected_status"]
+            status = checker.current_status(row)
+            profile = checker.SIGNED_PROFILE if row["id"] in checker.SIGNED else assurance.PROFILES["contract"]
             good = {"status": status, "assurance": "declarative",
-                    "profile": assurance.PROFILES["contract"],
+                    "profile": profile,
                     "evidence": "declarative-derivation" if status == "valid" else "none"}
             if status == "valid":
                 good.update(catalogUnchanged=True, typePrecision="exact", outputColumns=[
                     {"name": name, "type": "int32", "nullable": False} for name in ("x", "y")])
             else:
-                good["diagnostic"] = {"code": row["diagnostic"] or "row_value",
+                good["diagnostic"] = {"code": checker.current_diagnostic(row) or "row_value",
                                       "message": "explicit classification"}
             mutations = [None, "exit", "status", "assurance", "profile", "evidence"]
             mutations += (["column_name", "column_type", "column_order", "column_nullable", "precision"]
                           if status == "valid" else ["missing_diagnostic", "missing_message", "output"])
-            if row["diagnostic"]:
+            if checker.current_diagnostic(row):
                 mutations.append("wrong_diagnostic")
             for mutation in mutations:
                 report, exit_code = deepcopy(good), assurance.EXIT_CODES[status]

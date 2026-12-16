@@ -1,3 +1,4 @@
+import SQLean.RoutineContract.CompositeArguments
 import SQLean.RoutineContract.Checker
 import SQLean.AdvancedParser
 import SQLean.AdvancedPretty
@@ -5,6 +6,29 @@ import Tests.Support
 
 namespace SQLean.Tests
 open Advanced RoutineContract
+
+example : fieldAssignment? .int64 .int32 = some true := by decide
+example : fieldAssignment? .bool .int32 = some false := by decide
+example : fieldAssignment? (.array .int32) (.array .text) = some true := by decide
+example : fieldAssignment? .int32 (.array .text) = some false := by decide
+example : fieldAssignment? (.catalogAtom .anonymousRecord) .int32 = none := by decide
+
+example (c : CompositeArguments.Projection stock catalog routine) :
+    SelectContract.ExprValidCore SelectContract.NoSubqueries [] []
+      (CompositeArguments.fieldScope c.inputs) c.lowered c.type [] := c.typed
+
+example (h : OversizedApplication p catalog r) :
+    ∃ name args, functionReturn? r.body = some ([name],args) ∧ args.length > 100 := by
+  cases h with | call shape size _ _ _ => exact ⟨_,_,shape,size⟩
+
+example (h : namedSqlRow? catalog caller r = some fields)
+    (ordinary : anonymousSqlRecord r = false)
+    (bad : rowAssignment? fields last = some false) :
+    bodyOutputFitsAt catalog r caller last = false := namedRowMismatch h ordinary bad
+
+example (c : CompositeArguments.Identity stock catalog routine) :
+    c.selected.row = CompositeArguments.resultRow? stock catalog routine.result :=
+  c.same.trans c.declared.symm
 
 example {r : Routine} {catalog} (void : r.result = .procedure) (noOutputs : outputArgs r = []) :
     BodyValid .basicV37 catalog r (.atomic [] none) :=
@@ -40,9 +64,100 @@ example (h : PLpgSQL.ValidProgram p ctx loops locals (.sqlStatement (.alterTable
   | alterTable _ operation => exact ⟨operation⟩
 
 example (h : PLpgSQL.ValidProgram p ctx loops locals (.sqlStatement (.merge m) next)) :
-    ∃ uses, MutationContract.BodyValidIn p ctx.catalog [] [] (.merge m) [] uses := by
+    ∃ params sql uses, PLpgSQL.MergeBinding p ctx locals m params sql ∧
+      MutationContract.BodyValidIn p ctx.catalog params [] (.merge sql) [] uses := by
   cases h with
-  | merge _ analysis _ => exact ⟨_,analysis⟩
+  | merge binding analysis _ => exact ⟨_,_,_,binding,analysis⟩
+
+example (binding : PLpgSQL.MergeBinding p ctx locals m params sql) :
+    (params = [] ∧ sql = m ∧ ∃ depth, PLpgSQL.closedMerge ctx locals depth m = true) ∨
+    (params = PLpgSQL.queryParams ctx locals ∧ PLpgSQL.exactSlots ctx locals = true ∧
+      ∃ inner innerUses src target source join,
+        SelectContract.SourceValid p ctx.catalog params [] (PLpgSQL.mergeInnerSource m.source) inner innerUses ∧
+        PLpgSQL.boundMergeSource ctx locals inner m.source = .ok src ∧
+        PLpgSQL.boundMergeOn ctx locals target source m = .ok join ∧
+        PLpgSQL.boundMerge ctx locals target source m src join = .ok sql) := by
+  cases binding with
+  | closed proof => exact .inl ⟨rfl,rfl,_,proof⟩
+  | checked _ slots _ inner bound _ predicate matched =>
+    exact .inr ⟨rfl,slots,_,_,_,_,_,_,inner,bound,predicate,matched⟩
+
+example (h : PLpgSQL.ValidProgram p ctx loops locals (.procedureCall cmd next)) :
+    ∃ reg inputs r, ctx.registry = some reg ∧ CallContract.Resolved reg cmd inputs r ∧
+      PLpgSQL.procedureWriteFailure? locals r cmd = none ∧ PLpgSQL.procedureWrites locals r cmd = true := by
+  cases h with
+  | procedureCall env _ _ _ resolved _ target writes _ => exact ⟨_,_,_,env,resolved,target,writes⟩
+
+example (ctx : PLpgSQL.Context) (n : Name) {pair : Name × Name}
+    (live : pair ∈ (ctx.hideSpecial n).argumentAliases) :
+    pair.1 ≠ n ∧ pair.2 ≠ n := by
+  simpa using (List.mem_filter.mp live).2
+
+example (proof : PLpgSQL.ScopedJoin profile ctx locals env (.join k l r cond0) sql scope) :
+    ∃ l' r' ls rs raw uses, sql = .join k l' r' raw ∧
+      PLpgSQL.ScopedJoin profile ctx locals env l l' ls ∧ PLpgSQL.ScopedJoin profile ctx locals env r r' rs ∧
+      PLpgSQL.bindJoinCondition ctx locals (ls ++ rs) cond0 = .ok raw ∧
+      SelectContract.SourceValid profile ctx.readCatalog (PLpgSQL.queryParams ctx locals) env (some sql) scope uses := by
+  cases proof with
+  | join left right binding source => exact ⟨_,_,_,_,_,_,rfl,left,right,binding,source⟩
+
+example (proof : PLpgSQL.ScopedBindings profile ctx locals env (c :: cs) final) :
+    ∃ cols, c.options.traversal = false ∧ PLpgSQL.ScopedBody profile ctx locals env c.query cols ∧
+      SelectContract.ColumnAliasesValid c.columns cols ∧
+      PLpgSQL.ScopedBindings profile ctx locals
+        (⟨c.name,SelectContract.renameOutput c.columns cols,.ordinary⟩ :: env) cs final := by
+  cases proof with
+  | cons ordinary body labels tail => exact ⟨_,ordinary,body,labels,tail⟩
+
+example (proof : PLpgSQL.BlockDeclarations p ctx locals seen
+    (.typeRef n parts c nn init override :: ds) final remaining) :
+    ∃ base inherited explicit,
+      PLpgSQL.localTypeRef p ctx locals parts = .ok (base,inherited) ∧
+      PLpgSQL.localCollation p (PLpgSQL.slotDataType base) override = .ok explicit := by
+  cases proof with
+  | typeRef binding resolution _ _ _ => exact ⟨_,_,_,binding,resolution⟩
+
+example (body : PLProgram) :
+    PLpgSQL.linearRecordFlow (.branch test body no next) = false := rfl
+
+example (body : PLProgram) :
+    PLpgSQL.linearRecordFlow (.loopStmt label test body next) = false := rfl
+
+example (h : (PLpgSQL.initialFoundFallthrough cmd).isSome) :
+    ¬ PLpgSQL.alwaysReturns cmd = true := by
+  have path := (Option.get _ h).down
+  simp [path.noReturn]
+
+example (binding : PLpgSQL.RowAssignment ctx n cols next after)
+    (extra : PLpgSQL.assignedRow? ctx n cols = none) :
+    ∃ dest, ctx.rowResult = some (.named dest) ∧
+      PLpgSQL.rowResultAccepts (.named dest) cols = true ∧
+      PLpgSQL.positionalTail n ctx.rowSet next = true ∧
+      after = ctx.withMutableRow n true cols := by
+  cases binding with
+  | ordinary bound => simp [extra] at bound
+  | positional _ _ _ descriptor _ fits tail => exact ⟨_,descriptor,fits,tail,rfl⟩
+
+example {ctx : PLpgSQL.Context} (dyn : ctx.mutableRows.lookup n = some true)
+    (old : ctx.records.lookup n = some before) (known : before ≠ [])
+    (change : (before == PLpgSQL.nullableFields cols) = false)
+    (bound : PLpgSQL.assignedRow? ctx n cols = some after) : ctx.linearRecords = true := by
+  cases flow : ctx.linearRecords with
+  | true => rfl
+  | false =>
+    simp [PLpgSQL.assignedRow?, flow, dyn, old, known, change, Option.bind_eq_some_iff, guard] at bound
+
+private def inheritedType : PLpgSQL.Context :=
+  {catalog := [{
+    name := "samples"
+    schema := some "public"
+    exposeUnqualified := true
+    columns := [{name := "v", type := ⟨.text, []⟩, nullable := some false}]
+    columnCollations := [("v",.c)]}]}
+
+example : (match PLpgSQL.localTypeRef .basicV37 inheritedType [] ["samples","v"] with
+    | .ok (.text,some entry) => entry.id == .c
+    | _ => false) = true := by decide
 
 private def strictRoutine : Routine :=
   {name := "f", schema := none, arguments := [⟨some "x", ⟨.int, []⟩, .input⟩],

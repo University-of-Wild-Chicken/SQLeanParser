@@ -158,24 +158,48 @@ private def integerExpr : Advanced.Expr → Option Int
   | .unary .pos (.literal (.int n)) => some (.ofNat n)
   | _ => none
 
+/-- PostgreSQL labels a negative constant or a non-int4 constant when
+deparsing it. A quoted input literal instead acquires the target type. -/
+private def integerConstant (n : Int) (typ : String) : String :=
+  if typ == "int4" && n ≥ 0 then toString n
+  else
+    let label := match typ with
+      | "int2" => "smallint" | "int4" => "integer" | _ => "bigint"
+    "'" ++ toString n ++ "'::" ++ label
+
+private def integerSource (n : Int) : Evaluation (Option String) := do
+  if TypeDefinitionContract.fits ⟨"int4",-1,none⟩ n then return some (integerConstant n "int4")
+  if TypeDefinitionContract.fits ⟨"int8",-1,none⟩ n then return some (integerConstant n "int8")
+  pending "numeric literal deparsing"
+
 private def scalarDefault (d : Entry) (e : Advanced.Expr) : Evaluation (Option String) := do
   if e == .setToDefault then err "42601"
   if e == .null then return none
+  -- For canonical positive decimals within precision and at exactly
+  -- the declared scale, no rounding or display normalization is needed.
+  if d.base == ⟨"pg_catalog","numeric"⟩ && d.modifier ≥ 4 then
+    if let .literal (.text s) := e then
+      if let [w,f] := s.splitOn "." then
+        let packed := (d.modifier - 4).toNat
+        let prec := packed / 65536
+        let scale := packed % 65536
+        if !w.isEmpty && !w.startsWith "0" && !f.isEmpty && w.toList.all Char.isDigit &&
+            f.toList.all Char.isDigit && f.length == scale && w.length + scale ≤ prec then return some s
   if isInteger d then
     if let some n := integerExpr e then
-      if TypeDefinitionContract.fits (integerField d) n then return some (toString n)
+      if TypeDefinitionContract.fits (integerField d) n then return ← integerSource n
       -- Integer casts on typed constants can remain as unevaluated expressions.
       pending "integer narrowing expression"
     match e with
     | .literal (.text s) =>
       if let some n := s.toInt? then
         unless s == toString n do pending "noncanonical integer input"
-        if TypeDefinitionContract.fits (integerField d) n then return some (toString n) else err "22003"
+        if TypeDefinitionContract.fits (integerField d) n then return some (integerConstant n d.base.name) else err "22003"
       else pending "integer input conversion"
     | .literal (.bool _) => err "42804"
     | _ => pending "domain default expression"
   if d.base == ⟨"pg_catalog","text"⟩ then
-    if let some n := integerExpr e then return some (toString n)
+    if let some n := integerExpr e then return ← integerSource n
   pending "domain default expression"
 
 /-- The scalar transformer records the expression deparsed by PostgreSQL after
@@ -222,6 +246,40 @@ private def combine (op : BinOp) (a b : Scalar) : Evaluation Scalar := do
       pure (token,target)
   return ⟨result,"(" ++ a.sql ++ " " ++ token ++ " " ++ b.sql ++ ")",[]⟩
 
+/-- PostgreSQL resolves a cast target before transforming its argument.
+A named cast therefore needs its own closed name even if the argument is
+an illegal DEFAULT. Array targets additionally require the registered
+implicit array of the resolved element type. -/
+private def castTarget (s : State) (t : DataType) : Evaluation Unit := do
+  let (base,dims) := arrayShape t.name
+  let resolved ← match base with
+    | .named ns n => some <$> lookup s ns n
+    | .negativeScaleNumeric .. | .intervalRange .. => pending "domain cast target shape"
+    | _ => if dims == 0 then pure none
+           else some <$> lookup s (some "pg_catalog") (SelectContract.typeNameLabel base)
+  if let some row := resolved then
+    unless ["b","c","d","e","m","r"].contains row.kind do
+      pending "domain cast target kind"
+    if dims > 0 then
+      let some array := row.array | err "42704"
+      let _ ← lookup s (some array.schema) array.name
+      pure ()
+  unless t.modifiers.isEmpty do pending "domain cast target modifiers"
+
+private inductive ExpressionSite where
+  | defaultValue
+  | check
+
+private def firstInput (s : State) (site : ExpressionSite) (fuel : Nat) (e : Advanced.Expr) :
+    Evaluation Unit := do
+  match ← DDLContract.firstInput (castTarget s) (.uncovered "domain expression recursion budget") fuel e with
+  | .defaultMarker => err "42601"
+  | .sublink => err "0A000"
+  | .column .. => match site with
+    | .defaultValue => err "0A000"
+    | .check => pure ()
+  | .ordinary => pure ()
+
 private def scalar (s : State) (d : Entry) (allowValue : Bool) : Nat → Advanced.Expr → Evaluation Scalar
   | 0,_ => pending "domain expression recursion budget"
   | _+1,.setToDefault => err "42601"
@@ -233,14 +291,32 @@ private def scalar (s : State) (d : Entry) (allowValue : Bool) : Nat → Advance
   | _+1,.column none "value" none => do
     unless allowValue && d.base.schema == "pg_catalog" do pending "domain VALUE resolution"
     return ⟨d.base.name,"VALUE",[]⟩
+  | _+1,.isNull (.column none "value" none) neg => do
+    unless allowValue && d.base.schema == "pg_catalog" &&
+      s.types.any (fun t => t.id == d.base && t.kind == "b") do pending "domain VALUE null test"
+    return ⟨"bool",if neg then "(VALUE IS NOT NULL)" else "(VALUE IS NULL)",[]⟩
+  | fuel+1,.binary .and a@(.isNull ..) b@(.isNull ..) => do
+    let x ← scalar s d allowValue fuel a
+    let y ← scalar s d allowValue fuel b
+    return ⟨"bool","(" ++ x.sql ++ " AND " ++ y.sql ++ ")",[]⟩
+  | fuel+1,.isNull e@(.subscript (.column none "value" none) [.index (.literal (.int _))]) negated => do
+    let x ← scalar s d allowValue fuel e
+    unless x.type == "int4" do pending "domain subscript element"
+    return ⟨"bool","(" ++ x.sql ++ (if negated then " IS NOT NULL)" else " IS NULL)"),[]⟩
+  | _+1,.regex (.column none "value" none) (.literal (.text pattern)) false false => do
+    -- Regex evaluation is deferred until checking a value. Preserve the
+    -- decoded pattern under standard_conforming_strings, including backslashes.
+    unless allowValue && d.base == ⟨"pg_catalog","text"⟩ && !pattern.toList.contains '\u0000' do
+      pending "domain regular expression operands"
+    return ⟨"bool","(VALUE ~ '" ++ pattern.replace "'" "''" ++ "'::text)",[]⟩
   | fuel+1,.binary op a b => do combine op (← scalar s d allowValue fuel a) (← scalar s d allowValue fuel b)
   | fuel+1,.concat a b => do
     let _ ← scalar s d allowValue fuel a
     let _ ← scalar s d allowValue fuel b
     pending "concatenation coercion"
   | fuel+1,.cast a t => do
+    castTarget s t
     let v ← scalar s d allowValue fuel a
-    unless t.modifiers.isEmpty do pending "cast modifiers"
     match t.name with
     | .int | .doublePrecision | .text => coerce v (SelectContract.typeNameLabel t.name)
     | _ => pending "domain cast target"
@@ -251,17 +327,117 @@ private def scalar (s : State) (d : Entry) (allowValue : Bool) : Nat → Advance
     if a.type == "_int4" && i.type == "int4" then return ⟨"int4","(" ++ a.sql ++ ")[" ++ i.sql ++ "]",[]⟩
     pending "subscript transformation"
   | fuel+1,.call [name] args => do
-    let _ ← args.mapM (scalar s d allowValue fuel)
+    let values ← args.mapM (scalar s d allowValue fuel)
     unless s.closedRoutines.contains name do pending "closed routine inventory"
     let visible := s.routines.filter fun r => r.name == name && s.searchPath.contains r.schema
-    if name == "random" && args.isEmpty && visible == [⟨"pg_catalog","random"⟩] then
-      return ⟨"float8","random()",[]⟩
+    if visible == [⟨"pg_catalog",name⟩] then
+      if name == "area" && args == [.column none "value" none] &&
+          d.base == ⟨"pg_catalog","box"⟩ then return ⟨"float8","area(VALUE)",[]⟩
+      if name == "random" && args.isEmpty then return ⟨"float8","random()",[]⟩
+      if let [.column none "value" none, .literal (.int dim)] := args then
+        if name == "array_length" && values.map Scalar.type == ["_int4","int4"] then
+          return ⟨"int4","array_length(VALUE, " ++ toString dim ++ ")",[]⟩
+      if name == "upper" && args == [.column none "value" none] &&
+          ["int4range","int4multirange"].contains d.base.name then
+        return ⟨"int4","upper(VALUE)",[]⟩
     if visible.isEmpty && s.closedNames.contains name && !(s.types.any fun t => t.id.name == name && s.searchPath.contains t.id.schema) then
       err "42883"
     pending "domain function overload"
   | _,_ => pending "domain scalar form"
 
+/-- Canonical, non-exponential numeric literals preserve scale in typdefault.
+Bounds keep all inputs within PostgreSQL's unconstrained numeric range. -/
+private def fixedDecimal : Advanced.Expr → Option String
+  | .decimal s => do
+    let [w,f] := s.splitOn "." | none
+    guard (s.length ≤ 128 && !w.isEmpty && (w == "0" || !w.startsWith "0") &&
+      !f.isEmpty && w.toList.all Char.isDigit && f.toList.all Char.isDigit)
+    return s
+  | _ => none
+
+/-- The numeric deparser adds a type label to integral output. Shift
+the decimal point arithmetically, retaining all remaining scale digits. -/
+private def scientificDecimal (raw : String) : Option String := do
+  guard (raw.length ≤ 128)
+  let [m,e] := raw.toLower.splitOn "e" | none
+  let negative := e.startsWith "-"
+  let exp ← (if negative then e.dropPrefix "-" else e.dropPrefix "+").toString.toNat?
+  guard (exp ≤ 128)
+  let (whole,frac) ← match m.splitOn "." with
+    | [a,b] => some (a,b)
+    | [a] => some (a,"")
+    | _ => none
+  guard (!whole.isEmpty && (whole ++ frac).toList.all Char.isDigit)
+  -- A negative exponent moves digits from the integer part into the
+  -- fraction. Pad on the left and preserve the entire resulting scale.
+  if negative && exp > 0 then
+    let cut := whole.length - exp
+    let head ← ("0" ++ (whole.take cut).toString).toNat?
+    let padding := String.ofList (List.replicate (exp - whole.length) '0')
+    return toString head ++ "." ++ padding ++ (whole.drop cut).toString ++ frac
+  let digits := whole ++ (frac.take exp).toString ++ String.ofList (List.replicate (exp - frac.length) '0')
+  let n ← digits.toNat?
+  if exp ≥ frac.length then return "'" ++ toString n ++ "'::numeric"
+  return toString n ++ "." ++ (frac.drop exp).toString
+
+/-- Numeric to integer is an assignment coercion, hidden by the deparser.
+The catalog stores the typed tree without evaluating arithmetic. Explicit
+casts remain visible. A comparison returns bool, which lacks an assignment
+cast to integer. Regex and complement have no numeric operator. -/
+private def numericAssignment (e : Advanced.Expr) : Option (Except String String) := do
+  match e with
+  | .decimal raw => return .ok (← fixedDecimal e <|> scientificDecimal raw)
+  | .binary op x (.collate y path) =>
+    -- transformCollateClause rejects a noncollatable argument before
+    -- resolving the collation, even when its schema is absent.
+    guard ((compareOp op).isSome && !path.isEmpty && path.length ≤ 2 && path.all DDLContract.exactName)
+    let _ ← fixedDecimal x
+    let _ ← fixedDecimal y
+    return .error "42804"
+  | .unary .pos x => return .ok ("(+ " ++ (← fixedDecimal x) ++ ")")
+  | .unary .neg x =>
+    let s ← fixedDecimal x
+    if s.toList.all (fun c => c == '0' || c == '.') then return .ok s
+    return .ok ("'-" ++ s ++ "'::numeric")
+  | .cast x ⟨.int,[]⟩ => return .ok ("(" ++ (← fixedDecimal x) ++ ")::integer")
+  | .binary op x y =>
+    let a ← fixedDecimal x
+    let b ← fixedDecimal y
+    if (compareOp op).isSome then return .error "42804"
+    let symbol ← match op with
+      | .add => some "+" | .sub => some "-" | .mul => some "*" | .div => some "/"
+      | .mod => some "%" | _ => none
+    return .ok ("(" ++ a ++ " " ++ symbol ++ " " ++ b ++ ")")
+  | .pgScalar .exponent [x,y] =>
+    return .ok ("(" ++ (← fixedDecimal x) ++ " ^ " ++ (← fixedDecimal y) ++ ")")
+  | .pgScalar .complement [x] => let _ ← fixedDecimal x; return .error "42883"
+  | .regex x y _ _ =>
+    let _ ← fixedDecimal x
+    let _ ← fixedDecimal y
+    return .error "42883"
+  | .distinctFrom x y _ =>
+    let _ ← fixedDecimal x
+    let _ ← fixedDecimal y
+    return .error "42804"
+  | .pgScalar (.document _) [x] => let _ ← fixedDecimal x; return .error "42804"
+  | _ => none
+
 private def defaultValue (s : State) (d : Entry) (e : Advanced.Expr) : Evaluation (Option String) := do
+  firstInput s .defaultValue 1024 e
+  if s.stockScalars && d.base == ⟨"pg_catalog","text"⟩ then
+    if let .collate (.literal (.text t)) p := e then
+      let (ns,n) ← qualified s p
+      unless ["C","POSIX"].contains n && ns.all (· == "pg_catalog") do pending "domain default collation"
+      let path := ns.map List.singleton |>.getD s.searchPath
+      let id := path.map (fun x => TypeDefinitionContract.Id.mk x n) |>.find? s.collations.contains
+      unless id == some ⟨"pg_catalog",n⟩ && !t.contains (Char.ofNat 0) && !t.contains (Char.ofNat 92) do
+        pending "domain default collation resolution"
+      return some ("('" ++ t.replace "'" "''" ++ "'::text COLLATE \"" ++ n ++ "\")")
+  if s.stockScalars && isInteger d then
+    if let some assigned := numericAssignment e then
+      match assigned with
+      | .ok sql => return some sql
+      | .error code => err code
   if d.base == ⟨"pg_catalog","oid"⟩ then
     if let .literal (.text t) := e then
       if let some n := t.toNat? then
@@ -274,7 +450,9 @@ private def defaultValue (s : State) (d : Entry) (e : Advanced.Expr) : Evaluatio
     let v ← scalar s d false 1024 e
     unless d.base.schema == "pg_catalog" do pending "domain default target coercion"
     let coerced ← coerce v d.base.name
-    return some coerced.sql
+    -- pg_get_expr hides the outer assignment coercion. Explicit casts
+    -- and the inner argument coercions remain visible.
+    return some (if v.type == "unknown" then coerced.sql else v.sql)
 
 private def predicate (e : Advanced.Expr) : Option DomainPredicate := do
   let value : Advanced.Expr := .column none "value"
@@ -286,14 +464,6 @@ private def predicate (e : Advanced.Expr) : Option DomainPredicate := do
     let cmp ← [ComparisonOp.eq,.ne,.lt,.le,.gt,.ge].find? (·.toBinOp == op)
     return .compare cmp n
   | _ => none
-
-/-- Only descend through nodes whose argument transformation checks the child
-before overload, collation or operation resolution. -/
-private def startsWithDefault (fuel : Nat) (e : Advanced.Expr) : Bool := match fuel,e with
-  | _+1,.setToDefault => true
-  | n+1,.binary _ a _ | n+1,.regex a _ _ _ | n+1,.unary _ a | n+1,.cast a _ | n+1,.collate a _ =>
-    startsWithDefault n a
-  | _,_ => false
 
 private def checkName (d : Entry) : Evaluation Name := do
   let root := d.id.name ++ "_check"
@@ -320,8 +490,17 @@ private def applyClause (s : State) (d : Entry) (c : WrittenDomainClause) (creat
   | .keyAttributes => err "0A000"
   | .check e =>
     if create && r.attributes.contains .noInherit then err "42P17"
-    if r.attributes.contains (.deferrable true) || r.attributes.contains (.initiallyDeferred true) then err "0A000"
-    if startsWithDefault 1024 e then err "42601"
+    if r.attributes.any (fun a => match a with
+      | .deferrable _ | .initiallyDeferred _ => true
+      | _ => false) then err "0A000"
+    firstInput s .check 1024 e
+    -- timezone(zone, value) resolves its first SQL argument first.
+    if let .pgScalar .atTimeZone [_,.column none zone none] := e then
+      if DDLContract.exactName zone && zone.toLower != "value" then err "42703"
+    if let .pgScalar .atTimeZone [.column none n none,.column none "value" none] := e then
+      if DDLContract.exactName n && n.toLower != "value" then err "42703"
+    if let .unary .not (.column none n none) := e then
+      if DDLContract.exactName n && n.toLower != "value" then err "42703"
     match e with
     | .decimal _ | .literal (.int _) => err "42804"
     | _ =>
@@ -408,7 +587,17 @@ private def createDomain (s : State) (ns : Option Name) (n : Name) (t : RoutineT
   let mut nullability : Option Bool := none
   let mut defaultSeen := false
   let mut collateSeen := false
-  for c in clauses do
+  -- CHECK expressions are transformed after resolving the domain collation
+  -- and default, regardless of their positions among the written clauses.
+  let isCheck := fun c : WrittenDomainClause => match c with
+    | .rule r => (r.clause matches .check _)
+    | _ => false
+  let isCollation := fun c : WrittenDomainClause => match c with
+    | .rule r => (r.clause matches .collate _)
+    | _ => false
+  -- The explicit domain collation is resolved before a default is cooked.
+  let declarations := clauses.filter fun c => !isCheck c && !isCollation c
+  for c in clauses.filter isCollation ++ declarations ++ clauses.filter isCheck do
     if let .rule r := c then
       match r.clause with
       | .defaultValue _ => if defaultSeen then err "42601" else defaultSeen := true

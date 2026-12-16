@@ -21,12 +21,12 @@ example (params : SelectContract.ParameterEnv) (scope : SelectContract.Scope)
 example : SelectContract.ExprValid [] .empty
     (.cast (.array []) ⟨.array .int, []⟩)
     (some ⟨.array .int32, false⟩) [] :=
-  .castArray (.targeted .nil rfl) rfl (by decide)
+  .castArray (.targeted .nil rfl rfl) rfl (by decide)
 
 /-- NULL elements remain distinct from NULL array objects. -/
 example : SelectContract.ExprValid [] .empty (.array [.null])
     (some ⟨.array .text, false⟩) [] :=
-  .array (.cons .null .nil) rfl
+  .array (.cons .null .nil) rfl rfl
 
 /-- The generic cast rule cannot bypass direct constructor coercion. -/
 example : ¬ SelectContract.OrdinaryCast (.array [.literal (.int 1)]) ⟨.array .int, []⟩ := by
@@ -137,6 +137,10 @@ def arrayConstructorContractTests : IO Nat := do
     | .error (.unsupported _) => pure ()
     | _ => throw (IO.userError s!"expected Unsupported constructor boundary: {sql}")
     count := count + 1
+  let cardinality ← constructorOutput "SELECT pg_catalog.cardinality(ARRAY[1,NULL,2])"
+  SQLean.Tests.assert (sameOutputTypes cardinality [{name := "cardinality", type := ⟨.int32, true⟩}])
+    "cardinality of an int4 array has type int4"
+  count := count + 1
   let length ← constructorOutput "SELECT array_length(ARRAY[1],1)"
   SQLean.Tests.assert (sameOutputTypes length [{name := "array_length", type := ⟨.int32, true⟩}])
     "array_length result must allow a missing dimension"

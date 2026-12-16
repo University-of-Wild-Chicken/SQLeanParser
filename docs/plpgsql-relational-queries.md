@@ -30,7 +30,7 @@ The PostgreSQL 16 gate invokes the functions on an ordinary table containing thr
 
 PostgreSQL table-function syntax retains the call expression, LATERAL, WITH ORDINALITY, the relation alias and the ordered list of column aliases. The SELECT contract checks the two- and three-argument integer and bigint overloads of `pg_catalog.generate_series`. An unqualified call assumes these stock signatures resolve under the current search path. Mixed integer and bigint inputs select the bigint result. A returned value is non-null and has no collation. NULL input yields no rows, a zero step raises SQLSTATE 22023 during execution, and WITH ORDINALITY adds a non-null bigint. A scalar function source takes its default column name from its alias, or the function name if unaliased. Explicit column aliases rename its descriptor in order. [SELECT source contract](../SQLean/SelectContract/Spec.lean)
 
-PL/pgSQL binds names in the function's arguments before making its result columns visible. Cursor formals and numbered routine arguments can supply the bounds. Once the source is bound, the projection and predicate use the usual relation-versus-variable ambiguity rules. FETCH and RETURN QUERY consume the same checked descriptor. Numeric and timestamp series overloads require additional rules. [Native row and descriptor comparisons](../scripts/check_generate_series_cli.py)
+PL/pgSQL binds names in the function's arguments before making its result columns visible. Cursor formals and numbered routine arguments can supply the bounds. Once the source is bound, the projection and predicate use the usual relation-versus-variable ambiguity rules. FETCH and RETURN QUERY consume the same checked descriptor. The scalar profile also covers numeric and typed timestamp series with an interval step. [Native row and descriptor comparisons](../scripts/check_generate_series_cli.py)
 
 ## Embedded mutations
 
@@ -68,8 +68,14 @@ The 50-source differential check in `scripts/check_plpgsql_do_corpus_cli.py` ver
 
 The PostgreSQL parser retains each `ROWS FROM` member, its optional column definitions, outer column definitions, relation and column aliases, `LATERAL`, and `WITH ORDINALITY`. The SELECT contract binds each positional argument before constructing the result namespace. A right-hand function in a cross join may refer to its left input. Multi-function output retains member order and permits NULL padding to the longest member. Ordinality appends a non-null `bigint`. [Typed scope and descriptor rules](../SQLean/SelectContract/Spec.lean)
 
-Builtin `json_to_record`, `jsonb_to_record` and their `recordset` variants use caller-supplied field declarations. A schema JSON document can supply additional effective exact positional signatures through `tableFunctions`. Each entry includes `schema`, `name`, `exposeUnqualified`, `inputs`, and a `result` object. Results can be `{"kind":"record"}`, `{"kind":"scalar","type":"integer","outName":"answer"}`, or `{"kind":"composite","columns":[{"name":"id","type":"integer"}]}`. The snapshot represents live functions visible and callable by this session. Argument evaluation, function body execution and row values remain runtime concerns. Unknown-literal, polymorphic, variadic and default-argument resolution require additional rules. [Native SQLSTATE, descriptor and result checks](../scripts/check_table_functions_cli.py)
+Builtin `json_to_record`, `jsonb_to_record` and their `recordset` variants use caller-supplied field declarations. A schema JSON document can supply additional effective exact positional signatures through `tableFunctions`. Each entry includes `schema`, `name`, `exposeUnqualified`, `inputs`, and a `result` object. Results can be `{"kind":"record"}`, `{"kind":"scalar","type":"integer","outName":"answer"}`, or `{"kind":"composite","columns":[{"name":"id","type":"integer"}]}`. The snapshot represents live functions visible and callable by this session. Argument evaluation, function body execution and row values remain runtime concerns. Without a completeness assertion, a missing overload remains unresolved. [Native SQLSTATE, descriptor and result checks](../scripts/check_table_functions_cli.py)
 
+
+### Complete positional function lists
+
+Use `"closedTableFunctions":[["rf_pick"],["public","rf_pick"]]` alongside `tableFunctions` only when each listed spelling has a complete set of effective candidates. Unqualified calls use the `exposeUnqualified` flags. Qualified calls match the two name components. This contract assumes ordinary fixed positional signatures with no competing type-name casts, custom implicit casts, variadics, defaults or polymorphic candidates. It covers Boolean, numeric and common character inputs. A name with no candidates can be rejected with `42883` only in a complete search.
+
+The [FROM rules](../SQLean/SelectContract/Spec.lean) first filter by arity and implicit casts. They use the exact and preferred type scores before converting unknown literals. Thus `rf_pick('1')` can select a text overload while `rf_pick(1)` selects an integer overload. If only integer and bigint are available, `rf_pick(NULL)` is ambiguous. Duplicate visible signatures or several unknown inputs competing across multiple overloads leave this rule unresolved. The [SQL routine gate](../scripts/check_sql_from_arguments_cli.py) checks the same lookup in bodies with named input parameters and caller-provided record fields.
 
 ### PostgreSQL operator names and ordering
 
@@ -84,7 +90,7 @@ A declaration default, assignment, branch guard or scalar return can contain a S
 
 A block can run table and view definitions, create a materialized view or an index, add a primary or unique key, or install a nested PL/pgSQL routine. The static rules use the corresponding command contracts, including the materialization placement, caller access and existing relation inventory. A trigger that tries to add a primary key or create an index on the table currently being modified raises `55006`. The native gate checks both statements and compares the catalog effects of successful DDL. A nested routine receives its own declaration scope, parameter and result types, and creation context. Effects of arbitrary extension installation scripts require a separate catalog model. [Native schema and trigger controls](../scripts/check_plpgsql_relation_statements_cli.py)
 
-The pinned source sweep covers 585 direct PL/pgSQL routine definitions and DO blocks across 97 of the 286 vendored SQL files. Two more DO blocks are sent through the pinned psql client, using the original variable and connection directives. The source survey records exact expanded SQL and separately verifies execution of both canonical blocks. Every direct definition yields a typed body, including two that retain a grammar-certified embedded SQL rejection. Against an empty application catalog the recorded static outcomes are 170 valid, 135 invalid and 280 unsupported. An absent relation or caller-specific trigger descriptor can change those outcomes when the caller supplies the actual database metadata. [Source classification and static inputs](../scripts/check_plpgsql_source_bodies.py) · [Procedural grammar inventory](../fixtures/plpgsql_grammar/README.md)
+The pinned source sweep covers 585 direct PL/pgSQL routine definitions and DO blocks across 97 of the 286 vendored SQL files. Two more DO blocks are sent through the pinned psql client, using the original variable and connection directives. The source survey records exact expanded SQL and separately verifies execution of both canonical blocks. Every direct definition yields a typed body, including two that retain a grammar-certified embedded SQL rejection. The report separates body checks against an empty application catalog from registration checks against the native backend's language, signature and namespace snapshot. For each of the 505 named routine declarations, the checker compares any certified registration with the stored `pg_proc` fields and each refusal with the server's creation SQLSTATE. Both spellings yielded 437 matching registrations and 68 matching SQLSTATEs, preserving all 211 previous decisions. The inline compilation check matched 74 compiled blocks and eight SQLSTATEs on each spelling. An absent relation or caller-specific trigger descriptor can change the invocation result even when PostgreSQL accepts the declaration. [Source classification and static inputs](../scripts/check_plpgsql_source_bodies.py) · [Procedural grammar inventory](../fixtures/plpgsql_grammar/README.md)
 
 
 ### Cursor sources and assignment to record fields
@@ -92,3 +98,23 @@ The pinned source sweep covers 585 direct PL/pgSQL routine definitions and DO bl
 A bound or unbound PL/pgSQL cursor can read rows produced by INSERT, UPDATE or DELETE with RETURNING. The bound declaration retains its formal parameters, its SQL command and its scroll option. A mutation without RETURNING is a legal unused declaration. OPEN, or an implicit open in a cursor FOR loop, checks whether its command returns rows and reports `42P11` otherwise. An unbound cursor can use a constant dynamic command with typed USING parameters. SHOW uses the supplied session settings and role snapshot to produce its output descriptor.
 
 GET DIAGNOSTICS, FETCH, query and array loops, and EXECUTE INTO can write qualified record fields alongside scalar variables. The checker uses the established record descriptor, assignment conversion and nullability of each destination. An absent field gives `42703`. A local constant RECORD can be declared and aliased. Writing one of its fields gives `22005`. [Native cursor, field and diagnostic checks](../scripts/check_plpgsql_grammar_actions_cli.py)
+
+
+## Supplied series overloads
+
+In an explicit schema, a table list alone leaves user-defined overloads open.
+For a query with a single FROM call to generate_series, the following schema
+asserts that the stock pg_catalog precedes public and public has no routines.
+
+```json
+{"tables": [], "routineRegistry": {"searchPath": ["public"], "definitions": []}}
+```
+
+Under this complete inventory, two or three explicitly smallint literal
+arguments tie across the integer, bigint and numeric candidates. The checker
+returns SQLSTATE 42725 and records the inventory assumption. An unqualified
+call with a competing public routine, an incomplete inventory or a different
+search path needs additional lookup evidence. Both source and canonical
+spellings are tested against the catalog signatures and implicit casts.
+
+[Supplied overload rule](../SQLean/SuppliedSeries.lean) · [PostgreSQL comparisons](../scripts/check_generate_series_cli.py)

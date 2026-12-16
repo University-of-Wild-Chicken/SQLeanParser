@@ -8,6 +8,8 @@ namespace SQLean.PostgresGrammar.ReductionErrors
 inductive Reason where
   | reservedRole | aggregateOrder | fetchOrder | fetchLock | xmlOption | jsonEncoding
   | overlapsArity (left : Bool)
+  | duplicateSort | duplicateOffset | duplicateLimit | duplicateWith
+  | identityOption | changeCatalog
   | commaLimit | uniquePredicate
   | operatorArgument | extensionFrom | policyMode | qualifiedName | programStream | copyToWhere
   deriving Repr, BEq, DecidableEq
@@ -15,7 +17,7 @@ inductive Reason where
 def Reason.sqlstate : Reason → String
   | .jsonEncoding => "22023"
   | .reservedRole => "42939"
-  | .extensionFrom | .uniquePredicate => "0A000"
+  | .extensionFrom | .uniquePredicate | .changeCatalog => "0A000"
   | _ => "42601"
 
 def Reason.description : Reason → String
@@ -26,11 +28,17 @@ def Reason.description : Reason → String
   | .fetchLock => "FETCH WITH TIES is incompatible with SKIP LOCKED"
   | .xmlOption => "The XMLTABLE column option is unrecognized, reserved or repeated"
   | .overlapsArity left => "OVERLAPS requires two fields in the " ++ (if left then "left" else "right") ++ " row"
+  | .duplicateSort => "Multiple ORDER BY clauses on one SELECT"
+  | .duplicateOffset => "Multiple OFFSET clauses on one SELECT"
+  | .duplicateLimit => "Multiple LIMIT or FETCH options on one SELECT"
+  | .duplicateWith => "Multiple WITH clauses on one SELECT"
   | .commaLimit => "LIMIT with a comma is unsupported. Use LIMIT and OFFSET."
   | .uniquePredicate => "The UNIQUE predicate is unsupported"
   | .operatorArgument => "A unary operator signature requires NONE for the missing operand"
   | .extensionFrom => "CREATE EXTENSION FROM is no longer supported"
   | .policyMode => "Policy mode must be permissive or restrictive"
+  | .identityOption => "AS, OWNED BY and RESTART cannot follow SET in an identity alteration"
+  | .changeCatalog => "The current database cannot be changed with SET CATALOG"
   | .qualifiedName => "This qualified name has a subscript, a wildcard, or too many components"
   | .programStream => "COPY PROGRAM requires a program string"
   | .copyToWhere => "COPY TO cannot have a WHERE clause"
@@ -71,10 +79,25 @@ private def orderedArgs : GrammarTree → Bool
   | .rule 2063 _ | .rule 2064 _ | .rule 2066 _ => true
   | _ => false
 
-private def withTies : GrammarTree → Bool
-  | .rule 1740 _ | .rule 1742 _ => true
-  | .rule 1731 [limit,_] | .rule 1732 [_,limit] | .rule 1733 [limit] | .rule 1735 [limit] => withTies limit
-  | _ => false
+private structure SelectOptions where
+  sorted : Bool := false
+  skip : Bool := false
+  count : Bool := false
+  offset : Bool := false
+  ties : Bool := false
+  ctes : Bool := false
+
+private def pagination : GrammarTree → SelectOptions
+  | .rule 1735 [limit] => pagination limit
+  | .rule 1731 [limit,_] | .rule 1732 [_,limit] => {pagination limit with offset := true}
+  | .rule 1733 [limit] => pagination limit
+  | .rule 1734 _ => {offset := true}
+  | .rule 1740 _ | .rule 1742 _ => {count := true, ties := true}
+  | .rule 1736 _ => {}
+  | _ => {count := true}
+
+/-- The count can precede an OFFSET or follow one, including in PL expressions. -/
+def withTies (limit : GrammarTree) : Bool := (pagination limit).ties
 
 private def skipLock : GrammarTree → Bool
   | .rule 1772 [locks] | .rule 1774 [locks] | .rule 1776 [locks] => skipLock locks
@@ -82,23 +105,37 @@ private def skipLock : GrammarTree → Bool
   | .rule 1778 [_,_,policy] => rule? policy == some 1625
   | _ => false
 
-/-- insertSelectOptions mutates the same SelectStmt when enclosing parentheses
-are reduced. Sort and locking clauses of nested FROM/subquery/set operands do
-not contribute to the outer SelectStmt. -/
-private def selectOptions : GrammarTree → Bool × Bool
-  | .rule 1666 [_,inner,_] | .rule 1667 [_,inner,_] | .rule 1677 [inner] | .rule 1672 [_,inner] => selectOptions inner
-  | .rule 1669 [inner,_] | .rule 1673 [_,inner,_] => (true,(selectOptions inner).2)
-  | .rule 1670 [inner,sort,locks,_] | .rule 1671 [inner,sort,_,locks] |
-    .rule 1674 [_,inner,sort,locks,_] | .rule 1675 [_,inner,sort,_,locks] =>
-    let (sorted,skip) := selectOptions inner
-    (sorted || rule? sort == some 1724, skip || skipLock locks)
-  | _ => (false,false)
+private def SelectOptions.merge (prev next : SelectOptions) : SelectOptions :=
+  ⟨prev.sorted || next.sorted, prev.skip || next.skip, prev.count || next.count,
+   prev.offset || next.offset, prev.ties || next.ties, prev.ctes || next.ctes⟩
 
-private def selectError (inner sort limit locks : GrammarTree) : Option Reason := do
-  if !withTies limit then none else
-    let (ordered,skip) := selectOptions inner
-    if !ordered && rule? sort != some 1724 then some .fetchOrder
-    else if skip || skipLock locks then some .fetchLock else none
+private def layer (sort limit locks : GrammarTree) (ctes : Bool) : SelectOptions :=
+  {pagination limit with sorted := rule? sort == some 1724, skip := skipLock locks, ctes}
+
+/-- Parentheses keep the same SelectStmt. Stop at a simple_select, including
+a set operation, since its operands have independent clause lists. -/
+private def selectOptions : GrammarTree → SelectOptions
+  | .rule 1666 [_,inner,_] | .rule 1667 [_,inner,_] | .rule 1677 [inner] => selectOptions inner
+  | .rule 1669 [inner,_] => {selectOptions inner with sorted := true}
+  | .rule 1672 [_,inner] => {selectOptions inner with ctes := true}
+  | .rule 1673 [_,inner,_] => {selectOptions inner with ctes := true, sorted := true}
+  | .rule 1670 [inner,sort,locks,limit] | .rule 1671 [inner,sort,limit,locks] =>
+    (selectOptions inner).merge (layer sort limit locks false)
+  | .rule 1674 [_,inner,sort,locks,limit] | .rule 1675 [_,inner,sort,limit,locks] =>
+    (selectOptions inner).merge (layer sort limit locks true)
+  | _ => {}
+
+/-- Checks appear in the order of insertSelectOptions in gram.y. An outer
+OFFSET also supplies LIMIT_OPTION_COUNT, which conflicts with inner WITH TIES. -/
+private def selectError (inner : GrammarTree) (next : SelectOptions) : Option Reason :=
+  let prev := selectOptions inner
+  if prev.sorted && next.sorted then some .duplicateSort
+  else if prev.offset && next.offset then some .duplicateOffset
+  else if (prev.count && next.count) || (prev.ties && next.offset) then some .duplicateLimit
+  else if next.ties && !(prev.sorted || next.sorted) then some .fetchOrder
+  else if next.ties && (prev.skip || next.skip) then some .fetchLock
+  else if prev.ctes && next.ctes then some .duplicateWith
+  else none
 
 private def xmlOptions (pieces : List SourcePiece) : GrammarTree → Option (List String)
   | .rule 1867 [item] => xmlOptions pieces item
@@ -116,12 +153,20 @@ private def atNode (pieces : List SourcePiece) : Nat → List GrammarTree → Op
   | 2352,[role] =>
     if [2354,2355,2356].any (fun i => rule? role == some i) || word pieces role == some "public" then some .reservedRole else none
   | 2068,[args,within,_,_] => if rule? within == some 2152 && orderedArgs args then some .aggregateOrder else none
-  | 1670,[inner,sort,locks,limit] | 1671,[inner,sort,limit,locks] |
-    1674,[_,inner,sort,locks,limit] | 1675,[_,inner,sort,limit,locks] => selectError inner sort limit locks
+  | 1669,[inner,_] => selectError inner {sorted := true}
+  | 1672,[_,inner] => selectError inner {ctes := true}
+  | 1673,[_,inner,_] => selectError inner {ctes := true, sorted := true}
+  | 1670,[inner,sort,locks,limit] | 1671,[inner,sort,limit,locks] =>
+    selectError inner (layer sort limit locks false)
+  | 1674,[_,inner,sort,locks,limit] | 1675,[_,inner,sort,limit,locks] =>
+    selectError inner (layer sort limit locks true)
   | 1869,[name,_] => if word pieces name == some "__pg__is_not_null" then some .xmlOption else none
   | 1865,[_,_,opts] => do
     let names ← xmlOptions pieces opts
     if !names.Nodup || !names.all (["default","path","__pg__is_not_null"].contains ·) then some .xmlOption else none
+  | 213,_ => some .changeCatalog
+  | 384,[_,option] =>
+    if [616,626,629,630].any (fun n => rule? option == some n) then some .identityOption else none
   | 1738,_ => some .commaLimit
   | 2015,_ => some .uniquePredicate
   -- oper_argtypes: '(' Typename ')' unconditionally errors.

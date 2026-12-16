@@ -5,6 +5,7 @@ import json
 
 from check_advanced_cli import literal, question_parameters
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_call_context, check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_pagination_cli import ROOT, replay, prepare_capture
@@ -150,6 +151,7 @@ def label_cases():
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "array_concatenation")
     invalid = [
         "SELECT ARRAY[1] || ARRAY[TRUE]",
         "SELECT ARRAY[1] || 'x'::TEXT",
@@ -157,18 +159,14 @@ def boundaries():
         "SELECT ARRAY['1'::JSON] || ARRAY['1'::JSONB]",
         "SELECT (ARRAY[1] || ARRAY[2]) + 3",
     ]
-    unsupported = [
-        'SELECT unknown_function() || ARRAY[1]',
-        "SELECT DISTINCT ARRAY['1'::JSON] || ARRAY['2'::JSON]",
-    ]
+    check_call_context(assert_report, "SELECT DISTINCT ARRAY['1'::JSON] || ARRAY['2'::JSON]", "42883")
     promoted = [
         ('SELECT ARRAY[1] || (SELECT ARRAY[2])', (('?column?', 'integer[]', False),)),
     ]
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported)):
-        for sql in queries:
-            assert_report(["--assurance", "contract", sql], status, "contract")
+    for sql in invalid:
+        assert_report(["--assurance", "contract", sql], "invalid", "contract")
     for sql, columns in [
         ("SELECT '{}' || '{}' AS v", (("v", "text", False),)),
         ("SELECT NULL || NULL AS v", (("v", "text", True),)),
@@ -180,7 +178,7 @@ def boundaries():
     assert result.returncode == 0 and report["status"] == "rendered", report
     for sql in ("SELECT ARRAY[1] || ARRAY[2]", "SELECT ARRAY[1] || 2", "SELECT 1 || ARRAY[2]"):
         assert_report(["--assurance", "checked", sql], "rejected", "checked")
-    return len(invalid) + len(unsupported) + 7 + len(promoted)
+    return open_count + len(invalid) + 8 + len(promoted)
 
 
 def main():

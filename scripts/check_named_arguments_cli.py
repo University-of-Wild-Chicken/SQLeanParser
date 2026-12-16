@@ -6,7 +6,8 @@ import json
 
 from check_advanced_cli import question_parameters
 from check_array_types_cli import describe_script, validate_results, validity
-from check_assurance_cli import assert_report, invoke
+from initial_catalog_calls import check_call_context, check_open_calls
+from check_assurance_cli import BASIC_SCHEMA, assert_report, invoke
 from check_extended_types_cli import database_script
 from check_json_containment_cli import error_script
 from check_json_extraction_cli import null_script
@@ -32,6 +33,17 @@ def source_registry():
     # methods (float64 and int32); no application relation catalog is invented.
     result[sqlc + "1"] = {"parameter_types": "double precision", "columns": (("make_interval", "interval", False),)}
     result[sqlc + "2"] = {"parameter_types": "integer", "columns": (("make_interval", "interval", False),)}
+    result["named_arguments:postgres:src/test/regress/sql/name.sql:statement-25"] = {
+        "parameter_types": "", "columns": (("parse_ident", "text[]", True),)}
+    path = "named_arguments:postgres:src/test/regress/sql/jsonb_jsonpath.sql:statement-"
+    for fn, typ, indices in (
+        ("jsonb_path_query_array", "jsonb", (404, 405)),
+        ("jsonb_path_query_first", "jsonb", (407, 411, 412)),
+        ("jsonb_path_exists", "bool", (418, 419)),
+        ("jsonb_path_match", "bool", (422, 423, 424, 425)),
+    ):
+        for i in indices:
+            result[path + str(i)] = {"parameter_types": "", "columns": ((fn, typ, True),)}
     return result
 
 
@@ -143,9 +155,9 @@ def analysis_boundaries():
             ('make_interval("Years" => 1)', "invalid", "42883"),
             ("make_interval(1,2,3,4,5,6,7,8)", "invalid", "42883"),
             ("make_interval(1,2,3,4,5,6,7,secs=>8)", "invalid", "42883"),
-            ("make_interval(years => 'bad')", "valid", "22P02"),
-            ("make_interval(secs => 'bad')", "valid", "22P02"),
-            ("make_interval(years => '2147483648')", "valid", "22003"),
+            ("make_interval(years => 'bad')", "invalid", "22P02"),
+            ("make_interval(secs => 'bad')", "invalid", "22P02"),
+            ("make_interval(years => '2147483648')", "invalid", "22003"),
             ('make_interval("years" => NULL)', "valid", "00000"),
         )
     ]
@@ -197,22 +209,15 @@ def label_cases():
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "named_arguments")
     for sql, status, _ in analysis_boundaries():
         assert_report(["--assurance", "contract", sql], status, "contract")
-    unsupported = [
-        'SELECT custom_fn(x => 1)',
-        'SELECT app.make_interval(days => 1)',
-        'SELECT "MAKE_INTERVAL"(days => 1)',
-        'SELECT make_interval(days => unknown_fn())',
-        "SELECT lower(string => 'X')",
-    ]
+    check_call_context(assert_report, "SELECT lower(string => 'X')", "42883")
     promoted = [
         ('SELECT make_interval(days => (SELECT 1))', (('make_interval', 'interval', True),)),
     ]
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    for sql in unsupported:
-        assert_report(["--assurance", "contract", sql], "unsupported", "contract")
     malformed = [
         "SELECT make_interval(days =>)", "SELECT make_interval(=> 1)",
         "SELECT make_interval(days :=)", "SELECT make_interval(days => 1,)",
@@ -224,7 +229,7 @@ def boundaries():
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), report
-    return len(analysis_boundaries()) + len(unsupported) + len(malformed) + len(promoted)
+    return open_count + len(analysis_boundaries()) + 1 + len(malformed) + len(promoted)
 
 
 def sqlite_expectation(case):
@@ -264,7 +269,10 @@ def main():
                 args_ += ["--param-types", entry["parameter_types"]]
             assert_report([*args_, source["sql"]], "valid", "contract", entry["columns"])
         elif source["observed_syntax"]["source_free"]:
-            assert_report(["--assurance", "contract", source["sql"]], "unsupported", "contract")
+            # These application calls need the missing user-defined signatures.
+            # The independent fresh-cluster replay checks absence instead.
+            assert_report(["--assurance", "contract", "--schema", str(BASIC_SCHEMA), source["sql"]],
+                          "unsupported", "contract")
         for profile in ("identity", "postgres"):
             replay(profile, source["sql"])
     defaults, errors, labels = default_cases(), runtime_cases(), label_cases()
@@ -288,7 +296,7 @@ def main():
             result = run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"], input=script, timeout=120)
             assert result.stdout.splitlines() == expected, (result.stdout.splitlines(), expected)
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
-    print("PASS: 50 authored and seven fixed source certificates; 50 original-source renderings")
+    print(f"PASS: 50 authored and {len(registry)} fixed source certificates; 50 original-source renderings")
     print(f"PASS: all 128 default subsets; {boundary_count} static/parser boundaries; 50 exact SQLite exclusions")
     print(f"PASS: PostgreSQL {version}: {len(values)} value/OID, {len(nulls)} SQL NULL, "
           f"{len(metadata)} descriptor, {len(error_states)} expected-error observations")

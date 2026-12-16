@@ -1,5 +1,6 @@
 import SQLean.SelectContract.Spec
 import SQLean.AdvancedEquality
+import SQLean.InitialCatalog.Routines
 
 /-! Proof-producing bounded implementation of the independent SELECT rules.
 Every successful branch constructs a Spec derivation. Exhausted operational
@@ -62,17 +63,21 @@ def hasUncoveredArithmetic : ExprType → Bool
   | some type => match type.base with
     | .date | .time _ | .timeTZ _ | .timestamp _ | .timestampTZ _
     | .interval _ | .intervalRange .. | .jsonb => true
+    | .catalogAtom atom => atom.stockInput
     | _ => false
 
 def binaryFailure (op : BinOp) (a b : Advanced.Expr) (ta tb : ExprType) : Failure :=
-  if op == .add && (scalarInput a ta).base.isNone && (scalarInput b tb).base.isNone then
+  if op == .sub && ta.any (fun t => t.base == .date) &&
+      tb.any (fun t => t.base.unmodified == .timeTZ []) then
+    invalid "postgresql.42883" "PostgreSQL has no date minus time with time zone operator"
+  else if op == .add && (scalarInput a ta).base.isNone && (scalarInput b tb).base.isNone then
     invalid "binary_signature" "Addition of two unresolved operands has no unique native operator"
   else if uncontextualizedString a || uncontextualizedString b then
     missingSignature true "" ""
   else match op with
     | .add | .sub | .mul | .div | .mod =>
         if hasUncoveredArithmetic ta || hasUncoveredArithmetic tb then
-          unsupported "operator_signature" "This temporal/JSONB overload is outside the explicit signature table"
+          unsupported "operator_signature" "This operator needs additional PostgreSQL overload rules"
         else invalid "operator_signature" "Binary operands have no applicable PostgreSQL scalar signature"
     | .eq | .ne | .lt | .le | .gt | .ge =>
         operatorFailure [ta, tb] false "operator_signature"
@@ -181,7 +186,7 @@ def checkNamespace (scope : Scope) (qualifier : Option Name)
     | _ => .error (invalid "ambiguous_relation_reference" "The relation qualifier identifies multiple visible namespaces")
 
 def pgDiagnostic (_witness : PgFormRefuted subqueries params env scope form es code) : Failure :=
-  invalid ("postgresql." ++ code) "PostgreSQL rejects the operand type or Boolean input for this expression"
+  invalid ("postgresql." ++ code) "PostgreSQL rejects the signature, operand type or literal input for this expression"
 
 def checkSubstringArguments (form : Advanced.SubstringForm) (args : List ScalarInput) :
     Except Failure {callInputs // SubstringArguments form args callInputs} :=
@@ -258,6 +263,17 @@ def checkArguments (parameters : List FunctionParameter)
     pure ⟨slots.val, .intro assignments.property unique slots.property⟩
   else .error (invalid "duplicate_argument" "A function parameter is supplied more than once")
 
+def checkLiteralInputs (inputs : LiteralInput.Outcome) :
+    Except Failure {_u : Unit // inputs = .accepted} :=
+  match inputs with
+  | .accepted => .ok ⟨(),rfl⟩
+  | .refused "42804" => .error (invalid "postgresql.42804"
+      "The operand does not have the required input type")
+  | .refused code => .error (invalid ("postgresql." ++ code)
+      "The unknown string cannot be converted to the selected input type")
+  | .outside => .error (unsupported "literal_input"
+      "The selected contextual type requires additional input rules")
+
 mutual
   def checkExprCore (subqueries : SubqueryJudgment) (env : CTEEnv)
       (checkSubquery : SubqueryChecker subqueries env) (fuel : Nat) (params : ParameterEnv) (scope : Scope) (expr : Advanced.Expr) :
@@ -275,6 +291,19 @@ mutual
       | .literal (.bool _) => .ok ⟨some ⟨.bool, false⟩, [], .bool⟩
       | .setToDefault => .error (invalid "postgresql.42601" "DEFAULT is not allowed in this expression")
       | .null => .ok ⟨none, [], .null⟩
+      | .fieldSelect (.row fields) name => do
+          let args ← checkExprListCore subqueries env checkSubquery fuel params scope fields
+          if width : fields.length ≤ 1664 then
+            match field : constructorField name (scalarInputs fields args.types) with
+            | some t => .ok ⟨some t,args.uses,.constructorProjection args.valid width field⟩
+            | none =>
+              -- Function notation is also legal for a composite argument.
+              -- A missing fN is not a rejection when a function can bind.
+              if fields.zipIdx.any (fun item => name == "f" ++ toString (item.2+1)) ||
+                  name.utf8ByteSize > 63 || (name != "text" && InitialCatalog.routineNames.contains name) then
+                .error (unsupported "composite_field" "This projection requires a field descriptor or function resolution")
+              else .error (invalid "postgresql.42703" "No such constructor field or applicable stock function")
+          else .error (invalid "postgresql.54011" "ROW cannot have more than 1664 entries")
       | .fieldSelect .. => .error (unsupported "composite_field" "Field selection requires a registered composite type")
       | .rowNumber _ => .error (unsupported "window_context" "This expression requires a window projection contract")
       | .contextValue value => .ok ⟨some (contextValueType value), [], .contextValue⟩
@@ -307,8 +336,11 @@ mutual
               if qualifier.isSome then .error (unsupported "whole_row_function"
                 "A missing qualified scalar column may denote PostgreSQL function-on-row notation")
               else match scope.matchingRelations name with
-                | [_] => .error (unsupported "whole_row_reference"
-                    "A bare relation name denotes a composite whole-row value outside the scalar profile")
+                | [_] =>
+                  match binding : anonymousWholeRow scope qualifier name schema with
+                  | some t => .ok ⟨some t,[],.wholeRow binding⟩
+                  | none => .error (unsupported "whole_row_reference"
+                    "This whole-row reference requires a named or function result descriptor")
                 | [] => .error (invalid "column_binding" s!"Column '{name}' has no visible binding")
                 | _ => .error (invalid "ambiguous_relation_reference"
                     "A whole-row reference identifies multiple visible relation namespaces")
@@ -323,12 +355,58 @@ mutual
           | .ge => checkRowComparisonCore subqueries env checkSubquery fuel params scope .ge left right
           | _ => .error (invalid "row_operator"
               "Constructor-pair rows require one of the six comparison operators")
+      | .binary op (.row fields) (.scalarQuery child) => do
+          let left ← checkExprListCore subqueries env checkSubquery fuel params scope fields
+          let checked ← checkSubquery child
+          let some comparison := rowComparisonOperator op | throw (unsupported "row_sublink" "Expected a comparison operator")
+          if operation : rowComparisonOperator op = some comparison then
+            if arity : fields.length = checked.output.length then
+              if nonempty : fields ≠ [] then
+                match signature : quantifiedRowSignature comparison (scalarInputs fields left.types)
+                    (checked.output.map (fun column => ScalarInput.known column.type)) with
+                | some selected =>
+                  let literals ← checkLiteralInputs (rowLiteralInputs selected (fields.map functionStringLiteral) (fields.map fun _ => none))
+                  .ok ⟨some ⟨.bool, true⟩, left.uses ++ checked.uses,
+                    .rowSubLink operation left.valid checked.valid nonempty arity signature literals.property⟩
+                | none =>
+                  let types := left.types ++ checked.output.map (fun column => some column.type)
+                  let closed := types.all (fun t => t.any (fun value =>
+                    [ScalarType.smallInt,.int32,.int64,.bool,.text,.json,.catalogAtom .anonymousRecord].contains value.base))
+                  if closed && !fields.any uncontextualizedString then
+                    .error (invalid "postgresql.42883" "No comparison operator for corresponding row and subquery fields")
+                  else .error (unsupported "row_sublink" "Row comparison requires a wider operator catalog")
+              else .error (invalid "postgresql.0A000" "Cannot compare zero-length rows")
+            else .error (invalid "postgresql.42601" "Expected one subquery output per left row field")
+          else .error (unsupported "row_sublink" "Expected a comparison operator")
       | .binary op a b => do
           let left ← checkExprCore subqueries env checkSubquery fuel params scope a
+          if logical : op = .and ∨ op = .or then
+            let first ← checkLiteralInputs (booleanOperand (functionStringLiteral a) left.type)
+            let right ← checkExprCore subqueries env checkSubquery fuel params scope b
+            let second ← checkLiteralInputs (booleanOperand (functionStringLiteral b) right.type)
+            return ⟨some ⟨.bool, left.type.nullable || right.type.nullable⟩, left.uses ++ right.uses,
+              .logical logical left.valid right.valid first.property second.property⟩
           let right ← checkExprCore subqueries env checkSubquery fuel params scope b
           match signature : binarySignature op left.type right.type with
-          | none => .error (binaryFailure op a b left.type right.type)
-          | some type => .ok ⟨type, left.uses ++ right.uses, .binary left.valid right.valid signature⟩
+          | none =>
+            match input : literalComparisonInput op (pgStringLiteral a) (pgStringLiteral b) left.type right.type with
+            | .accepted => .ok ⟨some ⟨.bool, left.type.nullable || right.type.nullable⟩,
+                left.uses ++ right.uses, .literalComparison left.valid right.valid input⟩
+            | .refused code => .error (invalid ("postgresql." ++ code)
+                "The comparison literal is invalid for the other operand's type")
+            | .outside =>
+              match range : literalArithmeticSignature op (pgStringLiteral a) (pgStringLiteral b) left.type right.type with
+              | some base => .ok ⟨some ⟨base, left.type.nullable || right.type.nullable⟩,
+                  left.uses ++ right.uses, .literalArithmetic left.valid right.valid range⟩
+              | none =>
+                match arithmeticInput op (pgStringLiteral a) (pgStringLiteral b) left.type right.type with
+                | some (_, .refused state) => .error (invalid ("postgresql." ++ state)
+                    "The arithmetic literal is invalid for the known operand type")
+                | _ => .error (binaryFailure op a b left.type right.type)
+          | some type =>
+            if ordinary : (rowConstructor a && rowComparisonRight b) = false then
+              .ok ⟨type, left.uses ++ right.uses, .binary left.valid right.valid ordinary signature⟩
+            else .error (unsupported "row_operator" "Constructor pairs need per-field operator selection")
       | .distinctFrom (.row args) .null negated => do
           let typed ← checkExprListCore subqueries env checkSubquery fuel params scope args
           .ok ⟨some ⟨.bool, false⟩, typed.uses, .distinctRowNullRight (negated := negated) typed.valid⟩
@@ -350,8 +428,10 @@ mutual
             let leftInputs := scalarInputs left leftTyped.types
             let rightInputs := scalarInputs right rightTyped.types
             match signature : rowDistinctSignature leftInputs rightInputs with
-            | some _selected => .ok ⟨some ⟨.bool, false⟩, leftTyped.uses ++ rightTyped.uses,
-                .distinctRows (negated := negated) leftTyped.valid rightTyped.valid signature⟩
+            | some selected => do
+              let literals ← checkLiteralInputs (rowLiteralInputs selected (left.map functionStringLiteral) (right.map functionStringLiteral))
+              .ok ⟨some ⟨.bool, false⟩, leftTyped.uses ++ rightTyped.uses,
+                .distinctRows (negated := negated) leftTyped.valid rightTyped.valid signature literals.property⟩
             | none => .error (if (leftInputs.zip rightInputs).any
                   (fun pair => arrayPredicateMissingEquality pair.1 pair.2) then
                 unsupported "array_element_operator"
@@ -362,10 +442,15 @@ mutual
             if ordinaryRight : OrdinaryDistinctOperand right then
               let leftTyped ← checkExprCore subqueries env checkSubquery fuel params scope left
               let rightTyped ← checkExprCore subqueries env checkSubquery fuel params scope right
-              match signature : distinctSignature
-                  (scalarInput left leftTyped.type) (scalarInput right rightTyped.type) with
-              | some _selected => .ok ⟨some ⟨.bool, false⟩, leftTyped.uses ++ rightTyped.uses,
-                  .distinctScalar (negated := negated) leftTyped.valid rightTyped.valid ordinaryLeft ordinaryRight signature⟩
+              if identityRowCast left && identityRowCast right then
+                throw (unsupported "distinct_composite" "Identity casts can retain two direct row constructors")
+              match signature : distinctScalarOperator left right (distinctSignature
+                  (scalarInput left leftTyped.type) (scalarInput right rightTyped.type)) with
+              | some selected => do
+                  let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false
+                    (functionStringLiteral left) (functionStringLiteral right))
+                  .ok ⟨some ⟨.bool, false⟩, leftTyped.uses ++ rightTyped.uses,
+                    .distinctScalar (negated := negated) leftTyped.valid rightTyped.valid ordinaryLeft ordinaryRight signature literals.property⟩
               | none => .error (if arrayPredicateMissingEquality
                     (scalarInput left leftTyped.type) (scalarInput right rightTyped.type) then
                   unsupported "array_element_operator"
@@ -378,19 +463,28 @@ mutual
       | .concat a b => do
           let left ← checkExprCore subqueries env checkSubquery fuel params scope a
           let right ← checkExprCore subqueries env checkSubquery fuel params scope b
+          if deferredConcat (scalarInput a left.type) || deferredConcat (scalarInput b right.type) then
+            throw (unsupported "catalog_concatenation" "This catalog type needs the full PostgreSQL operator lookup")
           match signature : concatSignature (scalarInput a left.type) (scalarInput b right.type) with
-          | some selected => .ok ⟨some ⟨selected.output,
+          | some selected => do
+            let inputs ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false (pgStringLiteral a) (pgStringLiteral b))
+            .ok ⟨some ⟨selected.output,
                 (scalarInput a left.type).nullable || (scalarInput b right.type).nullable⟩,
-              left.uses ++ right.uses, .concat left.valid right.valid signature⟩
+              left.uses ++ right.uses, .concat left.valid right.valid signature inputs.property⟩
           | none =>
               match arraySignature :
                   arrayConcatSignature (scalarInput a left.type) (scalarInput b right.type) with
-              | some selected => .ok ⟨some ⟨selected.output,
+              | some selected => do
+                  let inputs ← checkLiteralInputs (commonLiteralInputs selected.output [pgStringLiteral a, pgStringLiteral b])
+                  .ok ⟨some ⟨selected.output,
                     selected.operator.nullable (scalarInput a left.type).nullable
                       (scalarInput b right.type).nullable⟩, left.uses ++ right.uses,
-                  .arrayConcat left.valid right.valid arraySignature⟩
+                  .arrayConcat left.valid right.valid arraySignature inputs.property⟩
               | none => .error (invalid "concatenation_signature"
                   "No admitted PostgreSQL scalar or compatible-array concatenation operator accepts these input types")
+      | .unary .not (.literal (.text raw)) =>
+          if accepted : LiteralInput.boolean raw = true then .ok ⟨_, [], .notLiteral accepted⟩
+          else .error (invalid "postgresql.22P02" "Invalid input syntax for type boolean")
       | .unary op a => do
           match folded : rawIntegerValue (.unary op a) with
           | some value => .ok ⟨some ⟨foldedIntegerType value, false⟩, [], .foldedInteger folded⟩
@@ -445,33 +539,40 @@ mutual
           match signature : jsonAccessSignature op (scalarInput a arg.type) (scalarInput b key.type) with
           | none => .error (invalid "json_extraction_signature"
               "JSON extraction requires an unambiguous JSON/JSONB input and a compatible INTEGER/TEXT key or TEXT[] path")
-          | some selected => .ok ⟨some ⟨selected.output, true⟩, arg.uses ++ key.uses,
-              .jsonAccess arg.valid key.valid signature⟩
+          | some selected => do
+            let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false (pgStringLiteral a) (pgStringLiteral b))
+            .ok ⟨some ⟨selected.output, true⟩, arg.uses ++ key.uses,
+              .jsonAccess arg.valid key.valid signature literals.property⟩
       | .jsonExistence op a b => do
           let arg ← checkExprCore subqueries env checkSubquery fuel params scope a
           let keys ← checkExprCore subqueries env checkSubquery fuel params scope b
           match signature : jsonExistenceSignature op (scalarInput a arg.type) (scalarInput b keys.type) with
           | none => .error (invalid "json_existence_signature"
               "JSONB existence requires JSONB and a TEXT key or TEXT[] keys; two unknown operands are ambiguous for ?|")
-          | some selected =>
-              .ok ⟨some ⟨selected.output,
+          | some selected => do
+            let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false (pgStringLiteral a) (pgStringLiteral b))
+            .ok ⟨some ⟨selected.output,
                 (scalarInput a arg.type).nullable || (scalarInput b keys.type).nullable⟩,
-                arg.uses ++ keys.uses, .jsonExistence arg.valid keys.valid signature⟩
+                arg.uses ++ keys.uses, .jsonExistence arg.valid keys.valid signature literals.property⟩
       | .containment a b containedBy => do
           let left ← checkExprCore subqueries env checkSubquery fuel params scope a
           let right ← checkExprCore subqueries env checkSubquery fuel params scope b
           match signature : jsonContainmentSignature (scalarInput a left.type) (scalarInput b right.type) with
-          | some _selected => .ok ⟨some ⟨.bool,
+          | some selected => do
+            let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false (pgStringLiteral a) (pgStringLiteral b))
+            .ok ⟨some ⟨.bool,
                 (scalarInput a left.type).nullable || (scalarInput b right.type).nullable⟩,
               left.uses ++ right.uses,
-              .containment (containedBy := containedBy) left.valid right.valid signature⟩
+              .containment (containedBy := containedBy) left.valid right.valid signature literals.property⟩
           | none =>
               match arraySignature :
-                  arrayPredicateSignature (scalarInput a left.type) (scalarInput b right.type) with
-              | some _selected => .ok ⟨some ⟨.bool,
+                  collectionPredicateSignature (some containedBy) (scalarInput a left.type) (scalarInput b right.type) with
+              | some selected => do
+                let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false (pgStringLiteral a) (pgStringLiteral b))
+                .ok ⟨some ⟨.bool,
                     (scalarInput a left.type).nullable || (scalarInput b right.type).nullable⟩,
                   left.uses ++ right.uses,
-                  .arrayContainment (containedBy := containedBy) left.valid right.valid arraySignature⟩
+                  .arrayContainment (containedBy := containedBy) left.valid right.valid arraySignature literals.property⟩
               | none => .error (if arrayPredicateMissingEquality
                     (scalarInput a left.type) (scalarInput b right.type) then
                   unsupported "array_element_equality"
@@ -481,10 +582,12 @@ mutual
       | .overlap a b => do
           let left ← checkExprCore subqueries env checkSubquery fuel params scope a
           let right ← checkExprCore subqueries env checkSubquery fuel params scope b
-          match signature : arrayPredicateSignature (scalarInput a left.type) (scalarInput b right.type) with
-          | some _selected => .ok ⟨some ⟨.bool,
+          match signature : collectionPredicateSignature none (scalarInput a left.type) (scalarInput b right.type) with
+          | some selected => do
+            let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false (pgStringLiteral a) (pgStringLiteral b))
+            .ok ⟨some ⟨selected.output,
                 (scalarInput a left.type).nullable || (scalarInput b right.type).nullable⟩,
-              left.uses ++ right.uses, .overlap left.valid right.valid signature⟩
+              left.uses ++ right.uses, .overlap left.valid right.valid signature literals.property⟩
           | none => .error (if arrayPredicateMissingEquality
                 (scalarInput a left.type) (scalarInput b right.type) then
               unsupported "array_element_equality"
@@ -496,29 +599,48 @@ mutual
           .ok ⟨arg.type, arg.uses, .collate arg.valid⟩
       | .cast a target => do
           if intervalPrecisionGap target then throw intervalPrecisionFailure
+          if recordTarget target && !target.modifiers.isEmpty then
+            throw (invalid "postgresql.42601" "RECORD has no type modifier")
           if declaration : DataTypeWellFormed target then
-            match supported : concreteType target with
-            | none => .error (unsupported "cast_type" "Cast target is outside the concrete PostgreSQL scalar profile")
+            match supported : transientType target with
+            | none =>
+                if stock : isRegclassTarget target = true then
+                  let arg ← checkExprCore subqueries env checkSubquery fuel params scope a
+                  if typed : (scalarInput a arg.type).base = some .text then
+                    .ok ⟨castSignature arg.type (.catalogAtom .regclass), arg.uses,
+                      .regclassCast arg.valid typed declaration stock⟩
+                  else .error (unsupported "cast_type" "This regclass input requires nominal catalog resolution")
+                else .error (unsupported "cast_type" "Cast target is outside the concrete PostgreSQL scalar profile")
             | some base =>
                 if ordinary : OrdinaryCast a target then
                   let arg ← checkExprCore subqueries env checkSubquery fuel params scope a
-                  if allowed : castAllowed arg.type base = true then
+                  if allowed : expressionCastAllowed arg.type (scalarInput a arg.type) base = true then
                     .ok ⟨castSignature arg.type base, arg.uses,
                       .cast arg.valid supported declaration allowed ordinary⟩
+                  else if base.arrayElement == .catalogAtom .anonymousRecord then
+                    if scalarInput a arg.type == .unknown false then
+                      if base.isArray then .error (unsupported "record_array_input"
+                        "An unknown array literal needs its own record element parser")
+                      else .error (invalid "postgresql.0A000" "Input of anonymous composite types is not implemented")
+                    else .error (invalid "postgresql.42846" "The expression cannot be cast to this record type")
                   else .error (invalid "cast_signature" "PostgreSQL has no explicit cast between these concrete scalar types")
                 else match shape : a with
                   | .array elements =>
                     let args ← checkArrayCore subqueries env checkSubquery fuel params scope base elements
                     .ok ⟨some ⟨base, false⟩, args.uses,
                       by simpa only [shape] using ExprValid.castArray args.valid supported declaration⟩
-                  | .literal (.text _) => .error (if (match base with | .catalogAtom a => a.geometry | _ => false) then
+                  | .literal (.text s) => .error (if (match base with | .catalogAtom a => a.geometry | _ => false) then
                       unsupported "geometric_input" "The supplied geometric literal needs its native type input grammar"
                     else if base == .catalogAtom .tid then
                       unsupported "tid_input" "This spelling requires additional PostgreSQL tuple identifier input rules"
                     else if target.name.scalarBase == .named (some "pg_catalog") "xml" then
                       unsupported "xml_input" "XML content requires a checked XML input"
-                    else if target.name.isArray then unsupported "bit_array_input" "Array text requires the PostgreSQL array input parser"
-                    else invalid "bit_literal" "Invalid bit string input")
+                    else if base.arrayElement.isBitString then
+                      if target.name.isArray then unsupported "bit_array_input" "Array text requires the PostgreSQL array input parser"
+                      else invalid "postgresql.22P02" "Invalid bit string input"
+                    else match LiteralInput.classify base s with
+                      | .refused code => invalid ("postgresql." ++ code) "PostgreSQL rejects this literal during input conversion"
+                      | _ => unsupported "literal_input" "This spelling requires additional PostgreSQL type input rules")
                   | _ => .error (invalid "cast_category" "Unclassified contextual cast")
           else .error (invalid "type_declaration" "Cast target has invalid type modifiers")
       | .array elements => do
@@ -526,9 +648,14 @@ mutual
           match signature : arraySignature (scalarInputs elements args.types) with
           | none => .error (invalid "array_constructor_type"
               "An inferred array requires nonempty elements with a common implicit type; empty arrays require a direct array cast")
-          | some result => .ok ⟨some result, args.uses, .array args.valid signature⟩
-      | .row _ => .error (unsupported "record_value"
-          "Standalone and nested record values require a separate composite-type contract")
+          | some result => do
+              let inputs ← checkLiteralInputs (arrayLiteralInputs result.base (scalarInputs elements args.types) (elements.map pgStringLiteral))
+              .ok ⟨some result, args.uses, .array args.valid signature inputs.property⟩
+      | .row fields => do
+          let args ← checkExprListCore subqueries env checkSubquery fuel params scope fields
+          if width : fields.length ≤ 1664 then
+            .ok ⟨some ⟨.catalogAtom .anonymousRecord,false⟩,args.uses,.constructedRow args.valid width⟩
+          else .error (invalid "postgresql.54011" "ROW cannot have more than 1664 entries")
       | .pgScalar form es => do
           let typed ← checkExprListCore subqueries env checkSubquery fuel params scope es
           match selected : pgFormSelection form (scalarInputs es typed.types) (es.map pgStringLiteral) (es.map pgColumnName) with
@@ -544,9 +671,11 @@ mutual
           let arguments ← checkSubstringArguments form (scalarInputs args argsTyped.types)
           match signature : resolveOverload substringCatalog arguments.val with
           | none => .error (invalid "substring_signature"
-              "SUBSTRING has no unique applicable TEXT/BYTEA positional or TEXT regex overload")
-          | some selected => .ok ⟨some ⟨selected.output, substringNullable selected arguments.val⟩,
-              argsTyped.uses, .substring argsTyped.valid arguments.property signature⟩
+              "SUBSTRING has no unique applicable TEXT/BYTEA/BIT positional or TEXT regex overload")
+          | some selected => do
+              let literals ← checkLiteralInputs (substringLiteralInputs form selected.inputs (args.map pgStringLiteral))
+              .ok ⟨some ⟨selected.output, substringNullable selected arguments.val⟩,
+                argsTyped.uses, .substring argsTyped.valid arguments.property signature literals.property⟩
       | .call name args => do
           let argsTyped ← checkExprListCore subqueries env checkSubquery fuel params scope args
           if callee : builtinName name = some "make_interval" then
@@ -555,17 +684,33 @@ mutual
             match signature : makeIntervalSignature binding.val with
             | none => .error (invalid "function_signature"
                 "make_interval arguments require implicit coercion to six INTEGER fields and DOUBLE PRECISION seconds")
-            | some result => .ok ⟨some result, argsTyped.uses,
-                .defaultCall argsTyped.valid callee binding.property signature⟩
+            | some result => do
+                let literals ← checkLiteralInputs (intervalLiteralInputs (args.map fun _ => none) (args.map pgStringLiteral))
+                .ok ⟨some result, argsTyped.uses,
+                  .defaultCall argsTyped.valid callee binding.property signature literals.property⟩
           else
             match signature : callSignature name (scalarInputs args argsTyped.types) with
-            | none => .error (if (builtinName name).any functionNames.contains then
+            | none => .error (if builtinName name == some "ts_headline" &&
+                (scalarInputs args argsTyped.types matches [.unknown _, .unknown _, .unknown _]) then
+                invalid "postgresql.42725" "Three unknown arguments do not disambiguate the text search configuration and options overloads"
+              else if let some state := (builtinName name).bind (fun fn =>
+                  populateRecordError? fn (scalarInputs args argsTyped.types) (args.map functionStringLiteral)) then
+                invalid ("postgresql." ++ state) "Invalid JSON record argument or literal input"
+              else if builtinName name == some "width_bucket" &&
+                  (argsTyped.types matches [some ⟨.text,_⟩,some ⟨.array .int32,_⟩]) then
+                invalid "postgresql.42883" "Text and integer thresholds have no common compatible element type"
+              else if builtinName name == some "text" && (args matches [.row _]) then
+                invalid "postgresql.42883" "Function-call notation does not apply a record-to-string I/O cast"
+              else if (builtinName name).any functionNames.contains then
                 invalid "function_signature" "Built-in function has no unique applicable overload for these arguments"
               else if knownFunction name then unsupported "function_signature"
                 "These arguments require inference outside the exact built-in signature profile"
               else unsupported "function_signature"
                 "User-defined functions and other built-ins require a separate signature profile")
-            | some result => .ok ⟨some result, argsTyped.uses, .call argsTyped.valid signature⟩
+            | some result => do
+                let literals ← checkLiteralInputs (functionLiteralInputs name (scalarInputs args argsTyped.types)
+                  (args.map functionStringLiteral) (args.all castOperand))
+                .ok ⟨some result, argsTyped.uses, .call argsTyped.valid signature literals.property⟩
       | .namedCall name args => do
           if callee : builtinName name = some "make_interval" then
             let argsTyped ← checkExprListCore subqueries env checkSubquery fuel params scope (args.map CallArgument.expression)
@@ -574,35 +719,58 @@ mutual
             match signature : makeIntervalSignature binding.val with
             | none => .error (invalid "function_signature"
                 "make_interval arguments require implicit coercion to six INTEGER fields and DOUBLE PRECISION seconds")
-            | some result => .ok ⟨some result, argsTyped.uses,
-                .namedCall argsTyped.valid callee binding.property signature⟩
-          else .error (unsupported "named_function_signature"
-              "Named arguments require an explicit parameter-name and default-value declaration")
+            | some result => do
+                let literals ← checkLiteralInputs (intervalLiteralInputs (args.map CallArgument.name?)
+                  ((args.map CallArgument.expression).map pgStringLiteral))
+                .ok ⟨some result, argsTyped.uses,
+                  .namedCall argsTyped.valid callee binding.property signature literals.property⟩
+          else
+            let failure := unsupported "named_function_signature"
+              "Named arguments require an explicit parameter-name and default-value declaration"
+            match h : builtinName name with
+            | none => throw failure
+            | some functionName =>
+              unless functionName == "parse_ident" || (pathFunction? functionName).any (fun p => !p.1) do throw failure
+              let es := args.map CallArgument.expression
+              let typed ← checkExprListCore subqueries env checkSubquery fuel params scope es
+              match signature : namedScalarSignature functionName (args.map CallArgument.name?) (scalarInputs es typed.types) with
+              | none => throw failure
+              | some selected =>
+                let literals ← checkLiteralInputs (positionalLiteralInputs selected.inputs (es.map pgStringLiteral))
+                return ⟨_,typed.uses,.pathNamed typed.valid h signature literals.property⟩
       | .coalesce args => do
           let argsTyped ← checkExprListCore subqueries env checkSubquery fuel params scope args
           match signature : coalesceSignature (scalarInputs args argsTyped.types) with
           | none => .error (invalid "conditional_signature" "COALESCE requires nonempty, implicitly compatible arguments")
-          | some result => .ok ⟨some result, argsTyped.uses, .coalesce argsTyped.valid signature⟩
+          | some result => do
+              let inputs ← checkLiteralInputs (commonLiteralInputs result.base (args.map pgStringLiteral))
+              .ok ⟨some result, argsTyped.uses, .coalesce argsTyped.valid signature inputs.property⟩
       | .greatest args => do
           let argsTyped ← checkExprListCore subqueries env checkSubquery fuel params scope args
           match signature : extremumSignature (scalarInputs args argsTyped.types) with
           | none => .error (operatorFailure argsTyped.types false "conditional_signature"
               "GREATEST requires a nonempty common orderable type")
-          | some result => .ok ⟨some result, argsTyped.uses, .greatest argsTyped.valid signature⟩
+          | some result => do
+              let inputs ← checkLiteralInputs (commonLiteralInputs result.base (args.map pgStringLiteral))
+              .ok ⟨some result, argsTyped.uses, .greatest argsTyped.valid signature inputs.property⟩
       | .least args => do
           let argsTyped ← checkExprListCore subqueries env checkSubquery fuel params scope args
           match signature : extremumSignature (scalarInputs args argsTyped.types) with
           | none => .error (operatorFailure argsTyped.types false "conditional_signature"
               "LEAST requires a nonempty common orderable type")
-          | some result => .ok ⟨some result, argsTyped.uses, .least argsTyped.valid signature⟩
+          | some result => do
+              let inputs ← checkLiteralInputs (commonLiteralInputs result.base (args.map pgStringLiteral))
+              .ok ⟨some result, argsTyped.uses, .least argsTyped.valid signature inputs.property⟩
       | .nullIf left right => do
           let leftTyped ← checkExprCore subqueries env checkSubquery fuel params scope left
           let rightTyped ← checkExprCore subqueries env checkSubquery fuel params scope right
           match signature : nullIfSignature (scalarInput left leftTyped.type) (scalarInput right rightTyped.type) with
           | none => .error (operatorFailure [leftTyped.type, rightTyped.type] false
               "conditional_signature" "NULLIF requires a unique equality operator")
-          | some result => .ok ⟨some result, leftTyped.uses ++ rightTyped.uses,
-              .nullIf leftTyped.valid rightTyped.valid signature⟩
+          | some result => do
+              let inputs ← checkLiteralInputs (commonLiteralInputs result.base [pgStringLiteral left, pgStringLiteral right])
+              .ok ⟨some result, leftTyped.uses ++ rightTyped.uses,
+                .nullIf leftTyped.valid rightTyped.valid signature inputs.property⟩
       | .caseExpr operand branches otherwise => do
           let operandTyped ← checkOptionalExprCore subqueries env checkSubquery fuel params scope operand
           let branchesTyped ← checkBranchesCore subqueries env checkSubquery fuel params scope branches
@@ -616,8 +784,12 @@ mutual
                 "CASE requires valid conditions and branches with one implicit common result type"
             else invalid "case_signature"
               "CASE requires Boolean conditions and branches with one implicit common result type")
-          | some result => .ok ⟨some result, operandTyped.uses ++ branchesTyped.uses ++ otherwiseTyped.uses,
-              .caseExpr operandTyped.valid branchesTyped.valid otherwiseTyped.valid signature⟩
+          | some result => do
+              let inputs ← checkLiteralInputs (caseLiteralInputs (operand.map fun expr => scalarInput expr operandTyped.type)
+                (branches.map fun pair => pgStringLiteral pair.1) result.base (otherwise.bind pgStringLiteral)
+                (branches.map fun pair => pgStringLiteral pair.2))
+              .ok ⟨some result, operandTyped.uses ++ branchesTyped.uses ++ otherwiseTyped.uses,
+                .caseExpr operandTyped.valid branchesTyped.valid otherwiseTyped.valid signature inputs.property⟩
       | .quantifiedComparison op quantifier left right => do
           let leftTyped ← checkExprCore subqueries env checkSubquery fuel params scope left
           let rightTyped ← checkExprCore subqueries env checkSubquery fuel params scope right
@@ -625,8 +797,11 @@ mutual
               (scalarInput left leftTyped.type) (scalarInput right rightTyped.type) with
           | none => .error (invalid "quantified_comparison_signature"
               "ANY/SOME/ALL requires a scalar Boolean comparison operator and an array or contextually typed unknown RHS")
-          | some _selected => .ok ⟨some ⟨.bool, true⟩, leftTyped.uses ++ rightTyped.uses,
-              .quantifiedComparison (quantifier := quantifier) leftTyped.valid rightTyped.valid signature⟩
+          | some selected => do
+              let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs true
+                (pgStringLiteral left) (pgStringLiteral right))
+              .ok ⟨some ⟨.bool, true⟩, leftTyped.uses ++ rightTyped.uses,
+                .quantifiedComparison (quantifier := quantifier) leftTyped.valid rightTyped.valid signature literals.property⟩
       | .subscript base indices => do
           if nonempty : indices ≠ [] then
             if dimensions : indices.length ≤ 6 then
@@ -651,7 +826,10 @@ mutual
             match signature : comparisonListSignature (arg.type :: items.types) with
             | none => .error (operatorFailure (arg.type :: items.types) (uncontextualizedString a || values.any uncontextualizedString)
                 "comparison_signature" "IN operands have no covered common comparison signature")
-            | some type => .ok ⟨type, arg.uses ++ items.uses, .inList arg.valid items.valid nonempty signature⟩
+            | some type =>
+              if shape : comparisonListShape (a :: values) (arg.type :: items.types) = true then
+                .ok ⟨type, arg.uses ++ items.uses, .inList arg.valid items.valid nonempty shape signature⟩
+              else .error (unsupported "record_comparison" "IN on rows needs per-field equality operators")
           else .error (invalid "empty_in_list" "IN requires at least one value")
       | .between a b c negated => do
           let arg ← checkExprCore subqueries env checkSubquery fuel params scope a
@@ -661,8 +839,11 @@ mutual
           | none => .error (operatorFailure [arg.type, lower.type, upper.type]
               (uncontextualizedString a || uncontextualizedString b || uncontextualizedString c)
               "comparison_signature" "BETWEEN operands have no covered common comparison signature")
-          | some type => .ok ⟨type, arg.uses ++ lower.uses ++ upper.uses,
-              .between (negated := negated) arg.valid lower.valid upper.valid signature⟩
+          | some type =>
+            if shape : comparisonListShape [a,b,c] [arg.type,lower.type,upper.type] = true then
+              .ok ⟨type, arg.uses ++ lower.uses ++ upper.uses,
+                .between (negated := negated) arg.valid lower.valid upper.valid shape signature⟩
+            else .error (unsupported "record_comparison" "BETWEEN on rows needs per-field ordering operators")
       | .countAll | .aggregate .. | .filteredAggregate .. =>
           .error (unsupported "aggregate" "Independent aggregate and grouped-query rules are not implemented yet")
       | .exists child => do
@@ -677,7 +858,10 @@ mutual
       | .arrayQuery child => do
           let checked ← checkSubquery child
           match width : checked.output with
-          | [column] => .ok ⟨some ⟨column.type.base.asArray, false⟩, checked.uses,
+          | [column] =>
+            if column.type.base == .catalogAtom .nodeTree then
+              .error (invalid "postgresql.42704" "pg_node_tree has no array type")
+            else .ok ⟨some ⟨column.type.base.asArray, false⟩, checked.uses,
               .arrayQuery (width ▸ checked.valid)⟩
           | _ => .error (invalid "array_subquery_arity" "An ARRAY subquery must expose exactly one column")
       | .quantifiedQuery op quantifier (.row fields) child => do
@@ -687,8 +871,10 @@ mutual
             if arity : fields.length = checked.output.length then
               match signature : quantifiedRowSignature op (scalarInputs fields left.types)
                   (checked.output.map (fun column => ScalarInput.known column.type)) with
-              | some _ => .ok ⟨some ⟨.bool, true⟩, left.uses ++ checked.uses,
-                  .quantifiedRowQuery left.valid checked.valid nonempty arity signature⟩
+              | some selected => do
+                let literals ← checkLiteralInputs (rowLiteralInputs selected (fields.map functionStringLiteral) (fields.map fun _ => none))
+                .ok ⟨some ⟨.bool, true⟩, left.uses ++ checked.uses,
+                  .quantifiedRowQuery left.valid checked.valid nonempty arity signature literals.property⟩
               | none => .error (operatorFailure
                   (left.types ++ checked.output.map (fun column => some column.type))
                   (fields.any uncontextualizedString) "quantified_row_subquery_signature"
@@ -696,15 +882,19 @@ mutual
             else .error (invalid "quantified_row_subquery_arity" "A quantified row query must expose one column per left field")
           else .error (invalid "quantified_row_subquery_arity" "A quantified row query requires at least one left field")
       | .quantifiedQuery op quantifier arg child => do
+            if identityRowCast arg then
+              throw (unsupported "row_sublink" "Identity casts can retain a direct row constructor")
             let left ← checkExprCore subqueries env checkSubquery fuel params scope arg
             let checked ← checkSubquery child
             match width : checked.output with
             | [column] =>
-              match signature : comparisonOverload op (scalarInput arg left.type) (.known column.type) with
+              match signature : scalarSubqueryOperator arg (comparisonOverload op (scalarInput arg left.type) (.known column.type)) with
               | none => .error (operatorFailure [left.type, some column.type] (uncontextualizedString arg)
                   "quantified_subquery_signature" "Quantified query operands have no covered comparison signature")
-              | some _ => .ok ⟨some ⟨.bool, (scalarInput arg left.type).nullable || column.type.nullable⟩,
-                  left.uses ++ checked.uses, .quantifiedQuery left.valid (width ▸ checked.valid) signature⟩
+              | some selected => do
+                let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false (functionStringLiteral arg) none)
+                .ok ⟨some ⟨.bool, (scalarInput arg left.type).nullable || column.type.nullable⟩,
+                  left.uses ++ checked.uses, .quantifiedQuery left.valid (width ▸ checked.valid) signature literals.property⟩
             | _ => .error (invalid "quantified_subquery_arity" "A scalar quantified query must expose exactly one column")
       | .inQuery (.row fields) child => do
           if nonempty : fields ≠ [] then
@@ -713,8 +903,10 @@ mutual
             if arity : fields.length = checked.output.length then
               match signature : rowDistinctSignature (scalarInputs fields left.types)
                   (checked.output.map (fun column => ScalarInput.known column.type)) with
-              | some _ => .ok ⟨some ⟨.bool, true⟩, left.uses ++ checked.uses,
-                  .inRowQuery left.valid checked.valid nonempty arity signature⟩
+              | some selected => do
+                let literals ← checkLiteralInputs (rowLiteralInputs selected (fields.map functionStringLiteral) (fields.map fun _ => none))
+                .ok ⟨some ⟨.bool, true⟩, left.uses ++ checked.uses,
+                  .inRowQuery left.valid checked.valid nonempty arity signature literals.property⟩
               | none => .error (operatorFailure
                   (left.types ++ checked.output.map (fun column => some column.type))
                   (fields.any uncontextualizedString) "in_row_subquery_signature"
@@ -722,15 +914,19 @@ mutual
             else .error (invalid "in_row_subquery_arity" "A row IN subquery must expose exactly one column per left field")
           else .error (invalid "in_row_subquery_arity" "A row IN subquery requires at least one left field")
       | .inQuery arg child => do
+            if identityRowCast arg then
+              throw (unsupported "row_sublink" "Identity casts can retain a direct row constructor")
             let left ← checkExprCore subqueries env checkSubquery fuel params scope arg
             let checked ← checkSubquery child
             match width : checked.output with
             | [column] =>
-              match signature : equalityOverload (scalarInput arg left.type) (.known column.type) with
+              match signature : scalarSubqueryOperator arg (equalityOverload (scalarInput arg left.type) (.known column.type)) with
               | none => .error (operatorFailure [left.type, some column.type] (uncontextualizedString arg)
                   "in_subquery_signature" "IN subquery operands have no covered equality signature")
-              | some _ => .ok ⟨some ⟨.bool, (scalarInput arg left.type).nullable || column.type.nullable⟩,
-                  left.uses ++ checked.uses, .inQuery left.valid (width ▸ checked.valid) signature⟩
+              | some selected => do
+                let literals ← checkLiteralInputs (comparisonLiteralInputs selected.inputs false (functionStringLiteral arg) none)
+                .ok ⟨some ⟨.bool, (scalarInput arg left.type).nullable || column.type.nullable⟩,
+                  left.uses ++ checked.uses, .inQuery left.valid (width ▸ checked.valid) signature literals.property⟩
             | _ => .error (invalid "in_subquery_arity" "A scalar IN subquery must expose exactly one column")
 
   def checkExprListCore (subqueries : SubqueryJudgment) (env : CTEEnv)
@@ -759,8 +955,10 @@ mutual
         let rightTyped ← checkExprListCore subqueries env checkSubquery fuel params scope right
         match signature : rowComparisonSignature op
             (scalarInputs left leftTyped.types) (scalarInputs right rightTyped.types) with
-        | some _selected => .ok ⟨some ⟨.bool, true⟩, leftTyped.uses ++ rightTyped.uses,
-            .rowComparison leftTyped.valid rightTyped.valid signature⟩
+        | some selected => do
+          let literals ← checkLiteralInputs (rowLiteralInputs selected (left.map functionStringLiteral) (right.map functionStringLiteral))
+          .ok ⟨some ⟨.bool, true⟩, leftTyped.uses ++ rightTyped.uses,
+            .rowComparison leftTyped.valid rightTyped.valid signature literals.property⟩
         | none => .error (operatorFailure (leftTyped.types ++ rightTyped.types) false
             "row_comparison_signature" "Row fields require compatible scalar comparison operators with admitted B-tree strategies")
 
@@ -774,8 +972,22 @@ mutual
     | 0 => .error exhausted
     | fuel + 1 => do
       let args ← checkArrayElementsCore subqueries env checkSubquery fuel params scope target exprs
-      if signature : arrayCastSignature target (scalarInputs exprs args.types) = true then
-        .ok ⟨args.uses, .targeted args.valid signature⟩
+      if signature : expressionArrayCast target (scalarInputs exprs args.types) = true then
+        let inputs ← checkLiteralInputs (arrayLiteralInputs target (scalarInputs exprs args.types) (exprs.map pgStringLiteral))
+        .ok ⟨args.uses, .targeted args.valid signature inputs.property⟩
+      else if target.arrayElement == .catalogAtom .anonymousRecord then
+        let inputs := scalarInputs exprs args.types
+        if inputs.contains (.unknown false) then
+          if inputs.any (fun a => a.base.any ScalarType.isArray) then
+            .error (unsupported "record_array_input" "An array element needs record array input")
+          else if inputs.all (fun a => a == .unknown false || recordInput a target.arrayElement) then
+            .error (invalid "postgresql.0A000" "Input of anonymous composite types is not implemented")
+          else .error (unsupported "record_array_input" "Multiple element conversions may fail")
+        else .error (invalid "postgresql.42846" "The element cannot be cast to this record type")
+      else if (vectorElement? target).isSome then
+        if exprs.length == 1 && args.types.any (fun a => a.any fun t => t.base == .bool) then
+          .error (invalid "postgresql.42846" "A Boolean cannot be used as a PostgreSQL vector member")
+        else .error (unsupported "vector_elements" "This vector needs further element conversion rules")
       else if target.arrayElement.isBitString && exprs.any uncontextualizedString then
         .error (unsupported "bit_array_input" "Raw string elements require bit array input rules")
       else .error (invalid "array_constructor_cast"
@@ -824,18 +1036,21 @@ mutual
       | .index expr :: rest => do
           let bound ← checkExprCore subqueries env checkSubquery fuel params scope expr
           if signature : subscriptBoundSignature (scalarInput expr bound.type) = true then
+            let input ← checkLiteralInputs (commonLiteralInputs .int32 [functionStringLiteral expr])
             let tail ← checkSubscriptsCore subqueries env checkSubquery fuel params scope rest
-            .ok ⟨bound.uses ++ tail.uses, .index bound.valid signature tail.valid⟩
+            .ok ⟨bound.uses ++ tail.uses, .index bound.valid signature input.property tail.valid⟩
           else .error (invalid "subscript_bound"
             "Array bounds require assignment coercion to INTEGER; concrete numeric types or unknown inputs are admitted")
       | .slice lo hi :: rest => do
           let lower ← checkOptionalExprCore subqueries env checkSubquery fuel params scope lo
-          let upper ← checkOptionalExprCore subqueries env checkSubquery fuel params scope hi
           if lowerSignature : optionalSubscriptBoundSignature lo lower.type = true then
+            let loInput ← checkLiteralInputs (commonLiteralInputs .int32 [lo.bind functionStringLiteral])
+            let upper ← checkOptionalExprCore subqueries env checkSubquery fuel params scope hi
             if upperSignature : optionalSubscriptBoundSignature hi upper.type = true then
+              let hiInput ← checkLiteralInputs (commonLiteralInputs .int32 [hi.bind functionStringLiteral])
               let tail ← checkSubscriptsCore subqueries env checkSubquery fuel params scope rest
               .ok ⟨lower.uses ++ upper.uses ++ tail.uses,
-                .slice lower.valid upper.valid lowerSignature upperSignature tail.valid⟩
+                .slice lower.valid upper.valid lowerSignature upperSignature loInput.property hiInput.property tail.valid⟩
             else .error (invalid "subscript_bound" "Array upper bound has no assignment coercion to INTEGER")
           else .error (invalid "subscript_bound" "Array lower bound has no assignment coercion to INTEGER")
 

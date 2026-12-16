@@ -4,7 +4,7 @@ import SQLean.ConversionContract.Spec
 
 namespace SQLean.OperatorObjectContract
 open Advanced
-abbrev Cmd := OperatorObjectDDL DataType WrittenOperatorAlter WrittenAggregateIdentity
+abbrev Cmd := WrittenOperatorObjectDDL
 
 def profileName := "sqlean-pg16-operator-aggregate-ddl-v0.1"
 
@@ -121,13 +121,20 @@ inductive ResolvedList {α β : Type} (P : α → β → Prop) : List α → Lis
 
 /-- PostgreSQL resolves operator identities by OID. SETOF and declarative
 array bounds do not change the chosen argument type. -/
-def writtenIdentity (w : WrittenOperatorAlter) : Option (OperatorIdentity DataType) := do
+def writtenIdentity (s : State) (id : WrittenOperatorIdentity) : Option (OperatorIdentity DataType) := do
+  let ref : OpMemberRef ← match id.path with
+    | [op] => pure ⟨none,op⟩
+    | [ns,op] => pure ⟨some ns,op⟩
+    | [db,ns,op] => do
+      guard (s.catalog.identityScope?.any (·.database == db))
+      pure ⟨some ns,op⟩
+    | _ => none
   let operand := fun (t : RoutineTargetType) => do
     let .named n := t | none
     guard (decide (SelectContract.DataTypeWellFormed n.lookupType))
     let ty := n.lookupType
     return {ty with modifiers := []}
-  return ⟨w.target.ref, ← w.target.left.mapM operand, ← w.target.right.mapM operand⟩
+  return ⟨ref, ← id.left.mapM operand, ← id.right.mapM operand⟩
 
 private def optionRef : List Name → Option OpMemberRef
   | [name] => some ⟨none,name⟩
@@ -141,7 +148,7 @@ def writtenSettings (w : WrittenOperatorAlter) : Option (List EstimatorSetting) 
   let ref ← match v with
     | .noneKeyword => pure none
     | .name ns => some <$> optionRef ns
-    | .operator ns op => pure (some ⟨ns,op⟩)
+    | .operator path => some <$> optionRef path
     | .keyword n =>
       -- SQL type aliases in this slot can have system-qualified parser names.
       -- Use their resolved TypeName below when the parser retained it.
@@ -178,7 +185,9 @@ inductive DropWrittenAggregate (s : State) (guarded : Bool) (w : WrittenAggregat
 inductive Transition (s : State) : Cmd → State → Prop where
   | dropAggregateDefinitions (rows : ResolvedList (DropWrittenAggregate s guarded) targets ids) :
       Transition s (.dropAggregateDefinitions guarded cascade targets) (removeAggs s ids.reduceOption)
-  | written {id : OperatorIdentity DataType} (target : writtenIdentity w = some id) (settings : writtenSettings w = some opts)
+  | writtenDrop {targets : List WrittenOperatorIdentity} (bound : targets.mapM (writtenIdentity s) = some ids)
+      (step : Transition s (.dropOperators g c ids) out) : Transition s (.dropOperatorDefinitions g c targets) out
+  | written {w : WrittenOperatorAlter} {id : OperatorIdentity DataType} (target : writtenIdentity s w.target = some id) (settings : writtenSettings w = some opts)
       (step : Transition s (.alter id opts) out) : Transition s (.alterDefinition w) out
   | alter {id : OperatorIdentity DataType} (access : accessible s id.ref) (closed : s.closedOperators.contains id.ref.name)
       (typed : operandIds s id = some args) (resolved : operatorRow s id.ref args = some row)

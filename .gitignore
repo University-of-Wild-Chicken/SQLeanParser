@@ -5,5 +5,6 @@
 !fixtures/plpgsql_grammar/compiler/*.c
 !fixtures/plpgsql_grammar/trace_functions.c
 !fixtures/postgresql_grammar/oracle/*.c
+!fixtures/postgresql_table_functions/*.c
 !fixtures/security_label/dummy_seclabel.c
 __pycache__/

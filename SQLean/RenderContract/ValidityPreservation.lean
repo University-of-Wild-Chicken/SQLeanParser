@@ -101,6 +101,10 @@ theorem predicate_valid_translated_core
       (uses.map translateParameter) := by
   cases valid with
   | absent => exact PredicateValid.absent
+  | booleanInput typed collation literal ok =>
+      exact .booleanInput (expr_valid_translated_core preserved typed)
+        (expr_collation_valid_translated_core preserved collation)
+        (by simpa only [function_string_literal_translated] using literal) ok
   | present typed collation boolean =>
       exact PredicateValid.present (expr_valid_translated_core preserved typed) (expr_collation_valid_translated_core preserved collation) boolean
 
@@ -384,6 +388,10 @@ theorem pagination_valid_translated_core
     PaginationValidCore sq profile params env (bound.map translateExpr) (uses.map translateParameter) := by
   cases valid with
   | absent => exact .absent
+  | int8Input typed collation literal ok =>
+      exact .int8Input (expr_valid_translated_core preserved typed)
+        (expr_collation_valid_translated_core preserved collation)
+        (by simpa only [function_string_literal_translated] using literal) ok
   | present typed collation coercion =>
       exact .present (expr_valid_translated_core preserved typed) (expr_collation_valid_translated_core preserved collation) coercion
 
@@ -520,25 +528,40 @@ private theorem traversal_leaf_translated (q : Advanced.Query) :
   cases q with
   | mk body _ _ _ _ _ _ _ => cases body <;> simp only [traversalLeaf, translateParameters, translateQueryBody]
 
-private theorem traversal_self_translated (n : Name) (q : Advanced.Query) :
-    traversalDirectSelf n (translateParameters q) = traversalDirectSelf n q := by
+private theorem traversal_range_named_translated (n : Name) (q : Advanced.Query) :
+    traversalRangeNamed n (translateParameters q) = traversalRangeNamed n q := by
   cases q with
   | mk body _ _ _ _ _ _ _ =>
-    cases body <;> simp only [traversalDirectSelf, translateParameters, translateQueryBody]
+    cases body <;> simp only [traversalRangeNamed, translateParameters, translateQueryBody]
     case select s =>
       cases s with
       | mk items src w g h d ds => cases src <;> simp only [translateSelect, Option.any, traversal_range_translated]
 
 private theorem traversal_operands_translated (opts : CTEOptions) (name : Name) (l r : Advanced.Query) :
     traversalOperands opts name (translateParameters l) (translateParameters r) = traversalOperands opts name l r := by
-  simp only [traversalOperands, traversal_leaf_translated, traversal_self_translated]
+  simp only [traversalOperands, traversalShape, traversal_leaf_translated, traversal_range_named_translated,
+    translated_query_ctes, recursive_cte_names_translated]
 
 theorem table_calls_valid_translated (w : TableCallsValid profile params scope es inputs uses) :
     TableCallsValid profile params scope (es.map translateExpr) inputs (uses.map translateParameter) := by
   induction w with
   | nil => exact .nil
+  | pathQuery callee typed cs shape _ ih =>
+    simp only [List.map_cons, translateExpr, List.attach_map_val, List.map_append]
+    exact TableCallsValid.pathQuery callee (expr_list_valid_translated typed)
+      (expr_collation_list_valid_translated cs)
+      (by simpa only [scalar_inputs_translated, pg_string_literals_translated, List.map_map, Function.comp_def, pg_string_literal_translated] using shape) ih
+  | pathNamed callee typed cs shape _ ih =>
+    simp only [List.map_cons, translateExpr, List.attach_map_val, List.map_append]
+    apply TableCallsValid.pathNamed callee
+      (by simpa only [translated_call_expressions] using expr_list_valid_translated typed)
+      (by simpa only [translated_call_expressions] using expr_collation_list_valid_translated cs)
+      _ ih
+    simpa only [translated_call_names, translated_call_expressions, scalar_inputs_translated,
+      pg_string_literals_translated] using shape
   | cons typed cs _ ih =>
-    simpa only [List.map_cons, translateExpr, List.attach_map_val, List.map_append] using
+    simpa only [List.map_cons, translateExpr, List.attach_map_val, List.map_append,
+      scalar_inputs_translated, function_string_literals_translated] using
       TableCallsValid.cons (expr_list_valid_translated typed) (expr_collation_list_valid_translated cs) ih
   | scalar name typed coll _ ih =>
     simpa only [List.map_cons, List.map_append, projected_collation_translated] using
@@ -550,6 +573,14 @@ theorem xml_table_valid_translated (w : XmlTableValid profile params outerScope 
   obtain ⟨⟨_,_,_,typed,cs,shape⟩⟩ := w
   exact ⟨⟨_,_,_,expr_list_valid_translated typed,expr_collation_list_valid_translated cs,
     by simpa only [scalar_inputs_translated,pg_string_literals_translated] using shape⟩⟩
+
+theorem xml_tail_translated (route : XmlTail l r earlier x) :
+    XmlTail (translateSource l) (translateSource r) (translateSource earlier) (translateSource x) := by
+  induction route with
+  | last => simp only [translateSource]; exact .last
+  | nested _ ih =>
+    simp only [translateSource,translateJoinCondition] at ih ⊢
+    exact .nested ih
 
 set_option maxHeartbeats 2000000 in
 mutual
@@ -600,6 +631,14 @@ mutual
             kindValid unique keysValid
     | xmlTable derived =>
         simpa only [Option.map_some,translateSource,List.attach_map_val] using SourceValid.xmlTable (xml_table_valid_translated derived)
+    | xmlTableNested tail preceding derived aliases =>
+        have smaller := tail.smaller
+        have moved := xml_tail_translated tail
+        simp only [translateSource,List.attach_map_val] at moved
+        have prior := source_valid_translated preceding
+        simp only [Option.map_some] at prior
+        simpa only [Option.map_some,translateSource,translateJoinCondition,List.map_append] using
+          SourceValid.xmlTableNested moved prior (xml_table_valid_translated derived) aliases
     | xmlTableCross left derived aliases =>
         simpa only [Option.map_some,translateSource,translateJoinCondition,List.attach_map_val,List.map_append] using
           SourceValid.xmlTableCross (source_valid_translated left) (xml_table_valid_translated derived) aliases

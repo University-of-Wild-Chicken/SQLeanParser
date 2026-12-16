@@ -10,7 +10,7 @@ open Advanced SelectContract
 @[simp] theorem values_cell_translated (expr : Advanced.Expr) (type : ExprType)
     (derivation : CollationDerivation) :
     valuesCell (translateExpr expr) type derivation = valuesCell expr type derivation := by
-  simp only [valuesCell, collation_scalar_input_translated, coerced_collation_translated]
+  simp only [valuesCell, pg_string_literal_translated, collation_scalar_input_translated, coerced_collation_translated]
 
 theorem values_row_valid_translated_core
     (preserved : SubqueriesTranslated sq bound)

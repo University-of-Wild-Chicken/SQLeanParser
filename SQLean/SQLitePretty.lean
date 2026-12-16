@@ -172,6 +172,7 @@ mutual
     | .decorated base modif args =>
       let text := sourceSql base
       match modif with
+      | .database db => quoteName db ++ "." ++ text
       | .usingAlias n => (text.dropEnd 1).toString ++ " AS " ++ quoteName n ++ ")"
       | .inheritance only => if only then "ONLY " ++ text else text ++ " *"
       | .alias n ns => text ++ " AS " ++ quoteName n ++ (if ns.isEmpty then "" else " " ++ nameList ns)

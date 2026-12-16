@@ -63,6 +63,8 @@ def boundaries():
         # A missing qualified scalar field can denote function-on-whole-row
         # notation; its function environment is outside this contract.
         "SELECT d.absent FROM (SELECT id FROM items) d",
+    ]
+    derived = [
         "SELECT * FROM items i CROSS JOIN LATERAL (SELECT i.id) d",
         "SELECT * FROM (SELECT id FROM items) d FOR UPDATE",
         "SELECT * FROM (SELECT id FROM items) d FOR UPDATE OF d",
@@ -77,6 +79,9 @@ def boundaries():
         for sql in queries:
             assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), sql],
                           status, "contract")
+    for sql in derived:
+        assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), sql],
+                      "valid", "contract", profile="sqlean-pg16-derived-query-v0.1")
     # Set-operation contracts now apply inside derived sources. Both declared
     # inputs expose a nonnullable INTEGER id, which retains no collation.
     report = assert_report(
@@ -87,7 +92,7 @@ def boundaries():
     count = assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), COUNT_DERIVED],
                           "valid", "contract", (("n", "bigint", False),), profile="sqlean-pg16-nested-aggregates-v0.1")
     assert count["outputCollations"] == [None], count
-    return len(invalid) + len(unsupported) + len(valid) + 2
+    return len(invalid) + len(unsupported) + len(valid) + len(derived) + 2
 
 
 def reject_sqlite(case):

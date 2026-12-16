@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Compare each certified scalar call to PostgreSQL's chosen pg_proc OID and output descriptor."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 
-from check_assurance_cli import assert_report
+from initial_catalog_calls import check_call_context
+from check_assurance_cli import BASIC_SCHEMA, assert_report
 from check_pagination_cli import ROOT, replay
 from check_postgresql_cli import connection, run, sql_literal
-from generate_postgresql_scalar_catalog import GENERATED, REVIEWED, render, selected
+from generate_postgresql_scalar_catalog import GENERATED, render, selected, table_facts
 
 SQL_TYPES = {
     "int2": "SMALLINT",
@@ -15,6 +17,10 @@ SQL_TYPES = {
     "float4": "REAL",
     "float8": "DOUBLE PRECISION",
     "_text": "TEXT[]",
+    "_int8": "BIGINT[]",
+    "_float8": "DOUBLE PRECISION[]",
+    "_interval": "INTERVAL[]",
+    "varbit": "BIT VARYING",
     "timestamptz": "TIMESTAMP(2) WITH TIME ZONE",
     "timetz": "TIME(2) WITH TIME ZONE",
     "timestamp": "TIMESTAMP(3)",
@@ -45,24 +51,41 @@ LABELS = {
     "int4": "int32",
     "int8": "bigint",
     "float8": "double precision",
+    "_name": "name[]",
     "_text": "text[]",
+    "_int8": "bigint[]",
+    "_float8": "double precision[]",
+    "_interval": "interval[]",
+    "int2": "smallint",
+    "float4": "real",
+    "bpchar": "bpchar",
+    "varbit": "bit varying",
     "timetz": "time with time zone",
     "timestamptz": "timestamp with time zone",
 }
 
 
-def query(fact, unknown_slots=()):
+def query(fact, unknown_slots=(), *, table=False):
     operands = ", ".join(
         "'example'" if i in unknown_slots else f"CAST(NULL AS {SQL_TYPES.get(t, t.upper())})"
         for i, t in enumerate(fact.inputs)
     )
-    return f"SELECT pg_catalog.{fact.name}({operands}) AS v"
+    call = f"pg_catalog.{fact.name}({operands})"
+    return f"SELECT * FROM {call}" if table else f"SELECT {call} AS v"
+
+
+def cases_for(facts, *, table=False):
+    for fact in facts:
+        slots = [i for i, t in enumerate(fact.inputs) if t == "text"]
+        for mask in range(1 << len(slots)):
+            unknown = [i for bit, i in enumerate(slots) if mask & (1 << bit)]
+            yield fact, query(fact, unknown, table=table)
 
 
 def catalog_check(psql, facts):
     preferred = run(psql, input="SELECT typname FROM pg_type WHERE typcategory='S' AND typispreferred").stdout.strip()
     assert preferred == "text", preferred
-    names = ",".join(map(sql_literal, sorted(REVIEWED)))
+    names = ",".join(map(sql_literal, sorted({fact.name for fact in facts})))
     sql = f"""
     SELECT json_build_array(p.oid, p.proname, ARRAY(SELECT t.typname FROM unnest(p.proargtypes)
            WITH ORDINALITY x(arg, ord) JOIN pg_type t ON t.oid=x.arg ORDER BY ord), out.typname,
@@ -89,26 +112,37 @@ def catalog_check(psql, facts):
             assert competing == [row], (fact, competing)
 
 
+def descriptors(case):
+    fact, sql = case
+    fields = (fact.columns or ((fact.name, fact.output),)) if hasattr(fact, "columns") else (("v", fact.output),)
+    columns = tuple((name, LABELS[typ], True) for name, typ in fields)
+    for variant in (sql, replay("postgres", sql)["sql"]):
+        report = assert_report(["--assurance", "contract", variant], "valid", "contract", columns)
+        expected = [[name, typ, -1, coll] for (name, typ), coll in
+                    zip(fields, report["outputCollations"], strict=True)]
+        yield variant, [str(fact.oid), expected]
+
+
 def descriptor_script(cases):
     commands, expected = ["BEGIN;"], []
-    for fact, sql in cases:
-        for variant in (sql, replay("postgres", sql)["sql"]):
-            report = assert_report(
-                ["--assurance", "contract", variant], "valid", "contract", (("v", LABELS[fact.output], True),)
-            )
-            expected.append((str(fact.oid), "v", fact.output, -1, report["outputCollations"][0]))
-            # pg_rewrite stores ParseFuncOrColumn's chosen function OID on the root
-            # target expression. The inputs here contain casts of NULL, never calls.
-            commands += [
-                "CREATE TEMP VIEW exact_scalar_probe AS " + variant.rstrip(";") + ";",
-                """SELECT json_build_array(substring(r.ev_action::text FROM ':funcid ([0-9]+)'),
-                                  a.attname, t.typname, a.atttypmod, c.collname)
-                              FROM pg_attribute a JOIN pg_type t ON t.oid=a.atttypid
-                              JOIN pg_rewrite r ON r.ev_class=a.attrelid AND r.rulename='_RETURN'
-                              LEFT JOIN pg_collation c ON c.oid=a.attcollation
-                              WHERE a.attrelid='pg_temp.exact_scalar_probe'::regclass AND a.attnum=1;""",
-                "DROP VIEW exact_scalar_probe;",
-            ]
+    # The server inspects the stored pg_rewrite query tree. The generated
+    # views are never read, including for catalog and file-listing functions.
+    with ThreadPoolExecutor(5) as pool:
+        for variants in pool.map(lambda case: list(descriptors(case)), cases):
+            for variant, want in variants:
+                expected.append(want)
+                commands += [
+                    "CREATE TEMP VIEW exact_scalar_probe AS " + variant.rstrip(";") + ";",
+                    """SELECT json_build_array(substring(r.ev_action::text FROM ':funcid ([0-9]+)'),
+                        (SELECT json_agg(json_build_array(a.attname,t.typname,a.atttypmod,c.collname)
+                                         ORDER BY a.attnum)
+                         FROM pg_attribute a JOIN pg_type t ON t.oid=a.atttypid
+                         LEFT JOIN pg_collation c ON c.oid=a.attcollation
+                         WHERE a.attrelid=r.ev_class AND a.attnum>0 AND NOT a.attisdropped))
+                       FROM pg_rewrite r WHERE r.ev_class='pg_temp.exact_scalar_probe'::regclass
+                       AND r.rulename='_RETURN';""",
+                    "DROP VIEW exact_scalar_probe;",
+                ]
     commands.append("ROLLBACK;")
     return "\n".join(commands), expected
 
@@ -130,6 +164,9 @@ VALUES = [
     ("SELECT version() AS v", "text", "version", "default"),
     ("SELECT quote_nullable(CAST(NULL AS TEXT)) AS v", "text", "NULL", "default"),
     ("SELECT current_setting('server_version_num') AS v", "text", "server_version_num", "default"),
+    ("SELECT array_to_string(CAST(NULL AS TEXT[]), CAST(',' AS TEXT)) AS v", "text", None, "default"),
+    ("SELECT array_to_string(ARRAY[1,NULL,3], ',', '-') AS v", "text", "1,-,3", "default"),
+    ("SELECT array_prepend(2,ARRAY[3,5]) AS v", "integer[]", "{2,3,5}", None, False),
     ("SELECT reverse(NULL) AS v", "text", None, "default"),
     ("SELECT trim_scale(CAST(1 AS NUMERIC(8,3))) AS v", "numeric", "1", None),
 ]
@@ -138,33 +175,65 @@ VALUES = [
 BOUNDARIES = [
     ("SELECT gcd(CAST(1 AS SMALLINT), CAST(1 AS INTEGER))", "00000"),
     ("SELECT gcd(NULL, NULL)", "42725"),
-    ("SELECT jsonb_extract_path(CAST('{}' AS JSONB), CAST('x' AS TEXT))", "00000"),
-    ("SELECT array_to_string(CAST(NULL AS TEXT[]), CAST(',' AS TEXT))", "00000"),
-    ("SELECT regexp_split_to_table(CAST('a,b' AS TEXT), CAST(',' AS TEXT))", "00000"),
+    ("SELECT array_to_string(NULL, CAST(',' AS TEXT))", "42804"),
     ("SELECT pg_catalog.lag(1)", "42809"),
-    ("SELECT private.gcd(1,2)", "3F000"),
 ]
 
 
 def controls(psql, server_version_num):
-    for sql, label, expected, coll in VALUES:
+    for sql, label, expected, coll, *nullable in VALUES:
         if expected == "version":
             expected = run(psql, input="SELECT version()").stdout.strip()
         elif expected == "server_version_num":
             expected = server_version_num
         for variant in (sql, replay("postgres", sql)["sql"]):
             report = assert_report(
-                ["--assurance", "contract", variant], "valid", "contract", (("v", label, True),)
+                ["--assurance", "contract", variant], "valid", "contract", (("v", label, nullable[0] if nullable else True),)
             )
             assert report["outputCollations"] == [coll], (sql, report)
             result = run(psql, input=f"SELECT to_json(v::text) FROM ({variant.rstrip(';')}) q")
             value = json.loads(result.stdout.strip() or "null")
             assert value == expected, (variant, value, expected)
     for sql, expected_state in BOUNDARIES:
-        assert_report(["--assurance", "contract", sql], "unsupported", "contract")
+        check_call_context(assert_report, sql, expected_state)
         script = "\\set ON_ERROR_STOP off\nPREPARE control_probe AS " + sql + ";\n\\echo :SQLSTATE\n"
         state = run(psql, input=script).stdout.strip()
         assert state == expected_state, (sql, state, expected_state)
+    # JSON path extraction has an independent argument and result rule.
+    # Verify the stock variadic declaration and both catalog environments.
+    query = "SELECT jsonb_extract_path(CAST('{}' AS JSONB), CAST('x' AS TEXT))"
+    declaration = "SELECT oid, proretset FROM pg_proc WHERE oid = 'pg_catalog.jsonb_extract_path(jsonb,text[])'::regprocedure"
+    assert run(psql, input=declaration).stdout.strip() == "3217|f"
+    for variant in (query, replay("postgres", query)["sql"]):
+        columns = (("jsonb_extract_path", "jsonb", True),)
+        for tier, status in (("contract", "valid"), ("checked", "checked")):
+            assert_report(["--assurance", tier, variant], status, tier, columns,
+                          profile="sqlean-basic-select-v0.37")
+        assert_report(["--assurance", "contract", "--schema", str(BASIC_SCHEMA), variant],
+                      "valid", "contract", columns)
+        run(psql, input="PREPARE control_probe AS " + variant.rstrip(";") + ";")
+    # The stock inventory still supplies the set-returning signature.
+    for query, name, ty, oid, returns_set in [
+        ("SELECT regexp_split_to_table(CAST('a,b' AS TEXT), CAST(',' AS TEXT))",
+         "regexp_split_to_table", "text", 2765, True),
+    ]:
+        for variant in (query, replay("postgres", query)["sql"]):
+            for tier, status in (("contract", "valid"), ("checked", "checked")):
+                result = assert_report(["--assurance", tier, variant], status, tier, ((name, ty, True),),
+                                       profile="sqlean-pg16-stock-functions-v0.1")
+                assert result["procedureOid"] == oid and result["returnsSet"] is returns_set, result
+            assert_report(["--assurance", "contract", "--schema", str(BASIC_SCHEMA), variant],
+                          "unsupported", "contract")
+            run(psql, input="PREPARE control_probe AS " + variant.rstrip(";") + ";")
+    private_call = "SELECT private.gcd(1,2)"
+    for sql in (private_call, replay("postgres", private_call)["sql"]):
+        report = assert_report(["--assurance", "contract", sql], "invalid", "contract",
+                               profile="sqlean-pg16-initial-catalog-v0.1")
+        assert report["diagnostic"]["code"] == "postgresql.3F000"
+        assert_report(["--assurance", "contract", "--schema", str(BASIC_SCHEMA), sql],
+                      "unsupported", "contract")
+        script = "\\set ON_ERROR_STOP off\nPREPARE control_probe AS " + sql.rstrip(";") + ";\n\\echo :SQLSTATE\n"
+        assert run(psql, input=script).stdout.strip() == "3F000"
     # Declared parameter types have concrete identities even when their values may be NULL.
     report = assert_report(
         ["--assurance", "contract", "--param-types", "text?,bool", "SELECT current_setting($1,$2) AS v"],
@@ -225,17 +294,14 @@ def main():
     parser.add_argument("--psql")
     args = parser.parse_args()
     facts = selected()
-    assert (len(REVIEWED), len(facts)) == (145, 222), "Pinned exact-function coverage changed"
+    assert (len({f.name for f in facts}), len(facts)) == (760, 893), "Pinned exact-function coverage changed"
     assert GENERATED.read_text() == render(facts), "Generated exact scalar catalog differs from pinned source"
-    cases = [(f, query(f)) for f in facts]
-    with_unknown = []
-    for fact in facts:
-        slots = [i for i,t in enumerate(fact.inputs) if t == "text"]
-        for mask in range(1, 1 << len(slots)):
-            unknown = [i for bit,i in enumerate(slots) if mask & (1 << bit)]
-            with_unknown.append((fact, query(fact, unknown)))
-    assert sum(f.sole_at_arity and "text" in f.inputs for f in facts) == 53
-    cases += with_unknown
+    tables = table_facts()
+    assert (len(tables), len({f.name for f in tables})) == (55, 49)
+    scalar_cases = list(cases_for(facts))
+    table_cases = list(cases_for(tables, table=True))
+    cases = scalar_cases + table_cases
+    assert sum(f.sole_at_arity and "text" in f.inputs for f in facts) == 122
     script, expected = descriptor_script(cases)
     with connection(args) as command:
         psql = [*command, "-XqAt", "-v", "ON_ERROR_STOP=1"]
@@ -243,7 +309,7 @@ def main():
         assert int(version) // 10000 == 16, version
         catalog_check(psql, facts)
         actual = [
-            tuple(json.loads(line)) for line in run(psql, input=script, timeout=120).stdout.splitlines()
+            json.loads(line) for line in run(psql, input=script, timeout=180).stdout.splitlines()
         ]
         assert len(actual) == len(expected), (len(actual), len(expected))
         for i, (got, want) in enumerate(zip(actual, expected)):
@@ -251,15 +317,15 @@ def main():
         controls(psql, version)
         river_query(psql, version)
     print(
-        f"PASS: PostgreSQL {version}: {len(facts)} exact pg_proc overloads across {len(REVIEWED)} names; "
-        f"{len(expected)} source/rendered certificates, resolved function OIDs, output types, typmods and collations"
+        f"PASS: PostgreSQL {version}: {len(facts)} exact pg_proc overloads across {len({f.name for f in facts})} names; "
+        f"{len(tables)} FROM overloads, {len(expected)} source/rendered certificates, resolved function OIDs, output types, typmods and collations"
     )
     print(
-        f"PASS: {2*len(VALUES)} source/rendered runtime observations, {len(BOUNDARIES)} native controls "
+        f"PASS: {2*len(VALUES)} source/rendered runtime observations, {len(BOUNDARIES) + 1} native controls "
         "and one declared-parameter check"
     )
     print(
-        f"PASS: {len(with_unknown)} preferred TEXT argument combinations and the unchanged River "
+        f"PASS: {len(cases) - len(facts) - len(tables)} preferred TEXT argument combinations and the unchanged River "
         "PGGetProductAndVersion query, source and rendered output metadata and rows"
     )
     print(

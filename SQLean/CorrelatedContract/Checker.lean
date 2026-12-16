@@ -7,6 +7,42 @@ open Advanced SelectContract
 
 private def gap := unsupported "correlated_exists" "This correlated subquery needs a supported lexical binding, SELECT target and Boolean predicate"
 
+private def rowCount? : (t : ExprType) → Option (PLift (RowCountCoercion t))
+  | some ⟨.int32,n⟩ => some ⟨.int32Widen n⟩
+  | some ⟨.smallInt,n⟩ => some ⟨.smallIntWiden n⟩
+  | some ⟨.int64,n⟩ => some ⟨.int64Identity n⟩
+  | some ⟨.numeric m,n⟩ => some ⟨.numericAssignment m n⟩
+  | some ⟨.real,n⟩ => some ⟨.realAssignment n⟩
+  | some ⟨.doublePrecision,n⟩ => some ⟨.doubleAssignment n⟩
+  | _ => none
+
+private def boundError (_cause : BoundRefuted params s outer e code) : Failure :=
+  invalid ("postgresql." ++ code) "LIMIT and OFFSET require an integer row count independent of the current row"
+
+private def checkBound (p : Profile) (params : SelectContract.ParameterEnv) (s : SelectContract.Scope)
+    (outer : List SelectContract.Scope) (n : Nat) (e : Option Advanced.Expr) :
+    Except Failure {uses // Bound p params s outer e uses} := do
+  if shape : e.all independentBound then
+    let count ← checkPagination n p params e
+    return ⟨_,.closed shape count.property⟩
+  match h : e with
+  | none => throw gap
+  | some arg =>
+    match binding : localBound? s outer arg with
+    | none => throw gap
+    | some here =>
+      let item ← checkCompleteExpr n p params (overlay (s :: outer)) arg
+      if let some cast := rowCount? item.type then
+        match owner : here with
+        | true => throw (boundError (BoundRefuted.variable (owner ▸ binding) item.valid cast.down))
+        | false => return ⟨_,h.symm ▸ Bound.enclosing (owner ▸ binding) item.valid item.collationValid cast.down⟩
+      match base : item.type with
+      | some t =>
+        if absent : noCountCast t then
+          throw (boundError (BoundRefuted.datatype binding (base ▸ item.valid) absent))
+        throw gap
+      | none => throw gap
+
 mutual
   def checkCondition (p : Profile) (tables : Catalog) (params : SelectContract.ParameterEnv)
       (scopes : List SelectContract.Scope) : (fuel : Nat) → (e : Option Advanced.Expr) →
@@ -47,14 +83,20 @@ mutual
     | 0, _ => throw exhausted
     | n + 1, q => do
       match eq : q with
-      | ⟨.select ⟨items,src,whereClause,[],none,false,[]⟩,[],false,[],none,none,[],_⟩ =>
+      | ⟨.select ⟨items,src,whereClause,[],none,false,[]⟩,[],false,[],limit,offset,[],_⟩ =>
         if localSource : localFrom src = true then
           let s ← checkSource (n+1) p tables params [] src
           if hi : items ≠ [] then
-            if safe : localTargets s.scope items = true then
-              let targets ← checkReturningIn (n+1) p tables params [] s.scope items
-              let pred ← checkCondition p tables params (s.scope :: outer) n whereClause
-              return ⟨_,eq.symm ▸ ExistsBody.select localSource s.valid hi safe targets.valid pred.property⟩
+            if safe : projected s.scope outer items then
+              let levels := s.scope :: outer
+              let targets ← checkReturningIn (n+1) p tables params [] (overlay levels) items
+              let pred ← checkCondition p tables params levels n whereClause
+              -- PostgreSQL analyzes OFFSET first. Numbered and anonymous
+              -- parameter occurrences still retain their written order.
+              let off ← checkBound p params s.scope outer (n+1) offset
+              let lim ← checkBound p params s.scope outer (n+1) limit
+              return ⟨_,eq.symm ▸ ExistsBody.correlated localSource s.valid hi safe targets.valid
+                pred.property off.property lim.property⟩
         throw gap
       | _ => throw gap
 end

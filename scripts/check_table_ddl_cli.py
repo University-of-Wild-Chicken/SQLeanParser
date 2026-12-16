@@ -32,16 +32,26 @@ STEPS = [
     ("ALTER TABLE records RENAME COLUMN absent TO x", "invalid", "42703"),
     ("ALTER TABLE records RENAME COLUMN id TO xmin", "invalid", "42701"),
     ("ALTER TABLE records RENAME TO spare", "invalid", "42P07"),
-    ("ALTER TABLE records RENAME TO rec_pair", "unsupported", "42P07"),
+    ("ALTER TABLE records RENAME TO rec_pair", "invalid", "42P07"),
+    ("ALTER TABLE records RENAME TO composite_pk", "invalid", "42P07"),
+    ("ALTER TABLE spare RENAME TO rec_pk", "invalid", "42P07"),
+    ("CREATE TABLE rec_pair (id integer)", "invalid", "42P07"),
+    ("CREATE TABLE IF NOT EXISTS rec_pair (id integer)", "valid", "00000"),
     ("ALTER TABLE records RENAME TO renamed", "valid", "00000"),
     ("DROP TABLE records", "invalid", "42P01"),
     ("DROP TABLE IF EXISTS records", "valid", "00000"),
-    ("DROP TABLE IF EXISTS rec_pair", "unsupported", "42809"),
+    ("DROP TABLE IF EXISTS rec_pair", "invalid", "42809"),
+    ("DROP TABLE rec_pk", "invalid", "42809"),
+    ("DROP TABLE IF EXISTS composite_pk", "invalid", "42809"),
     ("ALTER TABLE renamed ADD COLUMN count INTEGER NOT NULL DEFAULT 1", "valid", "00000"),
     ("ALTER TABLE renamed ADD COLUMN IF NOT EXISTS count INTEGER", "valid", "00000"),
     ("ALTER TABLE renamed ADD COLUMN count INTEGER", "invalid", "42701"),
     ("ALTER TABLE renamed ADD COLUMN missing BOOLEAN", "valid", "00000"),
     ("ALTER TABLE renamed DROP COLUMN description RESTRICT", "valid", "00000"),
+    # The index backing UNIQUE disappears with its member column.
+    ("DROP TABLE IF EXISTS rec_pair", "valid", "00000"),
+    ("CREATE TABLE rec_pair (id integer)", "valid", "00000"),
+    ("DROP TABLE rec_pair", "valid", "00000"),
     ("ALTER TABLE renamed DROP COLUMN absent", "invalid", "42703"),
     ("ALTER TABLE renamed DROP COLUMN IF EXISTS absent", "valid", "00000"),
     ("ALTER TABLE renamed DROP COLUMN id", "valid", "00000"),
@@ -120,8 +130,30 @@ def main():
                 assert report["evidence"] == "declarative-derivation" and report["outputColumns"] == []
             else:
                 assert report["evidence"] == "none" and "outputCatalog" not in report, (sql, report)
+                if sqlstate in ("42809", "42P07") and sql not in (
+                        "ALTER TABLE records RENAME TO spare", "CREATE TABLE spare (other TEXT)"):
+                    assert report["diagnostic"]["code"] == "postgresql." + sqlstate, (sql, report)
             commands.extend(["SELECT pg_temp.ddl(" + sql_literal(sql) + ");", SNAPSHOT])
             expected.extend([sqlstate, observed_shape(catalog)])
+        # A partial or multi-schema snapshot cannot identify this name
+        # as an index in the active schema.
+        for mode in ("omitted", "qualified", "ambiguous"):
+            profile = json.loads(json.dumps(START))
+            first, other = profile["tables"]
+            if mode == "omitted":
+                del first["namedKeys"]["rec_pair"]
+            elif mode == "qualified":
+                first["schema"] = "also_visible"
+                first["exposeUnqualified"] = True
+            else:
+                other["namedKeys"] = {"rec_pair": ["part1", "part2"]}
+            schema.write_text(json.dumps(profile))
+            for sql in ("DROP TABLE IF EXISTS rec_pair", "ALTER TABLE records RENAME TO rec_pair",
+                        "CREATE TABLE IF NOT EXISTS rec_pair (id integer)"):
+                proc = invoke(["--assurance", "contract", "--schema", str(schema), sql])
+                result = json.loads(proc.stdout)
+                assert proc.returncode == EXIT_CODES["unsupported"] and result["status"] == "unsupported", (
+                    mode, sql, result)
     commands.append("ROLLBACK;")
     with connection(args) as psql:
         version = run([*psql, "-XAtc", "SHOW server_version"]).stdout.strip()

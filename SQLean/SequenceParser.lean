@@ -45,6 +45,13 @@ private def option (eof : Nat) : Parser SequenceOption := do
   if kind p "AS" then
     let before ← get
     let t ← pop eof
+    if kind t "INTERVAL" then
+      unless ← eat "'('" do return .asInterval none
+      let p ← pop eof
+      unless kind p "ICONST" do failAt eof "expected interval precision"
+      let some (n,_) := (normalizedNumericPrefix p.token.lexeme.toList).toOption | failAt eof "invalid interval precision"
+      expect eof "')'"
+      return .asInterval n.toNat?
     if kind t "SMALLINT" then return .asType .smallint
     if kind t "INTEGER" || kind t "INT_P" then return .asType .integer
     if kind t "BIGINT" then return .asType .bigint

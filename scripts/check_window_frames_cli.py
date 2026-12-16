@@ -118,16 +118,27 @@ def offset_matrix(binary, pg):
     offsets = ("smallint", "int", "bigint", "real", "double precision", "numeric",
                "date", "time", "interval", "text", "bool", "uuid")
     records = []
+    aliases = []
     for kind, key in [("range", k) for k in keys] + [("rows", "int"), ("groups", "int")]:
-        for offset in offsets:
+        extra = () if kind == "range" else ("timetz", "timestamp", "timestamptz", "time(1)", "interval year to month")
+        for offset in offsets + extra:
             sql = (f"SELECT 1 AS id, sum(1) OVER (ORDER BY k {kind} NULL::{offset} PRECEDING) AS val "
                    f"FROM (SELECT NULL::{key} AS k) d")
             proc = subprocess.run([str(binary),"--assurance","contract"],input=sql,text=True,capture_output=True,timeout=20)
             report = json.loads(proc.stdout)
             assert (report["status"],proc.returncode) in {("valid",0),("invalid",1),("unsupported",3)}, (sql,report)
+
             records.append((sql,report))
+            if kind != "range" and offset in ("date","time","uuid") + extra:
+                rendered = cli(binary,["--render-assurance","postgres"],sql,0)["sql"]
+                paired = cli(binary,["--assurance","contract"],rendered,1)
+                assert paired == report and paired["diagnostic"]["code"] == "postgresql.42804", (sql,paired)
+                aliases.append(rendered)
     observations = run([*pg,"-XqAt","-v","ON_ERROR_STOP=1"],input=OBSERVE+"\n"+"\n".join(
         "SELECT pg_temp.frame_observe("+sql_literal(q)+");" for q,_ in records)).stdout.splitlines()
+    paired = run([*pg,"-XqAt","-v","ON_ERROR_STOP=1"],input=OBSERVE+"\n"+"\n".join(
+        "SELECT pg_temp.frame_observe("+sql_literal(q)+");" for q in aliases)).stdout.splitlines()
+    assert len(aliases) == 16 and [json.loads(line) for line in paired] == [["42804"]]*16, paired
     counts={k:0 for k in ("valid","invalid","unsupported")}
     for (sql,report),line in zip(records,observations,strict=True):
         native=json.loads(line)
@@ -138,7 +149,7 @@ def offset_matrix(binary, pg):
                 name="val",type="bigint",nullable=True),(sql,report,native)
         elif status=="invalid":
             assert native==[report["diagnostic"]["code"].removeprefix("postgresql.")],(sql,report,native)
-    assert counts["valid"]+counts["invalid"]>=190,counts
+    assert counts == {"valid":49, "invalid":165, "unsupported":0}, counts
     return counts
 
 

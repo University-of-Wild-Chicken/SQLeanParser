@@ -18,7 +18,8 @@ structure EstimatorSetting where
   function : Option OpMemberRef
   deriving Repr, BEq, DecidableEq, Inhabited
 
-inductive OperatorObjectDDL (α : Type) (β : Type := Empty) (γ : Type := Empty) where
+inductive OperatorObjectDDL (α : Type) (β : Type := Empty) (γ : Type := Empty) (δ : Type := Empty) where
+  | dropOperatorDefinitions (guarded cascade : Bool) (targets : List δ)
   | dropAggregateDefinitions (guarded cascade : Bool) (targets : List γ)
   | alterDefinition (command : β)
   | alter (target : OperatorIdentity α) (settings : List EstimatorSetting)

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from check_assurance_cli import EXIT_CODES, invoke
 from check_create_schema_cli import canonical, native
+from check_initial_creation_cli import direct, typed
 from check_plpgsql_body_corpus import SOURCE, statements
 from check_postgresql_cli import connection
 
@@ -19,9 +20,9 @@ def main():
     with connection(parser.parse_args()) as pg, TemporaryDirectory() as directory:
         path = Path(directory) / "invocation.json"
 
-        def compare(source, types, query=None, value=None, state=None, boundary=None, outputs=None):
+        def compare(source, types, query=None, value=None, state=None, boundary=None, outputs=None, context=None, fields=None):
             nonlocal count
-            path.write_text(json.dumps({"tables": [], **({"routineInvocationTypes": types} if types is not None else {})}))
+            path.write_text(json.dumps({"tables": [], **(context or {}), **({"routineInvocationTypes": types} if types is not None else {})}))
             for sql in (source, canonical(source)):
                 assert canonical(sql) == canonical(source)
                 for tier, positive, negative in (("contract","valid","invalid"), ("checked","checked","rejected")):
@@ -31,6 +32,8 @@ def main():
                     assert (out["status"],proc.returncode) == (status,EXIT_CODES[status]), (source, types, tier, out)
                     if boundary or state:
                         assert out["diagnostic"]["code"] == (boundary or "postgresql."+state), out
+                    if fields:
+                        assert {k: out.get(k) for k in fields} == fields, out
                     if outputs:
                         assert [(c["name"],c["type"]) for c in out["routineOutputColumns"]] == outputs, out
                 command = "BEGIN;" + sql.rstrip().rstrip(";") + ";" + (query or "") + ";ROLLBACK"
@@ -64,7 +67,7 @@ def main():
             compare(originals[i], None, state="42P13")
         compare(originals[301], None, boundary="routine_polymorphic_invocation")
         compare(originals[323], ["int4range","integer","numeric"], "SELECT f1(int4range(1,2),1,2.5)",
-                state="42883", boundary="routine_polymorphic_binding")
+                state="42883")
         compare("CREATE FUNCTION test(x anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'",
                 ["text"], "SELECT test('value'::text)", "value")
         compare("CREATE FUNCTION test(x anycompatible,y anycompatible) RETURNS anycompatible LANGUAGE SQL AS 'SELECT $1'",
@@ -72,8 +75,67 @@ def main():
         compare("CREATE FUNCTION test(x anyelement) RETURNS anyelement LANGUAGE SQL RETURN x", ["int"], state="42P13")
         compare("CREATE FUNCTION test(x anyelement, y anycompatible, OUT z anycompatible) RETURNS anyelement "
                 "LANGUAGE plpgsql AS 'BEGIN z := x; END'", ["int","int"], state="42P13")
+        identity = "CREATE FUNCTION mr(x anymultirange) RETURNS anymultirange LANGUAGE SQL AS 'SELECT $1'"
+        compare(identity, ["int4multirange"], "SELECT mr('{[1,4)}'::int4multirange)", "{[1,4)}")
+        compare(identity, ["int4range"], "SELECT mr('[1,4)'::int4range)",
+                state="42883")
+        family = ("CREATE FUNCTION mr(x anycompatiblemultirange,y anycompatible) "
+                  "RETURNS anycompatible LANGUAGE SQL AS 'SELECT $2'")
+        compare(family, ["int4multirange", "smallint"],
+                "SELECT pg_typeof(mr('{}'::int4multirange,2::smallint))", "integer")
+        compare(family, ["int4multirange", "bigint"], "SELECT mr('{}'::int4multirange,2::bigint)",
+                state="42883")
+        compare("CREATE FUNCTION bad(VARIADIC anyelement) RETURNS int LANGUAGE sql AS 'SELECT 1'",
+                ["integer[]"], state="42P13")
+        compare("CREATE FUNCTION packed(VARIADIC anyarray) RETURNS anyelement LANGUAGE sql AS "
+                "'SELECT greatest($1[1],max($1[i])) FROM generate_subscripts($1,1,true) g(i)'",
+                ["integer[]"], "SELECT packed(VARIADIC ARRAY[3,5])", "5")
+        compare("CREATE FUNCTION packed(anyelement,VARIADIC anyarray) RETURNS anyelement LANGUAGE sql AS "
+                "'SELECT greatest($1,max($2[i])) FROM generate_subscripts($2,1,true) g(i)'",
+                ["integer","integer[]"], "SELECT packed(1,VARIADIC ARRAY[3,5])", "5")
+        compare("CREATE FUNCTION greeting(anyelement DEFAULT 'World'::text) RETURNS text LANGUAGE sql AS "
+                "'SELECT $1::text'", ["integer"], "SELECT greeting(),greeting(3)", "World|3")
+        compare("CREATE FUNCTION est(anyelement) RETURNS SETOF anyelement LANGUAGE sql COST 0.125 ROWS 1.75 "
+                "AS 'SELECT $1'", ["integer"], "SELECT est(4)", "4", fields={"plannerCost": 0.125, "plannerRows": 1.75})
+        record = ("CREATE FUNCTION pairs(anyarray) RETURNS SETOF record LANGUAGE sql AS "
+                  "'SELECT i,$1[i] FROM generate_subscripts($1,1) g(i)'")
+        attrs = [{"name": key, "type": "int", "nullable": True} for key in ("position", "item")]
+        compare(record, ["int[]"], "SELECT * FROM pairs(ARRAY[8]) AS t(position int,item int)", "1|8",
+                context={"plpgsqlExpectedRecord": attrs}, outputs=[("position", "int32"), ("item", "int32")])
+        compare(record, ["int[]"], "SELECT * FROM pairs(ARRAY[8]) AS t(position int)",
+                state="42P13", context={"plpgsqlExpectedRecord": attrs[:1]})
+        compare(record, ["int[]"], boundary="routine_signature")
+        # The SQL validator registers the declaration independently of a later
+        # caller's SETOF record descriptor. At invocation each target position
+        # admits assignment casts, including width-limited types.
+        for sql in (record, canonical(record)):
+            native(pg, "BEGIN;" + sql.rstrip(";") + ";ROLLBACK")
+        for fields, declaration, value, state in [
+            (["bigint", "text"], "position bigint,item text", "1|8", None),
+            (["numeric", "numeric"], "position numeric,item numeric", "1|8", None),
+            (["int", "varchar(2)"], "position int,item varchar(2)", "1|8", None),
+            (["int", "bool"], "position int,item bool", None, "42P13"),
+            (["int", "int", "int"], "position int,item int,extra int", None, "42P13"),
+        ]:
+            fields = [dict(name=n, type=t, nullable=True) for n, t in zip(("position", "item", "extra"), fields)]
+            compare(record, ["int[]"], "SELECT * FROM pairs(ARRAY[8]) AS t(" + declaration + ")",
+                    value=value, state=state, context={"plpgsqlExpectedRecord": fields})
+        # The same admissible varchar(2) assignment can fail on a larger value.
+        for sql in (record, canonical(record)):
+            native(pg, "BEGIN;" + sql.rstrip(";") +
+                   ";SELECT * FROM pairs(ARRAY[800]) AS t(position int,item varchar(2));ROLLBACK", "22001")
+        native(pg, "CREATE TYPE public.colour AS ENUM ('red','blue')")
+        enum = {"typeCatalog": {"searchPath": ["pg_catalog","public"], "relations": [],
+                                "enums": [{"schema": "public", "name": "colour", "labels": ["red","blue"]}]}}
+        convert = "CREATE FUNCTION label(anyenum) RETURNS text LANGUAGE plpgsql AS $$BEGIN RETURN $1::text; END$$"
+        compare(convert, ["public.colour"], "SELECT label('blue'::colour)", "blue", context=enum)
+        compare(convert, ["int"], "SELECT label(3)", state="42883")
+        # Unconverted enum inputs must never acquire ordinary text operators.
+        compare(convert.replace("$1::text", "upper($1)"), ["public.colour"], "SELECT label('red'::colour)",
+                state="42883", boundary="routine_polymorphic_types", context=enum)
         # PostgreSQL parses these SQL bodies when validating the declaration.
         # A missing table and an incompatible final column surface only at invocation.
+        path.write_text('{"tables":[]}')
         for body, state, width in [
             ("SELECT $1", None, 1),
             ("SELECT x FROM absent_relation", "42P01", 1),
@@ -81,14 +143,47 @@ def main():
         ]:
             sql = "CREATE FUNCTION deferred_body(x anyelement) RETURNS anyelement LANGUAGE sql AS $$" + body + "$$"
             for form in (sql, canonical(sql)):
-                observed = json.loads(invoke(["--postgres-typed"], stdin=form).stdout)["statements"][0]
+                observed = typed(form)
                 assert observed["definitionBody"]["stage"] == "polymorphic-raw-body"
                 assert observed["definitionBody"]["statementCount"] == width
-                assert observed["static"]["diagnostic"]["code"] == "routine_polymorphic_invocation"
+                creation = observed["static"].copy()
+                pending = creation.pop("bodyAssurance").copy()
+                if state is None:
+                    proof = pending.pop("staticContract")
+                    assert proof["kind"] == "polymorphic" and proof["rule"] == "projection"
+                    assert proof["derivation"]["inputPositions"] == [1] and proof["obligations"]
+                elif state == "42P01":
+                    proof = pending.pop("staticContract")
+                    assert proof["rule"] == "missing-range" and proof["derivation"]["sqlstate"] == state
+                    assert proof["resultTypes"] is None and proof["derivation"]["relation"] == "absent_relation"
+                assert creation["stage"] == "sql-creation" and creation["status"] == "valid"
+                assert creation["outputRoutine"]["args"] == [2283] and creation["outputRoutine"]["result"] == 2283
+                assert pending["stage"] == "sql-body" and pending["status"] == "unsupported"
+                assert pending["diagnostic"]["code"] == "routine_polymorphic_invocation"
+                plain = direct(form)
+                assert plain.pop("creationAssurance") == creation and plain == pending
+                checked = direct(form, level="checked")
+                registration = checked.pop("creationAssurance")
+                assert checked["status"] == "unsupported" and checked["diagnostic"] == pending["diagnostic"]
+                assert registration["status"] == "checked" and registration["stage"] == "sql-creation"
+                assert registration["outputRoutine"] == creation["outputRoutine"]
+                for extra in (["--schema", str(path)], ["--max-depth", "32"]):
+                    for old in (typed(form, extra)["static"], direct(form, extra)):
+                        assert old["status"] == "unsupported" and old["diagnostic"] == pending["diagnostic"]
+                        assert "outputRoutine" not in old and "creationAssurance" not in old
                 native(pg, "BEGIN;" + form + ";ROLLBACK")
                 answer = native(pg, "BEGIN;" + form + ";SELECT deferred_body(12);ROLLBACK", state)
                 if state is None:
                     assert answer == "12"
+                if state == "42P13":
+                    # The very same stored body works at another signature.
+                    assert native(pg, "BEGIN;" + form + ";SELECT deferred_body(false);ROLLBACK") == "t"
+        for name in ("pg_temp.f", "pg_catalog.f", "abs", "_pg_index_position"):
+            sql = f"CREATE FUNCTION {name}(anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'"
+            for form in (sql, canonical(sql)):
+                for old in (typed(form)["static"], direct(form)):
+                    assert old["diagnostic"]["code"] == "routine_polymorphic_invocation"
+                    assert "outputRoutine" not in old and "creationAssurance" not in old
     print(f"Checked {count} original/canonical polymorphic routine outcomes, both assurance tiers, native result "
           "types and values, OUT descriptors, SQLSTATEs and the missing-invocation boundary.")
 

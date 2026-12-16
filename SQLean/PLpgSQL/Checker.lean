@@ -1,6 +1,7 @@
 import SQLean.MaterializationContract.Checker
 import SQLean.ExplainContract
 import SQLean.PostgresGrammar
+import SQLean.AdvancedParser
 import SQLean.ForeignTableContract.Checker
 import SQLean.ExtensionContract.Checker
 import SQLean.CallableDefinitionContract.Checker
@@ -28,21 +29,188 @@ private def bindingFailure : BindIssue → Failure
   | .missingParameter => invalid "postgresql.42P02" "Undefined PL/pgSQL positional parameter"
   | .unsupported => unsupported "plpgsql_query_expression" "Embedded SQL needs additional PL/pgSQL binding rules"
 
+/-- Transform the leftmost ordinary FROM item before the remaining join
+sources and the target list. Do not infer absence of a system relation,
+a CTE or an implicitly qualified temporary object from a table catalog. -/
+private def firstTable? : Advanced.From → Option Advanced.From
+  | .join _ left _ _ => firstTable? left
+  | t@(.table name _ _ schema) =>
+    if (schema.isNone || schema == some "public") && !needsSystemSource t && localNameValid name then some t else none
+  | _ => none
+
+private def checkLeadingTable (fuel : Nat) (profile : Profile) (ctx : Context) (source : Option Advanced.From) :
+    Except Failure Unit := do
+  let some t := source.bind firstTable? | return
+  if let .error (.invalid d) := checkSource fuel profile ctx.readCatalog [] [] (some t) then
+    if d.code == "relation_binding" then throw (.invalid d)
+
+private def scopeGap := unsupported "plpgsql_cte_binding" "A nested SQL scope needs additional PL binding rules"
+
+/-- The general binder traverses an expression before SQL analysis. For
+a lexical collision in the new nested scopes, independently type a completed
+left operand before reporting an ambiguity to its right. Do not claim an
+error order for expressions with a different transformation order. -/
+private def checkBindingPrefix (profile : Profile) (ctx : Context) (locals : Locals) (env : CTEEnv)
+    (scope : Scope) : Nat → Advanced.Expr → Except Failure Unit
+  | 0, _ => throw exhausted
+  | fuel+1, e => do
+    match boundScopedTerm ctx locals scope e with
+    | .ok sql =>
+      let params := queryParams ctx locals
+      let _ ← checkCompleteExprCore (QueryValid profile ctx.readCatalog params) env
+        (checkExpressionSubquery (fuel+1) profile ctx.readCatalog params env)
+        (fuel+1) profile params scope sql
+    | .error .ambiguous =>
+      match e with
+      | .column .. => throw (bindingFailure .ambiguous)
+      | .binary _ l r | .concat l r =>
+        checkBindingPrefix profile ctx locals env scope fuel l
+        checkBindingPrefix profile ctx locals env scope fuel r
+      | .unary _ inner | .isNull inner _ | .cast inner _ =>
+        checkBindingPrefix profile ctx locals env scope fuel inner
+      | _ => throw (bindingFailure .unsupported)
+    | .error issue => throw (bindingFailure issue)
+
+private def checkProjectionPrefix (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals)
+    (env : CTEEnv) (scope : Scope) (s : Advanced.Select) : Except Failure Unit := do
+  for item in s.items do
+    match item with
+    | .expression e _ => checkBindingPrefix profile ctx locals env scope fuel e
+    | .all .. =>
+      let _ ← checkReturningIn fuel profile ctx.readCatalog (queryParams ctx locals) env scope [item]
+  if let some e := s.whereClause then checkBindingPrefix profile ctx locals env scope fuel e
+  throw (bindingFailure .unsupported)
+
+/-- Check child ON clauses before the parent and check namespace collisions
+before resolving lexical references inside the current predicate. -/
+private def checkScopedJoin (profile : Profile) (ctx : Context) (locals : Locals) (env : CTEEnv) :
+    Nat → (tree : Advanced.From) →
+    Except Failure {pair : Advanced.From × Scope // ScopedJoin profile ctx locals env tree pair.1 pair.2}
+  | 0, _ => throw exhausted
+  | fuel+1, .table n a cs ns => do
+    let src := Advanced.From.table n a cs ns
+    let checked ← checkSource (fuel+1) profile ctx.readCatalog (queryParams ctx locals) env (some src)
+    return ⟨(src,checked.scope),.table checked.valid⟩
+  | fuel+1, .join kind l r cond => do
+    let left ← checkScopedJoin profile ctx locals env fuel l
+    let right ← checkScopedJoin profile ctx locals env fuel r
+    unless JoinAliasesDistinct left.val.2 right.val.2 do
+      throw (invalid "postgresql.42712" "A relation name occurs twice in the same join namespace")
+    match binding : bindJoinCondition ctx locals (left.val.2 ++ right.val.2) cond with
+    | .error issue =>
+      if issue == .ambiguous then
+        if let .on e := cond then checkBindingPrefix profile ctx locals env (left.val.2 ++ right.val.2) (fuel+1) e
+      throw (bindingFailure issue)
+    | .ok bound =>
+      let src := Advanced.From.join kind left.val.1 right.val.1 bound
+      let checked ← checkSource (fuel+1) profile ctx.readCatalog (queryParams ctx locals) env (some src)
+      return ⟨(src,checked.scope),.join left.property right.property binding checked.valid⟩
+  | _+1, _ => throw (bindingFailure .unsupported)
+
+private def checkScopedBody (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (env : CTEEnv)
+    (q : Advanced.Query) : Except Failure {cols // ScopedBody profile ctx locals env q cols} := do
+  let params := queryParams ctx locals
+  match shape : rowSelect? q with
+  | none =>
+    match binding : boundValues ctx locals q with
+    | .error .unsupported => throw scopeGap
+    | .error issue => throw (bindingFailure issue)
+    | .ok sql =>
+      let checked ← checkQueryIn fuel profile ctx.readCatalog params env sql
+      return ⟨checked.output,.values binding checked.valid⟩
+  | some s =>
+    match binding : boundRowSource ctx locals s.source with
+    | .ok src =>
+      let source ← checkSource fuel profile ctx.readCatalog params env src
+      match bound : boundQuery ctx locals source.scope q {s with source := src} with
+      | .error issue =>
+        if issue == .ambiguous then checkProjectionPrefix fuel profile ctx locals env source.scope s
+        throw (bindingFailure issue)
+      | .ok sql =>
+        let checked ← checkQueryIn fuel profile ctx.readCatalog params env sql
+        return ⟨checked.output,.simple shape binding source.valid bound checked.valid⟩
+    | .error .unsupported =>
+      match from_ : s.source with
+      | some (.join k l r c) =>
+        let source ← checkScopedJoin profile ctx locals env fuel (.join k l r c)
+        match bound : boundQuery ctx locals source.val.2 q {s with source := some source.val.1} with
+        | .error issue =>
+          if issue == .ambiguous then checkProjectionPrefix fuel profile ctx locals env source.val.2 s
+          throw (bindingFailure issue)
+        | .ok sql =>
+          let checked ← checkQueryIn fuel profile ctx.readCatalog params env sql
+          return ⟨checked.output,.joined shape from_ source.property bound checked.valid⟩
+      | _ => throw (bindingFailure .unsupported)
+    | .error issue => throw (bindingFailure issue)
+
+private def checkScopedBindings (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (env : CTEEnv) :
+    (ctes : List Advanced.CTE) → Except Failure {final // ScopedBindings profile ctx locals env ctes final}
+  | [] => pure ⟨env,.nil⟩
+  | ⟨n,q,aliases,opts⟩ :: cs => do
+    let ⟨ordinary⟩ ← requireProof (opts.traversal = false) scopeGap
+    let body ← checkScopedBody fuel profile ctx locals env q
+    let ⟨labels⟩ ← requireProof (ColumnAliasesValid aliases body.val)
+      (invalid "postgresql.42P10" "WITH column names exceed the available output columns")
+    let tail ← checkScopedBindings fuel profile ctx locals (⟨n,renameOutput aliases body.val,.ordinary⟩ :: env) cs
+    return ⟨tail.val,.cons ordinary body.property labels tail.property⟩
+
+private def checkScopedRows (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (q : Advanced.Query) :
+    Except Failure {output // RowsValid profile ctx locals q output} := do
+  let ⟨exact⟩ ← requireProof (exactSlots ctx locals = true) scopeGap
+  let ⟨ordinary⟩ ← requireProof (q.recursive = false) scopeGap
+  let ⟨names⟩ ← requireProof (CTENamesValid q.ctes) (invalid "postgresql.42712" "Duplicate WITH query name")
+  let env ← checkScopedBindings fuel profile ctx locals [] q.ctes
+  let body ← checkScopedBody fuel profile ctx locals env.val (withoutWith q)
+  return ⟨body.val,.scoped exact ordinary names env.property body.property⟩
+
 private def checkRows (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (q : Advanced.Query) :
     Except Failure {output // RowsValid profile ctx locals q output} := do
   if !q.ctes.isEmpty then
-    let closed ← requireProof (closedRowQuery ctx locals fuel q = true)
-      (unsupported "plpgsql_cte_binding" "A nested SQL scope may bind a PL variable or needs another expression rule")
-    let child ← CTERowsContract.check profile ctx.readCatalog [] none q fuel
-    return ⟨child.output,.cte closed.down child⟩
+    if closed : closedRowQuery ctx locals fuel q then
+      let child ← CTERowsContract.check profile ctx.readCatalog [] none q fuel
+      return ⟨child.output,.cte closed child⟩
+    return ← checkScopedRows fuel profile ctx locals q
+  let ⟨exact⟩ ← requireProof (exactSlots ctx locals = true)
+    (unsupported "plpgsql_query_slots" "Variable type cannot be represented as an exact SQL bind parameter")
+  let params := queryParams ctx locals
   match shape : rowSelect? q with
-  | none => throw (unsupported "plpgsql_query_shape" "Embedded SELECT requires a supported projection over ordinary relations or a recognized function source")
-  | some s =>
-    let ⟨exact⟩ ← requireProof ((slots ctx locals).all (fun (_,v) => concreteType v.type.base.dataType == some v.type.base) = true)
-      (unsupported "plpgsql_query_slots" "Variable type cannot be represented as an exact SQL bind parameter")
-    let params := queryParams ctx locals
-    match sourceBound : boundRowSource ctx locals s.source with
+  | none =>
+    match grouped : projectedGroups? q with
+    | none => pure ()
+    | some s =>
+      unless groupSource ctx locals s do
+        throw (unsupported "plpgsql_query_shape" "Grouped JOIN conditions require closed relation references")
+      let source ← checkSource fuel profile ctx.readCatalog params [] s.source
+      match bound : boundProjectedGroups ctx locals source.scope q s with
+      | .error .unsupported =>
+        if ordinary : (s.source matches some (.table ..)) = true then
+          match analyzed : groupProjection ctx locals source.scope q s with
+          | .ok plan =>
+            if different : distinctGroupSlots ctx locals source.scope plan = true then
+              if let .ok projected := checkTopLevelQuery fuel profile ctx.readCatalog params plan.projection then
+                let proof : UnmatchedGroup profile ctx locals q := ⟨s,grouped,ordinary,exact,source.scope,_,
+                  source.valid,plan,analyzed,different,projected.output,projected.uses,projected.valid⟩
+                throw (.invalid proof.issue)
+          | _ => pure ()
+        throw (unsupported "plpgsql_query_shape" "The grouped projection needs additional grouping or alias resolution")
+      | .error issue => throw (bindingFailure issue)
+      | .ok sql =>
+        let checked ← checkTopLevelQuery fuel profile ctx.readCatalog params sql
+        return ⟨checked.output, .projected grouped exact source.valid bound checked.valid⟩
+    unless (q.body matches .values _) do
+      if let .select s := q.body then checkLeadingTable fuel profile ctx s.source
+      throw (unsupported "plpgsql_query_shape" "Embedded SELECT requires a supported projection over ordinary relations or a recognized function source")
+    match binding : boundValues ctx locals q with
     | .error issue => throw (bindingFailure issue)
+    | .ok sql =>
+      let checked ← checkTopLevelQuery fuel profile ctx.readCatalog params sql
+      return ⟨checked.output, .values exact binding checked.valid⟩
+  | some s =>
+    match sourceBound : boundRowSource ctx locals s.source with
+    | .error issue =>
+      checkLeadingTable fuel profile ctx s.source
+      if s.source matches some (.join ..) then return ← checkScopedRows fuel profile ctx locals q
+      throw (bindingFailure issue)
     | .ok from_ =>
       let source ← checkSource fuel profile ctx.readCatalog params [] from_
       match bound : boundQuery ctx locals source.scope q {s with source := from_} with
@@ -68,16 +236,56 @@ private def checkQueryValue (fuel : Nat) (profile : Profile) (ctx : Context) (lo
 
 private def checkScalarBase (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (expr : Advanced.Expr) :
     Except Failure {type // ScalarValid profile ctx locals expr type} := do
-  match result : scalarBinding ctx expr with
+  if startsWithUnassigned ctx expr then throw (invalid "postgresql.55000" "Cannot read a field of an unassigned RECORD")
+  match result : scalarBinding ctx expr locals with
   | .ok sql =>
-    have lowered : scalarSQL ctx expr = some sql := by simp [scalarSQL, result, Except.toOption]
+    have lowered : scalarSQL ctx expr locals = some sql := by simp [scalarSQL, result, Except.toOption]
     let child := checkExpressionSubquery fuel profile [] []
     let value ← checkCompleteExprCore _ [] child fuel profile [] (expressionScope ctx locals) sql
     if empty : value.uses = [] then
       return ⟨value.type, .typed lowered (empty ▸ value.valid) value.collationValid⟩
     else throw (invalid "plpgsql_parameter" "An anonymous block has no routine parameters")
   | .error .missingField => throw (invalid "postgresql.42703" "Cursor record has no field with this name")
+  | .error .missingParameter => throw (bindingFailure .missingParameter)
   | .error _ => throw (unsupported "plpgsql_expression" "This expression needs additional PL/pgSQL binding or scalar rules")
+
+/-- A supported array read reaches the dimensionality limit only after
+the entire index list transforms. For an assignment the right-hand
+expression is transformed before the destination index list. Assignment
+coercion of that value is a later, independent operation. -/
+inductive DimensionLimit (profile : Profile) (ctx : Context) (locals : Locals)
+    (indices : List Advanced.Subscript) : Prop where
+  | read (container : ScalarValid profile ctx locals base (some ⟨.array ty,n⟩))
+      (bounds : ArrayBounds profile ctx locals (boundExpressions indices))
+      (many : 6 < indices.length)
+  | write (destination : arrayTarget ctx locals name field = .ok array)
+      (source : ScalarValid profile ctx locals e t)
+      (bounds : ArrayBounds profile ctx locals (boundExpressions indices))
+      (many : 6 < indices.length)
+
+theorem DimensionLimit.excess {profile ctx locals indices}
+    (h : DimensionLimit profile ctx locals indices) : 6 < indices.length := by
+  cases h with
+  | read _ _ many => exact many
+  | write _ _ _ many => exact many
+
+private def dimensionError {profile ctx locals indices}
+    (_proof : DimensionLimit profile ctx locals indices) : Failure :=
+  invalid "postgresql.54000" "Array references permit at most six adjacent dimensions"
+
+private def checkArrayBoundsWith (profile : Profile) (ctx : Context) (locals : Locals) (excess : Bool)
+    (checkOne : (e : Advanced.Expr) → Except Failure {t // ScalarValid profile ctx locals e t}) :
+    (es : List Advanced.Expr) → Except Failure (PLift (ArrayBounds profile ctx locals es))
+  | [] => pure ⟨.nil⟩
+  | e :: es => do
+    let value ← checkOne e
+    let gap := if excess && value.val.any (fun t => t.base == .bool || t.base == .text) then
+        invalid "postgresql.42804" "The array index has no assignment cast to integer"
+      else unsupported "plpgsql_subscript_bound" "Array subscript assignment needs a supported cast to integer"
+    let fits ← requireProof (subscriptBoundSignature (scalarInput e value.val) = true) gap
+    let input ← SelectContract.checkLiteralInputs (commonLiteralInputs .int32 [functionStringLiteral e])
+    let rest ← checkArrayBoundsWith profile ctx locals excess checkOne es
+    return ⟨.cons value.property fits.down input.property rest.down⟩
 
 private def checkInputsWith (p : Profile) (ctx : Context) (locals : Locals)
     (checkOne : (e : Advanced.Expr) → Except Failure {t // ScalarValid p ctx locals e t}) :
@@ -99,7 +307,33 @@ private def checkScalar : (fuel : Nat) → (profile : Profile) → (ctx : Contex
     | .scalarQuery q =>
       let checked ← checkQueryValue fuel profile ctx locals q
       return ⟨some checked.val,form.symm ▸ ScalarValid.queryValue checked.property⟩
+    | .subscript base indices =>
+      if many : 6 < indices.length then
+        let container ← checkScalar fuel profile ctx locals base
+        match shape : container.val with
+        | some ⟨.array _,_⟩ =>
+          let bounds ← checkArrayBoundsWith profile ctx locals true
+            (checkScalar fuel profile ctx locals) (boundExpressions indices)
+          throw (dimensionError (.read (shape ▸ container.property) bounds.down many))
+        | _ => pure ()
+      checkScalarBase (fuel+1) profile ctx locals expr
+    | .isNull e _ =>
+      match row : ctx.returnedRow? e with
+      | some _ => return ⟨_,form.symm ▸ ScalarValid.recordNull row⟩
+      | none => checkScalarBase (fuel+1) profile ctx locals expr
+    | .exists q =>
+      if let .select s := q.body then
+        if s.source.any needsSystemSource then throw (unsupported "plpgsql_expression" "EXISTS requires system relation metadata")
+      let rows ← checkRows fuel profile ctx locals q
+      return ⟨_,form.symm ▸ ScalarValid.existsRows rows.property⟩
+    | .cast arg target =>
+      match cast : triggerCast? ctx locals arg target with
+      | some t => return ⟨some t, form.symm ▸ ScalarValid.triggerCast cast⟩
+      | none => checkScalarBase (fuel+1) profile ctx locals expr
     | .call name args =>
+      match call : triggerCall? ctx locals name args with
+      | some t => return ⟨some t, form.symm ▸ ScalarValid.triggerCall call⟩
+      | none => pure ()
       match supplied : ctx.registry with
       | some reg =>
         if (CallContract.functionCall? reg name args).isSome then
@@ -114,7 +348,20 @@ private def checkScalar : (fuel : Nat) → (profile : Profile) → (ctx : Contex
           | _ => throw (unsupported "function_result" "A scalar expression needs a scalar result")
         else if CallContract.hasVisibleFunctionName reg name then
           throw (unsupported "function_binding" "Visible candidates require additional function argument binding rules")
-      | none => pure ()
+      | none =>
+        if fn : builtinName name = some "row_to_json" then
+          match operands : args with
+          | [e] =>
+            match row : ctx.returnedRow? e with
+            | some _ => return ⟨_,form.symm ▸ operands.symm ▸ ScalarValid.recordJson supplied fn row⟩
+            | none => pure ()
+          | _ => pure ()
+        if name == ["array_position"] || name == ["pg_catalog","array_position"] ||
+            name == ["parse_ident"] || name == ["pg_catalog","parse_ident"] then
+          let inputs ← checkInputsWith profile ctx locals (checkScalar fuel profile ctx locals) args
+          match h : localBuiltin? name inputs.val with
+          | some t => return ⟨some t,form.symm ▸ ScalarValid.localBuiltin supplied inputs.property h⟩
+          | none => pure ()
       checkScalarBase (fuel+1) profile ctx locals expr
     | _ => checkScalarBase (fuel+1) profile ctx locals expr
 
@@ -124,7 +371,14 @@ private def callInputs (fuel : Nat) (p : Profile) (ctx : Context) (locals : Loca
 private def checkFormatArguments (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) :
     (args : List Advanced.Expr) → Except Failure (PLift (FormatArguments profile ctx locals args))
   | [] => pure ⟨.nil⟩
+  | .row fields :: tail => do
+    let width ← requireProof (fields.length ≤ 1664)
+      (unsupported "plpgsql_format_row" "The RAISE row exceeds the supported tuple width")
+    let typed ← callInputs fuel profile ctx locals fields
+    return ⟨.rowConstructor width.down typed.property (← checkFormatArguments fuel profile ctx locals tail).down⟩
   | head :: tail => do
+    if record : formatRecord ctx locals head then
+      return ⟨.record record (← checkFormatArguments fuel profile ctx locals tail).down⟩
     let typed ← checkScalar fuel profile ctx locals head
     return ⟨.cons typed.property (← checkFormatArguments fuel profile ctx locals tail).down⟩
 
@@ -166,18 +420,18 @@ private def checkRaiseOptions (fuel : Nat) (profile : Profile) (ctx : Context) (
     let tail ← checkRaiseOptions fuel profile ctx locals (nextRaiseOptions seen key e) rest
     return ⟨.cons typed.property nonnull fresh code tail.down⟩
 
-private def checkArrayBounds (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) :
-    (es : List Advanced.Expr) → Except Failure (PLift (ArrayBounds profile ctx locals es))
-  | [] => pure ⟨.nil⟩
-  | e :: es => do
-    let value ← checkScalar fuel profile ctx locals e
-    let fits ← requireProof (subscriptBoundSignature (scalarInput e value.val) = true)
-      (unsupported "plpgsql_subscript_bound" "Array subscript assignment needs a supported cast to integer")
-    return ⟨.cons value.property fits.down (← checkArrayBounds fuel profile ctx locals es).down⟩
-
 private def checkValue (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (target : ExactType)
     (expr : Advanced.Expr) : Except Failure (PLift (ValueFits profile ctx locals target expr)) := do
   let typed ← checkScalar fuel profile ctx locals expr
+  if site : ctx.activeTable.isSome = true then
+    if stock : ctx.registry = none then
+      if text : target.base = .text then
+        match src : typed.val with
+        | some t =>
+          if scalar : [ScalarType.smallInt,.int32,.int64,.catalogAtom .oid,.catalogAtom .regclass].contains t.base = true then
+            if nulls : (target.nullable || !t.nullable) = true then
+              return ⟨.triggerOutput site stock (src ▸ typed.property) scalar text nulls⟩
+        | none => pure ()
   let cast ← requireProof (valueAssignable expr typed.val target.base = true)
     (unsupported "plpgsql_assignment_cast" "The variable assignment needs another PostgreSQL conversion")
   let nulls ← requireProof ((target.nullable || !ExprType.nullable typed.val) = true)
@@ -185,12 +439,46 @@ private def checkValue (fuel : Nat) (profile : Profile) (ctx : Context) (locals 
      else unsupported "plpgsql_nullable_value" "The expression may be NULL for a NOT NULL variable")
   return ⟨.typed typed.property cast.down nulls.down⟩
 
+private def checkBoundMerge (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (m : Merge) :
+    Except Failure {lowered : SelectContract.ParameterEnv × Merge //
+      MergeBinding profile ctx locals m lowered.1 lowered.2} := do
+  if proof : closedMerge ctx locals fuel m then return ⟨([], m), .closed proof⟩
+  let gap := unsupported "plpgsql_merge_binding" "A MERGE reference may bind a procedural variable"
+  let ⟨catalog⟩ ← requireProof (ctx.transitionTables.isEmpty && ctx.readViews.isEmpty) gap
+  let ⟨exact⟩ ← requireProof (exactSlots ctx locals = true) gap
+  let params := queryParams ctx locals
+  let target ← checkSource fuel profile ctx.catalog params [] (some (.table m.table m.alias [] m.schema))
+  let ⟨closed⟩ ← requireProof (target.uses = []) gap
+  let inner ← checkSource fuel profile ctx.catalog params [] (mergeInnerSource m.source)
+  match sourceBound : boundMergeSource ctx locals inner.scope m.source with
+  | .error .unsupported => throw gap
+  | .error issue => throw (bindingFailure issue)
+  | .ok usingSource =>
+    let source ← checkSource fuel profile ctx.catalog params [] (some usingSource)
+    if MutationContract.mergeSourceName usingSource == some (m.alias.getD m.table) then
+      throw (invalid "duplicate_relation_alias" "MERGE target and source cannot have the same relation name")
+    match predicate : boundMergeOn ctx locals target.scope source.scope m with
+    | .error .unsupported => throw gap
+    | .error issue => throw (bindingFailure issue)
+    | .ok join =>
+      -- Transform ON before diagnosing a conflicting variable in a WHEN arm.
+      let _ ← MutationContract.checkMergeJoin fuel profile ctx.catalog params [] (target.scope ++ source.scope) join
+      match binding : boundMerge ctx locals target.scope source.scope m usingSource join with
+      | .error problem =>
+        let earlier := {m with source := usingSource, on := join, clauses := problem.prior}
+        let _ ← MutationContract.analyzeIn fuel profile ctx.catalog params [] (.merge earlier)
+        if problem.issue == .unsupported then throw gap
+        throw (bindingFailure problem.issue)
+      | .ok sql =>
+        return ⟨(params, sql), .checked catalog exact (closed ▸ target.valid) inner.valid
+          sourceBound source.valid predicate binding⟩
+
 private def checkMutationBase (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (cmd : WithBody) :
     Except Failure {output // MutationValid profile ctx locals cmd output} := do
   match target : mutationTarget? cmd with
   | none => throw (invalid "plpgsql_mutation" "Expected an INSERT, UPDATE or DELETE command")
   | some relation =>
-    let ⟨exact⟩ ← requireProof ((slots ctx locals).all (fun (_,v) => concreteType v.type.base.dataType == some v.type.base) = true)
+    let ⟨exact⟩ ← requireProof (exactSlots ctx locals = true)
       (unsupported "plpgsql_query_type" "Embedded mutation requires representable PL parameter types")
     let params := queryParams ctx locals
     let source ← checkSource fuel profile ctx.catalog params [] (some relation)
@@ -243,6 +531,21 @@ private def checkRowTargets (locals : Locals) (emptyNull : Bool) :
       return ⟨.cons binding write cast nulls (← checkRowTargets locals emptyNull cs ns).down⟩
   | _, _ => throw (unsupported "plpgsql_query_width" "Row assignment requires matching projection and variable counts")
 
+private def checkProjection (ctx : Context) (locals : Locals) (emptyNull : Bool)
+    (cols : List OutputColumn) (targets : List Name) :
+    Except Failure (PLift (ProjectedTargets ctx locals emptyNull cols targets)) := do
+  if policy : ctx.strictMultiAssignment = false then
+    if excess : targets.length < cols.length then
+      let fields ← checkRowTargets locals emptyNull (cols.take targets.length) targets
+      return ⟨.truncate policy excess fields.down⟩
+    if missing : cols.length < targets.length then
+      let fields ← checkRowTargets locals emptyNull cols (targets.take cols.length)
+      let writable ← requireProof ((targets.drop cols.length).all (fun n =>
+        (locals.find? (·.name == n)).any fun v => !v.constant && v.type.nullable) = true)
+        (unsupported "plpgsql_query_width" "An absent query field requires a writable nullable destination")
+      return ⟨.pad policy missing fields.down writable.down⟩
+  return ⟨.exact (← checkRowTargets locals emptyNull cols targets).down⟩
+
 private def checkInto (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (mayMiss : Bool) :
     (values : List Advanced.Expr) → (targets : List Name) →
     Except Failure (PLift (IntoAssignments profile ctx locals mayMiss values targets))
@@ -287,7 +590,7 @@ private def checkDeclarations (profile : Profile) (ctx : Context) :
     let name ← requireProof (localNameValid decl.name = true) (invalid "plpgsql_local_name" "Invalid variable name")
     let fresh ← requireProof (decl.name ∉ seen) (invalid "plpgsql_duplicate" "Duplicate declaration in one block")
     let wf ← requireProof (DataTypeWellFormed decl.type) (invalid "plpgsql_local_type" "Invalid variable type modifiers")
-    match ht : RoutineContract.routineType decl.type with
+    match ht : localScalarType decl.type with
     | none => throw (unsupported "plpgsql_local_type" "The variable type requires additional PostgreSQL type rules")
     | some type =>
       let init ← checkInitializer fuel profile ctx locals ⟨type, !decl.notNull⟩ decl.initializer
@@ -308,9 +611,57 @@ private structure DynamicResult (profile : Profile) (ctx : Context) (locals : Lo
   output : List OutputColumn
   valid : DynamicValid profile ctx locals command args tuples output
 
+private def checkBatchPrefix (fuel : Nat) (profile : Profile) (ctx : Context)
+    (types : List ExactType) (mode : PLDestination) :
+    (cs : List WithBody) → Except Failure (PLift (BatchPrefix profile ctx types mode cs))
+  | [] => pure ⟨.nil⟩
+  | cmd :: tail => do
+    let sql ← WithContract.analyze fuel profile ctx.catalog (usingParameters types) [] cmd
+    let ⟨numbered⟩ ← requireProof (∀ p ∈ sql.uses, NumberedPositive p)
+      (invalid "plpgsql_dynamic_parameter" "Dynamic SQL uses numbered PostgreSQL parameters")
+    let receiver ← (show Except Failure (PLift (mode = .returnRows →
+        WithContract.readable cmd = true ∧ ctx.acceptsDynamicSet sql.output = true)) from do
+      if returns : (mode matches .returnRows) then
+        let ⟨rows⟩ ← requireProof (WithContract.readable cmd = true)
+          (invalid "postgresql.42601" "RETURN QUERY requires every command to return rows")
+        let ⟨fits⟩ ← requireProof (ctx.acceptsDynamicSet sql.output = true)
+          (invalid "plpgsql_dynamic_result" "Every RETURN QUERY result must match the SETOF output")
+        return ⟨fun _ => ⟨rows,fits⟩⟩
+      else return ⟨fun h => False.elim (returns (by rw [h]))⟩)
+    let rest ← checkBatchPrefix fuel profile ctx types mode tail
+    return ⟨.cons sql.valid numbered receiver.down rest.down⟩
+
 private def checkDynamic (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals)
+    (destination : Option PLDestination)
     (args : List Advanced.Expr) : (cmd : PLCommand) → Except Failure (DynamicResult profile ctx locals cmd args)
-  | .runtime _ => .error (unsupported "plpgsql_dynamic_sql" "The command text requires runtime evaluation or another SQL template grammar")
+  | .runtime .null => .error (invalid "postgresql.22004" "An EXECUTE query string cannot be null")
+  | .runtime (.literal (.text sql)) => do
+    if blank : emptyDynamicText sql then
+      let values ← checkUsing fuel profile ctx locals args
+      return ⟨false,[],.empty blank values.property⟩
+    if let some code := PostgresGrammar.routineBodyError? sql then
+      let _ ← checkUsing fuel profile ctx locals args
+      throw (invalid ("postgresql." ++ code) "The dynamic SQL literal fails raw parsing at invocation")
+    -- SELECT INTO inside the SQL string is a table-creating command.
+    -- SPI analyzes the SELECT (with USING parameters, without lexical PL
+    -- names) before rejecting the command according to the execution mode.
+    if let .ok (.selectInto target q) := Advanced.parse sql then
+      if let some s := rowSelect? q then
+        if target.relation.database.isNone && !s.source.any needsSystemSource then
+          let values ← checkUsing fuel profile ctx locals args
+          let _ ← checkTopLevelQuery fuel profile ctx.readCatalog (usingParameters values.val) q
+          match destination with
+          | none => throw (invalid "postgresql.42P11" "Cannot open SELECT INTO as a cursor")
+          | some .returnRows => throw (invalid "postgresql.42601" "SELECT INTO does not return tuples")
+          | some _ => throw (invalid "postgresql.0A000" "EXECUTE of SELECT INTO is not implemented")
+    throw (unsupported "plpgsql_dynamic_sql" "This literal requires another SQL template grammar")
+  | .batch first middle last => do
+    -- EXECUTE with a destination uses executeBatch below. A cursor
+    -- analyzes all commands before enforcing the single-plan restriction.
+    let values ← checkUsing fuel profile ctx locals args
+    let _ ← checkBatchPrefix fuel profile ctx values.val .discard (first :: (middle ++ [last]))
+    throw (invalid "postgresql.42P11" "A cursor cannot open a multi-command plan")
+  | .runtime _ => .error (unsupported "plpgsql_dynamic_sql" "The command text requires runtime evaluation")
   | .template cmd => do
     let values ← checkUsing fuel profile ctx locals args
     let sql ← WithContract.analyze fuel profile ctx.catalog (usingParameters values.val) [] cmd
@@ -341,7 +692,7 @@ private def checkIterationRows (fuel : Nat) (profile : Profile) (ctx : Context) 
     let returns ← requireProof (row.val ≠ []) (invalid "postgresql.42P11" "Cannot open a mutation without RETURNING as a cursor")
     return ⟨row.val,.write row.property returns.down⟩
   | .dynamic cmd args => do
-    let sql ← checkDynamic fuel profile ctx locals args cmd
+    let sql ← checkDynamic fuel profile ctx locals none args cmd
     let ⟨tuples⟩ ← requireProof (sql.tuples = true) (invalid "postgresql.42P11" "A cursor requires a row-producing command")
     return ⟨sql.output,.dynamic (tuples ▸ sql.valid)⟩
   | .plan opts q => do
@@ -408,17 +759,17 @@ private def checkBlockDeclarations (profile : Profile) : (fuel : Nat) → (ctx :
       let tail ← checkBlockDeclarations profile fuel (ctx.afterScalar d entry) (withLocalCollation head.val n entry) (n :: seen) ds
       return ⟨tail.val,.specified ordinary.down resolved head.property tail.property⟩
   | fuel + 1, ctx, locals, seen, .typeRef n parts constant notNull init override :: ds => do
-    match ref : localTypeRef ctx locals parts with
+    match ref : localTypeRef profile ctx locals parts with
     | .error .missingColumn => throw (invalid "postgresql.42601" "Referenced %TYPE column does not exist")
-    | .error .collation => throw (unsupported "plpgsql_type_collation" "%TYPE with a nondefault source collation needs a collated PL slot")
+    | .error .collation => throw (unsupported "plpgsql_type_collation" "%TYPE requires the source collation identity and its exact SQL name")
     | .error .unknown => throw (unsupported "plpgsql_type_reference" "%TYPE requires a known scalar or a represented table column")
-    | .ok base =>
+    | .ok (base,inherited) =>
       let decl := typeRefDecl n base constant notNull init
       let head ← checkDeclarations profile ctx (fuel+1) locals seen [decl]
-      match resolution : localCollation profile base.dataType override with
+      match resolution : localCollation profile (slotDataType base) override with
       | .error code => throw (invalid code "A collated %TYPE declaration requires a visible collation and a collatable type")
       | .ok explicit =>
-        let entry := explicit.orElse (fun _ => typeRefInherited ctx locals parts)
+        let entry := explicit.orElse (fun _ => inherited)
         let tail ← checkBlockDeclarations profile fuel (ctx.afterScalar decl entry) (withLocalCollation head.val n entry) (n::seen) ds
         return ⟨tail.val,.typeRef ref resolution rfl head.property tail.property⟩
   | fuel + 1, ctx, locals, seen, .scalar d :: ds => do
@@ -429,7 +780,7 @@ private def checkBlockDeclarations (profile : Profile) : (fuel : Nat) → (ctx :
       return ⟨tail.val,.constantRecord decl fresh.down shape.down tail.property⟩
     match type : d.type with
     | ⟨.named schema table,[]⟩ =>
-      if nominal : RoutineContract.routineType d.type = none then
+      if nominal : localScalarType d.type = none then
         match source : ctx.compositeRow? schema table with
         | none => pure ()
         | some cols =>
@@ -513,13 +864,18 @@ private def checkCursorAction (fuel : Nat) (profile : Profile) (ctx : Context) (
     simpleDestinations ctx targets
     return ⟨.fetch single (← checkMotion fuel profile ctx locals m).down (← checkRowTargets locals true cols targets).down⟩
 
-private def checkGuard (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) :
-    (condition : Option Advanced.Expr) → Except Failure (PLift (GuardValid profile ctx locals condition))
+private def conditionFailure (procedural : Bool) (expr : Advanced.Expr) : Failure :=
+  if (expr matches .literal (.text _)) || (procedural && (expr matches .literal (.int _))) then
+    invalid "postgresql.22P02" "The literal fails PL/pgSQL Boolean input"
+  else unsupported "plpgsql_condition_cast" "The condition needs another Boolean conversion"
+
+private def checkGuard (procedural : Bool) (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) :
+    (condition : Option Advanced.Expr) → Except Failure (PLift (GuardValid procedural profile ctx locals condition))
   | none => .ok ⟨.none⟩
   | some expr => do
     let value ← checkScalar fuel profile ctx locals expr
-    if boolean : acceptsBase .bool value.val then return ⟨.some value.property boolean⟩
-    else throw (unsupported "plpgsql_condition_cast" "The condition needs another PL/pgSQL cast to boolean")
+    if boolean : conditionFits procedural expr value.val then return ⟨.some value.property boolean⟩
+    else throw (conditionFailure procedural expr)
 
 private def allActions (valid : PLProgram → Prop) (checkAction : (a : PLProgram) → Except Failure (PLift (valid a))) :
     (xs : List PLProgram) → Except Failure (PLift (∀ a ∈ xs, valid a))
@@ -538,6 +894,19 @@ private def checkAssignedRow (ctx : Context) (name : Name) (cols : List OutputCo
   match assignedRow? ctx name cols with
   | some after => .ok ⟨after,rfl⟩
   | none => .error (unsupported "plpgsql_record_assignment" "Record assignment needs compatible columns and a stable field descriptor")
+
+private def checkRowAssignment (ctx : Context) (n : Name) (cols : List OutputColumn) (next : PLProgram) :
+    Except Failure {after // RowAssignment ctx n cols next after} := do
+  match checkAssignedRow ctx n cols with
+  | .ok assigned => return ⟨assigned.val,.ordinary assigned.property⟩
+  | .error gap =>
+    let ⟨dynamic⟩ ← requireProof (ctx.mutableRows.lookup n = some true) gap
+    match fresh : ctx.records.lookup n, typed : ctx.unknownFieldRows.lookup n, result : ctx.rowResult, shape : cols with
+    | some [], none, some (.named dest), _ :: _ =>
+      let ⟨fits⟩ ← requireProof (rowResultAccepts (.named dest) cols = true) gap
+      let ⟨tail⟩ ← requireProof (positionalTail n ctx.rowSet next = true) gap
+      return ⟨_,.positional dynamic fresh typed result (by rw [shape]; simp) fits tail⟩
+    | _, _, _, _ => throw gap
 
 private def constructorFields (fuel : Nat) (p : Profile) (ctx : Context) (locals : Locals) :
     (es : List Advanced.Expr) → Except Failure {types // ConstructorFields p ctx locals es types}
@@ -648,8 +1017,8 @@ private def checkCaseConditions (fuel : Nat) (p : Profile) (ctx : Context) (loca
     | none => throw (invalid "postgresql.42601" "A searched CASE WHEN requires one condition")
     | some test =>
       let typed ← checkScalar fuel p ctx locals test
-      let ⟨boolean⟩ ← requireProof (acceptsBase .bool typed.val = true)
-        (unsupported "plpgsql_condition_cast" "CASE WHEN requires a supported cast to boolean")
+      let ⟨boolean⟩ ← requireProof (conditionFits true test typed.val = true)
+        (conditionFailure true test)
       return ⟨.arm h typed.property boolean (← checkCaseConditions fuel p ctx locals subject rest).down⟩
 
 private def checkOpenTarget (ctx : Context) (locals : Locals) (n : Name) : Except Failure (PLift (OpenTarget ctx locals n)) := do
@@ -693,9 +1062,15 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     | .error .unknownRecord => throw (unsupported "plpgsql_record_descriptor" "Expected a writable record with a known descriptor")
     | .error .nonArray => throw (unsupported "plpgsql_subscript_type" "Subscript assignment requires further rules for this container type")
     | .ok array =>
+      if many : 6 < indices.length then
+        let rhs ← checkScalar fuel profile ctx locals e
+        let bounds ← checkArrayBoundsWith profile ctx locals true
+          (checkScalar fuel profile ctx locals) (boundExpressions indices)
+        throw (dimensionError (.write target rhs.property bounds.down many))
       let dim ← requireProof (indices.length > 0 ∧ indices.length ≤ 6)
-        (invalid "postgresql.54000" "Array assignment permits one to six dimensions")
-      let bounds ← checkArrayBounds fuel profile ctx locals (boundExpressions indices)
+        (invalid "empty_subscripts" "Array assignment requires at least one subscript")
+      let bounds ← checkArrayBoundsWith profile ctx locals false
+        (checkScalar fuel profile ctx locals) (boundExpressions indices)
       let value ← checkValue fuel profile ctx locals (storeTargetType array indices) e
       let rest ← checkProgram profile ctx fuel loops locals next
       return ⟨.subscriptAssignment target dim.down bounds.down value.down rest.down⟩
@@ -777,11 +1152,11 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     | none => pure ()
     | some n =>
       let row ← checkRows fuel profile ctx locals (localSelect values predicate)
-      let after ← checkAssignedRow ctx n row.val
+      let after ← checkRowAssignment ctx n row.val next
       return ⟨.selectRecord row.property dest after.property (← checkProgram profile after.val fuel loops locals next).down⟩
     simpleDestinations ctx targets
     let nonempty ← requireProof (values ≠ []) (unsupported "plpgsql_into_empty" "Expected a nonempty SELECT projection")
-    let guard ← checkGuard fuel profile ctx locals predicate
+    let guard ← checkGuard false fuel profile ctx locals predicate
     let writes ← checkInto fuel profile ctx locals (predicate.isSome && !strict) values targets
     return ⟨.selectInto nonempty.down guard.down writes.down (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .performRows q next => do
@@ -846,10 +1221,10 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     match dest : ctx.rowDestination? targets with
     | none => pure ()
     | some n =>
-      let after ← checkAssignedRow ctx n row.val
+      let after ← checkRowAssignment ctx n row.val next
       return ⟨.intoRecord row.property dest after.property (← checkProgram profile after.val fuel loops locals next).down⟩
     simpleDestinations ctx targets
-    let writes ← checkRowTargets locals (!strict) row.val targets
+    let writes ← checkProjection ctx locals (!strict) row.val targets
     return ⟨.intoRows row.property writes.down (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .qualifiedCursor l n cmd next => do
     if unknownQualifier ctx locals l then throw (invalid "postgresql.42601" "Unknown qualified cursor variable")
@@ -885,7 +1260,7 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     return ⟨.openQuery target.down rows.property stable.down (← checkProgram profile (ctx.withRefPortal n scroll rows.val (cursorOrigin? ctx q)) fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .openExecute n scroll cmd args next => do
     let target ← checkOpenTarget ctx locals n
-    let result ← checkDynamic fuel profile ctx locals args cmd
+    let result ← checkDynamic fuel profile ctx locals none args cmd
     let ⟨rows⟩ ← requireProof (result.tuples = true) (invalid "postgresql.42P11" "Cannot open a non-returning command as a cursor")
     let stable ← requireProof (stablePortalSuffix locals next = true) (unsupported "plpgsql_portal_rebinding" "The following statements may change the refcursor descriptor")
     return ⟨.openExecute target.down (rows ▸ result.valid) stable.down (← checkProgram profile (ctx.withRefPortal n scroll result.output) fuel loops locals next).down⟩
@@ -959,7 +1334,7 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
       let inside ← checkProgram profile after.val fuel (label :: loops) locals body
       return ⟨.forRecord row.property dest after.property inside.down (← checkProgram profile after.val fuel loops locals next).down⟩
     simpleDestinations ctx targets
-    let writes ← checkRowTargets locals true row.val targets
+    let writes ← checkProjection ctx locals true row.val targets
     let inside ← checkProgram profile ctx fuel (label :: loops) locals body
     return ⟨.forQuery row.property writes.down inside.down (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .returnQuery expr condition next => do
@@ -975,7 +1350,7 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     | some base =>
       let value ← checkScalar fuel profile ctx locals expr
       if matchesType : (projectedType value.val).base.unmodified = base then
-        let guard ← checkGuard fuel profile ctx locals condition
+        let guard ← checkGuard false fuel profile ctx locals condition
         return ⟨.returnQuery ht value.property matchesType guard.down (← checkProgram profile ctx fuel loops locals next).down⟩
       else throw (invalid "plpgsql_return_query_type" "The SELECT output type must match the declared set element")
   | fuel + 1, loops, locals, .returnSource q next => do
@@ -1000,11 +1375,11 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
       let value ← checkValue fuel profile ctx locals ⟨type, true⟩ expr
       return ⟨.returnValue ht value.down (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .sqlStatement (.merge m) next => do
-    let closed ← requireProof (closedMerge ctx locals (fuel+1) m = true)
-      (unsupported "plpgsql_merge_binding" "A MERGE reference may bind a procedural variable")
-    let result ← MutationContract.analyzeIn (fuel+1) profile ctx.catalog [] [] (.merge m)
+    checkLeadingTable (fuel+1) profile ctx (some (.table m.table m.alias [] m.schema))
+    let lowered ← checkBoundMerge (fuel+1) profile ctx locals m
+    let result ← MutationContract.analyzeIn (fuel+1) profile ctx.catalog lowered.val.1 [] (.merge lowered.val.2)
     let empty ← requireProof (result.output = []) (unsupported "plpgsql_merge_output" "Expected a PostgreSQL 16 MERGE without a returning list")
-    return ⟨.merge closed.down (empty.down ▸ result.valid) (← checkProgram profile ctx fuel loops locals next).down⟩
+    return ⟨.merge lowered.property (empty.down ▸ result.valid) (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .sqlStatement (.setting cmd) next => do
     let known ← requireProof (ioSetting cmd = true) (unsupported "plpgsql_setting" "Additional session setting effects require binding rules")
     match bound : ctx.settings with
@@ -1039,6 +1414,9 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
         (unsupported "plpgsql_nested_return" "The nested scalar function can fall through without returning")
       let tail ← checkProgram profile {ctx with registry := some reg, callables := none, catalogObjects := none, extensions := none} fuel loops locals next
       return ⟨.installRoutine linear.down step body.down ret.down tail.down⟩
+  | _ + 1, _, _, .sqlStatement (.sqlRoutine ..) _
+  | _ + 1, _, _, .sqlStatement (.linkRoutine ..) _ | _ + 1, _, _, .sqlStatement (.conversion _) _ =>
+    throw (unsupported "plpgsql_embedded_catalog" "Supply the ordered routine and cast catalog transitions before checking the remaining block")
   | fuel + 1, _, _, .sqlStatement (.foreignTable cmd) next => do
     let operation ← ForeignTableContract.check ctx.foreign ctx.foreignTables cmd (fuel+1)
     match shape : next with
@@ -1083,6 +1461,8 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
         (unsupported "plpgsql_constraint_inventory" "The resulting key inventory requires additional metadata")
       let tail ← checkProgram profile (afterConstraint ctx c operation.requested.name) fuel loops locals next
       return ⟨.key linear.down site.down active.down h primary.down distinct.down operation inv.down tail.down⟩
+  | _ + 1, _, _, .sqlStatement (.deallocate _) _ | _ + 1, _, _, .sqlStatement (.dropView ..) _ =>
+    throw (unsupported "plpgsql_session_object" "Removing a prepared statement or view needs its session binding at this point")
   | fuel + 1, loops, locals, .sqlStatement (.view d) next => do
     let linear ← requireProof (ctx.linearSchema = true) (unsupported "plpgsql_schema_flow" "A conditional view requires catalog flow")
     let current ← requireProof (ctx.viewsCurrent = true) (unsupported "plpgsql_view_inventory" "The view needs a current namespace inventory")
@@ -1097,7 +1477,10 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     let linear ← requireProof (ctx.linearSchema = true)
       (unsupported "plpgsql_ddl_sequence" "A conditional schema change requires catalog flow at the next statement")
     let unshadowed ← requireProof (ctx.readViews.isEmpty = true) (unsupported "plpgsql_view_ddl" "A preceding view requires namespace-aware table DDL")
-    let operation ← DDLContract.check profile ctx.catalog [] (embeddedTableStatement cmd) fuel
+    -- A PL child catalog alone does not close name lookup for CASCADE.
+    -- The initial-call contract can independently prove a temporary
+    -- relation absent under its explicit namespace assumptions.
+    let operation ← DDLContract.check profile ctx.catalog [] (embeddedTableStatement cmd) fuel false
     let tail ← checkProgram profile (ctx.afterPhysical operation.outputCatalog) fuel loops locals next
     return ⟨.tableCommand linear.down unshadowed.down operation tail.down⟩
   | fuel + 1, loops, locals, .sqlStatement (.truncate cmd) next => do
@@ -1108,6 +1491,9 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     match options : MaintenanceContract.interpret cmd with
     | .error _ => throw (unsupported "plpgsql_analyze_options" "ANALYZE needs a recognized option and value")
     | .ok settings =>
+      if let t :: _ := cmd.targets then
+        if t.relation.database.isNone && !settings.skipLocked then
+          checkLeadingTable (fuel+1) profile ctx (some (.table t.relation.name none [] t.relation.schema))
       let targets ← requireProof (∀ t ∈ cmd.targets, (ctx.catalog.filter (·.matchesReference t.relation.name t.relation.schema)).any
         (fun table => t.relation.database.isNone && t.columns.Nodup && t.columns.all (fun n => table.columns.any (·.name == n))) = true)
         (unsupported "plpgsql_analyze_relation" "ANALYZE requires the relation and column metadata")
@@ -1132,7 +1518,7 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     match continuation : next with
     | .done =>
       let isolated ← requireProof (ctx.isolatedAlter = true) (unsupported "plpgsql_ddl_sequence" "Catalog-changing DDL requires an isolated block")
-      let operation ← DDLContract.check profile ctx.catalog [] (.alterTable n actions) (fuel+1)
+      let operation ← DDLContract.check profile ctx.catalog [] (.alterTable n actions) (fuel+1) false
       return ⟨continuation ▸ .alterTable isolated.down operation⟩
     | _ => throw (unsupported "plpgsql_ddl_sequence" "Subsequent statements require the new table catalog")
   | fuel + 1, loops, locals, .routineComment c next => do
@@ -1152,23 +1538,32 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     let result ← checkMutation fuel profile ctx locals cmd
     let dest ← checkMutationDestination ctx locals result.val (WithContract.readable cmd) into
     return ⟨.mutation result.property dest.property (← checkProgram profile dest.val fuel loops locals next).down⟩
+  | fuel + 1, loops, locals, .executeSQL (.batch first middle last) args dest next => do
+    let values ← checkUsing fuel profile ctx locals args
+    let earlier ← checkBatchPrefix fuel profile ctx values.val dest (first :: middle)
+    let sql ← WithContract.analyze fuel profile ctx.catalog (usingParameters values.val) [] last
+    let ⟨numbered⟩ ← requireProof (∀ p ∈ sql.uses, NumberedPositive p)
+      (invalid "plpgsql_dynamic_parameter" "Dynamic SQL uses numbered PostgreSQL parameters")
+    let target ← checkDynamicDestination ctx locals (WithContract.readable last) sql.output dest
+    let rest ← checkProgram profile target.val fuel loops locals next
+    return ⟨.executeBatch values.property earlier.down sql.valid numbered target.property rest.down⟩
   | fuel + 1, loops, locals, .executeSQL cmd args dest next => do
-    let sql ← checkDynamic fuel profile ctx locals args cmd
+    let sql ← checkDynamic fuel profile ctx locals (some dest) args cmd
     let target ← checkDynamicDestination ctx locals sql.tuples sql.output dest
     return ⟨.executeSQL sql.valid target.property (← checkProgram profile target.val fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .forExecute label targets cmd args body next => do
-    let sql ← checkDynamic fuel profile ctx locals args cmd
-    let ⟨tuples⟩ ← requireProof (sql.tuples = true) (invalid "plpgsql_dynamic_cursor" "A query loop requires a command returning rows")
+    let sql ← checkDynamic fuel profile ctx locals none args cmd
+    let ⟨tuples⟩ ← requireProof (sql.tuples = true) (invalid "postgresql.42P11" "A query loop requires a command returning rows")
     let target ← checkDynamicTargets ctx locals true sql.output targets
     let inside ← checkProgram profile target.val fuel (label :: loops) locals body
     return ⟨.forExecute (tuples ▸ sql.valid) target.property inside.down (← checkProgram profile target.val fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .rethrow next => do
-    let active ← requireProof (ctx.inHandler = true) (unsupported "plpgsql_rethrow" "RAISE without parameters requires an active exception at execution")
+    let active ← requireProof (ctx.canReadDiagnostics = true) (unsupported "plpgsql_rethrow" "RAISE without parameters requires an active exception at execution")
     return ⟨.rethrow active.down (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .handled ds body handlers next => do
     let conditions ← requireProof (knownHandlers handlers = true) (invalid "plpgsql_condition" "Unknown exception condition or invalid SQLSTATE")
     let declared ← checkBlockDeclarations profile fuel ctx locals [] ds
-    let inside ← checkProgram profile {declared.val.1 with nonAtomic := false} fuel loops declared.val.2 body
+    let inside ← checkProgram profile (declared.val.1.protectedBody handlers) fuel loops declared.val.2 body
     let arms ← allActions _ (checkProgram profile declared.val.1.forHandler fuel loops (handlerLocals declared.val.2)) (actions handlers)
     return ⟨.handled declared.property inside.down conditions.down arms.down (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .raiseStructured _ form opts next => do
@@ -1182,15 +1577,21 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     else throw (invalid "plpgsql_raise_format" "RAISE argument count differs from its format string")
   | fuel + 1, loops, locals, .assertion expr message next => do
     let value ← checkScalar fuel profile ctx locals expr
-    if boolean : acceptsBase .bool value.val then
+    if boolean : conditionFits true expr value.val then
       let detail : PLift (MessageValid profile ctx locals message) ← match h : message with
         | none => pure ⟨h.symm ▸ .none⟩
         | some expr => do
           let checked ← checkScalar fuel profile ctx locals expr
           pure ⟨h.symm ▸ .some checked.property⟩
       return ⟨.assertion value.property boolean detail.down (← checkProgram profile ctx fuel loops locals next).down⟩
-    else throw (unsupported "plpgsql_condition_cast" "ASSERT requires a PL/pgSQL cast to boolean")
+    else throw (conditionFailure true expr)
   | fuel + 1, loops, locals, .procedureCall cmd next => do
+    let unbound := fun n => locals == initialLocals && n != "found" && ctx.arguments.isEmpty &&
+      ctx.records.isEmpty && ctx.mutableRows.isEmpty && ctx.triggerImages.isEmpty &&
+      ctx.rangeBindings.isEmpty && !ctx.inHandler && ctx.cursors.isEmpty &&
+      ctx.refPortals.isEmpty && ctx.argumentAliases.isEmpty && ctx.scalarAliases.isEmpty
+    if let some fault := CallContract.ArgumentAnalysis.check? unbound cmd.arguments then
+      throw (.invalid fault.val.diagnostic)
     match env : ctx.registry with
     | none => throw (unsupported "call_environment" "Supply the complete routineRegistry for a procedural CALL")
     | some reg =>
@@ -1198,10 +1599,14 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
       let ⟨arity⟩ ← requireProof (cmd.arguments.length ≤ 100) (invalid "postgresql.54023" "CALL has at most 100 argument positions")
       let inputs ← callInputs fuel profile ctx locals cmd.arguments
       let ⟨r,resolved⟩ ← CallContract.resolve reg cmd inputs.val
-      let ⟨outputs⟩ ← requireProof (procedureWrites locals r cmd = true)
-        (unsupported "plpgsql_call_output" "OUT and INOUT arguments must denote writable, nullable, compatible scalar variables")
       match result : r.result with
-      | .procedure => return ⟨.procedureCall env concrete arity inputs.property resolved result outputs (← checkProgram profile ctx fuel loops locals next).down⟩
+      | .procedure =>
+        match target : procedureWriteFailure? locals r cmd with
+        | some code => throw (invalid ("postgresql." ++ code) "CALL output argument is not writable")
+        | none =>
+          let ⟨outputs⟩ ← requireProof (procedureWrites locals r cmd = true)
+            (unsupported "plpgsql_call_output" "OUT and INOUT arguments must denote writable, nullable, compatible scalar variables")
+          return ⟨.procedureCall env concrete arity inputs.property resolved result target outputs (← checkProgram profile ctx fuel loops locals next).down⟩
       | _ => throw (invalid "postgresql.42809" "CALL requires a procedure")
   | fuel + 1, loops, locals, .anonymous body next => do
     let stable ← requireProof (containsTableEffect body.core = false)
@@ -1220,7 +1625,7 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
         let typed ← checkScalar fuel profile ctx locals e
         match ht : typed.val with
         | none => throw (unsupported "plpgsql_case_subject" "The simple CASE subject needs a known type")
-        | some type => pure ⟨some (.cast e type.base.dataType),by rw [h]; exact .simple (ht ▸ typed.property)⟩
+        | some type => pure ⟨some (.cast e (slotDataType type.base)),by rw [h]; exact .simple (ht ▸ typed.property)⟩
     let cases ← checkCaseConditions fuel profile ctx locals test.val arms
     let bodies ← allActions _ (checkProgram profile ctx fuel loops locals) (caseActions arms)
     return ⟨.caseStmt nonempty test.property cases.down bodies.down (← checkProgram profile ctx fuel loops locals next).down⟩
@@ -1244,13 +1649,13 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     return ⟨.branchQuery v.property boolean.down y.down n.down (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .branch expr yes no next => do
     let value ← checkScalar fuel profile ctx locals expr
-    if boolean : acceptsBase .bool value.val then
-      return ⟨.branch value.property boolean (← checkProgram profile ctx fuel loops locals yes).down
-        (← checkProgram profile ctx fuel loops locals no).down (← checkProgram profile ctx fuel loops locals next).down⟩
-    else throw (unsupported "plpgsql_condition_cast" "IF condition requires a PL/pgSQL assignment cast to boolean")
+    if boolean : conditionFits true expr value.val then
+      return ⟨.branch value.property boolean (← checkProgram profile (ctx.branchArm expr true) fuel loops locals yes).down
+        (← checkProgram profile (ctx.branchArm expr false) fuel loops locals no).down (← checkProgram profile ctx fuel loops locals next).down⟩
+    else throw (conditionFailure true expr)
   | fuel + 1, loops, locals, .diagnosticFields stacked entries next => do
     let nonempty ← requireProof (entries ≠ []) (invalid "plpgsql_diagnostic_items" "Expected at least one diagnostic item")
-    let active ← requireProof (stacked = true → ctx.inHandler = true)
+    let active ← requireProof (stacked = true → ctx.canReadDiagnostics = true)
       (unsupported "plpgsql_diagnostic_handler" "Stacked diagnostics require an active exception")
     if !entries.all (fun e => diagnosticArea stacked e.2) then
       throw (invalid "plpgsql_diagnostic_area" "This item belongs to a different diagnostics area")
@@ -1291,7 +1696,7 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
       | _, _, _ => throw (unsupported "plpgsql_foreach_rows" "Supply a concrete composite array argument for the target list")
   | fuel + 1, loops, locals, .diagnostics stacked entries next => do
     let nonempty ← requireProof (entries ≠ []) (invalid "plpgsql_diagnostic_items" "Expected at least one diagnostic item")
-    let active ← requireProof (stacked = true → ctx.inHandler = true)
+    let active ← requireProof (stacked = true → ctx.canReadDiagnostics = true)
       (unsupported "plpgsql_diagnostic_handler" "Stacked diagnostics require an active exception")
     if !entries.all (fun e => diagnosticArea stacked e.2) then
       throw (invalid "plpgsql_diagnostic_area" "This item belongs to a different diagnostics area")
@@ -1310,7 +1715,10 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     | _, _, _ => throw (unsupported "plpgsql_foreach_rows" "Supply a concrete composite array argument for this element-wise target list")
   | fuel + 1, loops, locals, .forEach label name slice array body next [] => do
     match ht : locals.find? (·.name == name) with
-    | none => throw (invalid "plpgsql_foreach_target" "FOREACH refers to an undeclared variable")
+    | none =>
+      if ctx.mutableRows.lookup name == some true then
+        throw (unsupported "plpgsql_foreach_record" "The declared row target needs element values and a matching descriptor")
+      throw (invalid "plpgsql_foreach_target" "FOREACH refers to an undeclared variable")
     | some dest =>
       let value ← checkScalar fuel profile ctx locals array
       match atype : value.val with
@@ -1332,34 +1740,107 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
     let rest ← checkProgram profile ctx fuel loops locals next
     return ⟨.forRange name.down firstBound.down lastBound.down stride.down inside.down rest.down⟩
   | fuel + 1, loops, locals, .loopStmt label condition body next => do
-    let guard ← checkGuard fuel profile ctx locals condition
+    let guard ← checkGuard true fuel profile ctx locals condition
     let inside ← checkProgram profile ctx fuel (label :: loops) locals body
     let rest ← checkProgram profile ctx fuel loops locals next
     return ⟨.loopStmt guard.down inside.down rest.down⟩
   | fuel + 1, loops, locals, .transfer kind target condition next => do
     match binding : loopTarget? loops target with
     | some _ =>
-      let guard ← checkGuard fuel profile ctx locals condition
+      let guard ← checkGuard true fuel profile ctx locals condition
       return ⟨.transfer binding guard.down (← checkProgram profile ctx fuel loops locals next).down⟩
     | none =>
       match k : kind, t : target with
       | false, some label =>
         if visible : ctx.blockLabels.contains label = true then
-          let guard ← checkGuard fuel profile ctx locals condition
+          let guard ← checkGuard true fuel profile ctx locals condition
           return ⟨k ▸ t ▸ .exitBlock visible guard.down (← checkProgram profile ctx fuel loops locals next).down⟩
       | _, _ => pure ()
       if !kind && target.isSome && (target == ctx.label || target == some "inline_code_block") then
         throw (unsupported "plpgsql_block_exit" "EXIT targeting the outer procedural block needs block-label rules")
       else throw (invalid "plpgsql_loop_target" "The jump has no matching enclosing loop")
 
+private def strictWidthFailure? (profile : Profile) (ctx : Context) (fuel : Nat)
+    (locals : Locals) (body : PLProgram) : Option (PLift (StrictWidthFailure profile ctx locals body)) := do
+  if h : ctx.strictMultiAssignment = true ∧ (locals == initialLocals) = true ∧ singletonMismatch body = true then
+    let ordinary := {ctx with strictMultiAssignment := false}
+    let bound ← (checkProgram profile (ordinary.entryContext body) fuel [] locals body.core).toOption
+    return ⟨⟨h.1,h.2.1,h.2.2,bound.down⟩⟩
+  none
+
 def checkCompiled (profile : Profile) (ctx : Context) (fuel : Nat) (locals : Locals) (body : PLProgram) :
-    Except Failure (PLift (Compiled profile ctx locals body)) :=
-  checkProgram profile (ctx.entryContext body) fuel [] locals body.core
+    Except Failure (PLift (Compiled profile ctx locals body)) := do
+  match checkProgram profile (ctx.entryContext body) fuel [] locals body.core with
+  | .error (.unsupported d) =>
+    if d.code == "plpgsql_into_width" && (strictWidthFailure? profile ctx fuel locals body).isSome then
+      throw (invalid "postgresql.42804" "The singleton SELECT and its target list differ in width under strict_multi_assignment")
+    if !ctx.canReadDiagnostics && (d.code == "plpgsql_rethrow" || d.code == "plpgsql_diagnostic_handler") &&
+        needsActiveError locals body.core then
+      throw (invalid "postgresql.0Z002" "This statement requires an active exception handler on entry")
+    throw (.unsupported d)
+  | .error reason => throw reason
+  | .ok checked =>
+    if ctx.needsReturn && ctx.result.isSome && !ctx.canReadDiagnostics && (caughtFallthrough body.core).isSome then
+      throw (invalid "postgresql.2F005" "The first matching exception handler completes without a scalar RETURN")
+    if ctx.needsReturn && ctx.result.isSome && (directFallthrough body.core).isSome then
+      throw (invalid "postgresql.2F005" "Control reaches the end of this scalar function without RETURN")
+    if ctx.needsReturn && locals == ctx.entryLocals && (initialFoundFallthrough body.core).isSome then
+      throw (invalid "postgresql.2F005" "FOUND starts false and the selected path finishes without RETURN")
+    return checked
 
 def check (profile : Profile) (fuel : Nat) (body : PLProgram) (catalog : Catalog := []) (caller : Caller := {}) :
     Except Failure (PLift (Certificate profile body catalog caller)) := do
   let ⟨env⟩ ← checkEnvironment profile catalog []
   return ⟨⟨env.wellFormed, env.collations, env.supported,
     (← checkCompiled profile (caller.anonymous catalog) fuel initialLocals body).down⟩⟩
+
+/-- The missing witness concerns the RETURNING column. Establish the
+declarations and underlying INSERT first, then leave the continuation
+and the enclosing block for the ordinary checker on the supplied facts. -/
+structure HeapReview (profile : Profile) (outer : Context) (body : PLProgram) where
+  declarations : List PLDeclaration
+  insert : Insert
+  into : Bool × List Name
+  rest : PLProgram
+  shape : body = .declared declarations
+    (.loopStmt none none (.mutation (.insert insert) (some into) rest) .done) .done
+  ctx : Context
+  locals : Locals
+  declared : BlockDeclarations profile outer initialLocals [] declarations ctx locals
+  base : MutationValid profile ctx locals (.insert {insert with returning := []}) []
+  absent : ctx.heaps = []
+  target : HeapTarget
+  selected : heapTarget? {ctx with heaps := []} locals insert = some target
+
+theorem HeapReview.discharge {profile outer body} (c : HeapReview profile outer body)
+    {facts : List HeapRelation} (witness : c.target.supports facts = true)
+    : MutationValid profile {c.ctx with heaps := facts} c.locals (.insert c.insert) [c.target.column] := by
+  apply MutationValid.returningTid ((returningTid_iff c.selected facts).mpr witness)
+  cases c.base with
+  | checked target exactSlots source binding analysis =>
+    exact .checked target exactSlots source binding analysis
+
+def heapReview? (profile : Profile) (outer : Context) (body : PLProgram) :
+    Option (HeapReview profile outer body) := do
+  match shape : body with
+  | .declared ds (.loopStmt none none (.mutation (.insert i) (some dest) rest) .done) .done =>
+    let env ← (checkBlockDeclarations profile 1023 outer initialLocals [] ds).toOption
+    let write ← (checkMutationBase 1019 profile env.val.1 env.val.2 (.insert {i with returning := []})).toOption
+    if empty : write.val = [] ∧ env.val.1.heaps = [] then
+      match selected : heapTarget? {env.val.1 with heaps := []} env.val.2 i with
+      | some t => return ⟨ds,i,dest,rest,shape,env.val.1,env.val.2,env.property,
+          empty.1 ▸ write.property,empty.2,t,selected⟩
+      | none => none
+    else none
+  | _ => none
+
+def HeapReview.report {profile outer body} (c : HeapReview profile outer body) : Lean.Json :=
+  Lean.Json.mkObj [
+    ("kind","heap-returning"),("stage","insert-returning"),
+    ("schema",Lean.toJson c.target.schema),("table",Lean.toJson c.target.name),
+    ("column","ctid"),("outputLabel",Lean.toJson c.target.label),("type","tid"),
+    ("conditions",Lean.toJson ["The lexical declarations and INSERT without RETURNING type check. The caller must supply the physical heap identity for the bound table."]),
+    ("obligations",Lean.toJson ["plpgsqlHeaps must contain one record for this schema and name with kind r, accessMethod heap and a unique nonzero 32-bit OID.",
+      "Recheck the full block after supplying the catalog. Tuple locations, loop termination and writes are execution conditions."])]
 
 end SQLean.PLpgSQL

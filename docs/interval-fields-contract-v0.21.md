@@ -64,9 +64,11 @@ as `CAST('1' AS INTERVAL YEAR)`. Introducing an intermediate unqualified
 interval conversion would change the value. Unknown string input, concrete
 TEXT input, an existing interval value, and array input can undergo different
 native value conversions even when the final static modifier is identical.
-The native tests exercise those distinctions; the static certificate does
-not prove the complete interval input parser, truncation, rounding, overflow
-behavior, or successful evaluation of arbitrary strings.
+The ordinary cast judgment now requires an accepted rule for the unknown
+string. For instance, `INTERVAL '1 2' DAY TO HOUR` admits day and hour
+fields. `INTERVAL '1 2' DAY TO MINUTE` fails during analysis with `22007`.
+Other interval spellings outside the represented formats remain unsupported.
+Typed TEXT conversions, truncation and rounding still depend on evaluation.
 
 Canonical type spelling places the qualifier before its precision and array
 suffixes, such as `INTERVAL DAY TO SECOND(2)[]`. Default cast and typed-literal
@@ -82,9 +84,11 @@ subscripts, invalid metadata, the unsupported precision boundary, and fuel.
 Kernel examples construct a qualified interval cast derivation, demonstrate
 array parameter modifier erasure, and select the existing EXTRACT overload.
 
-Fifty authored queries and fifty unchanged authentic queries receive full
+Fifty authored queries and 42 unchanged authentic queries receive full
 query certificates with exact ordered output metadata, identity and
-PostgreSQL rendering certificates, and general validity transport. The
+PostgreSQL rendering certificates, and general validity transport. The other
+eight unchanged sources still roundtrip. Their unlabelled pairs of numbers
+fail during input conversion for the written qualifiers. The
 authentic population is fixed by source identity and expected qualifier:
 49 PostgreSQL regression statements and one DuckDB statement, all
 source-free, unaliased literals without parameters. Every statement uses
@@ -94,7 +98,9 @@ counted as a new source example. No schema or binding assumptions are invented.
 The native harness checks 116 bound value/type observations, 116 independent
 SQL NULL observations, 132 exact prepared-result descriptors, eight expected
 runtime errors and fifty raw typmod integers covering scalar and array
-declarations. Source SQL is never executed. The 468 focused renderer checks
+declarations. PostgreSQL also analyzes all 50 unchanged sources and their
+canonical renderings with PREPARE. These 100 comparisons check success or
+the exact `22007` error without executing a source query. The 468 focused renderer checks
 include normalization, lexical parameter order, malformed declarations and
 explicit SQLite exclusions.
 

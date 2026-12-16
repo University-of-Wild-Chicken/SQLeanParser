@@ -483,6 +483,10 @@ private def objectTypeSql (t : ObjectTypeName) (modified : Option String := none
   (if t.setOf then "SETOF " else "") ++ modified.getD t.base.toSql ++ (if t.arrayKeyword then " ARRAY" else "") ++
     String.join (t.bounds.map (fun size => "[" ++ (size.map toString).getD "" ++ "]"))
 
+private def writtenObjectTypeSql (t : ObjectTypeName) (modifiers : List String) : String :=
+  if modifiers.isEmpty then objectTypeSql t else
+    objectTypeSql t (some (t.base.name.withModifierSql (paren (comma modifiers))))
+
 
 private def jsonFormatSql : JsonFormat → String
   | .omitted => "" | .json none => " FORMAT JSON"
@@ -491,11 +495,14 @@ private def jsonFormatSql : JsonFormat → String
 private def returningTypeSql (r : JsonReturning) (args : List String) : String :=
   match r.written with
   | none => r.type.toSql
-  | some (t,n) => objectTypeSql t (some (t.base.name.withModifierSql (paren (comma (args.drop (args.length-n))))))
+  | some (t,n) => writtenObjectTypeSql t (args.drop (args.length-n))
+
+/-- PostgreSQL b_expr and c_expr permit DEFAULT only inside a parenthesized a_expr. -/
+private def restrictedOperand (text : String) := if text == "DEFAULT" then paren text else text
 
 private def jsonFieldsSql : List (JsonPairNotation × JsonFormat) → List String → List String
   | (separator,format) :: pairs,key :: value :: args =>
-    (key ++ (if separator == .colon then " : " else " VALUE ") ++ value ++ jsonFormatSql format) :: jsonFieldsSql pairs args
+    (restrictedOperand key ++ (if separator == .colon then " : " else " VALUE ") ++ value ++ jsonFormatSql format) :: jsonFieldsSql pairs args
   | _,_ => []
 
 def jsonConstructorSql (form : JsonConstructor) (args : List String) : String := Id.run do
@@ -521,6 +528,9 @@ def xmlFormSql (form : XmlForm) (args : List String) : String :=
       paren path ++ " PASSING" ++ xmlPassingSql before ++ " " ++ paren doc ++ xmlPassingSql afterDoc
     | .parse doc space,[arg] => kind doc ++ arg ++ (space.map (fun x => if x then " PRESERVE WHITESPACE" else " STRIP WHITESPACE")).getD ""
     | .serialize doc target indent,[arg] => kind doc ++ arg ++ " AS " ++ target.toSql ++
+        (indent.map (fun x => if x then " INDENT" else " NO INDENT")).getD ""
+    | .modifiedSerialize doc target _ indent,arg :: mods =>
+        kind doc ++ arg ++ " AS " ++ writtenObjectTypeSql target mods ++
         (indent.map (fun x => if x then " INDENT" else " NO INDENT")).getD ""
     | .element tag attrs _,values =>
       let fields := if attrs.isEmpty then [] else ["XMLATTRIBUTES" ++ paren (comma (xmlFieldsSql attrs values))]
@@ -550,7 +560,7 @@ private def xmlTableColumnsSql : List XmlTableColumn → List String → List St
     (quoteName n ++ " " ++ t.toSql ++ xmlColumnOptionsSql opts values) :: xmlTableColumnsSql rest (values.drop col.arity)
 
   | col@(.modified n t count opts) :: rest, values =>
-    let written := objectTypeSql t (some (t.base.name.withModifierSql (paren (comma (values.take count)))))
+    let written := writtenObjectTypeSql t (values.take count)
     (quoteName n ++ " " ++ written ++ xmlColumnOptionsSql opts (values.drop count)) ::
       xmlTableColumnsSql rest (values.drop col.arity)
 
@@ -590,8 +600,12 @@ private def jsonAggregateSql (form : JsonAggregateForm) (args : List String) :=
 def ArrayQuantifier.toSql : ArrayQuantifier → String
   | .any => "ANY" | .some => "SOME" | .all => "ALL"
 
-private def resultColumnSql (c : FunctionResultColumn) := quoteName c.name ++ " " ++ objectTypeSql c.type ++
-  (c.collation.map (fun n => " COLLATE " ++ String.intercalate "." (n.map quoteName))).getD ""
+private def resultColumnsSql : List FunctionResultColumn → List String → List String
+  | [], _ => []
+  | c :: cs, args =>
+    let t := writtenObjectTypeSql c.type (args.take c.modifierCount)
+    let coll := (c.collation.map (fun n => " COLLATE " ++ String.intercalate "." (n.map quoteName))).getD ""
+    (quoteName c.name ++ " " ++ t ++ coll) :: resultColumnsSql cs (args.drop c.modifierCount)
 
 
 def pgScalarSql (form : PgScalarForm) (args : List String) : String :=
@@ -618,16 +632,19 @@ def pgScalarSql (form : PgScalarForm) (args : List String) : String :=
     String.intercalate "." (ns.map quoteName) ++ paren (comma values ++ aggregateOrderingSql sorts (args.drop n))
   else if let .groupingValue _ := form then "GROUPING" ++ paren (comma args)
   else if let .modifiedCast target _ := form then
-    let head := target.base.name.withModifierSql (paren (comma args.tail))
-    "CAST(" ++ args.headD "" ++ " AS " ++ objectTypeSql target (some head) ++ ")"
+    "CAST(" ++ args.headD "" ++ " AS " ++ writtenObjectTypeSql target args.tail ++ ")"
   else if let .modifiedTypeLiteral head _ literal := form then
     head.withModifierSql (paren (comma args)) ++ " " ++ quoteText literal
   else if let .treat target := form then "TREAT(" ++ args.headD "" ++ " AS " ++ objectTypeSql target ++ ")"
+  else if let .modifiedTreat target _ := form then
+    "TREAT(" ++ args.headD "" ++ " AS " ++ writtenObjectTypeSql target args.tail ++ ")"
   else if form == .expressionStar then paren (args.headD "") ++ ".*"
   else if let .jsonArrayQuery format output := form then
     let query := ((args.headD "").drop 1).dropEnd 1
     "JSON_ARRAY(" ++ query.toString ++ jsonFormatSql format ++
       (output.map (fun r => " RETURNING " ++ returningTypeSql r args ++ jsonFormatSql r.format)).getD "" ++ ")"
+  else if let .jsonConstruct j := form then jsonConstructorSql j args
+  else if let .xml x := form then xmlFormSql x args
   else if form == .position then "POSITION" ++ paren (paren (args.headD "") ++ " IN " ++ paren (args[1]?.getD ""))
   else if let .overlay count := form then "OVERLAY" ++ paren (args.headD "" ++ " PLACING " ++
     args[1]?.getD "" ++ " FROM " ++ args[2]?.getD "" ++ (if count then " FOR " ++ args[3]?.getD "" else ""))
@@ -644,8 +661,6 @@ def pgScalarSql (form : PgScalarForm) (args : List String) : String :=
     | .appliedWindow (.reference n), call :: _ => call ++ " OVER " ++ quoteName n
     | .appliedWindow (.inline spec), call :: args => call ++ " OVER " ++ specificationSql spec args
     | .windowed w,values => windowApplicationSql w values
-    | .jsonConstruct j,values => jsonConstructorSql j values
-    | .xml x,values => xmlFormSql x values
     | .document n,[a] => a ++ " IS" ++ neg n ++ " DOCUMENT"
     | .normalized form n,[a] =>
       a ++ " IS" ++ neg n ++ (form.map (fun f => " " ++ f.keyword)).getD "" ++ " NORMALIZED"
@@ -656,7 +671,7 @@ def pgScalarSql (form : PgScalarForm) (args : List String) : String :=
         | .omitted => ""
         | .explicit enabled noise => (if enabled then " WITH UNIQUE" else " WITHOUT UNIQUE") ++ (if noise then " KEYS" else "")
       a ++ " IS" ++ neg n ++ " JSON" ++ shape ++ unique
-    | .symmetricBetween n,[a,lo,hi] => a ++ neg n ++ " BETWEEN SYMMETRIC " ++ lo ++ " AND " ++ hi
+    | .symmetricBetween n,[a,lo,hi] => a ++ neg n ++ " BETWEEN SYMMETRIC " ++ restrictedOperand lo ++ " AND " ++ hi
     | .escapedLike insensitive n,[a,p,e] => a ++ neg n ++ (if insensitive then " ILIKE " else " LIKE ") ++ p ++ " ESCAPE " ++ e
     | .similar false n,[a,p] => a ++ neg n ++ " SIMILAR TO " ++ p
     | .similar true n,[a,p,e] => a ++ neg n ++ " SIMILAR TO " ++ p ++ " ESCAPE " ++ e
@@ -670,15 +685,16 @@ def pgScalarSql (form : PgScalarForm) (args : List String) : String :=
 
 
 def functionTableSql (s : FunctionTable) (calls : List String) :=
-  let members := calls.zipWith (fun fn cols => fn ++
-    (if cols.isEmpty then "" else " AS " ++ paren (comma (cols.map resultColumnSql)))) s.descriptors
+  let (items,outer) := (s.operands calls).getD ([],[])
+  let members := items.zipWith (fun (fn,mods) (cols : List FunctionResultColumn) => fn ++
+    (if cols.isEmpty then "" else " AS " ++ paren (comma (resultColumnsSql cols mods)))) s.descriptors
   (if s.lateral then "LATERAL " else "") ++
     (if s.rowsFrom then "ROWS FROM " ++ paren (comma members) else calls.headD "") ++
     (if s.ordinality then " WITH ORDINALITY" else "") ++
     (s.alias.map (fun n => " AS " ++ quoteName n)).getD "" ++
     (if s.aliases.isEmpty then "" else " " ++ nameList s.aliases) ++
     (if s.outerDescriptor.isEmpty then "" else (if s.alias.isNone then " AS " else " ") ++
-      paren (comma (s.outerDescriptor.map resultColumnSql)))
+      paren (comma (resultColumnsSql s.outerDescriptor outer)))
 
 def ComparisonOp.toSql : ComparisonOp → String
   | .eq => "=" | .ne => "<>" | .lt => "<" | .le => "<=" | .gt => ">" | .ge => ">="
@@ -800,7 +816,7 @@ mutual
           have : sizeOf value.val < sizeOf values := List.sizeOf_lt_of_mem value.property
           exprSql pg value.val)))
     | .between arg lower upper negated => paren (exprSql pg arg ++
-        (if negated then " NOT BETWEEN " else " BETWEEN ") ++ exprSql pg lower ++ " AND " ++ exprSql pg upper)
+        (if negated then " NOT BETWEEN " else " BETWEEN ") ++ restrictedOperand (exprSql pg lower) ++ " AND " ++ exprSql pg upper)
     | .quantifiedQuery op quantifier arg query =>
         paren (exprSql pg arg ++ " " ++ op.toSql ++ " " ++ quantifier.toSql ++
           paren (querySql pg query))
@@ -842,6 +858,7 @@ mutual
     | .decorated base modif args =>
       let text := sourceSql pg base
       match modif with
+      | .database db => quoteName db ++ "." ++ text
       | .usingAlias n => (text.dropEnd 1).toString ++ " AS " ++ quoteName n ++ ")"
       | .inheritance only => if only then "ONLY " ++ text else text ++ " *"
       | .alias n ns => text ++ " AS " ++ quoteName n ++ (if ns.isEmpty then "" else " " ++ nameList ns)
@@ -998,12 +1015,16 @@ def signatureTypeSql : RoutineTargetType → String
     objectTypeSql d (some (pre ++ d.base.name.withModifierSql suffix))
   | .columnType setOf ns => (if setOf then "SETOF " else "") ++ String.intercalate "." (ns.map quoteName) ++ "%TYPE"
 
+private def operatorPathSql (path : List Name) :=
+  String.intercalate "." (path.dropLast.map quoteName ++ path.getLast?.toList)
+
 private def definitionValueSql : DefinitionValue → String
     | .name ns => String.intercalate "." (ns.map quoteName)
     | .keyword k => k.toUpper
     | .string s => quoteText s
     | .numeric n => n
-    | .operator ns op => ns.elim op (fun s => "OPERATOR(" ++ quoteName s ++ "." ++ op ++ ")")
+    | .operator [op] => op
+    | .operator path => "OPERATOR(" ++ operatorPathSql path ++ ")"
     | .typed t => signatureTypeSql t
     | .noneKeyword => "NONE"
 
@@ -1070,8 +1091,7 @@ private def tableElementSql (pg : Bool) (el : CreateTableElement) : String :=
   | .rule r => tableRuleSql pg r
   | .like r flags => tableLikeSql r flags
   | .modifiedColumn col target args xs =>
-      let head := target.base.name.withModifierSql (paren (comma (args.map (·.toSql pg))))
-      columnSql col pg "" [] (some (objectTypeSql target (some head))) ++ rules xs
+      columnSql col pg "" [] (some (writtenObjectTypeSql target (args.map (·.toSql pg)))) ++ rules xs
   | .overrideColumn c opts xs => quoteName c ++ (if opts then " WITH OPTIONS" else "") ++ rules xs
 
 private def tablePlacementSql (am : Option Name) (storage : List (Name × Option Name))
@@ -1191,6 +1211,8 @@ private def withBodySql (pg : Bool) : WithBody → String
 
 private def plCommandSql (pg : Bool) : PLCommand → String
   | .template cmd => quoteText (withBodySql pg cmd)
+  | .batch first middle last =>
+    quoteText (String.intercalate "; " ((first :: (middle ++ [last])).map (withBodySql pg)))
   | .runtime e => e.toSql pg
 
 private def plUsingSql (pg : Bool) (args : List Expr) :=
@@ -1594,7 +1616,7 @@ private def writtenIndexSql (pg : Bool) (c : CreateIndexDefinition) : String :=
 
 private def callableDefinitionSql : CallableDefinition → String
   | .operator o opts =>
-    "CREATE OPERATOR " ++ (o.schema.map (fun n => quoteName n ++ ".")).getD "" ++ o.name ++ " " ++ definitionOptionsSql opts
+    "CREATE OPERATOR " ++ operatorPathSql o ++ " " ++ definitionOptionsSql opts
   | .aggregate repl names args opts =>
     let arg := fun (a : RoutineTargetArg) =>
       (match a.mode with | .unspecified => "" | .input => "IN " | .output => "OUT "
@@ -1673,11 +1695,15 @@ private def aggregateIdentitySql (id : AggregateIdentity DataType) :=
     | none => if id.direct.isEmpty then "*" else args
     | some xs => (if args.isEmpty then "" else args ++ " ") ++ "ORDER BY " ++ comma (xs.map DataType.toSql))
 
-private def operatorObjectSql : OperatorObjectDDL DataType WrittenOperatorAlter WrittenAggregateIdentity → String
-  | .alterDefinition w =>
-    let args := [w.target.left,w.target.right].map fun t => (t.map signatureTypeSql).getD "NONE"
-    "ALTER OPERATOR " ++ (w.target.ref.schema.map (fun ns => quoteName ns ++ ".")).getD "" ++ w.target.ref.name ++
-      " " ++ paren (comma args) ++ " SET " ++ definitionOptionsSql w.options
+private def writtenOperatorIdentitySql (id : WrittenOperatorIdentity) :=
+  let args := [id.left,id.right].map fun t => (t.map signatureTypeSql).getD "NONE"
+  operatorPathSql id.path ++ " " ++ paren (comma args)
+
+private def operatorObjectSql : WrittenOperatorObjectDDL → String
+  | .dropOperatorDefinitions g c ids =>
+    "DROP OPERATOR " ++ (if g then "IF EXISTS " else "") ++ comma (ids.map writtenOperatorIdentitySql) ++
+      (if c then " CASCADE" else "")
+  | .alterDefinition w => "ALTER OPERATOR " ++ writtenOperatorIdentitySql w.target ++ " SET " ++ definitionOptionsSql w.options
   | .alter id options => "ALTER OPERATOR " ++ operatorIdentitySql id ++ " SET " ++ paren (comma (options.map (fun o =>
       quoteName o.name ++ " = " ++ (o.function.map opRefSql).getD "NONE")))
   | .dropOperators g c ids => "DROP OPERATOR " ++ (if g then "IF EXISTS " else "") ++ comma (ids.map operatorIdentitySql) ++ (if c then " CASCADE" else "")
@@ -1795,7 +1821,7 @@ private def writtenFamilySql (c : OperatorFamilyDefinition) : String :=
     | .storage t => "STORAGE " ++ signatureTypeSql t
     | .support n assoc f => "FUNCTION " ++ toString n ++ " " ++ (assoc.map (fun a => types a ++ " ")).getD "" ++ dropTargetSql f
     | .operator n op args family =>
-      let ident := String.intercalate "." (op.dropLast.map quoteName ++ op.getLast?.toList)
+      let ident := operatorPathSql op
       "OPERATOR " ++ toString n ++ " " ++ ident ++ (args.map (fun (l,r) =>
         paren ((l.map signatureTypeSql).getD "NONE" ++ ", " ++ (r.map signatureTypeSql).getD "NONE"))).getD "" ++
         (family.map (" FOR ORDER BY " ++ path ·)).getD ""
@@ -1836,18 +1862,24 @@ private def conversionSql (cmd : ConversionDDL) : String := Id.run do
     return "DROP TRANSFORM" ++ guardSql g ++ " FOR " ++ signatureTypeSql t ++
       " LANGUAGE " ++ quoteName lang ++ behavior cascade
 
+private def writtenRoutineSql (k : LabelRoutineKind) (ns : List Name) (ds os : Option (List RoutineTargetArg)) :=
+  k.sql ++ " " ++ routineTargetSql ns ds os
+      (fun a => signatureArgSql a.mode a.name (signatureTypeSql a.type)) (k == .aggregate)
+
 private def objectReferenceSql (target : ObjectReference) : String :=
   let path := fun (ids : List Name) => String.intercalate "." (ids.map quoteName)
   match target with
   | .named k ns => k.sql ++ " " ++ path ns
   | .routine k ns args ordered => routineReferenceSql k ns args ordered
-  | .typeName d t => (if d then "DOMAIN " else "TYPE ") ++ objectTypeSql t
+  | .typeName d t => (if d then "DOMAIN " else "TYPE ") ++ signatureTypeSql t
+  | .writtenRoutine k ns ds os => writtenRoutineSql k ns ds os
+  | .writtenOperator id => "OPERATOR " ++ writtenOperatorIdentitySql id
   | .operator id => "OPERATOR " ++ operatorIdentitySql id
   | .shortOperator ref t => "OPERATOR " ++ (ref.schema.map (fun ns => quoteName ns ++ ".")).getD "" ++ ref.name ++ " (" ++ t.toSql ++ ")"
   | .operatorGroup cls ref method => ownerObjectSql (.operatorGroup cls ref method)
   | .largeObject n => "LARGE OBJECT " ++ n
-  | .cast a b => "CAST (" ++ objectTypeSql a ++ " AS " ++ objectTypeSql b ++ ")"
-  | .transform t lang => "TRANSFORM FOR " ++ objectTypeSql t ++ " LANGUAGE " ++ quoteName lang
+  | .cast a b => "CAST (" ++ signatureTypeSql a ++ " AS " ++ signatureTypeSql b ++ ")"
+  | .transform t lang => "TRANSFORM FOR " ++ signatureTypeSql t ++ " LANGUAGE " ++ quoteName lang
   | .attached k parent n =>
     (match k with | .rule => "RULE " | .trigger => "TRIGGER " | .policy => "POLICY ") ++ quoteName n ++ " ON " ++ path parent
   | .constraint d parent n => "CONSTRAINT " ++ quoteName n ++ (if d then " ON DOMAIN " else " ON ") ++ path parent
@@ -1862,6 +1894,7 @@ private def renameSql : RenameCommand → String
     let toName := " TO " ++ quoteName fresh
     let action := match target with
       | .catalog t => ownerObjectSql t ++ " RENAME" ++ toName
+      | .writtenRoutine k ns ds os => writtenRoutineSql k ns ds os ++ " RENAME" ++ toName
       | .routine k ns args ordered => routineReferenceSql k ns args ordered ++ " RENAME" ++ toName
       | .relation k g r member =>
         let obj := match k with | .table => "TABLE" | .index => "INDEX" | .view => "VIEW"
@@ -1914,6 +1947,23 @@ private def plDeclarationSql (pg : Bool) : PLDeclaration → String
     (if decl.notNull then " NOT NULL" else "") ++
     (decl.initializer.map (fun expr => " := " ++ expr.toSql pg)).getD "" ++ "; "
 
+private def declarationOptionsSql (clauses : List RoutineClause) (body : Option String) : String :=
+  let opts := clauses.map fun
+    | .source b => " AS " ++ quoteText (body.getD b.first) ++ (b.second.map (fun v => ", " ++ quoteText v)).getD ""
+    | .language n => " LANGUAGE " ++ quoteName n
+    | .window => " WINDOW"
+    | .property p => routineOptionSql p
+    | .transforms ts => " TRANSFORM " ++ comma (ts.map (fun t => "FOR TYPE " ++ t.toSql))
+    | .writtenTransforms ts => " TRANSFORM " ++ comma (ts.map (fun t => "FOR TYPE " ++ signatureTypeSql t))
+  String.join opts
+
+private def sqlRoutineBodySql (pg : Bool) : SQLRoutineBody → String
+  | .directReturn e => "RETURN " ++ e.toSql pg
+  | .atomic qs ret => "BEGIN ATOMIC " ++
+    String.join (qs.map (fun q => routineCommandSql pg q ++ "; ")) ++
+    (ret.map (fun e => "RETURN " ++ e.toSql pg ++ "; ")).getD "" ++ "END"
+  | .quoted qs => "AS " ++ quoteText (String.intercalate "; " (qs.map (routineCommandSql pg)))
+
 mutual
   private def plSql (pg : Bool) : PLProgram → String
     | .done => ""
@@ -1923,6 +1973,13 @@ mutual
       " LANGUAGE plpgsql AS " ++ quoteText (if body.options.isEmpty then compiledBlock [] (plSql pg body) else plSql pg body) ++ "; " ++ plSql pg next
     | .sqlStatement cmd next =>
       (match cmd with
+       | .sqlRoutine h body =>
+         routineHeader h.schema h.name h.arguments h.result h.replace h.properties h.typeColumns h.writtenTypes h.defaults ++
+           " LANGUAGE sql " ++ sqlRoutineBodySql pg body
+       | .linkRoutine h clauses =>
+         routineHeader h.schema h.name h.arguments h.result h.replace [] h.typeColumns h.writtenTypes h.defaults ++
+           declarationOptionsSql clauses none
+       | .conversion c => conversionSql c
        | .rejectedSQL sql => sql
        | .foreignTable cmd => foreignTableSql cmd
        | .extension c => extensionSql c
@@ -1930,6 +1987,10 @@ mutual
        | .catalog (.extensionMember n add target) => "ALTER EXTENSION " ++ quoteName n ++
            (if add then " ADD " else " DROP ") ++ objectReferenceSql target
        | .catalog (.comment target value) => "COMMENT ON " ++ objectReferenceSql target ++ " IS " ++ (value.map quoteText).getD "NULL"
+       | .deallocate n => "DEALLOCATE " ++ (n.map quoteName).getD "ALL"
+       | .dropView ns n guard cascade =>
+         "DROP VIEW " ++ (if guard then "IF EXISTS " else "") ++ targetName ns n ++
+           (if cascade then " CASCADE" else "")
        | .view d => viewDefinitionSql pg d
        | .index c => columnIndexSql c
        | .key c => "ALTER TABLE " ++ targetName c.table.schema c.table.name ++ " ADD " ++
@@ -2160,7 +2221,7 @@ private def schemaElementSql (pg : Bool) : SchemaElement → String
 
 private def writtenDomainClauseSql (pg : Bool) : WrittenDomainClause → String
   | .rule r => tableRuleSql pg r
-  | .key label primary distinct target attrs includes tsp =>
+  | .key label primary distinct target attrs includes tsp options =>
     let parts := (label.map (fun n => "CONSTRAINT " ++ quoteName n ++ " ")).getD "" ++
       (if primary then "PRIMARY KEY" else "UNIQUE") ++
       (distinct.map (fun b => if b then " NULLS DISTINCT" else " NULLS NOT DISTINCT")).getD ""
@@ -2168,8 +2229,7 @@ private def writtenDomainClauseSql (pg : Bool) : WrittenDomainClause → String
       | .column => ""
       | .columns ns => " " ++ nameList ns
       | .usingIndex n => " USING INDEX " ++ quoteName n
-    parts ++ body ++ (if includes.isEmpty then "" else " INCLUDE " ++ nameList includes) ++
-      (tsp.map (fun n => " USING INDEX TABLESPACE " ++ quoteName n)).getD "" ++ (if attrs.isEmpty then "" else " " ++ tableRuleSql pg ⟨none,.keyAttributes,attrs⟩)
+    parts ++ body ++ constraintIndexSql ⟨includes,options,tsp⟩ ++ (if attrs.isEmpty then "" else " " ++ tableRuleSql pg ⟨none,.keyAttributes,attrs⟩)
 
 private def writtenDomainSql (pg : Bool) (d : WrittenDomain) : String :=
   let name := String.intercalate "." (d.path.map quoteName)
@@ -2183,6 +2243,9 @@ private def writtenDomainSql (pg : Bool) (d : WrittenDomain) : String :=
 private def columnIdentitySql : ColumnIdentityEdit → String
   | .generated b => "GENERATED " ++ (if b then "ALWAYS" else "BY DEFAULT")
   | .numericRestart v => "RESTART WITH " ++ v
+  | .numericLiteral k v => k.sql ++ " " ++ v
+  | .logged on => if on then "LOGGED" else "UNLOGGED"
+  | .sequenceName path => "SEQUENCE NAME " ++ String.intercalate "." (path.map quoteName)
   | .restart v => "RESTART" ++ (v.map fun n => " WITH " ++ toString n).getD ""
   | .increment n => "INCREMENT BY " ++ toString n | .start n => "START WITH " ++ toString n
   | .cache n => "CACHE " ++ toString n
@@ -2256,13 +2319,7 @@ private def relationAlterationSql (pg : Bool) (cmd : RelationAlteration) : Strin
       (if inh == .explicitDescendants then " *" else "") ++ " " ++ comma (steps.map (relationAlterStepSql pg))
 
 private def routineDeclarationSql (pg : Bool) (r : RoutineDeclaration) (body : Option String := none) : String :=
-  let opts := r.clauses.map fun
-    | .source b => " AS " ++ quoteText (body.getD b.first) ++ (b.second.map (fun v => ", " ++ quoteText v)).getD ""
-    | .language n => " LANGUAGE " ++ quoteName n
-    | .window => " WINDOW"
-    | .property p => routineOptionSql p
-    | .transforms ts => " TRANSFORM " ++ comma (ts.map (fun t => "FOR TYPE " ++ t.toSql))
-  routineHeader r.schema r.name r.arguments r.result r.replace [] r.typeColumns r.writtenTypes r.defaults ++ String.join opts ++
+  routineHeader r.schema r.name r.arguments r.result r.replace [] r.typeColumns r.writtenTypes r.defaults ++ declarationOptionsSql r.clauses body ++
     (if r.hasInlineBody then r.parsedBody.map (fun b => " " ++ routineBodySql pg b) |>.getD "" else "")
 
 private def shallowStatementSql (statement : Statement) (pg : Bool) : String :=
@@ -2333,7 +2390,7 @@ private def shallowStatementSql (statement : Statement) (pg : Bool) : String :=
   | .roleDDL command => command.sql
   | .enumDDL command => command.sql
   | .routineDeclaration r => routineDeclarationSql pg r
-  | .quotedRoutine r _ => routineDeclarationSql pg r
+  | .quotedRoutine r _ | .atomicRoutine r _ => routineDeclarationSql pg r
   | .doOptions opts => "DO " ++ String.intercalate " " (opts.map fun
     | .language n => "LANGUAGE " ++ quoteName n | .body s => quoteText s)
   | .routine r => routineSql pg r
@@ -2362,9 +2419,10 @@ private def shallowStatementSql (statement : Statement) (pg : Bool) : String :=
     let target := match c.target with
       | .named k path => k.sql ++ " " ++ String.intercalate "." (path.map quoteName)
       | .writtenLargeObject n => "LARGE OBJECT " ++ n
-      | .writtenType d t => (if d then "DOMAIN " else "TYPE ") ++ objectTypeSql t
+      | .writtenType d t => (if d then "DOMAIN " else "TYPE ") ++ signatureTypeSql t
       | .largeObject oid => "LARGE OBJECT " ++ toString oid
       | .typeName d t => (if d then "DOMAIN " else "TYPE ") ++ t.toSql
+      | .writtenRoutine k ns ds os => writtenRoutineSql k ns ds os
       | .routine k id => k.sql ++ " " ++ targetName id.schema id.name ++
           (if k == .aggregate && id.arguments == some [] then "(*)" else
             (id.arguments.map (fun ts => paren (comma (ts.map DataType.toSql)))).getD "")
@@ -2427,6 +2485,11 @@ private def shallowStatementSql (statement : Statement) (pg : Bool) : String :=
   | .createSchema cmd => schemaHeaderSql cmd
   | .schemaElements header elements =>
     String.intercalate " " (schemaHeaderSql header :: elements.map (schemaElementSql pg))
+  | .misplacedInto (.scalar alias) t q =>
+    "SELECT " ++ paren (intoQuerySql pg t q) ++ (alias.map fun n => " AS " ++ quoteName n).getD ""
+  | .misplacedInto (.right l op all) t q =>
+    paren (querySql pg l) ++ " " ++ setSql op ++ (if all then " ALL " else " ") ++
+      paren (intoQuerySql pg t q)
   | .selectInto t q => intoQuerySql pg t q
   | .view (.define d) => schemaElementSql pg (.view d)
   | .view (.create schema name aliases query) =>
@@ -2448,12 +2511,24 @@ private def shallowStatementSql (statement : Statement) (pg : Bool) : String :=
   | .dropTable name ifExists cascade => routineCommandSql pg (.dropTable name ifExists cascade)
 
 private def nestedSql (pg : Bool) : Statement → String
-  | .quotedRoutine r children => routineDeclarationSql pg r (some (String.intercalate "; " (children.map (nestedSql pg))))
+  | .quotedRoutine r children => routineDeclarationSql pg r (some (String.intercalate "; " (children.attach.map fun child =>
+    have := List.sizeOf_lt_of_mem child.property
+    nestedSql pg child.val)))
+  | .atomicRoutine r children =>
+    routineDeclarationSql pg r ++ " BEGIN ATOMIC " ++ String.join (children.attach.map fun
+      | ⟨.command child, h⟩ =>
+        have := List.sizeOf_lt_of_mem h
+        nestedSql pg child ++ "; "
+      | ⟨.returnValue expr, _⟩ => "RETURN " ++ expr.toSql pg ++ "; ") ++ "END"
   | other => shallowStatementSql other pg
+termination_by s => sizeOf s
+decreasing_by all_goals (simp_all <;> omega)
 
+/-- Keep the non-recursive cases definitionally transparent for the
+parameter translation and transaction rendering theorems. -/
 private def statementSql (statement : Statement) (pg : Bool) : String :=
   match statement with
-  | .quotedRoutine r children => routineDeclarationSql pg r (some (String.intercalate "; " (children.map (nestedSql pg))))
+  | .quotedRoutine .. | .atomicRoutine .. => nestedSql pg statement
   | other => shallowStatementSql other pg
 
 /-- Canonical SQL retaining the source parameter style. -/

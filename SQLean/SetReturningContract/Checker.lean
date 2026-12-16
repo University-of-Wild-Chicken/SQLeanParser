@@ -21,6 +21,27 @@ def checkItems (p : Profile) (cat : Catalog) (params : SelectContract.ParameterE
       let head ← checkReturningIn (n + 1) p cat params env scope [item]
       let tail ← checkItems p cat params env scope n rest
       return ⟨_, _, .scalar ordinary head.valid tail.valid⟩
+    match target : pathTarget item with
+    | some (name,keys,es,label) =>
+      match callee : pathSetName? p name with
+      | some fn =>
+        let child := checkExpressionSubquery (n+1) p cat params env
+        let values ← checkExprListCore _ env child (n+1) params scope es
+        let effects ← checkCollationListCore _ env child (n+1) p params scope es
+        match shape : pathSetColumn? fn keys (scalarInputs es values.types) (es.map pgStringLiteral) with
+        | some _ =>
+          if same : effects.types = values.types then
+            if names : ∀ k ∈ label, k ≠ "" ∧ k.utf8ByteSize < 64 then
+              let tail ← checkItems p cat params env scope n rest
+              return ⟨_,_,.pathQuery target callee values.valid (same ▸ effects.valid) shape names tail.valid⟩
+          throw (unsupported "jsonpath_input" "SQL/JSON path output needs a normalized alias and argument collations")
+        | none =>
+          if keys.all Option.isNone then
+            if let some state := populateRecordError? fn (scalarInputs es values.types) (es.map functionStringLiteral) then
+              throw (invalid ("postgresql." ++ state) "Invalid JSON record argument or literal input")
+          throw (unsupported "jsonpath_input" "SQL/JSON path arguments require further input or binding rules")
+      | none => pure ()
+    | none => pure ()
     match form : item with
     | .expression (.call path args) label =>
       if fn : series path then
@@ -36,18 +57,36 @@ def checkItems (p : Profile) (cat : Catalog) (params : SelectContract.ParameterE
           throw (unsupported "generate_series_metadata" "The argument collations or target label require more metadata")
         | none => throw (unsupported "generate_series_overload" "A series target requires a registered argument signature")
     | _ => pure ()
+    match form : item with
+    | .expression (.call path [.call name [arg]]) alias =>
+      if wrapper : unnestWrapper path then
+        if fn : builtin name then
+          let head ← checkCompleteExprCore _ env (checkExpressionSubquery (n + 1) p cat params env)
+            (n + 1) p params scope arg
+          match element : unnestType head.type with
+          | some elem =>
+            let result? := wrappedColumn? path alias elem
+            if result : result?.isSome then
+              if label : ∀ nm ∈ alias, nm ≠ "" ∧ nm.utf8ByteSize < 64 then
+                let tail ← checkItems p cat params env scope n rest
+                return ⟨_,_, form.symm ▸ Items.wrappedUnnest wrapper fn head.valid head.collationValid element (Option.some_get result).symm label tail.valid⟩
+              throw (unsupported "unnest_alias" "The target label needs PostgreSQL identifier normalization")
+            else
+              throw (unsupported "unnest_wrapper" "A scalar wrapper needs an applicable signature")
+          | none => throw (unsupported "unnest_argument" "Expected an array, vector or multirange")
+    | _ => pure ()
     match h : item with
     | .expression (.call name [arg]) alias =>
       if fn : builtin name then
         let head ← checkCompleteExprCore _ env (checkExpressionSubquery (n + 1) p cat params env)
           (n + 1) p params scope arg
-        match ht : head.type with
-        | some ⟨.array _, _⟩ =>
+        match element : unnestType head.type with
+        | some _ =>
           if label : ∀ nm ∈ alias, nm ≠ "" ∧ nm.utf8ByteSize < 64 then
             let tail ← checkItems p cat params env scope n rest
-            return ⟨_, _, h.symm ▸ Items.unnest fn (ht ▸ head.valid) (ht ▸ head.collationValid) label tail.valid⟩
+            return ⟨_, _, h.symm ▸ Items.unnest fn head.valid head.collationValid element label tail.valid⟩
           else throw (unsupported "unnest_alias" "The target label needs PostgreSQL identifier normalization")
-        | _ => throw (unsupported "unnest_argument" "Expected an array of a registered PostgreSQL scalar type")
+        | _ => throw (unsupported "unnest_argument" "Expected an array, vector or multirange")
       else throw (unsupported "set_returning_function" "Expected the built-in unnest function")
     | _ => throw (unsupported "unnest_signature" "A SELECT target calls unnest with one array argument")
 
@@ -64,12 +103,19 @@ def analyze (fuel : Nat) (p : Profile) (cat : Catalog) (params : SelectContract.
     unsupported "set_returning_representation" "The query requires additional PostgreSQL representation rules")
   let gap := unsupported "set_returning_select" "Expected direct unnest targets in a plain SELECT"
   match h : q with
-  | ⟨.select ⟨items, src, cond, [], none, false, []⟩, [], false, [], none, none, [], false⟩ =>
+  | ⟨.select ⟨items, src, cond, [], none, false, []⟩, [], false, [], limit, offset, [], offsetFirst⟩ =>
     if present : items.any direct then
       let source ← checkSource fuel p cat params env src
       let cols ← checkItems p cat params env source.scope fuel items
       let pred ← checkPredicateCore _ env (checkExpressionSubquery fuel p cat params env) fuel p params source.scope cond
-      return ⟨_, _, h.symm ▸ Valid.select present source.valid cols.valid pred.property⟩
+      -- The projection expands per source row. Pagination has empty
+      -- row scope and follows the projection in parameter order.
+      let checkPage := checkPaginationCore (QueryValid p cat params) env
+        (checkExpressionSubquery fuel p cat params env) fuel p params
+      let lim ← checkPage limit
+      let off ← checkPage offset
+      return ⟨_, _, h.symm ▸ Valid.select (offsetFirst := offsetFirst) present source.valid cols.valid
+        pred.property lim.property off.property⟩
     else throw gap
   | _ => throw gap
 

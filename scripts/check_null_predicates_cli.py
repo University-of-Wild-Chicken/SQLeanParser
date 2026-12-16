@@ -8,6 +8,7 @@ import sqlite3
 
 from check_advanced_cli import question_parameters
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_json_containment_cli import error_script
@@ -150,8 +151,8 @@ def analysis_boundaries():
         ("ROW(1,2) IS NOT DISTINCT FROM ROW(1)", "invalid", "42601"),
         ("ROW(NULL::JSON) IS DISTINCT FROM ROW(NULL)", "invalid", "42883"),
         ("ROW(NULL) IS NOT DISTINCT FROM ROW(NULL::JSON)", "invalid", "42883"),
-        ("'bad' IS DISTINCT FROM 1", "valid", "22P02"),
-        ("'2147483648' IS NOT DISTINCT FROM 1", "valid", "22003"),
+        ("'bad' IS DISTINCT FROM 1", "invalid", "22P02"),
+        ("'2147483648' IS NOT DISTINCT FROM 1", "invalid", "22003"),
         ("NULL IS DISTINCT FROM COALESCE(NULL,NULL)", "valid", "00000"),
         ("1 = 1 ISNULL", "valid", "00000"),
         ("1 = NULL NOTNULL", "valid", "00000"),
@@ -213,24 +214,24 @@ RECORD_PREDICATE = "SELECT ROW(1) IS DISTINCT FROM NULL::RECORD"
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "null_predicates")
     for sql, status, _ in analysis_boundaries():
         assert_report(["--assurance", "contract", sql], status, "contract")
-    unsupported = [
-        'SELECT ROW(ROW(1,NULL)) IS DISTINCT FROM ROW(ROW(1,NULL))',
-        'SELECT ROW(ROW(NULL)) ISNULL',
-        'SELECT ROW(1) IS DISTINCT FROM 1',
-        'SELECT unknown_fn() ISNULL',
-        'SELECT isnull(1)',
-        'SELECT notnull(1)',
-        RECORD_PREDICATE,
-    ]
+    mixed = assert_report(["--assurance", "contract", "SELECT ROW(1) IS DISTINCT FROM 1"],
+                          "invalid", "contract", profile="sqlean-pg16-record-v0.1")
+    assert mixed["diagnostic"]["code"] == "postgresql.42883", mixed
     promoted = [
+        (RECORD_PREDICATE, (('?column?', 'bool', False),)),
+        ('SELECT ROW(ROW(1,NULL)) IS DISTINCT FROM ROW(ROW(1,NULL))', (('?column?', 'bool', False),)),
+        ('SELECT ROW(ROW(NULL)) ISNULL', (('?column?', 'bool', False),)),
         ('SELECT (SELECT 1) IS DISTINCT FROM 1', (('?column?', 'bool', False),)),
     ]
     for sql, columns in promoted:
-        assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    for sql in unsupported:
-        assert_report(["--assurance", "contract", sql], "unsupported", "contract")
+        if sql == RECORD_PREDICATE:
+            assert_report(["--assurance", "contract", sql], "valid", "contract", columns,
+                          profile="sqlean-pg16-record-v0.1")
+        else:
+            assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
     undeclared = ["SELECT $1 IS DISTINCT FROM NULL", "SELECT NULL IS DISTINCT FROM $1", "SELECT $1 ISNULL"]
     for sql in undeclared:
         assert_report(["--assurance", "contract", sql], "invalid", "contract")
@@ -242,7 +243,7 @@ def boundaries():
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), report
-    return len(analysis_boundaries()) + len(unsupported) + len(undeclared) + len(parse_boundaries) + len(promoted)
+    return open_count + len(analysis_boundaries()) + 1 + len(undeclared) + len(parse_boundaries) + len(promoted)
 
 
 def sqlite_expectation(case):

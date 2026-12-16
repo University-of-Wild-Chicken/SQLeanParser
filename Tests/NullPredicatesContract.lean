@@ -9,7 +9,7 @@ namespace SQLean.Tests
 example : SelectContract.ExprValid [] .empty
     (.distinctFrom (.literal (.int 1)) (.literal (.int 2)))
     (some ⟨.bool, false⟩) [] :=
-  .distinctScalar (.int (by decide)) (.int (by decide)) trivial trivial rfl
+  .distinctScalar (.int (by decide)) (.int (by decide)) trivial trivial rfl rfl
 
 example : SelectContract.ExprValid [⟨1, ⟨.json, []⟩, true⟩] .empty
     (.distinctFrom (.parameter (.anonymous 1)) .null true)
@@ -19,7 +19,7 @@ example : SelectContract.ExprValid [⟨1, ⟨.json, []⟩, true⟩] .empty
 
 example : SelectContract.ExprValid [] .empty
     (.distinctFrom (.row []) (.row []) true) (some ⟨.bool, false⟩) [] :=
-  .distinctRows .nil .nil rfl
+  .distinctRows .nil .nil rfl rfl
 
 example : SelectContract.ExprValid [] .empty
     (.distinctFrom (.row [.null, .null]) .null true) (some ⟨.bool, false⟩) [] :=
@@ -123,8 +123,13 @@ def nullPredicatesContractTests : IO Nat := do
         for expr in [s!"$1 {op} NULL", s!"NULL {op} $1"] do
           SQLean.Tests.assert (sameOutputTypes (← nullOutput s!"SELECT {expr} AS v" params) [{name := "v", type := ⟨.bool, false⟩}]) "raw NULL bypasses operator resolution for every admitted type"
           count := count + 1
+    let bad ← expectOk op (Advanced.parseQuery s!"SELECT 'bad' {op} 1")
+    let .error (.invalid d) := SelectContract.checkQuery .basicV37 [] [] bad
+      | throw (IO.userError s!"{op} skipped integer input")
+    SQLean.Tests.assert (d.code == "postgresql.22P02") "unknown equality input"
+    count := count + 1
     for expr in [
-        s!"NULL {op} NULL", s!"'1' {op} 1", s!"'bad' {op} 1",
+        s!"NULL {op} NULL", s!"'1' {op} 1",
         s!"'{"{}"}'::JSON {op} NULL", s!"ARRAY['{"{}"}'::JSON] {op} NULL",
         s!"ROW() {op} ROW()", s!"ROW(NULL) {op} ROW(NULL)",
         s!"ROW(1,NULL) {op} ROW(1,NULL)", s!"ROW(1,NULL) {op} ROW(1,2)",
@@ -163,8 +168,11 @@ def nullPredicatesContractTests : IO Nat := do
       [{name := "?column?", type := ⟨.bool, false⟩}])
       "null-safe scalar subquery comparison always returns nonnullable Boolean"
     count := count + 1
-    for expr in [s!"ROW(ROW(1)) {op} ROW(ROW(1))", s!"ROW(ROW(1)) {op} NULL",
-        s!"ROW(1) {op} 'record input'",
+    for expr in [s!"ROW(ROW(1)) {op} ROW(ROW(1))", s!"ROW(ROW(1)) {op} NULL"] do
+      SQLean.Tests.assert (sameOutputTypes (← nullOutput s!"SELECT {expr}")
+        [{name := "?column?",type := ⟨.bool,false⟩}]) expr
+      count := count + 1
+    for expr in [s!"ROW(1) {op} 'record input'",
         s!"'{"{}"}'::JSON[] {op} '{"{}"}'::JSON[]"] do
       let query ← expectOk expr (Advanced.parseQuery s!"SELECT {expr}")
       match SelectContract.checkQuery .basicV32 [] [] query with
@@ -186,12 +194,9 @@ def nullPredicatesContractTests : IO Nat := do
       [{name := "?column?", type := ⟨.bool, false⟩}])
       "scalar subquery null test always returns nonnullable Boolean"
     count := count + 1
-    for expr in ["ROW(ROW(1))"] do
-      let query ← expectOk expr (Advanced.parseQuery s!"SELECT {expr} {spelling}")
-      match SelectContract.checkQuery .basicV32 [] [] query with
-      | .error (.unsupported _) => pure ()
-      | _ => throw (IO.userError "null test acquired unsupported composite evidence")
-      count := count + 1
+    SQLean.Tests.assert (sameOutputTypes (← nullOutput s!"SELECT ROW(ROW(1)) {spelling}")
+      [{name := "?column?", type := ⟨.bool, false⟩}]) "nested record null test"
+    count := count + 1
   for (sql, label, type) in [
       ("SELECT 1 IS DISTINCT FROM 2", "?column?", SelectContract.ScalarType.bool),
       ("SELECT ROW(NULL) NOTNULL", "?column?", .bool),
@@ -312,11 +317,12 @@ private def nullConcreteFactor (factor : String)
         have _identity := identity.roundTrip
         have _postgres := postgres.roundTrip
         if nestedRows.contains id then
-          match SelectContract.checkQuery .basicV32 [] [] query with
-          | .error (.unsupported diagnostic) =>
-              SQLean.Tests.assert (diagnostic.code == "record_value")
-                s!"{id}: nested composite source must retain its explicit typing boundary"
-          | _ => throw (IO.userError s!"{id}: unmodeled nested row acquired complete validity")
+          let labels := ["all_null_is_null","all_null_is_not_null","except_one_all_null_is_null",
+            "except_one_all_null_is_not_null","reverse_null_check_except_one_all_null",
+            "all_null_including_nested_row_is_null","all_null_except_nested_row_is_null"]
+          SQLean.Tests.assert (sameOutputTypes (← nullCertificate query)
+            (labels.map fun label => {name := label,type := ⟨.bool,false⟩}))
+            s!"{id}: independently promoted nested row outputs"
     seen := id :: seen
     sqls := sql :: sqls
   SQLean.Tests.assert (decide seen.Nodup && decide sqls.Nodup &&
@@ -326,7 +332,7 @@ private def nullConcreteFactor (factor : String)
   pure certified
 
 /-- Source identities and exact metadata were registered from unchanged input syntax
-before invoking checking; catalog-dependent and nested-composite cases stay render-only. -/
+before invoking checking. The added nested-row proof is separate from this frozen registry. -/
 private def distinctSourceRegistry : List (String × Option (List SelectContract.OutputColumn)) :=
 [  ("distinct_from:postgres:src/test/regress/sql/select_distinct.sql:statement-61", some [{name := "yes", type := ⟨.bool, false⟩}]),
   ("distinct_from:postgres:src/test/regress/sql/select_distinct.sql:statement-62", some [{name := "no", type := ⟨.bool, false⟩}]),

@@ -12,11 +12,11 @@ example : SelectContract.ExprValid [] .empty
     (.concat (.literal (.text "value: ")) (.literal (.int 42)))
     (some ⟨.text, false⟩) [] :=
   .concat (selected := ⟨.textOther, [.text, .int32], .text⟩)
-    .text (.int (by decide)) rfl
+    .text (.int (by decide)) rfl rfl
 
 example : SelectContract.ExprValid [] .empty (.concat .null .null)
     (some ⟨.text, true⟩) [] :=
-  .concat (selected := ⟨.textText, [.text, .text], .text⟩) .null .null rfl
+  .concat (selected := ⟨.textText, [.text, .text], .text⟩) .null .null rfl rfl
 
 example : SelectContract.concatSignature
     (.known ⟨.array .int32, false⟩) (.unknown true) = none := rfl
@@ -49,7 +49,7 @@ private def concatOperatorInventoryTests : IO Nat := do
   let json ← expectOk "concatenation operator inventory JSON"
     (Lean.Json.parse (← IO.FS.readFile "fixtures/concatenation/operator_signatures.json"))
   let records ← expectOk "concatenation operator inventory records" json.getArr?
-  SQLean.Tests.assert (records.size == 5) "expected exactly five scalar concatenation signatures"
+  SQLean.Tests.assert (records.size == 7) "expected exactly seven scalar concatenation signatures"
   let mut observed : List (List String × String × String) := []
   for record in records do
     SQLean.Tests.assert ((← concatField "concat inventory" record "operator") == "||")
@@ -60,7 +60,10 @@ private def concatOperatorInventoryTests : IO Nat := do
     let function ← concatField "concat inventory" record "function"
     observed := ([left, right], output, function) :: observed
   let expected := SelectContract.concatOperators.map fun operator =>
-    (operator.catalogInputs, operator.output.dataType.toSql.toLower, operator.functionName)
+    let label := match operator.output with
+      | .catalogAtom atom => atom.name
+      | t => t.dataType.toSql.toLower
+    (operator.catalogInputs, label, operator.functionName)
   SQLean.Tests.assert (decide observed.Nodup && expected.all observed.contains &&
       observed.all expected.contains)
     "concatenation catalog fixture differs from the complete admitted inventory"
@@ -68,6 +71,12 @@ private def concatOperatorInventoryTests : IO Nat := do
 
 def concatenationContractTests : IO Nat := do
   let mut count ← concatOperatorInventoryTests
+  let malformed := "SELECT CAST('{}' AS JSONB) || 'invalid JSON' AS v"
+  let rejected ← expectOk malformed (Advanced.parseQuery malformed)
+  match SelectContract.checkQuery .basicV32 [] [] rejected with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.22P02") malformed
+  | _ => throw (IO.userError "expected invalid JSONB input in concatenation")
+  count := count + 1
   let declarations : List (String × SelectContract.ScalarType) := [
     ("smallint", .smallInt), ("integer", .int32), ("bigint", .int64),
     ("numeric(8,2)", .numeric []), ("real", .real), ("double precision", .doublePrecision),
@@ -137,7 +146,6 @@ def concatenationContractTests : IO Nat := do
     ("SELECT CAST('{}' AS JSON) || 'x' AS v", ⟨.text, false⟩),
     ("SELECT CAST('{}' AS JSON) || CAST('x' AS TEXT) AS v", ⟨.text, false⟩),
     ("SELECT CAST(ARRAY[1,2] AS TEXT) || 'x' AS v", ⟨.text, false⟩),
-    ("SELECT CAST('{}' AS JSONB) || 'invalid JSON' AS v", ⟨.jsonb, false⟩),
     ("SELECT COALESCE(NULL::TEXT || 'x','fallback') AS v", ⟨.text, false⟩),
     ("SELECT CASE WHEN TRUE THEN 'x' || 1 ELSE 'y' END AS v", ⟨.text, false⟩),
     ("SELECT d.a || d.b AS v FROM (SELECT 1 AS a,'x' AS b) d", ⟨.text, false⟩),
@@ -172,9 +180,11 @@ def concatenationContractTests : IO Nat := do
   SQLean.Tests.assert (sameOutputTypes (← concatOutput "SELECT (SELECT 'x') || 'y'")
     [{name := "?column?", type := ⟨.text, true⟩}]) "nullable subquery text concatenation"
   count := count + 1
-  for sql in [
-      "SELECT ROW(1,2) || 'x'", "SELECT 'x' || ROW(1,2)",
-      "SELECT 'x' || unknown_function()"] do
+  for sql in ["SELECT ROW(1,2) || 'x'", "SELECT 'x' || ROW(1,2)"] do
+    SQLean.Tests.assert (sameOutputTypes (← concatOutput sql)
+      [{name := "?column?", type := ⟨.text,false⟩}]) sql
+    count := count + 1
+  for sql in ["SELECT 'x' || unknown_function()"] do
     let query ← expectOk sql (Advanced.parseQuery sql)
     match SelectContract.checkQuery .basicV32 [] [] query with
     | .error (.unsupported _) => pure ()

@@ -134,6 +134,10 @@ theorem collation_application_translated
   | arithmetic op ordinary selected =>
       simp only [translateExpr, List.map_cons, List.map_nil]
       exact .arithmetic op ordinary selected
+  | literalArithmetic selected =>
+      simp only [translateExpr, List.map_cons, List.map_nil]
+      apply CollationApplication.literalArithmetic
+      simpa only [pg_string_literal_translated] using selected
   | comparison op selected =>
       simp only [translateExpr, List.map_cons, List.map_nil]
       apply CollationApplication.comparison op
@@ -152,6 +156,9 @@ theorem collation_application_translated
       · exact (collation_ordinary_distinct_translated _).mpr left
       · exact (collation_ordinary_distinct_translated _).mpr right
       · simpa only [collation_scalar_input_translated] using selected
+  | notLiteral =>
+      simp only [translateExpr, List.map_cons, List.map_nil]
+      exact .notLiteral
   | unary selected =>
       simp only [translateExpr, List.map_cons, List.map_nil]
       exact .unary selected
@@ -207,10 +214,10 @@ theorem collation_application_translated
       simp only [translateExpr, List.attach_map_val]
       simpa only [List.length_map] using
         CollationApplication.variadicCall (es := exprs.map translateExpr) callee kind
-  | @concatWS name separator es separatorType ts callee =>
+  | @textFirstCall name separator es separatorType ts callee =>
       simp only [translateExpr, List.attach_map_val, List.map_cons]
       simpa only [List.length_map] using
-        CollationApplication.concatWS (separator := translateExpr separator)
+        CollationApplication.textFirstCall (separator := translateExpr separator)
           (es := es.map translateExpr) (separatorType := separatorType) (ts := ts) callee
   | coalesce common =>
       simp only [translateExpr, List.attach_map_val]
@@ -247,6 +254,12 @@ theorem independent_collation_children_translated
   | isNull =>
       simp only [translateExpr, List.map_cons, List.map_nil]
       exact .isNull
+  | constructedRow =>
+      simp only [translateExpr, List.attach_map_val]
+      exact .constructedRow
+  | constructorProjection =>
+      simp only [translateExpr, List.attach_map_val]
+      exact .constructorProjection
   | isNullRow =>
       simp only [translateExpr, List.attach_map_val]
       exact .isNullRow

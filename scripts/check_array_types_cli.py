@@ -5,6 +5,7 @@ import json
 import subprocess
 
 from check_advanced_cli import literal, question_parameters
+from initial_catalog_calls import check_call_context
 from check_assurance_cli import assert_report
 from check_extended_types_cli import database_script
 from check_pagination_cli import EXE, ROOT, replay, prepare_capture as capture_error
@@ -136,13 +137,10 @@ def boundaries():
         "SELECT CAST('{1}' AS INTEGER[]) + 1",
         "SELECT CAST(1 AS INTEGER[])",
     ]
-    unsupported = [
-        """SELECT CAST('{"{}"}' AS JSON[]) = CAST('{"{}"}' AS JSON[])""",
-        """SELECT DISTINCT CAST('{"{}"}' AS JSON[])""",
-    ]
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported)):
-        for sql in queries:
-            assert_report(["--assurance", "contract", sql], status, "contract")
+    for sql in invalid:
+        assert_report(["--assurance", "contract", sql], "invalid", "contract")
+    check_call_context(assert_report, """SELECT CAST('{"{}"}' AS JSON[]) = CAST('{"{}"}' AS JSON[])""", "00000")
+    check_call_context(assert_report, """SELECT DISTINCT CAST('{"{}"}' AS JSON[])""", "42883")
     # The coarse tier cannot distinguish INTEGER[] from BIGINT[]. It must not
     # accidentally accept their comparison through the shared integer family.
     coarse = [
@@ -154,7 +152,7 @@ def boundaries():
     ]
     for sql in coarse:
         assert_report(["--assurance", "checked", sql], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(coarse)
+    return len(invalid) + 2 + len(coarse)
 
 
 def validate_results(actual, expected):

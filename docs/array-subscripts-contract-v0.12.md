@@ -38,11 +38,14 @@ Slices can encounter NULL bases or endpoints. Empty or out-of-range slices
 usually yield empty arrays instead. The contract does not infer shape,
 cardinality or position refinements from array values.
 
-Static conversion evidence does not establish successful value conversion.
-Numeric bounds can round or exceed INTEGER range, and unknown string contents
-can be rejected during PostgreSQL analysis. These value failures are separate
-from the admitted assignment signature. No claim of successful execution
-follows from a static certificate.
+For an unknown string literal the checker also requires INTEGER input
+conversion during analysis. It checks the lower endpoint before the upper
+one. For example, `(ARRAY[1])['bad':missing]` fails with `22P02` before
+lookup of `missing`. The same input check applies to PL/pgSQL subscript
+assignments. [Native comparisons](../scripts/check_array_bound_inputs_cli.py)
+
+Typed numeric bounds can still round or exceed INTEGER range at execution.
+A static certificate makes no claim of successful execution.
 
 Empty hand-built groups are Invalid. Groups beyond PostgreSQL's six-dimension
 limit receive Unsupported with the `subscript_dimensions` diagnosis.
@@ -80,7 +83,7 @@ previous fallback labels where the earlier contract used `?column?`.
 
 Verification includes 50 synthetic complete-query certificates with exact
 types/modifiers, conservative nullability, identity/PostgreSQL checked
-rendering and translation preservation. The 190 focused Lean cases include
+rendering and translation preservation. The 199 focused Lean cases include
 85 independently observed default-label cases, twenty scalar element types,
 assignment conversions, grouping, omitted/NULL bounds, dimension limits,
 parameter order and resource exhaustion. Direct kernel witnesses construct

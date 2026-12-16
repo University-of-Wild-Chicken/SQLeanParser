@@ -191,7 +191,7 @@ def qualifiedNamesRenderingTests : IO Nat := do
     "SELECT ? FROM (SELECT ? AS id FROM s.t) AS x WHERE x.id = ?"
     [.anonymous 1, .anonymous 2, .anonymous 3])
   for sql in [
-      "SELECT db.s.t.c FROM s.t", "SELECT * FROM db.s.t",
+      "SELECT db.s.t.c FROM s.t", "SELECT * FROM db..t",
       "SELECT s.*.* FROM s.t",
       "SELECT s..c FROM s.t", "SELECT s.t. FROM s.t",
       "SELECT select.t.c FROM s.t", "SELECT * FROM s.t.u.v",
@@ -199,6 +199,14 @@ def qualifiedNamesRenderingTests : IO Nat := do
       "SELECT * FROM authorization.t",
       "SELECT * FROM s.*", "SELECT * FROM s.t FOR UPDATE OF s.t"] do
     expectError sql (Advanced.parseQuery sql)
+    count := count + 1
+  for sql in ["SELECT * FROM db.s.t", "TABLE db.s.t"] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    let .select core := query.body | throw (IO.userError s!"expected SELECT for {sql}")
+    SQLean.Tests.assert (core.source == some (.decorated (.table "t" none [] (some "s")) (.database "db") []))
+      s!"missing database qualifier in {sql}"
+    let reparsed ← expectOk sql (Advanced.parseQuery (query.toSql true))
+    SQLean.Tests.assert (query == reparsed) s!"database qualifier lost when rendering {sql}"
     count := count + 1
   let qualifiedStar ← expectOk "database-qualified star" (Advanced.parseQuery "SELECT db.s.t.* FROM s.t")
   let reread ← expectOk "database-qualified star rendering" (Advanced.parseQuery (qualifiedStar.toSql true))

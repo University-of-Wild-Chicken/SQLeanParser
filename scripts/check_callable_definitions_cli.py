@@ -171,7 +171,18 @@ def main():
     with connection(args) as pg,TemporaryDirectory() as temp:
         assert native(pg,"SHOW server_version_num")=="160015"
         real=cohorts(pg,exe);native(pg,SETUP)
-        cases=list(CASES)
+        db = native(pg,"SELECT quote_ident(current_database())")
+        cases = CASES + [
+            ("CREATE OPERATOR a.b.~ (y)", "0A000"),
+            ("CREATE OPERATOR a.b.c.~ (y)", "42601"),
+            (f"CREATE OPERATOR {db}.missing_schema.~ (y)", "3F000"),
+            (f"CREATE OPERATOR {db}.app.~ (y)", "42P13"),
+            (f"CREATE OPERATOR {db}.app.%~% (RIGHTARG=int,FUNCTION=int4um)", None),
+            (f"CREATE OPERATOR {db}.app.~#~ (LEFTARG=int,RIGHTARG=int,FUNCTION=int4eq,"
+             f"COMMUTATOR=OPERATOR({db}.app.~#~),HASHES,MERGES)", None),
+            ("CREATE OPERATOR app.~#~ (LEFTARG=int,RIGHTARG=int,FUNCTION=int4eq,NEGATOR=OPERATOR(a.b.!#))", "0A000"),
+            ("CREATE OPERATOR app.~#~ (LEFTARG=int,RIGHTARG=int,FUNCTION=int4eq,NEGATOR=OPERATOR(a.b.c.!#))", "42601"),
+        ]
         for sql in real:
             cases.append((sql,"42P13" if "setof int8" in sql.lower() else None))
         q=snap();file=Path(temp)/"state.json"

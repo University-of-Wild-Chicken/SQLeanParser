@@ -29,11 +29,10 @@ on the result. CHAR-to-TEXT conversion strips trailing padding before the
 function executes; VARCHAR preserves its spaces. NAME uses its existing
 implicit TEXT conversion. These conversions are not AST rewrites.
 
-Negative and extreme INTEGER counts remain statically valid. Unknown
-non-integer strings and out-of-range counts can fail native input conversion
-during analysis or execution. An explicitly invalid argument conversion can
-fail even if another argument is NULL. The contract proves typing and
-nullability bounds, not successful execution or a complete value semantics.
+Negative INTEGER counts are legal. For an unknown string count the contract
+checks the INTEGER input grammar during analysis. For example, `left('abc',
+'bad')` fails with `22P02` and `right('abc', '2147483648')` fails with
+`22003`. An explicit cast from a TEXT expression can still fail at execution.
 PostgreSQL counts encoded characters, not bytes or user-perceived grapheme
 clusters; combining marks and joined emoji therefore remain separate character
 positions.

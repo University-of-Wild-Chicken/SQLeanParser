@@ -10,10 +10,15 @@ inductive CollationApplication :
     Advanced.Expr → List Advanced.Expr → List ExprType → List (Option ScalarType) → Prop where
   | boolean (op : BinOp) (ordinary : op = .and ∨ op = .or) :
       CollationApplication (.binary op a b) [a, b] [ta, tb] [some .bool, some .bool]
+  | notLiteral :
+      CollationApplication (.unary .not (.literal (.text raw))) [.literal (.text raw)] [ta] [some .bool]
   | arithmetic (op : BinOp) (ordinary : op = .add ∨ op = .sub ∨ op = .mul ∨ op = .div ∨ op = .mod)
       (selected : binarySignature op ta tb = some (some result)) :
       CollationApplication (.binary op a b) [a, b] [ta, tb]
         [some ((ta.map ExactType.base).getD result.base), some ((tb.map ExactType.base).getD result.base)]
+  | literalArithmetic
+      (selected : literalArithmeticSignature op (pgStringLiteral a) (pgStringLiteral b) ta tb = some base) :
+      CollationApplication (.binary op a b) [a, b] [ta, tb] [some base, some base]
   | comparison (op : ComparisonOp)
       (selected : comparisonOverload op (scalarInput a ta) (scalarInput b tb) = some signature) :
       CollationApplication (.binary op.toBinOp a b) [a, b] [ta, tb]
@@ -53,10 +58,10 @@ inductive CollationApplication :
   | containment (selected : jsonContainmentSignature (scalarInput a ta) (scalarInput b tb) = some signature) :
       CollationApplication (.containment a b containedBy) [a, b] [ta, tb]
         (concreteCollationTargets signature.inputs)
-  | arrayContainment (selected : arrayPredicateSignature (scalarInput a ta) (scalarInput b tb) = some signature) :
+  | arrayContainment (selected : collectionPredicateSignature (some containedBy) (scalarInput a ta) (scalarInput b tb) = some signature) :
       CollationApplication (.containment a b containedBy) [a, b] [ta, tb]
         (concreteCollationTargets signature.inputs)
-  | overlap (selected : arrayPredicateSignature (scalarInput a ta) (scalarInput b tb) = some signature) :
+  | overlap (selected : collectionPredicateSignature none (scalarInput a ta) (scalarInput b tb) = some signature) :
       CollationApplication (.overlap a b) [a, b] [ta, tb]
         (concreteCollationTargets signature.inputs)
   | array (common : conditionalBase (scalarInputs es ts) = some base) :
@@ -68,9 +73,10 @@ inductive CollationApplication :
   result is TEXT. Their input collation can remain absent. -/
   | variadicCall (callee : builtinName name = some functionName)
       (kind : functionName = "concat" ∨ functionName = "num_nulls" ∨ functionName = "num_nonnulls" ∨
-        functionName = "json_build_object" ∨ functionName = "jsonb_build_object") :
+        functionName = "json_build_object" ∨ functionName = "jsonb_build_object" ∨
+        functionName = "json_build_array" ∨ functionName = "jsonb_build_array" ∨ functionName = "pg_typeof") :
       CollationApplication (.call name es) es ts (List.replicate es.length none)
-  | concatWS (callee : builtinName name = some "concat_ws") :
+  | textFirstCall (callee : builtinName name = some "concat_ws" ∨ builtinName name = some "format") :
       CollationApplication (.call name (separator :: es)) (separator :: es) (separatorType :: ts)
         (some .text :: List.replicate es.length none)
   | coalesce (common : conditionalBase (scalarInputs es ts) = some base) :

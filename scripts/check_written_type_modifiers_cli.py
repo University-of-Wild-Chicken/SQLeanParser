@@ -29,6 +29,15 @@ CASES = [
     ("SELECT null::numeric(2.0)", "22P02", None, None, None),
     ("SELECT null::numeric(5,(SELECT 1))", "42601", None, None, None),
     ("CREATE TABLE IF NOT EXISTS existing(a numeric(5,1+1))", "00000", None, None, None),
+    ("SELECT NULL::SETOF int", "00000", "int4", "int32", "integer"),
+    ("SELECT CAST(NULL AS SETOF int ARRAY[3])", "00000", "int4", "integer[]", "integer[]"),
+    ("SELECT CAST(NULL AS SETOF numeric(5,'2'))", "00000", "numeric", "numeric(5,2)", "numeric(5,2)"),
+    ("SELECT 1::SETOF numeric(5,1+1)", "42601", None, None, None),
+    ("SELECT JSON_OBJECT(RETURNING SETOF int)", "0A000", None, None, None),
+    ("SELECT JSON_ARRAY(1 RETURNING SETOF numeric(5,1+1))", "42601", None, None, None),
+    ("CREATE TABLE modifier_t(a SETOF int)", "42P16", None, None, None),
+    ("CREATE TABLE modifier_t(a SETOF numeric(5,1+1))", "42601", None, None, None),
+    ("SELECT * FROM XMLTABLE('/r' PASSING XMLPARSE(DOCUMENT '<r/>') COLUMNS c SETOF int)", "42P16", None, None, None),
 ]
 
 def report(binary, opts, sql):
@@ -81,11 +90,20 @@ def verify(binary, bins):
                     expectations.append(label+"|"+native_type)
                     descriptors += 1
                 commands += ["ROLLBACK;"]
-        missing = report(binary,["--assurance","contract"],CASES[8][0])
+        # A supplied, incomplete type catalog cannot use bootstrap absence.
+        empty = root / "empty.json"
+        empty.write_text('{"tables":[]}')
+        missing = report(binary,["--assurance","contract","--schema",str(empty)],CASES[8][0])
         assert missing["status"] == "unsupported" and missing["diagnostic"]["code"] == "type_modifier_catalog", missing
-        for literal in ("SELECT 'bad'::numeric(5,'2')", "SELECT 'bad'::time(10)"):
-            r = report(binary,["--assurance","contract"],literal)
-            assert r["status"] == "unsupported", (literal,r)
+        # Both types are absent before the explicit CREATE TYPE fixture.
+        for query, *_ in CASES[8:10]:
+            fresh = report(binary,["--assurance","contract"],query)
+            assert fresh["status"] == "invalid" and fresh["diagnostic"]["code"] == "postgresql.42704", fresh
+        for literal,code in (("SELECT 'bad'::numeric(5,'2')","22P02"), ("SELECT 'bad'::time(10)","22007")):
+            fresh = report(binary,["--assurance","contract"],literal)
+            assert fresh["status"] == "invalid" and fresh["diagnostic"]["code"] == "postgresql."+code, fresh
+            scoped = report(binary,["--assurance","contract","--schema",str(empty)],literal)
+            assert scoped["status"] == "unsupported" and scoped["diagnostic"]["code"] == "type_modifier_catalog", scoped
         type_modes = [("SETOF numeric(5,'2')","valid",None), ("time(10)","valid",None),
                       ("numeric(5,1+1)","invalid","42601"), ("numeric(-1,-2)","invalid","22023"),
                       ("custom_typmod('label')","invalid","42704"), ("mod_enum('label')","invalid","42601")]
@@ -119,6 +137,26 @@ def verify_contexts(binary, bins):
         ("SELECT * FROM XMLTABLE('/r' PASSING XMLPARSE(DOCUMENT '<r/>') COLUMNS c numeric(5,'2'))", "00000", "numeric(5,2)"),
         ("SELECT * FROM XMLTABLE('/r' PASSING XMLPARSE(DOCUMENT '<r/>') COLUMNS c numeric(5,1+1))", "42601", None),
         ("SELECT * FROM XMLTABLE('/r' PASSING XMLPARSE(DOCUMENT '<r/>') COLUMNS c numeric(0,'1'))", "22023", None),
+        ("SELECT TREAT(1 AS numeric(5,'2'))", "00000", "numeric"),
+        ("SELECT TREAT(1 AS numeric(5,1+1))", "00000", "numeric"),
+        ("SELECT TREAT(1 AS numeric(0,'2')[])", "00000", "numeric"),
+        ("SELECT TREAT(1 AS numeric(5,missing_name))", "00000", "numeric"),
+        ("SELECT XMLSERIALIZE(CONTENT XMLPARSE(DOCUMENT '<r/>') AS pg_catalog.varchar('20'))",
+         "00000", "character varying(20)"),
+        ("SELECT XMLSERIALIZE(DOCUMENT XMLPARSE(DOCUMENT '<r/>') AS pg_catalog.varchar('15') NO INDENT)",
+         "00000", "character varying(15)"),
+        ("SELECT XMLSERIALIZE(CONTENT XMLPARSE(DOCUMENT '<r/>') AS numeric(5,'2'))", "42846", None),
+        ("SELECT XMLSERIALIZE(CONTENT XMLPARSE(DOCUMENT '<r/>') AS numeric(5,1+1))", "42601", None),
+        ("SELECT * FROM json_to_record('{}') AS r(v numeric(5,'2'))", "00000", "numeric(5,2)"),
+        ("SELECT * FROM json_to_record('{}') AS (v numeric(5,'2')[])", "00000", "numeric(5,2)[]"),
+        ("SELECT * FROM json_to_record('{}') AS r(v numeric(5,1+1))", "42601", None),
+        ("SELECT * FROM json_to_record('{}') AS r(v numeric(0,'1'))", "22023", None),
+        ("SELECT * FROM json_to_record('{}') AS r(v SETOF numeric(5,'2'))", "42P16", None),
+        ("SELECT * FROM ROWS FROM (jsonb_to_recordset('[]') AS (v numeric(5,'2')), "
+         "json_to_record('{}') AS (w numeric(6,'3'))) WITH ORDINALITY AS r", "00000", "numeric(5,2)"),
+        ("SELECT * FROM ROWS FROM (json_to_record('{}')) AS r(v numeric(5,'2'))", "00000", "numeric(5,2)"),
+        ("SELECT * FROM pg_catalog.jsonb_to_record('{}'::jsonb) AS r(v numeric(5,'2'), w numeric(6,'3'))",
+         "00000", "numeric(5,2)"),
     ]
     syntax = [
         "CREATE TYPE t AS (v numeric(5,'2'))",
@@ -127,6 +165,15 @@ def verify_contexts(binary, bins):
         "SELECT JSON_OBJECTAGG('k':n RETURNING numeric(5,'2')) FROM t",
         "PREPARE m(numeric(5,'2')) AS DELETE FROM t WHERE n=$1 RETURNING n",
         "SELECT * FROM XMLTABLE('/r' PASSING x COLUMNS c numeric(5,'2') PATH 'a', d numeric(6,'3') DEFAULT 1)",
+        "SELECT * FROM ROWS FROM (f(1) AS (v numeric(5,'2'), u int), g('x') AS (v numeric(6,'3'))) AS r",
+        "SELECT * FROM f(1) AS r(t pg_catalog.varchar('10') COLLATE \"C\", k numeric(5,1+1))",
+        "SELECT TREAT(1 AS custom(missing_name))",
+        "SELECT DEFAULT BETWEEN 1.25::SETOF int ARRAY[1] AND DEFAULT",
+        "SELECT CAST(DEFAULT AS SETOF int)",
+        "SELECT FROM XMLTABLE(1.25 PASSING 1.25 COLUMNS c SETOF int ARRAY NULL)",
+        "ALTER TABLE t ADD v SETOF int ARRAY[1]",
+        "CREATE FUNCTION f() TRANSFORM FOR TYPE int, FOR TYPE SETOF int ARRAY",
+        "DROP OPERATOR ~ (NONE, SETOF int), ~ (SETOF int ARRAY[1], int)",
     ]
     pairs = [(s,report(binary,["--postgres-typed"],s)["statements"][0]["canonical"]) for s in
              [c[0] for c in cases] + syntax]
@@ -176,8 +223,9 @@ def verify_contexts(binary, bins):
                 if not shadow:
                     partition=r["outputCatalog"]["tableStorage"]["stored"][0]["properties"]["partition"]
                     assert partition[1][0]["operatorClass"]=="int4_ops",partition
+    descriptors = 2 * sum(descriptor is not None for _, _, descriptor in cases)
     print(f"PASS: {len(pairs)} additional native raw trees, {2*len(cases)} source/canonical SQLSTATEs, "
-          "eight native parameter/output descriptor comparisons and two partition-key namespace snapshots")
+          f"{descriptors} native parameter/output descriptor comparisons and two partition-key namespace snapshots")
 
 
 if __name__ == "__main__":

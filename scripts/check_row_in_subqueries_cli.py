@@ -47,8 +47,8 @@ def boundary_cases():
         ('json-missing-equality', "SELECT ('{}'::JSON,2) IN(SELECT '{}'::JSON,2)", 'invalid', 'in_row_subquery_signature', '42883'),
         ('left-explicit-conflict', "SELECT (COALESCE('a' COLLATE \"C\",'a' COLLATE \"POSIX\"),2) IN(SELECT 'a',2)", 'invalid', 'collation_conflict', '42P21'),
         ('child-explicit-conflict', "SELECT ('a',2) IN(SELECT COALESCE('a' COLLATE \"C\",'a' COLLATE \"POSIX\"),2)", 'invalid', 'collation_conflict', '42P21'),
-        ('correlated-child', 'SELECT (1,2) IN(SELECT q.a,2) FROM (SELECT 1 AS a) q', 'unsupported', 'subquery_correlation', '00000'),
-        ('nested-record-field', 'SELECT (ROW(1,2),3) IN(SELECT ROW(1,2),3)', 'unsupported', 'record_value', '00000'),
+        ('correlated-child', 'SELECT (1,2) IN(SELECT q.a,2) FROM (SELECT 1 AS a) q', 'valid', None, '00000'),
+        ('nested-record-field', 'SELECT (ROW(1,2),3) IN(SELECT ROW(1,2),3)', 'valid', None, '00000'),
     ]
     return [{'id':id_, 'sql':sql, 'source_kind':'synthetic', 'status':status,
              'diagnostic':diagnostic, 'prepare':prepare} for id_,sql,status,diagnostic,prepare in values]
@@ -57,8 +57,12 @@ def boundary_cases():
 def boundaries():
     rendered = []
     for row in boundary_cases():
-        report = assert_report(['--assurance','contract',row['sql']], row['status'],'contract')
-        assert report['diagnostic']['code'] == row['diagnostic'], (row['id'],report)
+        profile = 'sqlean-pg16-query-scopes-v0.1' if row['id'] == 'correlated-child' else None
+        report = assert_report(['--assurance','contract',row['sql']], row['status'],'contract', profile=profile)
+        if row['status'] == 'valid':
+            assert report['outputColumns'] == [{'name': '?column?', 'type': 'bool', 'nullable': True}], report
+        else:
+            assert report['diagnostic']['code'] == row['diagnostic'], (row['id'],report)
         rendered.append(replay('postgres',row['sql'])['sql'])
     return rendered
 

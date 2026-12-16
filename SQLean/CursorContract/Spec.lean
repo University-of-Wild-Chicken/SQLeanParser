@@ -102,7 +102,10 @@ def backwardScan (move : Bool) (p : Position) : CursorDirection → BackwardScan
   | .forward none => .no
   | .backward none => if move then rewindNeeds p else .yes
   | .absolute n =>
-    if n < 0 then .yes else if n == 0 then rewindNeeds p else if p == .before then .no else .positionDependent
+    -- From a current row or the end of the portal, even ABSOLUTE 1
+    -- requires a rewind. For later rows the exact position matters.
+    if n < 0 then .yes else if n == 0 || n == 1 then rewindNeeds p
+    else if p == .before then .no else .positionDependent
   | .relative n | .forward (some n) =>
     if n > 0 then .no else if n < 0 then .yes else
     if move || p == .before || p == .after then .no else if p == .onRow then .yes else .positionDependent

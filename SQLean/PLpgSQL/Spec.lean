@@ -1,4 +1,5 @@
 import SQLean.ForeignTableContract.Spec
+import SQLean.NominalContract.Spec
 import SQLean.ExtensionContract.Spec
 import SQLean.CallableDefinitionContract.Spec
 import SQLean.IndexContract.Spec
@@ -147,6 +148,7 @@ structure Caller where
   heaps : List HeapRelation := []
   arrayInvocation : Option ArrayInvocation := none
   routineInvocationTypes : Option (List ScalarType) := none
+  enumInvocation : Option (NominalContract.Snapshot × Advanced.DataType) := none
   /-- Effective strict_multi_assignment error flag captured when this body was compiled. -/
   strictMultiAssignment : Bool := false
   /-- Visible standalone composite types. These descriptors are available only to type lookup. -/
@@ -162,6 +164,13 @@ structure Context where
   catalog : Catalog := []
   label : Option Name := none
   arguments : Locals := []
+  /-- Named and positional spellings established together by input binding.
+  Drop the pair as soon as either spelling is shadowed. -/
+  argumentAliases : List (Name × Name) := []
+  /-- Direct scalar aliases for SQL grouping. Losing a spelling after
+  shadowing is not evidence that the remaining datums are distinct. -/
+  scalarAliases : List (Name × Name) := []
+  scalarAliasSeen : Bool := false
   result : Option ScalarType := none
   rangeBindings : List (Name × Local) := []
   blockLabels : List Name := []
@@ -169,6 +178,9 @@ structure Context where
   /-- While elaborating declarations, expose each newly introduced scalar under its block label. -/
   declaringLabel : Option Name := none
   inHandler : Bool := false
+  /-- A missing error slot is caught locally or lies on a dead branch.
+  This permission never binds SQLSTATE or SQLERRM. -/
+  guardedDiagnostics : Bool := false
   /-- The invocation is non-atomic (top-level DO or an uninterrupted CALL chain)
       and the current block is outside an active subtransaction. -/
   nonAtomic : Bool := true
@@ -193,6 +205,8 @@ structure Context where
   triggerImages : List Name := []
   isolatedAlter : Bool := false
   linearSchema : Bool := false
+  /-- No join of control-flow paths can intervene between record writes and reads. -/
+  linearRecords : Bool := false
   activeTable : Option (Name × Name) := none
   viewsCurrent : Bool := true
   readViews : Catalog := []
@@ -280,7 +294,9 @@ def containsTableEffect : PLProgram → Bool
   | .done => false
   | .declared _ b .done => containsTableEffect b
   | .forRows _ _ _ body next | .forEachTargets _ _ _ _ body next | .forQuery _ _ _ body next => containsTableEffect body || containsTableEffect next
+  | .sqlStatement (.sqlRoutine ..) _ | .sqlStatement (.linkRoutine ..) _ | .sqlStatement (.conversion _) _ => true
   | .installRoutine .. | .sqlStatement (.extension _) _ | .sqlStatement (.callable _) _ | .sqlStatement (.catalog _) _ => true
+  | .sqlStatement (.dropView ..) _ | .sqlStatement (.deallocate _) _ => true
   | .sqlStatement (.view _) _ | .sqlStatement (.index _) _ | .sqlStatement (.key _) _
   | .sqlStatement (.materialization _) _ | .sqlStatement (.queryInto _) _
   | .sqlStatement (.table _) _ | .sqlStatement (.alterTable ..) _ => true
@@ -289,8 +305,23 @@ def containsTableEffect : PLProgram → Bool
   | .returnVoid next => containsTableEffect next
   | _ => false
 
+/-- Descriptor replacement is confined to a single forward path. In
+particular, nested scopes cannot discard the changed descriptor, loops
+cannot feed it back into earlier statements, and there is no exception
+handler which could observe a partially assigned record. -/
+def linearRecordFlow : PLProgram → Bool
+  | .done | .returnVoid .done | .returnValue _ .done | .returnSource _ .done => true
+  | .declared _ body .done | .namedBlock _ _ body .done => linearRecordFlow body
+  | .skip next | .assign _ _ next | .assignField _ _ _ next | .assignQuery _ _ _ next
+  | .intoRows _ _ _ next | .selectInto _ _ _ _ next | .perform _ next | .performRows _ next
+  | .returnNext _ next => linearRecordFlow next
+  | _ => false
+
 def Context.forBody (ctx : Context) (body : PLProgram) : Context :=
-  {ctx.configure body.options with exposeBoundNames := isolatedBoundNames body.core, linearSchema := linearTableEffects body.core}
+  {ctx.configure body.options with
+    exposeBoundNames := isolatedBoundNames body.core
+    linearSchema := linearTableEffects body.core
+    linearRecords := linearRecordFlow body.core}
 
 def Context.boundValueLocals (ctx : Context) : Locals :=
   if ctx.exposeBoundNames then ctx.cursors.map (fun (name,_) => ⟨name, ⟨.catalogAtom .refcursor,true⟩,false,none⟩)
@@ -402,7 +433,10 @@ def Context.special (ctx : Context) (name : Name) : Bool :=
   (name == "$1" && ctx.arrayFields.isSome) || ctx.cursors.any (·.1 == name) || ctx.records.any (·.1 == name)
 
 def Context.hideSpecial (ctx : Context) (name : Name) : Context :=
-  {ctx with constantRows := ctx.constantRows.erase name, unknownFieldRows := ctx.unknownFieldRows.filter (·.1 != name), loopPortals := ctx.loopPortals.erase name, refPortals := ctx.refPortals.filter (·.1 != name), constantPortals := ctx.constantPortals.filter (·.1 != name), triggerImages := ctx.triggerImages.erase name, cursors := ctx.cursors.filter (·.1 != name), records := ctx.records.filter (·.1 != name), mutableRows := ctx.mutableRows.filter (·.1 != name)}
+  {ctx with
+    scalarAliases := ctx.scalarAliases.filter (fun pair => pair.1 != name && pair.2 != name)
+    argumentAliases := ctx.argumentAliases.filter (fun pair => pair.1 != name && pair.2 != name)
+    constantRows := ctx.constantRows.erase name, unknownFieldRows := ctx.unknownFieldRows.filter (·.1 != name), loopPortals := ctx.loopPortals.erase name, refPortals := ctx.refPortals.filter (·.1 != name), constantPortals := ctx.constantPortals.filter (·.1 != name), triggerImages := ctx.triggerImages.erase name, cursors := ctx.cursors.filter (·.1 != name), records := ctx.records.filter (·.1 != name), mutableRows := ctx.mutableRows.filter (·.1 != name)}
 
 def Context.withRefPortal (ctx : Context) (name : Name) (scroll : Option Bool) (cols : List OutputColumn)
     (origin : Option RelationIdentity := none) : Context :=
@@ -433,9 +467,16 @@ def Context.blockTarget? (ctx : Context) (label field : Name) : Option Local := 
   let (_,v) ← ctx.rangeBindings.find? (fun (q,v) => q == label && v.name == field)
   return v
 
+/-- A local OID is the native destination of PG_ROUTINE_OID. Keep explicit
+user-schema spellings and type modifiers on the nominal resolution path. -/
+def localScalarType (type : DataType) : Option ScalarType :=
+  match type with
+  | ⟨.named none "oid", []⟩ => some (.catalogAtom .oid)
+  | _ => RoutineContract.routineType type
+
 def Context.afterScalar (ctx : Context) (d : PLLocalDecl) (collation : Option CollationEntry := none) : Context := Id.run do
   let hidden := ctx.hideSpecial d.name
-  let next := match RoutineContract.routineType d.type with
+  let next := match localScalarType d.type with
     | none => hidden
     | some t => hidden.qualifyLocal ⟨d.name, ⟨t,!d.notNull⟩, d.constant,collation⟩
   if d.constant && RoutineContract.routineType d.type == some (.catalogAtom .refcursor) then
@@ -518,6 +559,46 @@ def Context.rowDestination? (ctx : Context) (targets : List Name) : Option Name 
 def Context.unknownRecord (ctx : Context) (name : Name) : Bool :=
   (ctx.mutableRows.lookup name == some true || ctx.triggerImages.contains name) && (ctx.records.lookup name).any List.isEmpty
 
+/-- A fresh local RECORD is distinct from a trigger image or an assigned
+anonymous ROW whose unknown-typed fields are tracked separately. -/
+def Context.unassignedRecord (ctx : Context) (name : Name) : Bool :=
+  ctx.linearRecords && !ctx.triggerImages.contains name && (ctx.unknownFieldRows.lookup name).isNone &&
+    ctx.unknownRecord name
+
+/-- The first scalar operand is transformed before the enclosing
+operator. Do not search for unassigned records in later operands. -/
+def startsWithUnassigned (ctx : Context) : Advanced.Expr → Bool
+  | .column (some n) _ none => ctx.unassignedRecord n
+  | .unary _ e | .binary _ e _ | .isNull e _ | .concat e _ | .cast e _ => startsWithUnassigned ctx e
+  | _ => false
+
+def Context.canReadDiagnostics (ctx : Context) : Bool :=
+  ctx.inHandler || ctx.guardedDiagnostics
+
+/-- Preserve the outer handler when entering a protected subtransaction.
+A handler for 0Z002 discharges the active-error precondition of its body
+only. The exception arm and the suffix use their own contexts. -/
+def Context.protectedBody (ctx : Context) (handlers : PLHandlers) : Context :=
+  {ctx with nonAtomic := false, guardedDiagnostics :=
+    ctx.guardedDiagnostics || (Initial.choose "0Z002" handlers).isSome}
+
+/-- Both arms remain typed. Only a literal predicate can establish that an
+arm never observes the lack of an active exception. NULL selects ELSE. -/
+def Context.branchArm (ctx : Context) (e : Advanced.Expr) (yes : Bool) : Context :=
+  let dead := match e with
+    | .literal (.bool b) => b != yes
+    | .null => yes
+    | _ => false
+  {ctx with guardedDiagnostics := ctx.guardedDiagnostics || dead}
+
+theorem Context.protectedBody_selected {ctx : Context} {hs : PLHandlers}
+    (outside : ctx.guardedDiagnostics = false)
+    (inside : (ctx.protectedBody hs).guardedDiagnostics = true) :
+    ∃ arm, Selects "0Z002" hs arm := by
+  cases h : Initial.choose "0Z002" hs with
+  | none => simp [protectedBody, outside, h] at inside
+  | some picked => exact ⟨_, picked.selected⟩
+
 def Context.forHandler (ctx : Context) : Context :=
   {(ctx.hideSpecial "sqlstate").hideSpecial "sqlerrm" with inHandler := true}
 
@@ -539,10 +620,34 @@ def assignedRow? (ctx : Context) (name : Name) (cols : List OutputColumn) : Opti
   let before ← ctx.records.lookup name
   if dynamic then
     guard (!cols.isEmpty && decide (recordShape ctx name cols))
-    guard (before.isEmpty || before == nullableFields cols)
+    guard (ctx.linearRecords || before.isEmpty || before == nullableFields cols)
     return ctx.withMutableRow name true cols
   guard (before.length == cols.length && (cols.zip before).all fun (src,dest) => implicitCast src.type.base dest.type.base)
   return ctx
+
+/-- A terminal return consumes the whole tuple by position. Duplicate
+target labels are harmless here. No individual field is ever looked up. -/
+def positionalTail (name : Name) (set : Bool) : PLProgram → Bool
+  | .returnValue value .done => !set && rowVariable? value == some name
+  | .returnNext value next => set && rowVariable? value == some name &&
+      match next with
+      | .done | .returnVoid .done => true
+      | _ => positionalTail name set next
+  | _ => false
+
+/-- For SELECT INTO a fresh RECORD, a supplied result descriptor and a
+terminal whole-row return suffice even when the projected labels repeat.
+The ordinary checker still proves each RETURN or RETURN NEXT under the
+actual descriptor. No descriptor is exported across the branch boundary. -/
+inductive RowAssignment (ctx : Context) (n : Name) (cols : List OutputColumn) (next : PLProgram) :
+    Context → Prop where
+  | ordinary (bound : assignedRow? ctx n cols = some after) : RowAssignment ctx n cols next after
+  | positional (dynamic : ctx.mutableRows.lookup n = some true)
+      (fresh : ctx.records.lookup n = some []) (typed : ctx.unknownFieldRows.lookup n = none)
+      (result : ctx.rowResult = some (.named dest)) (present : cols ≠ [])
+      (compatible : rowResultAccepts (.named dest) cols = true)
+      (onlyResult : positionalTail n ctx.rowSet next = true) :
+      RowAssignment ctx n cols next (ctx.withMutableRow n true cols)
 
 def assignUnknownFields? (ctx : Context) (name : Name) (types : List (Option ScalarType)) : Option Context := do
   guard (types.any Option.isNone && ctx.mutableRows.lookup name == some true && ctx.records.lookup name == some [])
@@ -598,7 +703,7 @@ mutual
     | .aggregate fn arg distinct => return .aggregate fn (← bindExpr leaf arg) distinct
     | .countAll => return .countAll
     | e@(.literal _) | e@(.null) | e@(.decimal _) | e@(.contextValue _) => pure e
-    | e@(.column ..) | e@(.parameter _) => leaf e
+    | e@(.column ..) | e@(.parameter _) | e@(.fieldSelect (.parameter _) _) => leaf e
     | .binary op l r => return .binary op (← bindExpr leaf l) (← bindExpr leaf r)
     | .concat l r => return .concat (← bindExpr leaf l) (← bindExpr leaf r)
     | .distinctFrom l r neg => return .distinctFrom (← bindExpr leaf l) (← bindExpr leaf r) neg
@@ -675,6 +780,12 @@ mutual
 end
 
 private def scalarLeaf (ctx : Context) : BindLeaf
+  | .fieldSelect (.parameter (.numbered i)) field => do
+    let name := "$" ++ toString i
+    let some fields := ctx.records.lookup name | throw .unsupported
+    if i == 0 || ctx.label.isNone || fields.isEmpty then throw .unsupported
+    unless fields.any (·.name == field) do throw .missingField
+    return .column (some name) field
   | e@(.column qualifier name none) => do
     if qualifier.isNone && ctx.wholeValueUnsupported name then throw .unsupported
     if let some n := qualifier then
@@ -690,10 +801,46 @@ private def scalarLeaf (ctx : Context) : BindLeaf
     if ctx.label.isSome && n > 0 && !ctx.special ("$" ++ toString n) then pure (.column none ("$" ++ toString n)) else .error .unsupported
   | _ => .error .unsupported
 
-def scalarBinding (ctx : Context) (expr : Advanced.Expr) := bindExpr (scalarLeaf ctx) expr
+/- Expanded references in a row constructor use descriptor order.
+A cast of NEW.* refers to one composite datum. Require
+the ordinary firing context and exclude lexical shadows in both cases. -/
+private def imageFields? (ctx : Context) (locals : Locals) (name : Name) : Option (List OutputColumn) := do
+  guard (ctx.activeTable.isSome && ["new","old"].contains name && !locals.any (·.name == name) &&
+    !ctx.rangeBindings.any (·.1 == name) && ctx.mutableRows.lookup name == some false)
+  let .triggerRow cols ← ctx.rowResult | none
+  guard (!cols.isEmpty && ctx.records.lookup name == some cols)
+  return cols
 
-def scalarSQL (ctx : Context) (expr : Advanced.Expr) : Option Advanced.Expr :=
-  (scalarBinding ctx expr).toOption
+private def expandedImage? (ctx : Context) (locals : Locals) (e : Advanced.Expr) : Option Advanced.Expr := do
+  let .row [.pgScalar (.recordStar [name]) []] := e | none
+  let cols ← imageFields? ctx locals name
+  return .row (cols.map fun c => .column (some name) c.name none)
+
+def imageComparison (ctx : Context) (locals : Locals) (expr : Advanced.Expr) : Advanced.Expr :=
+  let row := fun e => (expandedImage? ctx locals e).getD e
+  match expr with
+  | .binary op l r => .binary op (row l) (row r)
+  | .distinctFrom l r neg => .distinctFrom (row l) (row r) neg
+  | _ => expr
+
+@[simp] theorem imageComparison_column (ctx : Context) (locals : Locals) (q n s) :
+    imageComparison ctx locals (.column q n s) = .column q n s := rfl
+
+/-- DO has no argument slots. PL/pgSQL first looks up the printed
+parameter name in its namespace, including quoted locals such as "$1".
+Routine arguments and composite references use the ordinary lookup. -/
+def scalarBinding (ctx : Context) (expr : Advanced.Expr) (locals : Locals := []) :=
+  bindExpr (fun leaf => do
+    if let .parameter (.numbered n) := leaf then
+      if ctx.label.isNone && ctx.arguments.isEmpty && n ≤ 2147483647 then
+        let name := "$" ++ toString n
+        if ctx.special name then throw .unsupported
+        unless locals.any (·.name == name) do throw .missingParameter
+        return .column none name
+    scalarLeaf ctx leaf) (imageComparison ctx locals expr)
+
+def scalarSQL (ctx : Context) (expr : Advanced.Expr) (locals : Locals := []) : Option Advanced.Expr :=
+  (scalarBinding ctx expr locals).toOption
 
 def scalarSQLList (ctx : Context) (exprs : List Advanced.Expr) :=
   (bindExprList (scalarLeaf ctx) exprs).toOption
@@ -719,8 +866,17 @@ def slots (ctx : Context) (locals : Locals) : List (Option Name × Local) :=
   (locals ++ ctx.boundValueLocals).map (fun v => (none, v)) ++ ctx.records.flatMap (fun (n,cs) => cs.map fun c => (some n, ⟨c.name,c.type,false,none⟩)) ++ ctx.rangeBindings.map (fun (n, v) => (some n, v)) ++
     ctx.label.toList.flatMap (fun n => ctx.entryLocals.map (fun v => (some n, v)))
 
+/-- A PL datum carries the OID plus its actual typmod. Unmodified bpchar
+and bit must use their pg_catalog identities, including under an array.
+The corresponding SQL declarations CHAR and BIT default to length one. -/
+def slotDataType (t : ScalarType) : DataType :=
+  if t == t.unmodified then RoutineContract.storedOidType t else t.dataType
+
+def exactSlots (ctx : Context) (locals : Locals) : Bool :=
+  (slots ctx locals).all (fun (_,v) => concreteType (slotDataType v.type.base) == some v.type.base)
+
 def queryParams (ctx : Context) (locals : Locals) : SelectContract.ParameterEnv :=
-  (slots ctx locals).zipIdx.map fun ((_,v),i) => ⟨i+1,v.type.base.dataType,v.type.nullable⟩
+  (slots ctx locals).zipIdx.map fun ((_,v),i) => ⟨i+1,slotDataType v.type.base,v.type.nullable⟩
 
 /-- SPI exposes a PL variable's declared type modifier. SQL protocol parameters
 carry just the type OID, so restore the modifier on the already-typed value. -/
@@ -763,7 +919,10 @@ private def queryLeaf (ctx : Context) (locals : Locals) (scope : Scope) : BindLe
 def rowSelect? (q : Advanced.Query) : Option Advanced.Select := do
   let .select s := q.body | none
   guard (q.ctes.isEmpty && !q.recursive && q.locking.isEmpty && s.groupBy.isEmpty && s.having.isNone &&
-    s.distinctOn.isEmpty && s.source.all (fun | .table .. | .rangeFunction .. | .functionTable .. | .join .. => true | _ => false))
+    s.distinctOn.isEmpty && s.source.all (fun
+      | .table .. | .rangeFunction .. | .functionTable .. | .join .. => true
+      | .derived q .. | .derivedAnonymous q _ => (q.body matches .values _)
+      | _ => false))
   return s
 
 /-- For a join tree the SQL namespace of each ON differs from the final
@@ -835,11 +994,44 @@ private def plainJoin (ctx : Context) (locals : Locals) : Advanced.From → Bool
       | _ => true
   | _ => false
 
+/-- VALUES cells have no input relation, including when the row list is
+the only FROM source. Bind PL variables before SQL resolves the common
+type of each column. Ordinals and unambiguous
+generated column labels are resolved by the existing VALUES contract. -/
+def boundValues (ctx : Context) (locals : Locals) (q : Advanced.Query) : Except BindIssue Advanced.Query := do
+  let .values rows := q.body | throw .unsupported
+  unless q.ctes.isEmpty && !q.recursive && q.locking.isEmpty do throw .unsupported
+  let leaf := queryLeaf ctx locals .empty
+  let mut retained := []
+  for item in q.orderBy do
+    match item.expr with
+    | .column none n none =>
+      if (List.range (rows.headD []).length).any (fun i => n == "column" ++ toString (i+1)) then
+        retained := item :: retained
+      else
+        -- The generated SQL labels have priority. An unambiguous int4
+        -- PL input, fixed for this SPI execution, cannot order two rows.
+        -- First check that its btree ordering is defined.
+        let .parameter (.numbered i) ← leaf item.expr | throw .unsupported
+        let some (_,v) := (slots ctx locals)[i-1]? | throw .unsupported
+        unless item.direction.stock && v.type.base == .int32 do throw .unsupported
+    | e =>
+      if sortSyntax e matches .expression then throw .unsupported
+      retained := item :: retained
+  let cells ← rows.mapM (fun row => row.mapM (bindExpr leaf))
+  let limit ← bindExprOption leaf q.limit
+  let offset ← bindExprOption leaf q.offset
+  return {q with body := .values cells, orderBy := retained.reverse, limit, offset}
+
 /-- In a sole function source, the function arguments are outside the
 namespace of the rows it returns. PL lexical names become parameters there. -/
 def boundRowSource (ctx : Context) (locals : Locals) : Option Advanced.From → Except BindIssue (Option Advanced.From)
   | some source@(.join ..) =>
     if plainJoin ctx locals source then pure (some source) else throw .unsupported
+  | some (.derived q alias cols lateral) => do
+    return some (.derived (← boundValues ctx locals q) alias cols lateral)
+  | some (.derivedAnonymous q lateral) => do
+    return some (.derivedAnonymous (← boundValues ctx locals q) lateral)
   | some (.functionTable spec calls) => do
     return some (.functionTable spec (← calls.mapM (bindExpr (queryLeaf ctx locals .empty))))
   | some (.rangeFunction call alias cols lateral ord) => do
@@ -874,6 +1066,135 @@ def boundQuery (ctx : Context) (locals : Locals) (scope : Scope) (q : Advanced.Q
   let offset ← bindExprOption leaf q.offset
   return {q with body := .select {s with items, whereClause := predicate}, orderBy := orders, limit, offset}
 
+/-- Only scalar keys are eligible. In particular an aggregate, a set-returning
+function or a grouping set needs the full SQL grouping rules. Positive
+integer ordinals refer to target positions before PL parameter rewriting. -/
+private def keyTerm : Advanced.Expr → Bool
+  | .column .. | .parameter (.numbered _) | .literal (.int _) => true
+  | .binary _ l r => keyTerm l && keyTerm r
+  | .unary _ e | .cast e _ | .isNull e _ => keyTerm e
+  | _ => false
+
+def projectedGroups? (q : Advanced.Query) : Option Advanced.Select := do
+  let .select s := q.body | none
+  guard (q.ctes.isEmpty && !q.recursive && q.locking.isEmpty && q.orderBy.isEmpty &&
+    q.limit.isNone && q.offset.isNone && !s.distinct && s.distinctOn.isEmpty && s.having.isNone &&
+    (s.source matches some (.table ..) | some (.join ..)) && !s.items.isEmpty && !s.groupBy.isEmpty)
+  guard (s.items.all fun | .expression e _ => keyTerm e | _ => false)
+  guard (s.groupBy.all fun e => keyTerm e &&
+    (sortSyntax e matches .expression | .integer _))
+  return s
+
+/-- Two unshadowed names of the same PL input generate the same Param
+in PostgreSQL's grouping comparison. First do ordinary variable/column
+resolution. Only then canonicalize a registered input, never two locals
+that happen to have the same type. -/
+private def groupingLeaf (ctx : Context) (locals : Locals) (scope : Scope) : BindLeaf := fun e => do
+  let bound ← queryLeaf ctx locals scope e
+  let .parameter (.numbered i) := bound | return bound
+  let some (q,v) := (slots ctx locals)[i-1]? | throw .unsupported
+  if q.isSome && (q != ctx.label || ctx.rangeBindings.any (fun (n,_) => some n == q)) then return bound
+  let name := if q.isNone then (ctx.scalarAliases.lookup v.name).getD v.name else v.name
+  let positional := (ctx.argumentAliases.lookup name).getD name
+  if positional == v.name then return bound
+  let some ((_,arg),idx) := (slots ctx locals).zipIdx.find? (fun ((qual,b),_) =>
+    qual.isNone && b.name == positional) | throw .unsupported
+  unless v.type == arg.type && v.collation == arg.collation do throw .unsupported
+  return slotExpression idx arg
+
+/-- Bind SQL92 GROUP BY references after resolving target expressions.
+Input columns take precedence over output names. If no SQL input column
+matches, a unique target alias identifies that already-bound expression.
+Do not reinterpret a missing or ambiguous alias as a row-independent
+PL variable. -/
+private def projectedKey (ctx : Context) (scope : Scope) (leaf : BindLeaf)
+    (columns : List (Advanced.Expr × Name)) (e : Advanced.Expr) :
+    Except BindIssue Advanced.Expr := do
+  match sortSyntax e with
+  | .integer i =>
+    unless i > 0 do throw .unsupported
+    let some (value,_) := columns[i.toNat-1]? | throw .unsupported
+    return value
+  | .expression =>
+    if let .column none name none := e then
+      unless (scope.columns none).any (·.name == name) do
+        let [(value,_)] := columns.filter (fun (_,n) => name == n) | throw .unsupported
+        return value
+      if ctx.conflict == .useVariable then throw .unsupported
+    bindExpr leaf e
+  | _ => throw .unsupported
+
+def groupSource (ctx : Context) (locals : Locals) (s : Advanced.Select) : Bool :=
+  s.source.any (plainJoin ctx locals)
+
+/-- The SQL row projection with independently bound target and grouping
+terms. SQL validity of projection alone does not imply a legal grouping. -/
+structure GroupProjection where
+  terms : List Advanced.Expr
+  keys : List Advanced.Expr
+  projection : Advanced.Query
+
+def groupProjection (ctx : Context) (locals : Locals) (scope : Scope) (q : Advanced.Query)
+    (s : Advanced.Select) : Except BindIssue GroupProjection := do
+  unless groupSource ctx locals s do throw .unsupported
+  let leaf := groupingLeaf ctx locals scope
+  let columns ← s.items.mapM fun item => do
+    let .expression e alias := item | throw .unsupported
+    unless keyTerm e do throw .unsupported
+    return (← bindExpr leaf e, outputName e alias)
+  let predicate ← bindExprOption leaf s.whereClause
+  let keys ← s.groupBy.mapM (projectedKey ctx scope leaf columns)
+  let items := columns.map fun (e,n) => Advanced.SelectItem.expression e (some n)
+  let select_ := {s with items, groupBy := [], distinct := true, whereClause := predicate}
+  return ⟨columns.map Prod.fst,keys,{q with body := .select select_}⟩
+
+/-- All and only the grouping terms are projected. DISTINCT therefore
+uses the same expressions, equality operators and collations, with the
+same positions, labels and independently resolved WHERE. -/
+def boundProjectedGroups (ctx : Context) (locals : Locals) (scope : Scope) (q : Advanced.Query)
+    (s : Advanced.Select) : Except BindIssue Advanced.Query := do
+  let plan ← groupProjection ctx locals scope q s
+  unless plan.terms.all plan.keys.contains && plan.keys.all plan.terms.contains do throw .unsupported
+  return plan.projection
+
+/-- An int4 table column combined with *distinct* PL datums does not
+give identical grouping expressions. The column itself is not a key,
+so no plain-column functional dependency can apply. Exclude qualified
+PL slots, which can be additional names of an outer datum. -/
+def distinctGroupSlots (ctx : Context) (locals : Locals) (scope : Scope) (plan : GroupProjection) :
+    Bool := Id.run do
+  if ctx.scalarAliasSeen then return false
+  let [key] := plan.keys | return false
+  let [x,y] := plan.terms | return false
+  let other := if key == x then y else x
+  unless key == x || key == y do return false
+  let .binary op c@(.column owner n none) (.parameter (.numbered i)) := key | return false
+  let .binary op' col (.parameter (.numbered j)) := other | return false
+  let [field] := (scope.columns owner).filter (·.name == n) | return false
+  let some (none,left) := (slots ctx locals)[i-1]? | return false
+  let some (none,right) := (slots ctx locals)[j-1]? | return false
+  return i > 0 && j > 0 && i != j && left.name != right.name && op == op' &&
+    [BinOp.add,.sub,.mul].contains op && c == col && field.type.base == .int32 &&
+    left.type.base == .int32 && right.type.base == .int32
+
+structure UnmatchedGroup (profile : Profile) (ctx : Context) (locals : Locals) (q : Advanced.Query) where
+  selection : Advanced.Select
+  shape : projectedGroups? q = some selection
+  ordinary : (selection.source matches some (.table ..)) = true
+  exact : exactSlots ctx locals = true
+  scope : Scope
+  sourceUses : List Parameter
+  source : SourceValid profile ctx.readCatalog (queryParams ctx locals) [] selection.source scope sourceUses
+  plan : GroupProjection
+  binding : groupProjection ctx locals scope q selection = .ok plan
+  unmatched : distinctGroupSlots ctx locals scope plan = true
+  output : List OutputColumn
+  uses : List Parameter
+  typed : QueryValid profile ctx.readCatalog (queryParams ctx locals) [] plan.projection output uses
+
+def UnmatchedGroup.issue {profile ctx locals q} (_ : UnmatchedGroup profile ctx locals q) : Diagnostic :=
+  ⟨"postgresql.42803", "The grouped and projected expressions refer to different PL/pgSQL datums and the column is not grouped separately"⟩
+
 def mutationTarget? : WithBody → Option Advanced.From
   | .insert i => some (.table i.table i.alias [] i.schema)
   | .update u => some (.table u.table u.alias [] u.schema)
@@ -883,7 +1204,7 @@ def mutationTarget? : WithBody → Option Advanced.From
 /-- SQL target names, written columns and stars retain their syntax.
 INSERT values see lexical PL slots alone. UPDATE/DELETE reads and all
 RETURNING expressions see the target relation and PL names together. -/
-def boundMutation (ctx : Context) (locals : Locals) (scope : Scope) : WithBody → Except BindIssue WithBody
+private def boundUserMutation (ctx : Context) (locals : Locals) (scope : Scope) : WithBody → Except BindIssue WithBody
   | .query _ => throw .unsupported
   | .insert i => do
     if i.onConflict.isSome then throw .unsupported
@@ -907,17 +1228,50 @@ def boundMutation (ctx : Context) (locals : Locals) (scope : Scope) : WithBody �
     let returning ← boundItems ctx locals scope d.returning
     return .delete {d with whereClause, returning}
 
-/-- Only an ordinary physical heap target guarantees the built-in TID
-system attribute. Its identity is independent of the writable user columns. -/
-def returningTid? (ctx : Context) (locals : Locals) (i : Insert) : Option OutputColumn := do
+/-- Ordinary expressions refer to lexical slots and the logical table.
+Only the separate system-column rule consumes physical heap metadata. -/
+def boundMutation (ctx : Context) (locals : Locals) (scope : Scope) :=
+  boundUserMutation {ctx with heaps := []} locals scope
+
+/-- A table descriptor binds the schema and name. A separate catalog
+witness supplies the physical relation identity and access method. -/
+structure HeapTarget where
+  schema : Name
+  name : Name
+  label : Name
+
+def HeapTarget.column (t : HeapTarget) : OutputColumn :=
+  ⟨t.label,⟨.catalogAtom .tid,false⟩,none⟩
+
+def HeapTarget.supports (t : HeapTarget) (heaps : List HeapRelation) : Bool := Id.run do
+  let [h] := heaps.filter (fun h => h.schema == t.schema && h.name == t.name) | return false
+  return 0 < h.oid && h.oid < 4294967296 && h.kind == "r" && h.accessMethod == "heap" &&
+    (heaps.filter (·.oid == h.oid)).length == 1
+
+def heapTarget? (ctx : Context) (locals : Locals) (i : Insert) : Option HeapTarget := do
   let [.expression (.column qualifier "ctid" none) alias] := i.returning | none
   guard (qualifier.all (· == i.alias.getD i.table) && closedRowExpr ctx locals (.column qualifier "ctid"))
   let [table] := ctx.catalog.filter (·.matchesReference i.table i.schema) | none
   let some schema := table.schema | none
-  let [h] := ctx.heaps.filter (fun h => h.schema == schema && h.name == table.name) | none
-  guard (0 < h.oid && h.oid < 4294967296 && h.kind == "r" && h.accessMethod == "heap" &&
-    (ctx.heaps.filter (·.oid == h.oid)).length == 1 && !table.columns.any (·.name == "ctid"))
-  return ⟨alias.getD "ctid",⟨.catalogAtom .tid,false⟩,none⟩
+  guard (!table.columns.any (·.name == "ctid"))
+  return ⟨schema,table.name,alias.getD "ctid"⟩
+
+def returningTid? (ctx : Context) (locals : Locals) (i : Insert) : Option OutputColumn := do
+  let target ← heapTarget? {ctx with heaps := []} locals i
+  guard (target.supports ctx.heaps)
+  return target.column
+
+theorem returningTid_iff {ctx : Context} {locals : Locals} {i : Insert} {target : HeapTarget}
+    (selected : heapTarget? {ctx with heaps := []} locals i = some target) (facts : List HeapRelation) :
+    returningTid? {ctx with heaps := facts} locals i = some target.column ↔ target.supports facts = true := by
+  unfold returningTid?
+  change (do let t ← heapTarget? {ctx with heaps := []} locals i
+             guard (t.supports facts)
+             pure t.column) = _ ↔ _
+  rw [selected]
+  cases h : target.supports facts <;> simp [guard,h]
+  exact fun h => nomatch h
+
 
 def closedMerge (ctx : Context) (locals : Locals) (fuel : Nat) (m : Merge) : Bool :=
   let closed := closedRowExpr ctx locals
@@ -930,6 +1284,109 @@ def closedMerge (ctx : Context) (locals : Locals) (fuel : Nat) (m : Merge) : Boo
     | .insert _ values _ => values.all closed
     | _ => true
 
+/-- When all projected values are fixed PL slots, one row is produced
+per group even if the resulting values are duplicates. Use a DISTINCT
+subquery over the actual grouping key instead of deduplicating the
+projected constants. No PL name enters the generated subquery scope. -/
+def boundGroupedSlots (ctx : Context) (locals : Locals) (inner : Scope) (q : Advanced.Query)
+    (s : Advanced.Select) : Except BindIssue Advanced.Query := do
+  unless s.source matches some (.table ..) do throw .unsupported
+  let [key@(.column ..)] := s.groupBy | throw .unsupported
+  let leaf := groupingLeaf ctx locals inner
+  let columns ← s.items.mapM fun item => do
+    let .expression e alias := item | throw .unsupported
+    let slot@(.parameter (.numbered _)) ← bindExpr leaf e | throw .unsupported
+    return (slot,outputName e alias)
+  let bound@(.column ..) ← projectedKey ctx inner leaf columns key | throw .unsupported
+  let predicate ← bindExprOption leaf s.whereClause
+  let keys := {s with items := [.expression bound (some "key")], whereClause := predicate, groupBy := [], distinct := true}
+  let input := Advanced.From.derived {body := .select keys} "groups"
+  let items := columns.map fun (e,n) => Advanced.SelectItem.expression e (some n)
+  return {q with body := .select {items, source := some input}}
+
+/-- One ordinary table may supply an inner scope for a non-lateral
+USING query. The MERGE target is invisible inside this query. -/
+def mergeInnerSource : Advanced.From → Option Advanced.From
+  | .derived q _ _ false => do
+    let s ← (rowSelect? q).orElse fun _ => projectedGroups? q
+    let some t@(.table ..) := s.source | none
+    return t
+  | _ => none
+
+/-- Preserve raw target labels when turning a PL variable into an SPI slot. -/
+def boundMergeSource (ctx : Context) (locals : Locals) (inner : Scope) :
+    Advanced.From → Except BindIssue Advanced.From
+  | t@(.table ..) => pure t
+  | .derived q alias cols false => do
+    let sql ← match q.body with
+      | .values _ => boundValues ctx locals q
+      | _ => do
+        if let some s := projectedGroups? q then
+          boundGroupedSlots ctx locals inner q s
+        else
+          let some s := rowSelect? q | throw .unsupported
+          unless s.source.all (fun t => t matches .table ..) do throw .unsupported
+          boundQuery ctx locals inner q s
+    return .derived sql alias cols false
+  | _ => throw .unsupported
+
+private def boundWriteTarget (leaf : BindLeaf) (t : ArrayWriteTarget) : Except BindIssue ArrayWriteTarget := do
+  return {t with indices := ← bindExprIndices leaf t.indices}
+
+/-- Mutation target names are not reads. Only expressions on the right of
+SET and the subscript expressions on its left participate in PL lookup. -/
+private def boundMergeAction (leaf : BindLeaf) : MergeAction → Except BindIssue MergeAction
+  | .update xs => do
+    return .update (← xs.mapM fun x => do return {x with value := ← bindExpr leaf x.value})
+  | .updateTargets xs => do
+    return .updateTargets (← xs.mapM fun (t, e) => do return (← boundWriteTarget leaf t, ← bindExpr leaf e))
+  | .updateSets _ => throw .unsupported
+  | .insert names es mode => do return .insert names (← bindExprList leaf es) mode
+  | .insertTargets ts es mode => do
+    return .insertTargets (← ts.mapM (boundWriteTarget leaf)) (← bindExprList leaf es) mode
+  | a@(.delete) | a@(.insertDefaults) | a@(.nothing _) => pure a
+
+/-- PostgreSQL 16 exposes both input namespaces to ON and MATCHED, but
+only the USING namespace to NOT MATCHED predicates and insertions. -/
+def boundMergeOn (ctx : Context) (locals : Locals) (target source : Scope) (m : Merge) :=
+  bindExpr (queryLeaf ctx locals (target ++ source)) m.on
+
+/-- Preserve analysis order on a failed PL binding. Before reporting it,
+recheck the successfully bound prefix and any condition on the failed arm.
+DO NOTHING has no reads of its own and preserves the match category. -/
+structure MergeBindFailure where
+  issue : BindIssue
+  prior : List MergeWhen
+
+def boundMerge (ctx : Context) (locals : Locals) (target source : Scope) (m : Merge)
+    (usingSource : Advanced.From) (join : Advanced.Expr) : Except MergeBindFailure Merge := do
+  let both := queryLeaf ctx locals (target ++ source)
+  let mut earlier : List MergeWhen := []
+  for w in m.clauses do
+    let leaf := if w.action.matched then both else queryLeaf ctx locals source
+    let stopped := fun test issue => MergeBindFailure.mk issue
+      (MergeWhen.mk test (.nothing w.action.matched) :: earlier).reverse
+    let test ← (bindExprOption leaf w.condition).mapError (stopped none)
+    let action ← (boundMergeAction leaf w.action).mapError (stopped test)
+    earlier := ⟨test,action⟩ :: earlier
+  return {m with source := usingSource, on := join, clauses := earlier.reverse}
+
+/-- Each analyzed MERGE carries the exact parameter environment used to
+lower it, with a separate parameter-free path for closed SQL. -/
+inductive MergeBinding (profile : Profile) (ctx : Context) (locals : Locals) (m : Merge) :
+    SelectContract.ParameterEnv → Merge → Prop where
+  | closed (proof : closedMerge ctx locals depth m = true) : MergeBinding profile ctx locals m [] m
+  | checked (catalog : ctx.transitionTables.isEmpty && ctx.readViews.isEmpty)
+      (exact : exactSlots ctx locals = true)
+      (target : SourceValid profile ctx.catalog (queryParams ctx locals) []
+        (some (.table m.table m.alias [] m.schema)) targetScope [])
+      (inner : SourceValid profile ctx.catalog (queryParams ctx locals) [] (mergeInnerSource m.source) innerScope innerUses)
+      (sourceBound : boundMergeSource ctx locals innerScope m.source = .ok usingSource)
+      (source : SourceValid profile ctx.catalog (queryParams ctx locals) [] (some usingSource) sourceScope sourceUses)
+      (predicate : boundMergeOn ctx locals targetScope sourceScope m = .ok join)
+      (binding : boundMerge ctx locals targetScope sourceScope m usingSource join = .ok sql) :
+      MergeBinding profile ctx locals m (queryParams ctx locals) sql
+
 def ioSetting : GucCommand → Bool
   | .set _ n _ | .assign _ [n] _ => n.toLower == "effective_io_concurrency"
   | _ => false
@@ -940,26 +1397,95 @@ inductive MutationValid (profile : Profile) (ctx : Context) (locals : Locals) :
       (write : MutationValid profile ctx locals (.insert {i with returning := []}) []) :
       MutationValid profile ctx locals (.insert i) [col]
   | checked (target : mutationTarget? cmd = some relation)
-      (exactSlots : (slots ctx locals).all (fun (_,v) => concreteType v.type.base.dataType == some v.type.base) = true)
+      (exact : exactSlots ctx locals = true)
       (source : SourceValid profile ctx.catalog (queryParams ctx locals) [] (some relation) scope [])
       (binding : boundMutation ctx locals scope cmd = .ok sql)
       (analysis : WithContract.BodyValid profile ctx.catalog (queryParams ctx locals) [] sql output uses) :
       MutationValid profile ctx locals cmd output
 
+def boundScopedTerm (ctx : Context) (locals : Locals) (scope : Scope) :=
+  bindExpr (queryLeaf ctx locals scope)
+
+/-- A JOIN predicate sees the child scopes *before* this join's NULL
+extension. USING and NATURAL use SQL column names directly. -/
+def bindJoinCondition (ctx : Context) (locals : Locals) (scope : Scope) :
+    Advanced.JoinCondition → Except BindIssue Advanced.JoinCondition
+  | .on e => return .on (← boundScopedTerm ctx locals scope e)
+  | cond => pure cond
+
+/-- Independent base relations and ordinary WITH names. Every internal node
+checks its own SQL descriptor, including USING key merging, so no ON clause
+sees a relation introduced later in the enclosing FROM. -/
+inductive ScopedJoin (profile : Profile) (ctx : Context) (locals : Locals) (env : CTEEnv) :
+    Advanced.From → Advanced.From → Scope → Prop where
+  | table (source : SourceValid profile ctx.readCatalog (queryParams ctx locals) env
+      (some (.table name alias aliases schema)) scope uses) :
+      ScopedJoin profile ctx locals env (.table name alias aliases schema) (.table name alias aliases schema) scope
+  | join (left : ScopedJoin profile ctx locals env l leftSQL ls)
+      (right : ScopedJoin profile ctx locals env r rightSQL rs)
+      (condition : bindJoinCondition ctx locals (ls ++ rs) rawCondition = .ok bound)
+      (source : SourceValid profile ctx.readCatalog (queryParams ctx locals) env
+        (some (.join kind leftSQL rightSQL bound)) scope uses) :
+      ScopedJoin profile ctx locals env (.join kind l r rawCondition) (.join kind leftSQL rightSQL bound) scope
+
+/-- Lowering a WITH member (or its consumer) binds SQL and PL names in
+the visible namespace. Preserve target labels even when replacing a lexical
+reference by a numbered parameter. -/
+inductive ScopedBody (profile : Profile) (ctx : Context) (locals : Locals) (env : CTEEnv) :
+    Advanced.Query → List OutputColumn → Prop where
+  | values (binding : boundValues ctx locals q = .ok sql)
+      (checked : QueryValid profile ctx.readCatalog (queryParams ctx locals) env sql output uses) :
+      ScopedBody profile ctx locals env q output
+  | simple (shape : rowSelect? q = some s) (binding : boundRowSource ctx locals s.source = .ok src)
+      (source : SourceValid profile ctx.readCatalog (queryParams ctx locals) env src scope sourceUses)
+      (bound : boundQuery ctx locals scope q {s with source := src} = .ok sql)
+      (checked : QueryValid profile ctx.readCatalog (queryParams ctx locals) env sql output uses) :
+      ScopedBody profile ctx locals env q output
+  | joined (shape : rowSelect? q = some s) (from_ : s.source = some tree)
+      (source : ScopedJoin profile ctx locals env tree src scope)
+      (bound : boundQuery ctx locals scope q {s with source := some src} = .ok sql)
+      (checked : QueryValid profile ctx.readCatalog (queryParams ctx locals) env sql output uses) :
+      ScopedBody profile ctx locals env q output
+
+/-- A nonrecursive WITH item contributes its renamed descriptor only to
+subsequent members and the main statement. A visible CTE shadows the
+unqualified catalog relation of the same name. -/
+inductive ScopedBindings (profile : Profile) (ctx : Context) (locals : Locals) :
+    CTEEnv → List Advanced.CTE → CTEEnv → Prop where
+  | nil : ScopedBindings profile ctx locals env [] env
+  | cons {opts : CTEOptions} (ordinary : opts.traversal = false)
+      (body : ScopedBody profile ctx locals env q cols) (labels : ColumnAliasesValid aliases cols)
+      (tail : ScopedBindings profile ctx locals (⟨n,renameOutput aliases cols,.ordinary⟩ :: env) cs final) :
+      ScopedBindings profile ctx locals env (⟨n,q,aliases,opts⟩ :: cs) final
+
 inductive RowsValid (profile : Profile) (ctx : Context) (locals : Locals) (q : Advanced.Query) :
     List OutputColumn → Prop where
+  | scoped (exact : exactSlots ctx locals = true) (ordinary : q.recursive = false)
+      (names : CTENamesValid q.ctes) (bindings : ScopedBindings profile ctx locals [] q.ctes env)
+      (body : ScopedBody profile ctx locals env (withoutWith q) output) :
+      RowsValid profile ctx locals q output
   | cte (closed : closedRowQuery ctx locals fuel q = true)
       (certificate : CTERowsContract.Certificate profile ctx.readCatalog [] none q) :
       RowsValid profile ctx locals q certificate.output
+  | values (exact : exactSlots ctx locals = true)
+      (binding : boundValues ctx locals q = .ok sql)
+      (analysis : QueryValid profile ctx.readCatalog (queryParams ctx locals) [] sql output uses) :
+      RowsValid profile ctx locals q output
+  | projected (shape : projectedGroups? q = some s)
+      (exact : exactSlots ctx locals = true)
+      (source : SourceValid profile ctx.readCatalog (queryParams ctx locals) [] s.source scope sourceUses)
+      (bound : boundProjectedGroups ctx locals scope q s = .ok sql)
+      (analysis : QueryValid profile ctx.readCatalog (queryParams ctx locals) [] sql output uses) :
+      RowsValid profile ctx locals q output
   | checked (shape : rowSelect? q = some s)
-      (exactSlots : (slots ctx locals).all (fun (_,v) => concreteType v.type.base.dataType == some v.type.base) = true)
+      (exact : exactSlots ctx locals = true)
       (sourceBound : boundRowSource ctx locals s.source = .ok from_)
       (source : SourceValid profile ctx.readCatalog (queryParams ctx locals) [] from_ scope sourceUses)
       (bound : boundQuery ctx locals scope q {s with source := from_} = .ok sql)
       (analysis : QueryValid profile ctx.readCatalog (queryParams ctx locals) [] sql output uses) :
       RowsValid profile ctx locals q output
   | grouped (shape : rowSelect? q = some s)
-      (exactSlots : (slots ctx locals).all (fun (_,v) => concreteType v.type.base.dataType == some v.type.base) = true)
+      (exact : exactSlots ctx locals = true)
       (sourceBound : boundRowSource ctx locals s.source = .ok from_)
       (source : SourceValid profile ctx.readCatalog (queryParams ctx locals) [] from_ scope sourceUses)
       (bound : boundQuery ctx locals scope q {s with source := from_} = .ok sql)
@@ -990,9 +1516,137 @@ inductive RowTargets (locals : Locals) (emptyNull : Bool) : List OutputColumn �
       (nullable : (target.type.nullable || (!emptyNull && !col.type.nullable)) = true)
       (tail : RowTargets locals emptyNull cs ns) : RowTargets locals emptyNull (col :: cs) (name :: ns)
 
+theorem RowTargets.width {locals emptyNull cols targets} (h : RowTargets locals emptyNull cols targets) :
+    cols.length = targets.length := by
+  induction h with
+  | nil => rfl
+  | cons _ _ _ _ _ ih => simp [ih]
+
+theorem rowResultAccepts_arity {expected actual}
+    (h : rowResultAccepts (.named expected) actual = true) : expected.length = actual.length := by
+  exact of_decide_eq_true (Bool.and_eq_true_iff.mp h).1
+
+/-- PostgreSQL moves fields by position. In ordinary mode an excess
+field is discarded only after the complete query was typed. A missing
+field writes a SQL NULL to a writable nullable destination. A strict
+assignment retains the exact arity rule. -/
+inductive ProjectedTargets (ctx : Context) (locals : Locals) (emptyNull : Bool)
+    (cols : List OutputColumn) (targets : List Name) : Prop where
+  | exact (bound : RowTargets locals emptyNull cols targets)
+  | truncate (policy : ctx.strictMultiAssignment = false) (excess : targets.length < cols.length)
+      (bound : RowTargets locals emptyNull (cols.take targets.length) targets)
+  | pad (policy : ctx.strictMultiAssignment = false) (missing : cols.length < targets.length)
+      (bound : RowTargets locals emptyNull cols (targets.take cols.length))
+      (writable : (targets.drop cols.length).all (fun n =>
+        (locals.find? (·.name == n)).any fun v => !v.constant && v.type.nullable) = true)
+
+theorem ProjectedTargets.strict {ctx locals emptyNull cols targets}
+    (writes : ProjectedTargets ctx locals emptyNull cols targets)
+    (enabled : ctx.strictMultiAssignment = true) : RowTargets locals emptyNull cols targets := by
+  cases writes with
+  | exact bound => exact bound
+  | truncate policy _ _ | pad policy _ _ _ => simp [enabled] at policy
+
+theorem ProjectedTargets.arity {ctx locals emptyNull cols targets}
+    (writes : ProjectedTargets ctx locals emptyNull cols targets)
+    (enabled : ctx.strictMultiAssignment = true) : cols.length = targets.length :=
+  (writes.strict enabled).width
+
+theorem ProjectedTargets.missing_nullable {ctx locals emptyNull cols targets}
+    (writes : ProjectedTargets ctx locals emptyNull cols targets) {n : Name}
+    (absent : n ∈ targets.drop cols.length) :
+    (locals.find? (·.name == n)).any (fun v => !v.constant && v.type.nullable) = true := by
+  cases writes with
+  | exact bound => simp [bound.width] at absent
+  | truncate _ excess _ =>
+    rw [List.drop_eq_nil_of_le (Nat.le_of_lt excess)] at absent
+    contradiction
+  | pad _ _ _ writable => exact List.all_eq_true.mp writable n absent
+
+/-- Exact noncollatable element matches for the anycompatiblearray overload.
+The result is nullable even for non-null operands (item absent). The optional
+start index is int4. Array dimensions are checked during evaluation. -/
+def localBuiltin? (name : List Name) (inputs : List ScalarInput) : Option ExactType := do
+  let n ← match name with
+    | [n] | ["pg_catalog",n] => some n
+    | _ => none
+  match n, inputs with
+  | "array_position", .known ⟨.array element,_⟩ :: item :: tail =>
+    guard ([ScalarType.int32,.int64,.smallInt,.bool,.date,.uuid].contains element)
+    guard (item.base == some element || item == .unknown true)
+    guard (tail.isEmpty || tail.map ScalarInput.base == [some .int32])
+    return ⟨.int32,true⟩
+  | "parse_ident", text :: tail =>
+    guard (text.base.isNone || text.base == some .text)
+    guard (tail.isEmpty || tail.map ScalarInput.base == [some .bool])
+    return ⟨.array .text,inputs.any ScalarInput.nullable⟩
+  | _, _ => none
+
+private def imageDatum (ctx : Context) (locals : Locals) : Advanced.Expr → Bool
+  | .column none n none | .pgScalar (.recordStar [n]) [] => (imageFields? ctx locals n).isSome
+  | _ => false
+
+private def renderLocal (ctx : Context) (locals : Locals) (n : Name) (t : ScalarType) : Bool :=
+  ctx.activeTable.isSome && !ctx.special n && (locals.find? (·.name == n)).any
+    (fun v => v.type.base == t && v.collation.isNone)
+
+private def imagePredicate (ctx : Context) (locals : Locals) : Advanced.Expr → Bool
+  | .binary .and l r => imagePredicate ctx locals l && imagePredicate ctx locals r
+  | .binary .eq (.column none n none) (.literal (.text _)) =>
+    ["tg_op","tg_when","tg_level"].contains n && renderLocal ctx locals n .text
+  | _ => false
+
+private def stringSlots : List Char → Option Nat
+  | [] => some 0
+  | '%' :: '%' :: cs => stringSlots cs
+  | '%' :: 's' :: cs => Nat.succ <$> stringSlots cs
+  | '%' :: _ => none
+  | _ :: cs => stringSlots cs
+
+/-- A searched CASE over trigger text comparisons can supply one formatted
+argument. Missing ELSE is typed SQL NULL. Only %s and %% are admitted,
+including the null-composite behavior of %s. -/
+private def imageFormat (ctx : Context) (locals : Locals) : Nat → Advanced.Expr → Bool
+  | 0, _ => false
+  | fuel+1, .call names (.literal (.text fmt) :: values) =>
+    builtinName names == some "format" && values.length < 100 && stringSlots fmt.toList == some values.length &&
+    values.all fun arg =>
+      ((arg matches .column ..) && imageDatum ctx locals arg) || match arg with
+      | .column none n none => renderLocal ctx locals n .text
+      | _ => imageFormat ctx locals fuel arg
+  | fuel+1, .caseExpr none arms none =>
+    !arms.isEmpty && arms.all fun (test,value) =>
+      imagePredicate ctx locals test && imageFormat ctx locals fuel value
+  | _, _ => false
+
+def triggerCall? (ctx : Context) (locals : Locals) (names : List Name) (args : List Advanced.Expr) :
+    Option ExactType := do
+  guard (ctx.activeTable.isSome && ctx.registry.isNone)
+  if imageFormat ctx locals 12 (.call names args) then return ⟨.text,false⟩
+  let [.column none n none, value] := args | none
+  guard (builtinName names == some "array_append" && renderLocal ctx locals n (.array .text) &&
+    imageFormat ctx locals 12 value)
+  return ⟨.array .text,false⟩
+
+def triggerCast? (ctx : Context) (locals : Locals) (arg : Advanced.Expr) (target : DataType) :
+    Option ExactType := do
+  guard (ctx.activeTable.isSome && ctx.registry.isNone)
+  if isRegclassTarget target && arg == .column none "tg_relid" none &&
+      renderLocal ctx locals "tg_relid" (.catalogAtom .oid) then return ⟨.catalogAtom .regclass,true⟩
+  guard (target == ⟨.text,[]⟩)
+  if imageDatum ctx locals arg then return ⟨.text,true⟩
+  match arg with
+  | .call names [value] =>
+    guard ((builtinName names).any (["to_json","to_jsonb","row_to_json"].contains ·) &&
+      (value matches .column ..) && imageDatum ctx locals value)
+  | .cast (.column none "tg_relid" none) t =>
+    guard (isRegclassTarget t && renderLocal ctx locals "tg_relid" (.catalogAtom .oid))
+  | _ => none
+  return ⟨.text,true⟩
+
 mutual
   inductive ScalarValid (profile : Profile) (ctx : Context) (locals : Locals) : Advanced.Expr → ExprType → Prop where
-    | typed (lowered : scalarSQL ctx expr = some sql)
+    | typed (lowered : scalarSQL ctx expr locals = some sql)
         (valid : ExprValidCore (QueryValid profile [] []) [] [] (expressionScope ctx locals) sql type [])
         (collation : ExprCollationValidCore (QueryValid profile [] []) profile [] [] (expressionScope ctx locals) sql type d) :
         ScalarValid profile ctx locals expr type
@@ -1003,6 +1657,22 @@ mutual
         ScalarValid profile ctx locals (.scalarQuery {body := .select {items := [.expression e none]}}) (some (projectedType type))
     | queryValue (value : QueryValue profile ctx locals q t) :
         ScalarValid profile ctx locals (.scalarQuery q) (some t)
+    /-- Both row predicates return a non-null Boolean. They need not be
+    complementary on a partially null record. -/
+    | recordNull (bound : ctx.returnedRow? e = some cols) :
+        ScalarValid profile ctx locals (.isNull e neg) (some ⟨.bool,false⟩)
+    | triggerCall (typed : triggerCall? ctx locals names args = some t) :
+        ScalarValid profile ctx locals (.call names args) (some t)
+    | triggerCast (typed : triggerCast? ctx locals arg target = some t) :
+        ScalarValid profile ctx locals (.cast arg target) (some t)
+    | recordJson (stock : ctx.registry = none) (fn : builtinName path = some "row_to_json")
+        (bound : ctx.returnedRow? e = some cols) :
+        ScalarValid profile ctx locals (.call path [e]) (some ⟨.json,true⟩)
+    | existsRows (rows : RowsValid profile ctx locals q cols) :
+        ScalarValid profile ctx locals (.exists q) (some ⟨.bool,false⟩)
+    | localBuiltin (stock : ctx.registry = none) (operands : CallInputs profile ctx locals args inputs)
+        (binding : localBuiltin? name inputs = some t) :
+        ScalarValid profile ctx locals (.call name args) (some t)
     | registered (supplied : ctx.registry = some reg) (operands : CallInputs profile ctx locals args inputs)
         (binding : CallContract.FunctionBinding reg name args inputs r)
         (result : r.result = .scalar declared) (oid : RoutineContract.routineType declared = some t) :
@@ -1015,6 +1685,17 @@ mutual
         CallInputs profile ctx locals (e :: es) (scalarInput e t :: ts)
 end
 
+/-- A scalar field of a fresh RECORD cannot have a type derivation. A
+known composite initialized to SQL NULL still has its field descriptor. -/
+theorem unassigned_field_invalid {ctx : Context} (empty : ctx.unassignedRecord n = true) :
+    ¬ ScalarValid profile ctx locals (.column (some n) field none) t := by
+  have unknown : ctx.unknownRecord n = true := (Bool.and_eq_true_iff.mp empty).2
+  intro valid
+  cases valid with
+  | typed lowered _ _ =>
+    simp [scalarSQL, scalarBinding, bindExpr, scalarLeaf, unknown, Except.toOption] at lowered
+    contradiction
+
 def diagnosticArea (stacked : Bool) : PLDiagnostic → Bool
   | .context => true
   | .rowCount | .routineOid => !stacked
@@ -1022,8 +1703,10 @@ def diagnosticArea (stacked : Bool) : PLDiagnostic → Bool
 
 def diagnosticFits (d : PLDiagnostic) (target : ScalarType) : Bool :=
   match d with
-  | .rowCount => implicitCast .int64 target || target.isString
-  | .routineOid => target.isString
+  -- ROW_COUNT is an int8 datum. PL/pgSQL uses assignment coercion,
+  -- including narrowing to int4 or int2 with a runtime range check.
+  | .rowCount => implicitCast .int64 target || target == .int32 || target == .smallInt || target.isString
+  | .routineOid => target.isString || target == .catalogAtom .oid
   | _ => target.isString
 
 def diagnosticAssignment (locals : Locals) (stacked : Bool) (entry : Name × PLDiagnostic) : Bool :=
@@ -1041,13 +1724,30 @@ inductive MessageValid (profile : Profile) (ctx : Context) (locals : Locals) : O
   | none : MessageValid profile ctx locals none
   | some (typed : ScalarValid profile ctx locals expr type) : MessageValid profile ctx locals (some expr)
 
-/-- A scalar assignment with an admitted PostgreSQL conversion and a
-statically non-null source when the target requires one. -/
+/-- PL/pgSQL assignments also admit narrowing numeric casts and array
+element assignment casts. Runtime magnitude checks remain with PostgreSQL.
+Only the integer spellings 0 and 1 pass Boolean input via the procedural
+I/O fallback. A string initializer needs the destination input grammar. -/
 def valueAssignable (expr : Advanced.Expr) (type : ExprType) (target : ScalarType) : Bool :=
   AssignmentContract.assignable expr type target ||
-    ((target == .catalogAtom .refcursor || target == .array .text) && (expr matches .literal (.text _)))
+    match expr, type with
+    | .literal (.text s), _ =>
+      target == .catalogAtom .refcursor || LiteralInput.classify target s == .accepted
+    | .literal (.int n), some t =>
+      (target == .bool && (n == 0 || n == 1)) || (t.base.numericRank.isSome && target.numericRank.isSome)
+    | _, some ⟨.array element, _⟩ => target == .array .text && element.numericRank.isSome
+    | _, some t => t.base.numericRank.isSome && target.numericRank.isSome
+    | _, none => false
 
 inductive ValueFits (profile : Profile) (ctx : Context) (locals : Locals) (target : ExactType) : Advanced.Expr → Prop where
+  /-- Trigger assignments may send an integer or relation identity through
+  the stock output function and text input. The rendered regclass name
+  depends on visibility in the active search path. -/
+  | triggerOutput (site : ctx.activeTable.isSome = true) (stock : ctx.registry = none)
+      (expression : ScalarValid profile ctx locals expr (some t))
+      (source : [ScalarType.smallInt,.int32,.int64,.catalogAtom .oid,.catalogAtom .regclass].contains t.base = true)
+      (text : target.base = .text) (nulls : (target.nullable || !t.nullable) = true) :
+      ValueFits profile ctx locals target expr
   | typed (expression : ScalarValid profile ctx locals expr type)
       (cast : valueAssignable expr type target.base = true)
       (nulls : (target.nullable || !ExprType.nullable type) = true) : ValueFits profile ctx locals target expr
@@ -1096,6 +1796,7 @@ def boundExpressions (indices : List Subscript) : List Advanced.Expr :=
 inductive ArrayBounds (profile : Profile) (ctx : Context) (locals : Locals) : List Advanced.Expr → Prop where
   | nil : ArrayBounds profile ctx locals []
   | cons (expr : ScalarValid profile ctx locals e type) (coerce : subscriptBoundSignature (scalarInput e type) = true)
+      (literal : commonLiteralInputs .int32 [functionStringLiteral e] = .accepted)
       (tail : ArrayBounds profile ctx locals rest) : ArrayBounds profile ctx locals (e :: rest)
 
 def storeTargetType (array : ScalarType) (indices : List Subscript) : ExactType :=
@@ -1150,7 +1851,7 @@ Only the remainder of the list and the block body see the new variable. -/
 inductive Declarations (profile : Profile) (ctx : Context) : Locals → List Name → List PLLocalDecl → Locals → Prop where
   | nil : Declarations profile ctx locals seen [] locals
   | cons (name : localNameValid d.name = true) (fresh : d.name ∉ seen)
-      (wf : DataTypeWellFormed d.type) (concrete : RoutineContract.routineType d.type = some type)
+      (wf : DataTypeWellFormed d.type) (concrete : localScalarType d.type = some type)
       (init : Initializer profile ctx locals ⟨type, !d.notNull⟩ d.initializer)
       (tail : Declarations profile ctx (bindLocal locals d type) (d.name :: seen) ds final) :
       Declarations profile ctx locals seen (d :: ds) final
@@ -1204,7 +1905,12 @@ descriptor through either name, which needs shared descriptor state. -/
 def aliasBinding (ctx : Context) (locals : Locals) (name : Name) (parts : List Name) :
     Except AliasIssue (Context × Locals) := do
   let introduced := ctx.hideSpecial name
-  let scalar (v : Local) := (introduced.qualifyLocal {v with name}, {v with name} :: withoutScalar locals name)
+  let scalar (v : Local) :=
+    let direct := match parts with
+      | [src] => if src == name then introduced.scalarAliases else (name,src) :: introduced.scalarAliases
+      | _ => introduced.scalarAliases
+    let context := {introduced with scalarAliases := direct, scalarAliasSeen := true}
+    (context.qualifyLocal {v with name}, {v with name} :: withoutScalar locals name)
   match parts with
   | [source] =>
     if let some v := locals.find? (·.name == source) then return scalar v
@@ -1227,34 +1933,43 @@ inductive TypeRefError where
   | unknown | missingColumn | collation
   deriving BEq
 
-private def columnTypeRef (catalog : Catalog) (schema : Option Name) (table col : Name) : Except TypeRefError ScalarType := do
+/-- Copy the attribute type, typmod and collation identity. The SPI
+translation spells a nondefault identity as a qualified SQL collation,
+so require that spelling to resolve back to the same object. -/
+private def columnTypeRef (profile : Profile) (catalog : Catalog) (schema : Option Name) (table col : Name) :
+    Except TypeRefError (ScalarType × Option CollationEntry) := do
   let [row] := catalog.filter (·.matchesReference table schema) | throw .unknown
   let some c := row.columns.find? (·.name == col) | throw .missingColumn
   let some t := concreteType c.type | throw .unknown
-  if tableColumnCollation row c t != t.defaultCollation then throw .collation
-  return t
+  let source := tableColumnCollation row c t
+  if source == t.defaultCollation then return (t,none)
+  let some id := source | throw .collation
+  let some entry := profile.collations.lookupId id | throw .collation
+  unless t.collatable && profile.collations.lookup [entry.schema,entry.name] == some entry do throw .collation
+  return (t,some entry)
 
 /-- Unqualified lexical scalars take priority. A qualified block variable or
 function input may also supply its type. A table-column reference copies
 the column type and typmod; relation constraints are separate. -/
-def localTypeRef (ctx : Context) (locals : Locals) : List Name → Except TypeRefError ScalarType
+def localTypeRef (profile : Profile) (ctx : Context) (locals : Locals) :
+    List Name → Except TypeRefError (ScalarType × Option CollationEntry)
   | [n] =>
-    if let some v := locals.find? (·.name == n) then pure v.type.base
+    if let some v := locals.find? (·.name == n) then pure (v.type.base,v.collation)
     else if ctx.special n then throw .unknown else
       match n with
-      | "int2" => pure .smallInt | "int4" => pure .int32 | "int8" => pure .int64
-      | "text" => pure .text | "bool" => pure .bool | _ => throw .unknown
+      | "int2" => pure (.smallInt,none) | "int4" => pure (.int32,none) | "int8" => pure (.int64,none)
+      | "text" => pure (.text,none) | "bool" => pure (.bool,none) | _ => throw .unknown
   | [q,n] => do
-    if let some v := ctx.blockTarget? q n then return v.type.base
+    if let some v := ctx.blockTarget? q n then return (v.type.base,v.collation)
     if ctx.label == some q then
-      if let some v := ctx.entryLocals.find? (·.name == n) then return v.type.base
+      if let some v := ctx.entryLocals.find? (·.name == n) then return (v.type.base,v.collation)
     if ctx.special q || ctx.blockLabels.contains q || ctx.label == some q then throw .unknown
-    columnTypeRef ctx.catalog none q n
-  | [ns,r,n] => columnTypeRef ctx.catalog (some ns) r n
+    columnTypeRef profile ctx.catalog none q n
+  | [ns,r,n] => columnTypeRef profile ctx.catalog (some ns) r n
   | _ => throw .unknown
 
 def typeRefDecl (name : Name) (base : ScalarType) (constant notNull : Bool) (init : Option Advanced.Expr) : PLLocalDecl :=
-  ⟨name,base.dataType,constant,notNull,init⟩
+  ⟨name,slotDataType base,constant,notNull,init⟩
 
 def specifiedDecl (n : Name) (t : ObjectTypeName) (constant notNull : Bool) (v : Option (Advanced.Expr ⊕ Advanced.Query)) : PLLocalDecl :=
   ⟨n, t.lookupType, constant, notNull, v.map (fun | .inl e => e | .inr q => .scalarQuery q)⟩
@@ -1266,12 +1981,6 @@ def localCollation (profile : Profile) (type : DataType) : Option (List Name) �
     let some entry := profile.collations.lookup names | throw "postgresql.42704"
     unless t.collatable do throw "postgresql.42804"
     return some entry
-
-def typeRefInherited (ctx : Context) (locals : Locals) : List Name → Option CollationEntry
-  | [name] => (locals.find? (·.name == name)).bind (·.collation)
-  | [label,name] => ((ctx.blockTarget? label name).orElse (fun _ =>
-      if ctx.label == some label then ctx.entryLocals.find? (·.name == name) else none)).bind (·.collation)
-  | _ => none
 
 def withLocalCollation (locals : Locals) (name : Name) (collation : Option CollationEntry) : Locals :=
   locals.map (fun v => if v.name == name then {v with collation} else v)
@@ -1285,13 +1994,31 @@ inductive UsingValues (profile : Profile) (ctx : Context) (locals : Locals) :
       UsingValues profile ctx locals (e :: es) (projectedType t :: ts)
 
 def usingParameters (types : List ExactType) : SelectContract.ParameterEnv :=
-  types.zipIdx.map fun (t,i) => ⟨i+1,t.base.unmodified.dataType,t.nullable⟩
+  types.zipIdx.map fun (t,i) => ⟨i+1,RoutineContract.storedOidType t.base,t.nullable⟩
 
-/-- A positive derivation is indexed by the parsed statement itself.
-Runtime-computed SQL has no constructor. A template receives only USING
-positions, with no implicit substitution of PL names into the SQL. -/
+/-- SQL whitespace, statement separators and comments cannot produce
+a command tree. PostgreSQL line comments stop at either CR or LF. A
+block comment may nest and must close even at the end of the input. -/
+private def emptyCommands : List Char → Nat → Bool → Bool
+  | [], depth, _ => depth == 0
+  | c :: cs, 0, true => emptyCommands cs 0 (c != '\n' && c != '\r')
+  | '-' :: '-' :: cs, 0, false => emptyCommands cs 0 true
+  | '/' :: '*' :: cs, depth, false => emptyCommands cs (depth+1) false
+  | '*' :: '/' :: cs, depth+1, false => emptyCommands cs depth false
+  | _ :: cs, depth+1, false => emptyCommands cs (depth+1) false
+  | c :: cs, 0, false => [9,10,12,13,32,59].contains c.toNat && emptyCommands cs 0 false
+  | _, _+1, true => false
+
+def emptyDynamicText (sql : String) : Bool :=
+  !sql.toList.contains '\u0000' && emptyCommands sql.toList 0 false
+
+/-- A nonempty command requires a parsed SQL template. An empty literal
+has no row descriptor and still evaluates its USING expressions. Runtime
+variables and computed SQL strings have no constructor. -/
 inductive DynamicValid (profile : Profile) (ctx : Context) (locals : Locals) :
     PLCommand → List Advanced.Expr → Bool → List OutputColumn → Prop where
+  | empty (blank : emptyDynamicText sql = true) (values : UsingValues profile ctx locals args types) :
+      DynamicValid profile ctx locals (.runtime (.literal (.text sql))) args false []
   | template (values : UsingValues profile ctx locals args types)
       (body : WithContract.BodyValid profile ctx.catalog (usingParameters types) [] cmd cols uses)
       (numbered : ∀ p ∈ uses, NumberedPositive p) :
@@ -1363,14 +2090,14 @@ inductive BlockDeclarations (profile : Profile) : Context → Locals → List Na
   | recordVar (fresh : n ∉ seen) (shape : recordShape ctx n [])
       (tail : BlockDeclarations profile (ctx.withMutableRow n true []) (withoutScalar locals n) (n :: seen) ds final remaining) :
       BlockDeclarations profile ctx locals seen (.recordVar n :: ds) final remaining
-  | composite (type : d.type = ⟨.named schema table,[]⟩) (nominal : RoutineContract.routineType d.type = none)
+  | composite (type : d.type = ⟨.named schema table,[]⟩) (nominal : localScalarType d.type = none)
       (plain : !d.constant && !d.notNull && d.initializer.isNone) (fresh : d.name ∉ seen)
       (source : ctx.compositeRow? schema table = some cols) (shape : recordShape ctx d.name cols)
       (tail : BlockDeclarations profile (ctx.withMutableRow d.name false cols) (withoutScalar locals d.name) (d.name :: seen) ds final remaining) :
       BlockDeclarations profile ctx locals seen (.scalar d :: ds) final remaining
-  | typeRef (binding : localTypeRef ctx locals parts = .ok base)
-      (resolution : localCollation profile base.dataType override = .ok explicit)
-      (effective : entry = explicit.orElse (fun _ => typeRefInherited ctx locals parts))
+  | typeRef (binding : localTypeRef profile ctx locals parts = .ok (base,inherited))
+      (resolution : localCollation profile (slotDataType base) override = .ok explicit)
+      (effective : entry = explicit.orElse (fun _ => inherited))
       (decl : Declarations profile ctx locals seen [typeRefDecl n base constant notNull init] inner)
       (tail : BlockDeclarations profile (ctx.afterScalar (typeRefDecl n base constant notNull init) entry) (withLocalCollation inner n entry) (n :: seen) ds final remaining) :
       BlockDeclarations profile ctx locals seen (.typeRef n parts constant notNull init override :: ds) final remaining
@@ -1412,10 +2139,19 @@ inductive CursorActionValid (profile : Profile) (ctx : Context) (locals : Locals
   | fetch (single : PLCursorMotion.single m = true) (motion : MotionValid profile ctx locals m)
       (writes : RowTargets locals true cols targets) : CursorActionValid profile ctx locals cols formals (.fetch m targets)
 
-inductive GuardValid (profile : Profile) (ctx : Context) (locals : Locals) : Option Advanced.Expr → Prop where
-  | none : GuardValid profile ctx locals none
-  | some (typed : ScalarValid profile ctx locals expr type) (boolean : acceptsBase .bool type = true) :
-      GuardValid profile ctx locals (some expr)
+/-- A procedural test uses assignment to Boolean, including the type input
+function for literal operands. An embedded SQL predicate has no procedural
+I/O fallback, even when it appears inside the same loop. -/
+def conditionFits (procedural : Bool) (expr : Advanced.Expr) (type : ExprType) : Bool :=
+  acceptsBase .bool type || (procedural && valueAssignable expr type .bool) ||
+    match expr with
+    | .literal (.text raw) => LiteralInput.boolean raw
+    | _ => false
+
+inductive GuardValid (procedural : Bool) (profile : Profile) (ctx : Context) (locals : Locals) : Option Advanced.Expr → Prop where
+  | none : GuardValid procedural profile ctx locals none
+  | some (typed : ScalarValid profile ctx locals expr type) (boolean : conditionFits procedural expr type = true) :
+      GuardValid procedural profile ctx locals (some expr)
 
 /-- Offset zero denotes the nearest enclosing loop. -/
 def loopTarget? (loops : List (Option Name)) : Option Name → Option Nat
@@ -1446,8 +2182,33 @@ def optionCode? (expr : Advanced.Expr) : Option String := do
 def nextRaiseOptions (seen : List PLRaiseOption) (key : PLRaiseOption) (expr : Advanced.Expr) :=
   if key == .errcode && optionCode? expr == some "00000" then seen else key :: seen
 
+/-- RAISE renders a composite through its output function. A bare trigger
+image has that operation at every site, even when its fields are unknown.
+An ordinary RECORD needs a previously established descriptor. -/
+private def wholeRecord (ctx : Context) (locals : Locals) : Advanced.Expr → Bool
+  | .column none name none =>
+    !locals.any (·.name == name) && (ctx.records.lookup name).any (fun fields =>
+      !fields.isEmpty || ctx.triggerImages.contains name)
+  | _ => false
+
+/-- The stock JSON serializers consume an entire record, without a field
+lookup. No application schema or visible alternative overload may intervene.
+The resulting JSON or JSONB value can also be rendered through TEXT. -/
+def formatRecord (ctx : Context) (locals : Locals) : Advanced.Expr → Bool
+  | .call names [arg] | .cast (.call names [arg]) ⟨.text, []⟩ =>
+    (builtinName names).any (["to_json", "to_jsonb", "row_to_json"].contains ·) &&
+      !ctx.registry.any (fun reg => CallContract.hasVisibleFunctionName reg names) &&
+      wholeRecord ctx locals arg
+  | e => wholeRecord ctx locals e
+
 inductive FormatArguments (profile : Profile) (ctx : Context) (locals : Locals) : List Advanced.Expr → Prop where
   | nil : FormatArguments profile ctx locals []
+  | record (bound : formatRecord ctx locals e = true) (tail : FormatArguments profile ctx locals es) :
+      FormatArguments profile ctx locals (e :: es)
+  | rowConstructor {fields : List Advanced.Expr} (width : fields.length ≤ 1664)
+      (typed : CallInputs profile ctx locals fields types)
+      (tail : FormatArguments profile ctx locals es) :
+      FormatArguments profile ctx locals (.row fields :: es)
   | cons (head : ScalarValid profile ctx locals e t) (tail : FormatArguments profile ctx locals es) :
       FormatArguments profile ctx locals (e :: es)
 
@@ -1533,6 +2294,19 @@ inductive DynamicDestination (ctx : Context) (locals : Locals) :
       DynamicDestination ctx locals .returnRows true cols ctx
 
 
+/-- Each SPI command resolves independently against the same USING
+types, without access to the surrounding PL variable namespace.
+RETURN QUERY sends every tuple set to the declared receiver. Ordinary
+EXECUTE discards intermediate results before processing its final INTO. -/
+inductive BatchPrefix (profile : Profile) (ctx : Context) (types : List ExactType)
+    (mode : PLDestination) : List WithBody → Prop where
+  | nil : BatchPrefix profile ctx types mode []
+  | cons (body : WithContract.BodyValid profile ctx.catalog (usingParameters types) [] cmd cols uses)
+      (numbered : ∀ p ∈ uses, NumberedPositive p)
+      (receiver : mode = .returnRows → WithContract.readable cmd = true ∧ ctx.acceptsDynamicSet cols = true)
+      (rest : BatchPrefix profile ctx types mode tail) :
+      BatchPrefix profile ctx types mode (cmd :: tail)
+
 abbrev callTarget? := rowVariable?
 
 def callWrites (locals : Locals) (args : List RoutineArgument) (actuals : List Advanced.Expr) : Bool :=
@@ -1548,6 +2322,26 @@ def procedureWrites (locals : Locals) (r : Routine) (cmd : ProcedureCall) : Bool
       let formals := RoutineContract.allArgs r
       let supplied := ps.filterMap (fun i => formals[i]?)
       supplied.length == cmd.arguments.length && callWrites locals supplied cmd.arguments
+
+/-- pl_exec.c inspects CALL output expressions in declaration order after
+resolution. A literal or operator is never a Param. For a bare variable
+require the formal OID before deciding whether it is a constant. Other
+coercions and l-values still need a separate write-back rule. -/
+def procedureWriteFailure? (locals : Locals) (r : Routine) (cmd : ProcedureCall) : Option String := do
+  let positions ← CallContract.namedPositions? r cmd
+  let actuals := positions.zip cmd.arguments
+  for (arg, i) in (RoutineContract.allArgs r).zipIdx do
+    if RoutineContract.inputOnly arg then continue
+    let e ← actuals.lookup i
+    match e with
+    | .literal _ | .decimal _ | .null | .binary .. | .concat .. => return "42601"
+    | _ =>
+      let n ← rowVariable? e
+      let v ← locals.find? (·.name == n)
+      let t ← RoutineContract.routineType arg.type
+      guard (v.type.base.unmodified == t.unmodified)
+      if v.constant then return "22005"
+  none
 
 def requiresBoundOpen : PLCursorAction → Bool
   | .openCursor | .openWith _ => true
@@ -1582,7 +2376,7 @@ actual result type. The cast retains this type during IN-list resolution. -/
 inductive CaseSubject (p : Profile) (ctx : Context) (locals : Locals) : Option Advanced.Expr → Option Advanced.Expr → Prop where
   | searched : CaseSubject p ctx locals none none
   | simple (known : ScalarValid p ctx locals e (some type)) :
-      CaseSubject p ctx locals (some e) (some (.cast e type.base.dataType))
+      CaseSubject p ctx locals (some e) (some (.cast e (slotDataType type.base)))
 
 def caseWhen? (subject : Option Advanced.Expr) (terms : List Advanced.Expr) : Option Advanced.Expr :=
   match subject, terms with
@@ -1596,14 +2390,14 @@ inductive CaseConditions (p : Profile) (ctx : Context) (locals : Locals) (subjec
   | missing : CaseConditions p ctx locals subject .missing
   | otherwise : CaseConditions p ctx locals subject (.elseArm b)
   | arm (comparison : caseWhen? subject terms = some test) (typed : ScalarValid p ctx locals test type)
-      (boolean : acceptsBase .bool type = true) (tail : CaseConditions p ctx locals subject rest) :
+      (boolean : conditionFits true test type = true) (tail : CaseConditions p ctx locals subject rest) :
       CaseConditions p ctx locals subject (.whenArm terms b rest)
 
 set_option inductive.autoPromoteIndices false in
 inductive ValidProgram (profile : Profile) : Context → List (Option Name) → Locals → PLProgram → Prop where
   | done : ValidProgram profile ctx loops locals .done
-  | merge (closed : closedMerge ctx locals depth m = true)
-      (analysis : MutationContract.BodyValidIn profile ctx.catalog [] [] (.merge m) [] uses)
+  | merge (binding : MergeBinding profile ctx locals m params sql)
+      (analysis : MutationContract.BodyValidIn profile ctx.catalog params [] (.merge sql) [] uses)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.sqlStatement (.merge m) next)
   | setting (bound : ctx.settings = some state) (known : ioSetting cmd = true)
       (operation : SessionGucContract.Certificate state cmd)
@@ -1694,15 +2488,22 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
   | executeSQL (command : DynamicValid profile ctx locals cmd args tuples cols)
       (dest : DynamicDestination ctx locals mode tuples cols after)
       (rest : ValidProgram profile after loops locals next) : ValidProgram profile ctx loops locals (.executeSQL cmd args mode next)
+  | executeBatch (values : UsingValues profile ctx locals args types)
+      (earlier : BatchPrefix profile ctx types mode (first :: middle))
+      (body : WithContract.BodyValid profile ctx.catalog (usingParameters types) [] last cols uses)
+      (numbered : ∀ p ∈ uses, NumberedPositive p)
+      (dest : DynamicDestination ctx locals mode (WithContract.readable last) cols after)
+      (rest : ValidProgram profile after loops locals next) :
+      ValidProgram profile ctx loops locals (.executeSQL (.batch first middle last) args mode next)
   | forExecute (command : DynamicValid profile ctx locals cmd args true cols)
       (dest : DynamicTargets ctx locals true cols targets after)
       (inside : ValidProgram profile after (label :: loops) locals body)
       (rest : ValidProgram profile after loops locals next) :
       ValidProgram profile ctx loops locals (.forExecute label targets cmd args body next)
-  | rethrow (active : ctx.inHandler = true) (rest : ValidProgram profile ctx loops locals next) :
+  | rethrow (active : ctx.canReadDiagnostics = true) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.rethrow next)
   | handled (declared : BlockDeclarations profile ctx locals [] ds innerCtx innerLocals)
-      (inside : ValidProgram profile {innerCtx with nonAtomic := false} loops innerLocals body)
+      (inside : ValidProgram profile (innerCtx.protectedBody handlers) loops innerLocals body)
       (conditions : knownHandlers handlers = true)
       (arms : ∀ a ∈ actions handlers, ValidProgram profile innerCtx.forHandler loops (handlerLocals innerLocals) a)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.handled ds body handlers next)
@@ -1739,10 +2540,10 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
       (field : fields.find? (·.name == f) = some col) (value : ValueFits profile ctx locals col.type e)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.assignField n f e next)
   | selectRecord (query : RowsValid profile ctx locals (localSelect values pred) cols)
-      (dest : ctx.rowDestination? targets = some n) (assigned : assignedRow? ctx n cols = some after)
+      (dest : ctx.rowDestination? targets = some n) (assigned : RowAssignment ctx n cols next after)
       (rest : ValidProgram profile after loops locals next) : ValidProgram profile ctx loops locals (.selectInto values strict targets pred next)
   | intoRecord (query : RowsValid profile ctx locals q cols)
-      (dest : ctx.rowDestination? targets = some n) (assigned : assignedRow? ctx n cols = some after)
+      (dest : ctx.rowDestination? targets = some n) (assigned : RowAssignment ctx n cols next after)
       (rest : ValidProgram profile after loops locals next) : ValidProgram profile ctx loops locals (.intoRows q strict targets next)
   | forRows (source : IterationRows profile ctx locals cmd cols) (writes : FieldDestinations ctx locals true targets cols)
       (inside : ValidProgram profile ctx (label :: loops) locals body) (rest : ValidProgram profile ctx loops locals next) :
@@ -1777,7 +2578,7 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
   | returnRows (element : ctx.setElement = some base) (query : RowsValid profile ctx locals q [column])
       (matchesType : column.type.base.unmodified = base) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.returnRows q next)
-  | intoRows (query : RowsValid profile ctx locals q cols) (writes : RowTargets locals (!strict) cols targets)
+  | intoRows (query : RowsValid profile ctx locals q cols) (writes : ProjectedTargets ctx locals (!strict) cols targets)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.intoRows q strict targets next)
   | openQuery (target : OpenTarget ctx locals n) (descriptor : RowsValid profile ctx locals q cols)
       (stable : stablePortalSuffix locals next = true) (rest : ValidProgram profile (ctx.withRefPortal n scroll cols (cursorOrigin? ctx q)) loops locals next) :
@@ -1806,12 +2607,12 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
   | forCursor (cursor : ctx.cursors.lookup n = some decl) (ready : decl.cursorable = true) (binding : CursorArguments profile ctx locals decl.formals actuals) (descriptor : recordShape ctx r decl.columns)
       (inside : ValidProgram profile ({ctx with loopPortals := n :: ctx.loopPortals}.withRecord r decl.columns) (label :: loops) (withoutScalar locals r) body)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.forCursor label r n body next actuals)
-  | forQuery (query : RowsValid profile ctx locals q cols) (writes : RowTargets locals true cols targets)
+  | forQuery (query : RowsValid profile ctx locals q cols) (writes : ProjectedTargets ctx locals true cols targets)
       (bodyValid : ValidProgram profile ctx (label :: loops) locals body) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.forQuery label targets q body next)
   | returnQuery (element : ctx.setElement = some base) (value : ScalarValid profile ctx locals expr t)
       (matchesType : (projectedType t).base.unmodified = base)
-      (guard : GuardValid profile ctx locals condition)
+      (guard : GuardValid false profile ctx locals condition)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.returnQuery expr condition next)
   | returnVoid (void : ctx.needsReturn = false) (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.returnVoid next)
   | returnSource (result : ctx.result = some base) (value : QueryValue profile ctx locals q t)
@@ -1819,7 +2620,7 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
       ValidProgram profile ctx loops locals (.returnSource q next)
   | returnValue (result : ctx.result = some base) (value : ValueFits profile ctx locals ⟨base, true⟩ expr)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.returnValue expr next)
-  | selectInto (nonempty : values ≠ []) (guard : GuardValid profile ctx locals predicate)
+  | selectInto (nonempty : values ≠ []) (guard : GuardValid false profile ctx locals predicate)
       (assignments : IntoAssignments profile ctx locals (predicate.isSome && !strict) values targets)
       (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.selectInto values strict targets predicate next)
@@ -1836,12 +2637,13 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
   | raiseMessage (arity : formatSlots message.toList = args.length) (values : FormatArguments profile ctx locals args)
       (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.raiseMessage level message args next)
-  | assertion (expression : ScalarValid profile ctx locals expr type) (boolean : acceptsBase .bool type = true)
+  | assertion (expression : ScalarValid profile ctx locals expr type) (boolean : conditionFits true expr type = true)
       (message : MessageValid profile ctx locals detail) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.assertion expr detail next)
   | procedureCall (supplied : ctx.registry = some reg) (concrete : reg.concrete = true) (arity : cmd.arguments.length ≤ 100)
       (arguments : CallInputs profile ctx locals cmd.arguments inputs) (resolved : CallContract.Resolved reg cmd inputs r)
-      (procedure : r.result = .procedure) (outputs : procedureWrites locals r cmd = true)
+      (procedure : r.result = .procedure) (target : procedureWriteFailure? locals r cmd = none)
+      (outputs : procedureWrites locals r cmd = true)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.procedureCall cmd next)
   | anonymous (stable : containsTableEffect body.core = false) (nested : ValidProgram profile (ctx.forAnonymous.forBody body) [] initialLocals body.core)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.anonymous body next)
@@ -1858,8 +2660,10 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
   | branchQuery (value : QueryValue profile ctx locals q type) (condition : type.base = .bool)
       (yesArm : ValidProgram profile ctx loops locals yes) (noArm : ValidProgram profile ctx loops locals no)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.branchQuery q yes no next)
-  | branch (expression : ScalarValid profile ctx locals expr type) (boolean : acceptsBase .bool type = true)
-      (onTrue : ValidProgram profile ctx loops locals yes) (onFalse : ValidProgram profile ctx loops locals no) (rest : ValidProgram profile ctx loops locals next) :
+  | branch (expression : ScalarValid profile ctx locals expr type) (boolean : conditionFits true expr type = true)
+      (onTrue : ValidProgram profile (ctx.branchArm expr true) loops locals yes)
+      (onFalse : ValidProgram profile (ctx.branchArm expr false) loops locals no)
+      (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.branch expr yes no next)
   | block (inner : ValidProgram profile ctx loops locals body) (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.block body next)
 
@@ -1870,7 +2674,7 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
       (inner : ValidProgram profile innerCtx loops innerLocals body) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.declared ds body next)
 
-  | diagnosticFields (nonempty : entries ≠ []) (active : stacked = true → ctx.inHandler = true)
+  | diagnosticFields (nonempty : entries ≠ []) (active : stacked = true → ctx.canReadDiagnostics = true)
       (entriesValid : entries.all (diagnosticFieldAssignment ctx locals stacked) = true)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.diagnosticFields stacked entries next)
   | forEachTarget (target : writableTarget ctx locals name field = .ok dest)
@@ -1882,7 +2686,7 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
       (targets : FieldDestinations ctx locals true names cols)
       (inside : ValidProgram profile ctx (label :: loops) locals body) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.forEachTargets label names 0 (.parameter (.numbered 1)) body next)
-  | diagnostics (nonempty : entries ≠ []) (active : stacked = true → ctx.inHandler = true)
+  | diagnostics (nonempty : entries ≠ []) (active : stacked = true → ctx.canReadDiagnostics = true)
       (entriesValid : entries.all (diagnosticAssignment locals stacked) = true)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.diagnostics stacked entries next)
   | forEach (target : locals.find? (·.name == name) = some dest)
@@ -1901,16 +2705,16 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
       (inside : ValidProgram profile (ctx.enterRange label indexName) (label :: loops) (rangeLocals locals indexName) body)
       (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.forRange label indexName reverse first last step body next)
-  | loopStmt (guard : GuardValid profile ctx locals condition)
+  | loopStmt (guard : GuardValid true profile ctx locals condition)
       (inside : ValidProgram profile ctx (label :: loops) locals body) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.loopStmt label condition body next)
   | namedBlock (free : ctx.blockNameFree loops name = true)
       (decls : BlockDeclarations profile (ctx.startNamed name) locals [] ds inner vars)
       (inside : ValidProgram profile inner.endDecls loops vars body) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.namedBlock name ds body next)
-  | exitBlock (existsLabel : ctx.blockLabels.contains label = true) (guard : GuardValid profile ctx locals condition)
+  | exitBlock (existsLabel : ctx.blockLabels.contains label = true) (guard : GuardValid true profile ctx locals condition)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.transfer false (some label) condition next)
-  | transfer (binding : loopTarget? loops target = some depth) (guard : GuardValid profile ctx locals condition)
+  | transfer (binding : loopTarget? loops target = some depth) (guard : GuardValid true profile ctx locals condition)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.transfer kind target condition next)
 
 /-- SPI rejects table-creating SELECTs as RETURN QUERY sources because they
@@ -1933,8 +2737,128 @@ theorem excludedLoop_has_no_derivation :
 def Context.entryContext (ctx : Context) (body : PLProgram) : Context :=
   {ctx.forBody body with isolatedAlter := body.core matches .sqlStatement (.alterTable ..) .done}
 
+/-- A possible path to normal completion is insufficient to diagnose 2F005.
+This fragment contains no transfers, conditions, exceptions, accesses or
+potentially failing operations. Restrict arithmetic to in-range int4 sums. -/
+private def totalPerform : Advanced.Expr → Bool
+  | .literal (.int n) => n ≤ 2147483647
+  | .literal (.bool _) | .null => true
+  | .binary .add (.literal (.int a)) (.literal (.int b)) => a + b ≤ 2147483647
+  | _ => false
+
+def directFallthrough : (body : PLProgram) → Option (PLift (FallsThrough body))
+  | .done => some ⟨.done⟩
+  | .skip next => do return ⟨.skip (← directFallthrough next).down⟩
+  | .perform e next => do
+    guard (totalPerform e)
+    return ⟨.perform (← directFallthrough next).down⟩
+  | _ => none
+
+/-- On entry the automatic FOUND datum is false. Reach an initial test
+only through declarations without initializers, shadowing or NOT NULL
+constraints. After taking the false branch both its body and the suffix
+must complete directly. A preceding PERFORM, SELECT or other statement
+which can change FOUND disqualifies this rule. -/
+private def keepsEntryFound : PLDeclaration → Bool
+  | .recordVar n | .rowType n .. | .specified n _ _ false false none
+  | .typeRef n _ false false none _ => n != "found"
+  | .scalar d => d.name != "found" && !d.constant && !d.notNull && d.initializer.isNone
+  | _ => false
+
+def initialFoundFallthrough : (body : PLProgram) → Option (PLift (FallsThrough body))
+  | .declared ds cmd .done => do
+    guard (ds.all keepsEntryFound)
+    return ⟨.declared (← initialFoundFallthrough cmd).down (.normal .done)⟩
+  | .block cmd .done => do
+    return ⟨.block (← initialFoundFallthrough cmd).down (.normal .done)⟩
+  | .skip cmd => do return ⟨.skip (← initialFoundFallthrough cmd).down⟩
+  | .branch (.column none "found" none) _ no next => do
+    return ⟨.branchNo (← directFallthrough no).down (.normal (← directFallthrough next).down)⟩
+  | _ => none
+
+/-- A closed first command can force a particular handler to run. For a
+scalar result, a normally completing arm followed by a normally completing
+suffix witnesses the missing RETURN. Neither an arbitrary reachable arm
+nor a division with unknown operands establishes that error. -/
+private def firstProtectedState : PLProgram → Option String
+  | .rethrow _ => some "0Z002"
+  | .perform (.binary .div (.literal (.int n)) (.literal (.int 0))) _
+  | .returnValue (.binary .div (.literal (.int n)) (.literal (.int 0))) _ =>
+    if n ≤ 2147483647 then some "22012" else none
+  | _ => none
+
+/-- The abstract flow relation permits an arbitrary exception. At a
+closed, forced fault, only the first matching handler can continue. -/
+inductive SelectedExit : PLProgram → Prop where
+  | handled (forced : firstProtectedState cmd = some state)
+      (selected : Selects state handlers arm)
+      (returns : ¬ FallsThrough arm) : SelectedExit (.handled [] cmd handlers next)
+
+def selectedExit? : (b : PLProgram) → Option (PLift (SelectedExit b))
+  | .handled [] cmd handlers _ => do
+    match forced : firstProtectedState cmd with
+    | none => none
+    | some state =>
+      let pick ← Initial.choose state handlers
+      if done : alwaysReturns pick.action then
+        return ⟨.handled forced pick.selected (fun path => by simp [path.noReturn] at done)⟩
+      none
+  | _ => none
+
+def caughtFallthrough : (body : PLProgram) → Option (PLift (FallsThrough body))
+  | .handled [] cmd handlers next => do
+    let state ← firstProtectedState cmd
+    if valid : validState state then
+      let pick ← Initial.choose state handlers
+      return ⟨.caught valid pick.selected (← directFallthrough pick.action).down
+        (.normal (← directFallthrough next).down)⟩
+    none
+  | _ => none
+
+/-- The error slot starts empty on entry. Stop at any operation whose
+effect or control flow is unknown. No diagnostic follows from a possible
+path alone. In particular a nested handler may intercept 0Z002. -/
+def needsActiveError (locals : Locals) : PLProgram → Bool
+  | .rethrow _ => true
+  | .diagnostics true entries _ =>
+    !entries.isEmpty && entries.all (diagnosticAssignment locals true)
+  | .skip next => needsActiveError locals next
+  | .perform e next => totalPerform e && needsActiveError locals next
+  | .declared ds cmd _ =>
+    let scope := ds.foldlM (fun ls d => do
+      let .scalar decl := d | none
+      guard (decl.initializer.isNone && !decl.notNull && !decl.constant)
+      return bindLocal ls decl (← localScalarType decl.type)) locals
+    scope.any (fun ls => needsActiveError ls cmd)
+  | .handled [] cmd handlers _ =>
+    (Initial.choose "0Z002" handlers).isNone && needsActiveError locals cmd
+  | .block cmd next =>
+    needsActiveError locals cmd || ((directFallthrough cmd).isSome && needsActiveError locals next)
+  | .branch (.literal (.bool true)) yes _ next =>
+    needsActiveError locals yes || ((directFallthrough yes).isSome && needsActiveError locals next)
+  | .branch (.literal (.bool false)) _ no next | .branch .null _ no next =>
+    needsActiveError locals no || ((directFallthrough no).isSome && needsActiveError locals next)
+  | _ => false
+
 abbrev Compiled (profile : Profile) (ctx : Context) (locals : Locals) (body : PLProgram) :=
   ValidProgram profile (ctx.entryContext body) [] locals body.core
+
+/-- A closed sequence of singleton int4 projections into plain,
+initially nullable integer variables. No filters, exceptions, set-returning
+expressions or variable initializers can preempt the width check. -/
+def singletonMismatch : PLProgram → Bool
+  | .declared ds cmd .done =>
+    ds.all (fun | .scalar ⟨_,⟨.int,[]⟩,false,false,none⟩ => true | _ => false) && singletonMismatch cmd
+  | .selectInto values _ names none next =>
+    values.all (fun | .literal (.int n) => n ≤ 2147483647 | _ => false) &&
+      (values.length != names.length || singletonMismatch next)
+  | _ => false
+
+structure StrictWidthFailure (profile : Profile) (ctx : Context) (locals : Locals) (body : PLProgram) : Prop where
+  policy : ctx.strictMultiAssignment = true
+  closed : (locals == initialLocals) = true
+  mismatch : singletonMismatch body = true
+  ordinary : Compiled profile {ctx with strictMultiAssignment := false} locals body
 
 abbrev ValidIn (profile : Profile) (locals : Locals) (body : PLProgram) := ValidProgram profile {} [] locals body
 

@@ -62,13 +62,34 @@ def main():
         Case(block("IF false THEN PERFORM 10 / 0; END IF;")),
         Case(block("PERFORM 1 + true;"), "invalid", "42883"),
         Case(block("IF false THEN PERFORM 1 + true; END IF;"), "invalid"),
-        Case(block("IF 'true' THEN NULL; END IF;"), "unsupported"),
-        Case(block("PERFORM $1;"), "unsupported", "42P02"),
+        Case(block("IF 'true' THEN NULL; END IF;")),
+        Case(block("PERFORM $1;"), "invalid", "42P02"),
+        Case(block("PERFORM $0;"), "invalid", "42P02"),
+        Case(block("PERFORM $1 + 2;"), "invalid", "42P02"),
+        Case(block("PERFORM 1 WHERE 1;"), "invalid", "42804"),
+        Case('DO $$DECLARE "$1" int := 5; BEGIN ASSERT $1 = 5; END$$'),
+        Case('DO $$DECLARE "$0" int := 7; BEGIN ASSERT $0 = 7; END$$'),
+        Case(block("ASSERT 0;"), sqlstate="P0004"),
+        Case(block("ASSERT 'no';"), sqlstate="P0004"),
+        Case(block("ASSERT 'no';"), asserts_enabled=False),
+        Case(block("ASSERT 'o';"), "invalid", "22P02"),
+        Case(block("ASSERT 'o';"), "invalid", "00000", False),
+        Case(block("ASSERT ' t ';")),
+        Case(block("ASSERT 1;")),
+        Case(block("IF false THEN PERFORM $3; END IF;"), "invalid"),
         Case("DO 'BEGIN /* ignored ; */ ASSERT TRUE; END' LANGUAGE plpgsql;"),
         Case("DO LANGUAGE 'plpgsql' $x$BEGIN ASSERT TRUE; END$x$"),
         Case("DO E'BEGIN\\n PERFORM 1;\\nEND';"),
         *source_cases(),
     ]
+    for template in ["IF {} THEN NULL; END IF;", "WHILE {} LOOP EXIT; END LOOP;",
+                     "LOOP EXIT WHEN {}; EXIT; END LOOP;", "LOOP CONTINUE WHEN {}; EXIT; END LOOP;",
+                     "CASE WHEN {} THEN NULL; ELSE NULL; END CASE;"]:
+        for operand in ["'yes'", "'o'", "' FALSE '", "'nope'", "'1'", "'ON'", "'of'", "0", "1", "2", "NULL", "$1"]:
+            if "CONTINUE" in template and operand not in ("' FALSE '", "'of'", "0", "NULL", "'o'", "'nope'", "2", "$1"):
+                continue
+            state = "42P02" if operand == "$1" else "22P02" if operand in ("'o'", "'nope'", "2") else "00000"
+            cases.append(Case(block(template.format(operand)), "valid" if state == "00000" else "invalid", state))
     with connection(args) as psql:
         version = run([*psql, "-XAtc", "SHOW server_version_num"]).stdout.strip()
         require(160000 <= int(version) < 170000, "PostgreSQL 16 required")
@@ -81,6 +102,8 @@ def main():
             report = strict_json(proc.stdout)
             require((proc.returncode, report["status"], report["profile"]) ==
                     (EXIT_CODES[case.status], case.status, "sqlean-pg16-plpgsql-block-v0.1"), (case, report))
+            if case.sqlstate in ("42P02", "22P02"):
+                require(report["diagnostic"]["code"] == "postgresql." + case.sqlstate, (case, report))
             forms = [case.sql]
             if case.status == "valid":
                 require(report["outputColumns"] == [] and report["evidence"] == "declarative-derivation", report)

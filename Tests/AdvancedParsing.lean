@@ -6,6 +6,16 @@ namespace SQLean.Tests
 open Advanced
 
 private def accepted : List String := [
+  "TABLE catalog.schema.t",
+  "SELECT NOT between", "SELECT NOT exists", "SELECT NOT coalesce", "SELECT NOT greatest",
+  "SELECT NOT least", "SELECT NOT nullif", "SELECT NOT treat",
+  "(SELECT 1 LIMIT $1) ORDER BY 1 + $2", "(SELECT ? LIMIT 1) ORDER BY 1 + ?",
+  "(SELECT id FROM users LIMIT 1) ORDER BY id DESC",
+  "(SELECT id FROM users ORDER BY id) LIMIT 1",
+  "((SELECT id FROM users OFFSET ?) LIMIT ?) ORDER BY id",
+  "(SELECT id FROM users ORDER BY id) FETCH FIRST ROW WITH TIES",
+  "((SELECT id FROM users ORDER BY id) FOR UPDATE) FOR SHARE",
+  "(TABLE ONLY (app.users) ORDER BY id) OFFSET 1 LIMIT 2",
   "SELECT 1::VARCHAR(0)", "SELECT 1::NUMERIC(0)", "SELECT 1::NUMERIC(1001)",
   "SELECT 1::NUMERIC(2,1001)", "SELECT 1::NUMERIC(2,1,1)",
   "SELECT 1 IN (1) IN (2)",
@@ -60,6 +70,10 @@ private def accepted : List String := [
   "CREATE TABLE t (id BIGINT PRIMARY KEY, label VARCHAR(30) NOT NULL DEFAULT 'a', price NUMERIC(12,2), score DOUBLE PRECISION, valid BOOLEAN DEFAULT TRUE, UNIQUE(label))",
   "CREATE TABLE t (PRIMARY KEY(id)) INHERITS (parent_table)",
   "CREATE TABLE IF NOT EXISTS t (id INT NULL, value TEXT UNIQUE, PRIMARY KEY(id))",
+  -- Repeated clauses survive raw parsing, including conflicts diagnosed by CREATE.
+  "CREATE TABLE t (id INT NULL NOT NULL)",
+  "CREATE TABLE t (id INT DEFAULT 1 DEFAULT 2)", "CREATE TABLE t (id INT UNIQUE UNIQUE)",
+  "CREATE TABLE t (id INT PRIMARY KEY PRIMARY KEY)",
   "CREATE TABLE t (id INTEGER, x REAL DEFAULT 1.25, y TEXT DEFAULT NULL, PRIMARY KEY (id), UNIQUE (x, y))",
   "ALTER TABLE t ADD COLUMN IF NOT EXISTS x INTEGER NOT NULL DEFAULT 0, ADD y TEXT",
   "ALTER TABLE t DROP COLUMN IF EXISTS x CASCADE, DROP y RESTRICT",
@@ -69,15 +83,25 @@ private def accepted : List String := [
   "ALTER TABLE t ALTER COLUMN x SET NOT NULL, ALTER COLUMN y DROP NOT NULL",
   "ALTER TABLE t ALTER COLUMN x SET DEFAULT 1.0, ALTER COLUMN y DROP DEFAULT",
   "DROP TABLE IF EXISTS t CASCADE",
+  "ALTER TABLE t ALTER BETWEEN DROP DEFAULT",
+  "ALTER TABLE t ALTER x SET CACHE 1.25",
+  "CREATE DOMAIN d int UNIQUE WITH (fillfactor=80)",
+  "SELECT FOR READ ONLY",
+  "SELECT 1 LIKE ANY (SELECT 1) IS TRUE",
+  "SELECT * FROM XMLCONCAT(NULL)",
+  "SELECT * FROM JSON_OBJECT()",
+  "CREATE FUNCTION f() RETURNS int BEGIN ATOMIC CREATE SCHEMA nested; RETURN 1; END",
+  "CREATE PROCEDURE p() BEGIN ATOMIC CREATE FUNCTION f() RETURNS int BEGIN ATOMIC RETURN 1; END; END",
   "DROP TABLE t RESTRICT"
 ]
 
 private def rejected : List String := [
   "", "SELECT 1; SELECT 2", "SELECT 1;;",
   "SELECT 1 IN ()", "SELECT 1 IN (1,)", "SELECT 1 IN SELECT 1",
-  "SELECT EXISTS ()", "SELECT EXISTS SELECT 1", "SELECT EXISTS (1)", "SELECT NOT EXISTS",
-  "TABLE", "TABLE ONLY t", "TABLE ONLY (s.t)", "TABLE t AS x", "TABLE t WHERE true",
-  "TABLE t JOIN s ON true", "TABLE catalog.schema.t", "TABLE t.*", "TABLE t **",
+  "SELECT EXISTS ()", "SELECT EXISTS SELECT 1", "SELECT EXISTS (1)",
+  "(SELECT 1 LIMIT ?) ORDER BY 1 + ?", "((SELECT 1 OFFSET ?) LIMIT 3) ORDER BY ?",
+  "TABLE", "TABLE ONLY", "TABLE ONLY t *", "TABLE t AS x", "TABLE t WHERE true",
+  "TABLE t JOIN s ON true", "TABLE a.b.c.d", "TABLE t.*", "TABLE t **",
   "TABLE SELECT", "TABLE LEFT", "TABLE deferrable", "TABLE t()",
   "SELECT * FROM LATERAL t",
   "SELECT * FROM a LEFT JOIN b", "SELECT * FROM a JOIN b USING ()",
@@ -86,8 +110,8 @@ private def rejected : List String := [
   "SELECT * FROM a NATURAL JOIN b USING (id)", "SELECT * FROM a NATURAL JOIN b ON TRUE",
   "SELECT 1 INTERSECT", "SELECT 1 EXCEPT ALL", "SELECT 1 UNION INTERSECT SELECT 2",
   "SELECT 1 INTERSECT ALL ALL SELECT 2", "SELECT 1 ORDER BY 1 UNION SELECT 2",
-  "(SELECT id FROM users LIMIT 1) ORDER BY id DESC",
-  "(SELECT id FROM users ORDER BY id) LIMIT 1",
+  "(SELECT id FROM users LIMIT 1) LIMIT 2",
+  "(SELECT id FROM users ORDER BY id) ORDER BY id",
   "SELECT .", "SELECT 1e", "SELECT 1e+", "SELECT 1e-", "SELECT 1.2.3",
   "SELECT 1abc", "SELECT 1e2x", "SELECT .e2", "SELECT 1..2", "SELECT 1e2.0",
   "SELECT $0", "SELECT $", "SELECT $-1", "SELECT $1name", "SELECT ?, $1", "SELECT $1, ?",
@@ -101,9 +125,7 @@ private def rejected : List String := [
   "INSERT INTO t VALUES (1) ON CONFLICT (id) DO UPDATE SET",
   "INSERT INTO t VALUES (1) RETURNING",
   "CREATE TABLE t (id)",
-  "CREATE TABLE t (id INT,)", "CREATE TABLE t (id INT NULL NOT NULL)",
-  "CREATE TABLE t (id INT DEFAULT 1 DEFAULT 2)", "CREATE TABLE t (id INT UNIQUE UNIQUE)",
-  "CREATE TABLE t (id INT PRIMARY KEY PRIMARY KEY)",
+  "CREATE TABLE t (id INT,)",
   "CREATE TABLE t (id INT, UNIQUE())", "CREATE TABLE t (id INT REFERENCES)",
   "ALTER TABLE t", "ALTER TABLE t ADD", "ALTER TABLE t DROP COLUMN",
   "ALTER TABLE t ALTER COLUMN x SET", "ALTER TABLE t ALTER COLUMN x DROP",
@@ -135,6 +157,7 @@ def advancedParsingTests : IO Nat := do
     let again ← expectOk "advanced canonical SQL" (Advanced.parse (Advanced.render ast))
     SQLean.Tests.assert (ast == again) s!"canonical SQL changed AST: {sql}\n{Advanced.render ast}"
   for (sql, canonical) in [
+      ("TABLE ONLY t", "SELECT * FROM ONLY t"), ("TABLE ONLY (s.t)", "SELECT * FROM ONLY s.t"),
       ("TABLE t", "SELECT * FROM t"), ("TABLE t *", "SELECT * FROM t"),
       ("TABLE \"Odd.Schema\".select *", "SELECT * FROM \"Odd.Schema\".select"),
       ("WITH q AS (VALUES (1)) TABLE q", "WITH q AS (VALUES (1)) SELECT * FROM q")] do

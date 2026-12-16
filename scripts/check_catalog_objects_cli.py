@@ -31,7 +31,7 @@ def registry(pg):
 
 
 def snapshot(pg, role):
-    queries = [q.replace("23,25,2276", "23,25,2276,1007") for q in OBJECT_QUERIES]
+    queries = [q.replace("23,25,2276", "23,25,2276,1007,1700,1231") for q in OBJECT_QUERIES]
     queries += [
         catalog_row("pg_extension", "extname", "extowner", "true"),
         catalog_row("pg_type", "typname", "typowner", "typname='hstore' AND typnamespace='public'::regnamespace",
@@ -45,7 +45,8 @@ def snapshot(pg, role):
         f"SELECT coalesce(json_agg(json_build_object('oid',oid::bigint,'first',{left}::bigint, "
         f"'second',{right}::bigint)),'[]') FROM {table} WHERE {where}")
     casts = pair_query("pg_cast", "castsource", "casttarget",
-                       "castsource='app.shade'::regtype AND casttarget='text'::regtype")
+                       "(castsource='app.shade'::regtype AND casttarget='text'::regtype) OR "
+                       "(castsource,casttarget) IN ((1700,23),(23,1700))")
     transforms = pair_query("pg_transform", "trftype", "trflang", "trftype='public.hstore'::regtype")
     members_sql = MEMBERS
     for key, cat in (("CLASSES", "pg_class"), ("TYPES","pg_type")):
@@ -91,6 +92,9 @@ def cases():
     targets = ["FUNCTION app.fun(IN value integer)", "PROCEDURE p()", "ROUTINE mixed(IN int,OUT text)",
                "AGGREGATE total(integer)", 'AGGREGATE my_rank(VARIADIC "any" ORDER BY VARIADIC "any")',
                "TYPE shade", "DOMAIN small_id", "TYPE SETOF INT ARRAY[1]", "TYPE INT[3][]",
+               "FUNCTION typed_fun(numeric(5,'2'))", "ROUTINE typed_fun(IN SETOF numeric(5,'2'))",
+               "OPERATOR app.## (SETOF int,int)", "TYPE numeric(5,'2')", "TYPE numeric(5,-2)", "TYPE SETOF numeric(5,'2') ARRAY[1]",
+               "CAST (numeric(5,'2') AS integer)", "CAST (integer AS numeric(5,'2'))",
                "OPERATOR app.## (integer,integer)", "OPERATOR CLASS cls USING btree", "OPERATOR FAMILY grp USING btree",
                "CONSTRAINT x_valid ON items", "CONSTRAINT dom_ok ON DOMAIN app.small_id", "TRIGGER trg ON items",
                "RULE rule1 ON items", "POLICY pol ON app.items", "LARGE OBJECT 543210", "CAST (shade AS text)",
@@ -105,6 +109,14 @@ def cases():
     yield None, "COMMENT ON TYPE shade IS ''", None
     for target,state in [("FUNCTION absent()", "42883"), ("PROCEDURE mixed(int,text)", "42725"),
                          ("DOMAIN shade","42809"), ("OPERATOR ~ (int)","42601"),
+                         ("DOMAIN numeric(5,'2')","42809"), ("TYPE numeric(0,'2')","22023"),
+                         ("TYPE numeric(5,'abc')","22P02"), ("TYPE numeric(5,1+1)","42601"),
+                         ("TYPE a.b.numeric(5,'2')","0A000"), ("TYPE a.b.c.numeric(5,'2')","42601"),
+                         ("FUNCTION typed_fun(numeric(5,1+1))","42601"),
+                         ("OPERATOR app.## (numeric(5,1+1),int)","42601"),
+                         ("OPERATOR a.b.## (int,int)","0A000"),
+                         ("CAST (numeric(5,1+1) AS integer)","42601"),
+                         ("TRANSFORM FOR numeric(5,1+1) LANGUAGE plpython3u","42601"),
                          ("CONSTRAINT missing ON items","42704"), ("RULE missing ON items","42704"),
                          ("AGGREGATE total(OUT int)","0A000")]:
         yield None, "COMMENT ON "+target+" IS NULL", state
@@ -113,10 +125,11 @@ def cases():
                         ("-2147483649", "22003"), ("2.1", "22P02"), ("2e0", "22P02")]:
         yield None, "COMMENT ON LARGE OBJECT " + token + " IS NULL", code
     yield None, "ALTER EXTENSION absent ADD FUNCTION fun(int)", "42704"
+    yield None, "ALTER EXTENSION plpgsql ADD TYPE numeric(5,1+1)", "42601"
     for target in ("FUNCTION fun(int)", "TYPE shade", "TRIGGER trg ON items", "TEXT SEARCH PARSER prs",
                    "LARGE OBJECT 543210", "TRANSFORM FOR public.hstore LANGUAGE plpython3u"):
         yield "unpriv", "COMMENT ON "+target+" IS NULL", "42501"
-    for target in ["CAST (shade AS text)", "TYPE shade", "FUNCTION fun(text)", "PROCEDURE p()", "AGGREGATE total(int)",
+    for target in ["FUNCTION typed_fun(numeric(5,'2'))", "CAST (shade AS text)", "TYPE shade", "FUNCTION fun(text)", "PROCEDURE p()", "AGGREGATE total(int)",
                    "OPERATOR app.##(integer,integer)", "OPERATOR CLASS cls USING btree", "OPERATOR FAMILY grp USING btree",
                    "TEXT SEARCH DICTIONARY dict", "TEXT SEARCH CONFIGURATION cfg", "CONVERSION cv", "SERVER remote",
                    "FOREIGN DATA WRAPPER w", "EVENT TRIGGER ownev", "LANGUAGE ownlang", "COLLATION cc"]:
@@ -143,6 +156,7 @@ def main():
         assert version // 10000 == 16
         registry(pg)
         native(pg, "CREATE EXTENSION hstore_plpython3u CASCADE;" + SETUP + SEARCH + EXTRA +
+               "CREATE FUNCTION app.typed_fun(numeric) RETURNS numeric RETURN $1;"
                "CREATE CAST (app.shade AS text) WITH INOUT; ALTER EXTENSION plpgsql ADD FUNCTION fun(int);"
                "COMMENT ON FUNCTION fun(int) IS 'prior'; COMMENT ON TYPE shade IS 'prior';")
         catalog = Path(tmp) / "catalog.json"

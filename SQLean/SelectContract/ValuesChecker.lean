@@ -45,6 +45,15 @@ def checkValuesRows (subqueries : SubqueryJudgment) (env : CTEEnv)
       let tail ← checkValuesRows subqueries env checkSubquery fuel profile params rows
       .ok ⟨head.cells :: tail.cells, head.uses ++ tail.uses, .cons head.valid tail.valid⟩
 
+private def checkValuesInputs (base : ScalarType) (cells : List ValuesCell) :
+    Except Failure {_u : Unit // valuesColumnInput base cells = .accepted} :=
+  match valuesColumnInput base cells with
+  | .accepted => .ok ⟨(), rfl⟩
+  | .refused code => .error (invalid ("postgresql." ++ code)
+      "PostgreSQL rejects this literal at the common type of the VALUES column")
+  | .outside => .error (unsupported "literal_input"
+      "This VALUES column requires additional PostgreSQL type input rules")
+
 def checkValuesColumns (fuel index : Nat) (columns : List (List ValuesCell)) :
     Except Failure {output : List OutputColumn // ValuesColumnsValid index columns output} :=
   match fuel with
@@ -56,13 +65,14 @@ def checkValuesColumns (fuel index : Nat) (columns : List (List ValuesCell)) :
       | none => .error (invalid "values_common_type" "VALUES column inputs have no common native scalar type")
       | some base =>
         if coercions : (cells.map ValuesCell.input).all (fun input => acceptsInput input base) = true then
+          let inputs ← checkValuesInputs base cells
           match collation : CollationDerivation.mergeList (cells.map (fun cell => cell.coercion base)) with
           | none => .error (invalid "collation_conflict" "VALUES column combines different explicit collations")
           | some derivation =>
             let tail ← checkValuesColumns fuel (index + 1) columns
             .ok ⟨⟨"column" ++ toString (index + 1),
               ⟨base, cells.any (fun cell => cell.input.nullable)⟩, derivation.identity⟩ :: tail.val,
-              .cons common coercions collation tail.property⟩
+              .cons common coercions inputs.property collation tail.property⟩
         else .error (invalid "values_common_type" "VALUES input cannot be coerced to its column's common type")
 
 end SQLean.SelectContract

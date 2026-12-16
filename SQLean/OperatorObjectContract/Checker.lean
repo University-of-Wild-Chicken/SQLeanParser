@@ -110,7 +110,24 @@ private def alterStep (s : State) (id : OperatorIdentity DataType) (xs : List Es
         (invalid "operator_object.compatibility" "Estimators require a boolean result, and join estimators require two operands")
       return ⟨_,.alter scope closed typed found editable opts ha hb compat⟩
 
+private def writtenFailure (s : State) (targets : List WrittenOperatorIdentity) : Failure := Id.run do
+  if let [id] := targets then
+    -- Argument type lookup precedes resolution of the qualified operator name.
+    unless (id.left.toList ++ id.right.toList).all (fun t => (ConversionContract.resolveType s.catalog t).isOk) do
+      return outside
+    if id.path.length > 3 then return invalid "postgresql.42601" "Improper qualified operator name"
+    if let [db,_,_] := id.path then
+      if s.catalog.identityScope?.any (·.database != db) then
+        return invalid "postgresql.0A000" "Cross-database operator reference"
+  return unsupported "operator_object.type" "Operator identity requires a resolved PostgreSQL operand type"
+
 private def step (s : State) : (cmd : Cmd) → Except Failure {out // Transition s cmd out}
+  | .dropOperatorDefinitions g c xs => do
+    match bound : xs.mapM (writtenIdentity s) with
+    | none => throw (writtenFailure s xs)
+    | some ids =>
+      let ⟨_,h⟩ ← collect (operator s g c (ids.length > 1)) ids
+      return ⟨_,.writtenDrop bound (.dropOperators h)⟩
   | .dropOperators g c xs => do
     let ⟨_,h⟩ ← collect (operator s g c (xs.length > 1)) xs
     return ⟨_,.dropOperators h⟩
@@ -122,8 +139,8 @@ private def step (s : State) : (cmd : Cmd) → Except Failure {out // Transition
     return ⟨_,.dropAggregates h⟩
   | .alter id xs => alterStep s id xs
   | .alterDefinition w => do
-    match target : writtenIdentity w with
-    | none => throw (unsupported "operator_object.type" "Operator identity requires a resolved PostgreSQL operand type")
+    match target : writtenIdentity s w.target with
+    | none => throw (writtenFailure s [w.target])
     | some id =>
       match opts : writtenSettings w with
       | some xs =>

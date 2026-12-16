@@ -131,10 +131,23 @@ def named (s : State) (kind : LabelNamedKind) (path : List Name) : Except Error 
     return (o,i)
   return (o,0)
 
+private def labelRoutine (s : State) (k : LabelRoutineKind) (schema : Option Name) (name : Name)
+    (args : Option (List Nat)) : Except Error (Object × Int) := do
+    let matching := fun (ns : Name) => s.objects.filter (fun x => x.catalog == "pg_proc" && x.name == name &&
+      x.schema == some ns && args.all (· == x.args))
+    let path := paths s schema
+    let candidates := if args.isSome then ((path.map matching).find? (!·.isEmpty)).getD [] else path.flatMap matching
+    let [o] := candidates | throw .outside
+    let ok := match k with | .procedure => o.kind == "p" | .aggregate => o.kind == "a"
+                           | .function => ["f","w","a"].contains o.kind | .routine => true
+    unless ok do throw .outside
+    return (o,0)
+
 def target (s : State) : LabelTarget → Except Error (Object × Int)
   | .named k ids => named s k ids
   | .writtenType d t => do
-    let some o := bindType s t.lookupType | throw .outside
+    let o ← (ConversionContract.addressType s.database (bindType s) (fun o => (o.schema,o.name,o.kind)) t).mapError
+      (fun | .outside => .outside | .sql code => .sql code)
     if d && o.kind != "d" then throw .kind
     return (o,0)
   | .writtenLargeObject token => do
@@ -154,15 +167,19 @@ def target (s : State) : LabelTarget → Except Error (Object × Int)
       | none => pure none
       | some ast => match ast.mapM (bindType s) with
         | none => throw .outside | some os => pure (some (os.map (·.oid)))
-    let matching := fun (ns : Name) => s.objects.filter (fun x => x.catalog == "pg_proc" && x.name == id.name &&
-      x.schema == some ns && args.all (· == x.args))
-    let path := paths s id.schema
-    let candidates := if args.isSome then ((path.map matching).find? (!·.isEmpty)).getD [] else path.flatMap matching
-    let [o] := candidates | throw .outside
-    let ok := match k with | .procedure => o.kind == "p" | .aggregate => o.kind == "a"
-                           | .function => ["f","w","a"].contains o.kind | .routine => true
-    unless ok do throw .outside
-    return (o,0)
+    labelRoutine s k id.schema id.name args
+  | .writtenRoutine k path ds os => do
+    let (schema,name) ← match path with
+      | [n] => pure (none,n)
+      | [ns,n] => pure (some ns,n)
+      | [db,ns,n] => if db == s.database then pure (some ns,n) else throw (.sql "0A000")
+      | _ => throw .outside
+    unless os.isNone && schema.all s.usableSchemas.contains do throw .outside
+    let args ← ds.mapM fun ts => (ts.filter (·.mode != .output)).mapM fun a => do
+      let o ← (ConversionContract.addressType s.database (bindType s) (fun o => (o.schema,o.name,o.kind)) a.type).mapError
+        (fun | .outside => .outside | .sql code => .sql code)
+      return o.oid
+    labelRoutine s k schema name args
 
 def applyLabel (s : State) (cmd : SecurityLabel) : Except Error (Address × List Entry) := do
   let p ← provider s cmd.provider

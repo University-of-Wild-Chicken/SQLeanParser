@@ -54,7 +54,7 @@ private theorem existsOne_valid : QueryValid .basicV33 [] [] [] existsOne
 private def inOneExpr : Advanced.Expr := .inQuery (.literal (.int 1)) oneQuery
 private theorem inOne_typed : ExprValidCore (QueryValid .basicV33 [] []) [] [] .empty
     inOneExpr (some ⟨.bool, false⟩) [] :=
-  .inQuery (a := .literal (.int 1)) (column := oneColumn) (env := []) (selected := ⟨[.int32, .int32], .bool⟩) (.int (by decide)) oneQuery_valid (by decide)
+  .inQuery (a := .literal (.int 1)) (column := oneColumn) (env := []) (selected := ⟨[.int32, .int32], .bool⟩) (.int (by decide)) oneQuery_valid (by decide) rfl
 
 private theorem inOne_collation : ExprCollationValidCore (QueryValid .basicV33 [] []) .basicV33 [] [] .empty
     inOneExpr (some ⟨.bool, false⟩) .none :=
@@ -89,7 +89,7 @@ private def rowInOneExpr : Advanced.Expr := .inQuery (.row [.literal (.int 1)]) 
 private theorem rowInOne_typed : ExprValidCore (QueryValid .basicV34 [] []) [] [] .empty
     rowInOneExpr (some ⟨.bool, true⟩) [] :=
   .inRowQuery (selected := [⟨[.int32, .int32], .bool⟩])
-    (.cons (.int (by decide)) .nil) oneQuery_valid (by decide) rfl (by decide)
+    (.cons (.int (by decide)) .nil) oneQuery_valid (by decide) rfl (by decide) rfl
 
 private theorem rowInOne_collation : ExprCollationValidCore (QueryValid .basicV34 [] []) .basicV34 [] [] .empty
     rowInOneExpr (some ⟨.bool, true⟩) .none :=

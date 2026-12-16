@@ -1,4 +1,4 @@
-import SQLean.StatementContract
+import SQLean.PostgresScript
 import Tests.Support
 
 namespace SQLean.Tests
@@ -32,6 +32,14 @@ def statementContractTests : IO Nat := do
   | .error (.typed (.contract _)) => pure ()
   | _ => throw (IO.userError "combined parser lost the typing failure")
   for (source,rule,state) in [
+      ("(SELECT 1 ORDER BY 1) ORDER BY 1",1669,"42601"),
+      ("(SELECT 1 LIMIT ALL) FETCH FIRST ROW ONLY",1671,"42601"),
+      ("(SELECT 1 OFFSET 0) OFFSET 1",1671,"42601"),
+      ("WITH a AS (SELECT 1) (WITH b AS (SELECT 2) SELECT 1)",1672,"42601"),
+      ("ALTER TABLE absent ALTER col SET OWNED BY t.i",384,"42601"),
+      ("ALTER TABLE absent ALTER col SET AS int",384,"42601"),
+      ("ALTER TABLE absent ALTER col SET RESTART WITH 1",384,"42601"),
+      ("ALTER FUNCTION f SET CATALOG 'other'",213,"0A000"),
       ("SELECT 1 LIMIT 2,3",1738,"42601"),
       ("SELECT UNIQUE (SELECT missing_column FROM absent)",2015,"0A000"),
       ("SELECT json_array(RETURNING text FORMAT JSON ENCODING bad)",2285,"22023")] do
@@ -67,7 +75,7 @@ def statementContractTests : IO Nat := do
   let plState : LanguageRoutineContract.State := {
     actor := "owner", superuser := true, creationSchema := "public",
     schemas := ["pg_catalog","public"], createSchemas := ["public"], searchPath := ["pg_catalog","public"],
-    types := [⟨23,"pg_catalog","int4",true,true,none⟩], languages := [⟨"plpgsql",15000,true,true,15001,15002⟩],
+    types := [⟨23,"pg_catalog","int4",true,true,none,some false⟩], languages := [⟨"plpgsql",15000,true,true,15001,15002⟩],
     plpgsqlValidator := some 15001, closedLanguages := [], existing := [], closedRoutines := ["pl_probe"],
     internalSymbols := [], absentInternal := [], libraries := [], absentLibraries := [] }
   let plContext : Context := { languageRoutines := some plState }
@@ -76,6 +84,26 @@ def statementContractTests : IO Nat := do
   let registered ← expectOk creation ((parsePostgreSQL plContext creation).mapError reprStr)
   let some ⟨_,pl⟩ := registered.typed.plRegistration | throw (IO.userError "missing PL creation certificate")
   SQLean.Tests.assert (pl.registration.certificate.row.source == body) "PL certificate lost the exact stored source"
-  return 24
+  match parsePostgreSQL ctx creation with
+  | .error (.typed (.contract (.unsupported d))) =>
+    SQLean.Tests.assert (d.code == "plpgsql.creation_catalog") "expected PL registration context"
+  | _ => throw (IO.userError "invocation result was used as a PL creation result")
+  let script ← expectOk creation ((PostgresScript.parse creation).mapError reprStr)
+  match script.check [ctx] with
+  | .error (.statement _ (.unsupported d)) =>
+    SQLean.Tests.assert (d.code == "plpgsql.creation_catalog") "script omitted PL creation context"
+  | _ => throw (IO.userError "script accepted a PL creation without its registration snapshot")
+  let _ ← expectOk creation ((script.check [plContext]).mapError reprStr)
+  let later := {plContext with languageRoutines := some {plState with checkFunctionBodies := false}}
+  let returnError := "CREATE FUNCTION pl_probe() RETURNS int LANGUAGE plpgsql AS 'BEGIN RETURN; END'"
+  match parsePostgreSQL plContext returnError with
+  | .error (.typed (.contract (.invalid d))) =>
+    SQLean.Tests.assert (d.code == "postgresql.42601") "PL return form diagnostic"
+  | _ => throw (IO.userError "invalid PL RETURN reached registration")
+  let deferred ← expectOk returnError ((parsePostgreSQL later returnError).mapError reprStr)
+  let some ⟨_,row⟩ := deferred.typed.plRegistration | throw (IO.userError "missing deferred PL creation certificate")
+  SQLean.Tests.assert (!row.registration.before.checkFunctionBodies &&
+      row.registration.certificate.row.source == "BEGIN RETURN; END") "deferred PL source or validation mode changed"
+  return 37
 
 end SQLean.Tests

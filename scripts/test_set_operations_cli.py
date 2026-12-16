@@ -246,13 +246,13 @@ class SetOperationsCliTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             checker.validate_ordered(actual, self.authored)
 
-    def test_analysis_observations_keep_conversion_success_separate_from_typing(self):
+    def test_analysis_observations_reject_failed_unknown_literal_coercions(self):
         rows = checker.boundary_cases()
         self.assertEqual(len(rows), 90)
-        self.assertEqual(Counter(r["status"] for r in rows), {"invalid": 75, "unsupported": 6, "valid": 9})
+        self.assertEqual(Counter(r["status"] for r in rows), {"invalid": 78, "unsupported": 6, "valid": 6})
         conversion = [r for r in rows if r["id"].endswith("unknown-string-conversion")]
         self.assertEqual(len(conversion), 3)
-        self.assertTrue(all(r["status"] == "valid" and r["prepare_state"] == "22P02" for r in conversion))
+        self.assertTrue(all(r["status"] == "invalid" and r["prepare_state"] == "22P02" for r in conversion))
         script, expected = checker.analysis_script()
         self.assertEqual(len(expected), 180)
         self.assertEqual(script.count("SELECT pg_temp.set_stage("), 180)

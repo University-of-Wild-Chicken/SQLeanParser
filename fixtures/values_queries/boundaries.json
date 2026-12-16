@@ -154,22 +154,12 @@
     "id": "literal-conversion",
     "source_kind": "synthetic",
     "sql": "VALUES ('bad'::INTEGER)",
-    "status": "valid",
-    "diagnostic": null,
+    "status": "invalid",
+    "diagnostic": "postgresql.22P02",
     "prepare": "22P02",
     "plan": null,
     "execute": null,
-    "output_columns": [
-      {
-        "name": "column1",
-        "type": "int32",
-        "nullable": false,
-        "collation": null,
-        "postgres_type": "integer",
-        "native_type": "integer",
-        "oid": 23
-      }
-    ]
+    "output_columns": null
   },
   {
     "id": "scalar-cardinality",

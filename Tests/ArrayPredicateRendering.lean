@@ -49,7 +49,7 @@ private theorem containment_valid (containedBy : Bool) :
   .arrayContainment (selected := ⟨[.array .int32, .array .int32], .bool⟩)
     (.parameter (binding := ⟨1, ⟨.array .int, []⟩, true⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨2, ⟨.array .int, []⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by cases containedBy <;> decide) rfl
 
 example (containedBy : Bool) :
     ExprValid params Scope.empty (.containment (numbered 1) (numbered 2) containedBy)
@@ -63,25 +63,30 @@ private theorem overlap_valid :
   .overlap (selected := ⟨[.array .jsonb, .array .jsonb], .bool⟩)
     (.parameter (binding := ⟨3, ⟨.array .jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨4, ⟨.array .jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.overlap (numbered 3) (numbered 4))
     (some ⟨.bool, false⟩) [.numbered 3, .numbered 4] := by
   simpa [translateExpr, translateParameter, anon, numbered] using expr_valid_translated overlap_valid
 
+#guard LiteralInput.classify (.array .int32) "{1}" == .accepted
+
 /-- An unknown literal receives its array declaration from the known operand.
-Translation preserves the literal category rather than introducing a cast. -/
-private theorem contextual_valid :
-    ExprValid params Scope.empty (.overlap (anon 2) (text "{1}"))
+Translation preserves its literal category and input judgment. -/
+private theorem contextual_valid (s : String) (input : LiteralInput.classify (.array .int32) s = .accepted) :
+    ExprValid params Scope.empty (.overlap (anon 2) (text s))
       (some ⟨.bool, false⟩) [.anonymous 2] :=
   .overlap (selected := ⟨[.array .int32, .array .int32], .bool⟩)
     (.parameter (binding := ⟨2, ⟨.array .int, []⟩, false⟩) (by simp [params]) rfl rfl)
-    .text (by decide)
+    .text rfl (by
+      simp [comparisonLiteralInputs, commonLiteralInputs, pgStringLiteral, ScalarType.asArray,
+        ScalarType.arrayElement, ScalarType.unmodified, text, input])
 
-example : ExprValid params Scope.empty (.overlap (numbered 2) (text "{1}"))
+example (s : String) (input : LiteralInput.classify (.array .int32) s = .accepted) :
+    ExprValid params Scope.empty (.overlap (numbered 2) (text s))
     (some ⟨.bool, false⟩) [.numbered 2] := by
   simpa [translateExpr, translateParameter, anon, numbered, text] using
-    expr_valid_translated contextual_valid
+    expr_valid_translated (contextual_valid s input)
 end StaticTransport
 
 private def rejected (profile : RenderContract.Profile) (query : Advanced.Query)

@@ -3,6 +3,8 @@
 import argparse
 from dataclasses import dataclass
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from check_assurance_cli import BASIC_SCHEMA, EXIT_CODES, invoke
 from check_postgresql_cli import connection, run, sql_literal, table_setup
@@ -56,7 +58,7 @@ CASES = [
          call="SELECT f()", result="P0001:test:", signature="f||text|plpgsql"),
     Case("CREATE FUNCTION f() RETURNS text LANGUAGE plpgsql AS $$DECLARE v text; BEGIN "
          "GET STACKED DIAGNOSTICS v=MESSAGE_TEXT; RETURN v; END$$",
-         "unsupported", call="SELECT f()", call_state="0Z002"),
+         "invalid", call="SELECT f()", call_state="0Z002", diagnostic="postgresql.0Z002"),
     Case("CREATE FUNCTION f() RETURNS text LANGUAGE plpgsql AS $$DECLARE v text; BEGIN "
          "GET CURRENT DIAGNOSTICS v=MESSAGE_TEXT; RETURN v; END$$", "invalid", "42601"),
     Case("CREATE FUNCTION f() RETURNS text LANGUAGE plpgsql AS $$DECLARE v text; BEGIN "
@@ -152,7 +154,7 @@ CASES = [
     Case("CREATE FUNCTION f(n int) RETURNS int LANGUAGE sql AS $$DELETE FROM users WHERE id=f.n "
          "RETURNING age+n$$", call="SELECT f(100)", result="119", signature="f|int4|int4|sql"),
     Case("CREATE FUNCTION f(n int) RETURNS int LANGUAGE sql AS $$UPDATE users AS f SET age=n RETURNING age$$",
-         "unsupported"),
+         call="SELECT f(53)", result="53", signature="f|int4|int4|sql"),
     Case("CREATE FUNCTION f(n int) RETURNS int LANGUAGE sql AS $$UPDATE users SET age=n "
          "WHERE id=100 RETURNING *$$", "invalid", "42P13"),
     Case("CREATE FUNCTION f(n int) RETURNS int LANGUAGE sql AS $$DELETE FROM users WHERE n "
@@ -190,12 +192,15 @@ CASES = [
     Case("CREATE FUNCTION f(x int) RETURNS int LANGUAGE plpgsql AS $$BEGIN IF x < 0 THEN "
          "RAISE EXCEPTION 'negative %', x; END IF; RAISE NOTICE 'return %', x; RETURN x; END$$",
          call="SELECT f(5), pg_temp.routine_state('SELECT f(-1)')", result="5|P0001", signature="f|int4|int4|plpgsql"),
-    Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT false'", "unsupported", "42P13"),
-    Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql RETURN NULL", "unsupported", "42P13"),
+    Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT false'", "invalid", "42P13",
+         diagnostic="postgresql.42P13"),
+    Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql RETURN NULL", "invalid", "42P13",
+         diagnostic="postgresql.42P13"),
     Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT 1, 2'", "invalid", "42P13"),
     Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql BEGIN ATOMIC END", "invalid", "42P13"),
     Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT true + 1; SELECT 1'", "invalid", "42883"),
-    Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql RETURN 1::bigint", "unsupported"),
+    Case("CREATE FUNCTION f() RETURNS int LANGUAGE sql RETURN 1::bigint",
+         call="SELECT f()", result="1", signature="f||int4|sql"),
     Case("CREATE FUNCTION f(x integer) RETURNS void LANGUAGE plpgsql AS $$BEGIN PERFORM x; END$$",
          call="SELECT f(5)", signature="f|int4|void|plpgsql"),
     Case("CREATE FUNCTION f() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN 1; END$$",
@@ -220,7 +225,7 @@ CASES = [
     Case("CREATE FUNCTION f() RETURNS void LANGUAGE plpgsql AS $$BEGIN RETURN 9; END$$", "invalid", "42804"),
     Case("CREATE FUNCTION f(x int) RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN $2; END$$", "invalid",
          call="SELECT f(1)", call_state="42P02"),
-    Case("CREATE FUNCTION f() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN true; END$$", "unsupported",
+    Case("CREATE FUNCTION f() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN true; END$$", "invalid", diagnostic="postgresql.22P02",
          call="SELECT f()", call_state="22P02"),
     Case("CREATE FUNCTION f(x int) RETURNS int LANGUAGE plpgsql AS $$BEGIN IF x > 0 THEN RETURN 1; END IF; END$$",
          "unsupported", call="SELECT f(0)", call_state="2F005"),
@@ -236,7 +241,7 @@ CASES = [
     Case("CREATE FUNCTION f() RETURNS int LANGUAGE plpgsql AS $$BEGIN <<again>> LOOP <<again>> LOOP "
          "EXIT again; END LOOP; RETURN 7; END LOOP; END$$", call="SELECT f()", result="7", signature="f||int4|plpgsql"),
     Case("CREATE FUNCTION f() RETURNS int LANGUAGE plpgsql AS $$BEGIN <<again>> LOOP LOOP EXIT again; END LOOP; "
-         "RETURN 7; END LOOP; END$$", "unsupported", call="SELECT f()", call_state="2F005"),
+         "RETURN 7; END LOOP; END$$", "invalid", diagnostic="postgresql.2F005", call="SELECT f()", call_state="2F005"),
     Case("CREATE FUNCTION f(x int) RETURNS int LANGUAGE plpgsql AS $$BEGIN WHILE x > 0 LOOP RETURN 7; "
          "END LOOP; END$$", "unsupported", call="SELECT f(0)", call_state="2F005"),
     Case("CREATE FUNCTION f(x int) RETURNS int LANGUAGE plpgsql AS $$BEGIN <<again>> LOOP "
@@ -244,11 +249,14 @@ CASES = [
     Case("CREATE FUNCTION f() RETURNS void LANGUAGE plpgsql AS $$BEGIN EXIT; END$$", "invalid", "42601"),
     Case("CREATE FUNCTION f() RETURNS void LANGUAGE plpgsql AS $$BEGIN LOOP CONTINUE missing; END LOOP; END$$",
          "invalid", "42601"),
-    Case("CREATE FUNCTION f() RETURNS void LANGUAGE plpgsql AS $$BEGIN EXIT f; END$$", "unsupported",
+    Case("CREATE FUNCTION f() RETURNS void LANGUAGE plpgsql AS $$BEGIN EXIT f; END$$", "invalid", diagnostic="postgresql.2F005",
          call="SELECT f()", call_state="2F005"),
     Case("CREATE FUNCTION f(x char) RETURNS text LANGUAGE sql RETURN x",
          call="SELECT f('postgres'::pg_catalog.bpchar)", result="postgres", signature="f|bpchar|text|sql"),
-    Case("CREATE FUNCTION f(x integer, x integer) RETURNS integer LANGUAGE sql RETURN 1", "unsupported", "42P13"),
+    Case("CREATE FUNCTION f(x integer, x integer) RETURNS integer LANGUAGE sql RETURN 1",
+         "invalid", "42P13", diagnostic="postgresql.42P13"),
+    Case("CREATE FUNCTION f() RETURNS trigger LANGUAGE sql AS 'SELECT 1'",
+         "invalid", "42P13", diagnostic="postgresql.42P13"),
 ]
 
 
@@ -257,7 +265,8 @@ RAW_ERRORS = [
          profile="sqlean-pg16-language-routines-v0.1", diagnostic="routine.sql_body_syntax"),
     Case("CREATE FUNCTION f(x integer) RETURNS int LANGUAGE sql RETURN ?", "parse-error", "42601"),
     Case("CREATE FUNCTION f() RETURNS int LANGUAGE plpgsql AS $$BEGIN <<one>> LOOP RETURN 1; "
-         "END LOOP two; END$$", "parse-error", "42601"),
+         "END LOOP two; END$$", "unsupported", "42601",
+         profile="sqlean-pg16-language-routines-v0.1", diagnostic="language_routine.catalog"),
 ]
 
 
@@ -283,6 +292,22 @@ def check_static(case, sql):
                 and payload["externalConditions"] and "catalogUnchanged" not in payload, f"{sql}: {payload}")
     else:
         require(payload["evidence"] == "none" and payload["diagnostic"]["code"], f"{sql}: {payload}")
+
+    if case.status == "unsupported" and case.call_state == "2F005":
+        # Absence of a return depends on the actual entry values.
+        inputs = {"SELECT f(0)": [0], "SELECT f(ARRAY[]::int[])": [[]]}[case.call]
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "entry.json"
+            path.write_text(json.dumps({**json.loads(BASIC_SCHEMA.read_text()), "routineInvocationArguments": inputs}))
+            for tier, status in [("contract", "invalid"), ("checked", "rejected")]:
+                result = invoke(["--assurance", tier, "--schema", str(path)], stdin=sql)
+                response = strict_json(result.stdout)
+                evidence = response["invocationFlow"]
+                require(result.returncode == EXIT_CODES[status] and response["status"] == status
+                        and response["diagnostic"]["code"] == "postgresql.2F005"
+                        and evidence["arguments"] == inputs and evidence["outcome"] == "fallthrough"
+                        and evidence["entryFlowCompared"] is True
+                        and response["creationAssurance"]["status"] == "unsupported", (sql, response))
 
 
 def native(psql, sources):

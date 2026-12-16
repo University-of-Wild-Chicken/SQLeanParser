@@ -39,8 +39,8 @@ def main():
             (open_ + delete, "24000", "valid", None),
             (open_ + "MOVE FORWARD ALL FROM c;" + delete, "24000", "valid", None),
             (open_ + fetch + "CLOSE c;" + delete, "34000", "valid", None),
-            ("OPEN c FOR SELECT * FROM other;FETCH c INTO v;" + delete, "24000", "unsupported", "plpgsql_cursor_target"),
-            (delete, "42704", "unsupported", "plpgsql_cursor_origin"),
+            ("OPEN c FOR SELECT * FROM other;FETCH c INTO v;" + delete, "24000", "invalid", "postgresql.24000"),
+            (delete, "42704", "invalid", "postgresql.42704"),
         ]:
             stmt = "DO $$DECLARE c refcursor; v int; w int; BEGIN " + cmd + " END$$"
             for ddl in (stmt, canonical(stmt)):

@@ -32,6 +32,11 @@ private def fail : Error → Failure
 private def derive (p : Profile) (ts : Catalog) (s : State) (o : Options) (fuel : Nat) :
     (subj : CopySubject) → (input : Bool) → (predicate : Option Advanced.Expr) →
     Except Failure {out // Transfer p ts s o subj input predicate out}
+  | .selectInto _ _ q,false,none => do
+    -- Transform the query before rejecting its utility wrapper. In
+    -- particular a missing source table precedes the INTO restriction.
+    let _ ← checkQuery p ts [] q fuel
+    throw (fail .feature)
   | .selectInto ..,_,_ | .merge _,_,_ => throw (fail .feature)
   | .statement cmd,false,none => do
     if ha : queryAccess ts s cmd = true then

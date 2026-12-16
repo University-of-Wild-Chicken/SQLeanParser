@@ -48,7 +48,8 @@ private def bindBody (s : State) (l : Language) (symbol : String) (file : Option
     if pl : l.name = "plpgsql" ∧ l.validator ≠ 0 ∧ s.plpgsqlValidator = some l.validator then
       if sourceOnly : file = none then
         if let some checked ← verify symbol then return ⟨.plCompiled enabled sourceOnly pl checked.down⟩
-  if s.checkFunctionBodies && l.name == "plpgsql" && l.validator != 0 && missingPLBlock symbol then throw (failure (.sql "42601"))
+  if s.checkFunctionBodies && l.name == "plpgsql" && l.validator != 0 &&
+      (missingPLBlock symbol || (s.plpgsqlValidator == some l.validator && (plStructureError? symbol).isSome)) then throw (failure (.sql "42601"))
   let ⟨ext⟩ ← need (l.oid ∉ [12,13,14] ∧ l.name ≠ "plpgsql") (.outside "built-in routine body")
   let ⟨v⟩ ← need (l.validator = 0) (.outside "installed language validator")
   return ⟨.noValidator ext v⟩
@@ -68,7 +69,7 @@ def checkWithValidator (state : Option State) (r : RoutineDeclaration) (params :
     throw (failure (.outside "creation namespace and languages"))
   | some s =>
     let ⟨wf⟩ ← need (legal s = true) (.outside "inconsistent catalog")
-    let ns := r.schema.getD s.creationSchema
+    let ⟨ns,target⟩ ← observed (creationNamespace s r.schema)
     let ⟨_⟩ ← need (ns ∈ s.schemas) (.sql "3F000")
     let ⟨create⟩ ← need (ns ∈ s.createSchemas) (.sql "42501")
     let ⟨_,opts⟩ ← observed (declarationOptions r)
@@ -76,13 +77,16 @@ def checkWithValidator (state : Option State) (r : RoutineDeclaration) (params :
     let ⟨l,found⟩ ← observed (findLanguage s n)
     let ⟨named⟩ ← need (effectiveLanguage r = some l.name) (.outside "language identity")
     let ⟨a,attrs⟩ ← observed (attributes s r l)
+    if absentAnchor s r then throw (failure (.sql "42P01"))
     let ⟨written⟩ ← need (r.typeColumns = []) (.outside "column-referenced signature")
     let ⟨trfs,transformed⟩ ← observed (transformTypes s r l)
     let ⟨(args,ret,set),sig⟩ ← observed (signature s r)
     if r.hasInlineBody && (r.source.isSome || l.oid != 14) then throw (failure (.sql "42P13"))
     let ⟨externalSource⟩ ← need (r.hasInlineBody = false) (.outside "SQL-standard window or transform routine")
     let ⟨(symbol,file),strings⟩ ← observed (bodyStrings l r.name r.source)
+    let ⟨layout,bindLayout⟩ ← observed ((parameters s r).map (·.layout))
     let row : ProcRow := {
+      parameterLayout := layout
       argumentNames := storedArgumentNames r
       toIdentity := ⟨ns,r.name,args⟩
       toAttributes := a
@@ -98,7 +102,7 @@ def checkWithValidator (state : Option State) (r : RoutineDeclaration) (params :
       (if r.replace then .outside "replacement compatibility" else .sql "42723")
     let ⟨body⟩ ← bindBody s l symbol file sqlBody verify
     let ⟨registered⟩ ← need (l.name = n) (.outside "language name")
-    return ⟨s,h,⟨row,wf,rfl,create,by simpa using opts,l,named,registered.symm ▸ found,attrs,written,trfs,transformed,externalSource,sig,rfl,strings,body,
+    return ⟨s,h,⟨row,wf,target,create,by simpa using opts,l,named,registered.symm ▸ found,attrs,written,trfs,transformed,externalSource,sig,bindLayout,rfl,strings,body,
       rfl,rfl,rfl,rfl,closed,fresh⟩⟩
 
 def checkWithBody (state : Option State) (r : RoutineDeclaration) (params : ParameterEnv) (fuel : Nat)
@@ -115,13 +119,13 @@ def checkBuiltinAccess (state : Option State) (r : Routine) : Except Failure (PL
   | none => return ⟨h.symm ▸ BuiltinAccess.assumed⟩
   | some s =>
     let ⟨wf⟩ ← need (legal s = true) (.outside "inconsistent catalog")
-    let ns := r.schema.getD s.creationSchema
+    let ⟨ns,target⟩ ← observed (creationNamespace s r.schema)
     let ⟨nsExists⟩ ← need (ns ∈ s.schemas) (.sql "3F000")
     let ⟨create⟩ ← need (ns ∈ s.createSchemas) (.sql "42501")
     let ⟨l,found⟩ ← observed (findLanguage s (builtinLanguage r))
     let ⟨v⟩ ← need (l.validator ≠ 0) (.outside "built-in validator")
     let ⟨on⟩ ← need (s.checkFunctionBodies = true) (.outside "deferred body validation")
-    return ⟨h.symm ▸ BuiltinAccess.registered ⟨⟨wf,create,l,found,v,on,nsExists⟩⟩⟩
+    return ⟨h.symm ▸ BuiltinAccess.registered ⟨⟨wf,ns,target,create,l,found,v,on,nsExists⟩⟩⟩
 
 def checkPLAccess (state : Option State) : Except Failure (PLift (InlineAccess state)) := do
   match h : state with
@@ -153,7 +157,7 @@ def checkDo (state : Option State) (opts : List DoOption) (p : Profile) (c : Cat
       let some pl := s.languages.find? (·.name == "plpgsql") | throw (failure (.outside "inline language implementation"))
       let ⟨registered⟩ ← need (s.languages.find? (·.name == "plpgsql") = some pl) (.outside "installed PL/pgSQL")
       let ⟨same⟩ ← need (l.inlineHandler = pl.inlineHandler) (.outside "inline handler implementation")
-      if missingPLBlock body then throw (failure (.sql "42601"))
+      if missingPLBlock body || (plStructureError? body).isSome then throw (failure (.sql "42601"))
       match parsed : Advanced.parsePLBlock body with
       | .error _ => throw (failure (.outside "embedded PL/pgSQL grammar"))
       | .ok b =>

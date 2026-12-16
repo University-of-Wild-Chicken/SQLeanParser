@@ -40,6 +40,7 @@ CASES = [
     ("ANALYZE (BUFFER_USAGE_LIMIT '17GB') sample", "invalid", "22023"),
     ("ANALYZE (PARALLEL 0) sample", "invalid", "42601"),
     ("ANALYZE (bogus 'on') sample", "invalid", "42601"),
+    ("ANALYZE (FORMAT JSON) sample", "invalid", "42601"),
     ("ANALYZE sample(missing)", "unsupported", "42703"),
     ("ANALYZE sample(id,id)", "unsupported", "42701"),
     ("VACUUM public.missing_target", "unsupported", "42P01"),

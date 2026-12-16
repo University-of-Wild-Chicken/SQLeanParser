@@ -21,6 +21,8 @@ structure Context where
   variables : Option (List Variable) := none
   parameters : SelectContract.ParameterEnv := []
   typeCatalog : Option NominalContract.Snapshot := none
+  initialTypes : Bool := false
+  typeNamespaces : Option (List Name) := none
   deriving Inhabited
 
 inductive Denotation where
@@ -89,6 +91,7 @@ structure Destination where
   deriving Repr, BEq, Inhabited
 
 def destination (vars : List Variable) (m : AssignmentMode) (stmt : Assignment) : Option Destination := do
+  guard (!vars.isEmpty)
   let additional := m.nameCount - 1
   guard (additional ≤ stmt.indirection.length)
   let names ← (stmt.indirection.take additional).mapM fieldStep
@@ -137,6 +140,16 @@ theorem constant_has_no_assignment (varsOk : ctx.variables = some vars)
   rintro ⟨_, proof⟩
   have valid := valid_writable proof
   simp [writableTarget,varsOk,found,fixed] at valid
+
+/-- Some [] is a complete empty declaration list. Unlike an absent
+environment, it rules out all target variables and positional parameters. -/
+theorem empty_has_no_assignment (empty : ctx.variables = some []) :
+    ¬ ∃ out, Valid p ctx (.assignment mode stmt) out := by
+  rintro ⟨_,proof⟩
+  have valid := valid_writable proof
+  have dest : destination [] mode stmt = none := by
+    rfl
+  simp [writableTarget,empty,dest] at valid
 
 structure Certificate (p : Profile) (ctx : Context) (v : Fragment m) where
   value : Denotation

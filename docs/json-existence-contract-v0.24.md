@@ -45,11 +45,11 @@ A root JSON string can itself match a key. These native behaviors are
 described by the [PostgreSQL JSON operator documentation](https://www.postgresql.org/docs/16/functions-json.html)
 and the [pinned existence implementation](https://github.com/postgres/postgres/blob/f0595c3d839debdb140903621c1b44a4f4d86256/src/backend/utils/adt/jsonb_op.c).
 
-The static contract proves the selected types and conservative nullability,
-not the JSONB search algorithm or successful execution. An unknown string
-that is assigned JSONB or TEXT[] context can fail input conversion during
-analysis or execution. Memory, encoding, and other value-dependent failures
-remain outside the certificate. Extraction's always-nullable output rule
+The static contract proves the selected types and conservative nullability.
+Unknown strings must pass their selected JSONB, TEXT or TEXT[] input rules.
+For example, `'{}'::jsonb ?& 'x'` fails with `22P02` during analysis.
+The JSONB search algorithm and execution failures remain outside the
+certificate. Extraction's always-nullable output rule
 is intentionally separate from existence's strict outer-NULL rule.
 
 `ExprValid.jsonExistence` requires independent operand derivations and

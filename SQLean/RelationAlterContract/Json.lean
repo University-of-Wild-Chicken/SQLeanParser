@@ -10,7 +10,16 @@ deriving instance Lean.FromJson, Lean.ToJson for InheritanceField
 deriving instance Lean.FromJson, Lean.ToJson for TableLinks
 deriving instance Lean.FromJson, Lean.ToJson for CompositeType
 deriving instance Lean.FromJson, Lean.ToJson for ClusterIndex
-deriving instance Lean.FromJson, Lean.ToJson for Relationships
+deriving instance Lean.FromJson, Lean.ToJson for Environment
+deriving instance Lean.FromJson for Relationships
+
+-- Keep the original projection byte-for-byte when no environment is supplied.
+instance : Lean.ToJson Relationships where
+  toJson l := Json.mkObj <|
+    [("tables",toJson l.tables),("indexes",toJson l.indexes),
+     ("types",toJson l.types),("closedTypes",toJson l.closedTypes)] ++
+    l.environment.toList.map fun e => ("environment",toJson e)
+
 deriving instance Lean.FromJson, Lean.ToJson for State
 
 def decode (source : String) : Except String (Option State) := do

@@ -78,6 +78,24 @@ structure Certificate (p : Profile) (st : Option State) (site : Option Site) (c 
   physical : Option Placement
   transition : Transition before context c id bound columns source mode after physical
 
+/-- For SELECT of only literals (including the zero-column SELECT), nothing
+in the source can depend on a relation lookup. PostgreSQL rejects UNLOGGED
+on a materialized view after source analysis and before testing the target
+or IF NOT EXISTS. More complex sources need a resolved input catalog. -/
+def standaloneSource (q : Advanced.Query) : Bool := Id.run do
+  let .select core := q.body | return false
+  return q == {body := .select {items := core.items}} && core.items.all (fun
+    | .expression (.literal _) _ => true
+    | _ => false)
+
+theorem unlogged_no_certificate {c : QueryInto} (view : c.materialized = true)
+    (persist : c.destination.persistence = Advanced.TablePersistence.unlogged) :
+    ¬ Nonempty (Certificate p st site c mode) := by
+  rintro ⟨cert⟩
+  have valid := cert.permanent
+  have same : (TablePersistence.unlogged != TablePersistence.unlogged) = false := rfl
+  simp [view,persist,same] at valid
+
 theorem doubleInto_no_certificate (h : c.innerInto.isSome = true) : ¬ Nonempty (Certificate p st site c mode) := by
   rintro ⟨cert⟩
   simp [cert.singleTarget] at h

@@ -40,7 +40,7 @@ inductive ChildValid (i : Inputs) (opts : List ExplainOption) :
       (proof : PreparedContract.Certificate i.profile i.catalog i.prepared (.execute n args)) :
       ChildValid i opts (.execute n args) none
   | executeInto (localArgs : i.params = [])
-      (proof : PreparedMaterialization.Certificate i.profile i.materialization i.physical i.prepared c (explainFlag opts .analyze)) :
+      (proof : PreparedMaterialization.Certificate i.profile i.materialization i.physical i.prepared c (explainFlag opts .analyze) true) :
       ChildValid i opts (.executeInto c) proof.after
   | queryInto (localArgs : i.params = [])
       (proof : QueryMaterialization.Certificate i.profile i.materialization i.physical c (QueryMaterialization.explainMode opts)) :

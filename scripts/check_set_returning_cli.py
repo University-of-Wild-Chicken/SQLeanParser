@@ -4,6 +4,7 @@ import argparse
 from dataclasses import dataclass
 
 from check_assurance_cli import EXIT_CODES, invoke
+from initial_catalog_calls import CALL_CONTEXT_PROFILE
 from check_postgresql_cli import connection, run, sql_literal
 from check_postgresql_grammar_cli import require, strict_json
 
@@ -18,6 +19,7 @@ class Case:
     rows: tuple = ()
     status: str = "valid"
     state: str = "00000"
+    profile: str = PROFILE
 
 
 INT = ("unnest", "int32", True, None, "integer")
@@ -33,10 +35,12 @@ CASES = [
          (("value", "text", True, "C", "text"),), ("a", "b")),
     Case("SELECT e.id, unnest(ARRAY[e.id, e.id+1]) FROM (VALUES (2),(9)) AS e(id) WHERE e.id>2",
          (("id", "int32", False, None, "integer"), INT), ("9|9", "9|10")),
-    Case("SELECT unnest(1)", status="unsupported", state="42883"),
-    Case("SELECT unnest(ARRAY[1],ARRAY[2])", status="unsupported", state="42883"),
-    Case("SELECT unnest(ARRAY[1]) WHERE unnest(ARRAY[true])", status="unsupported", state="0A000"),
-    Case("SELECT unnest(ARRAY[1]) ORDER BY 1", status="unsupported"),
+    Case("SELECT unnest(1)", status="invalid", state="42883", profile="sqlean-pg16-initial-scalar-call-v0.1"),
+    Case("SELECT unnest(ARRAY[1],ARRAY[2])", status="invalid", state="42883",
+         profile="sqlean-pg16-query-scopes-v0.1"),
+    Case("SELECT unnest(ARRAY[1]) WHERE unnest(ARRAY[true])", status="invalid", state="0A000",
+         profile=CALL_CONTEXT_PROFILE),
+    Case("SELECT unnest(ARRAY[1]) ORDER BY 1", (INT,), ("1",), profile="sqlean-pg16-query-scopes-v0.1"),
 ]
 
 
@@ -47,7 +51,9 @@ def check(psql, case):
         actual = invoke(["--assurance", "contract"], stdin=sql)
         result = strict_json(actual.stdout)
         require(not actual.stderr and actual.returncode == EXIT_CODES[case.status]
-                and result["status"] == case.status and result["profile"] == PROFILE, (sql, result))
+                and result["status"] == case.status and result["profile"] == case.profile, (sql, result))
+        if case.status == "invalid":
+            require(result["diagnostic"]["code"] == "postgresql." + case.state, (sql, result))
         commands = ["BEGIN;", "CREATE FUNCTION pg_temp.prepare_state(q text) RETURNS text LANGUAGE plpgsql "
                     "AS $$BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END$$;",
                     "SELECT pg_temp.prepare_state(" + sql_literal("PREPARE checked AS " + sql) + ");"]

@@ -56,7 +56,7 @@ private theorem comparison_valid :
       (.cons (.parameter (binding := ⟨2, ⟨.text, []⟩, false⟩) (by simp [params]) rfl rfl) .nil))
     (.cons (.parameter (binding := ⟨3, ⟨.bigInt, []⟩, false⟩) (by simp [params]) rfl rfl)
       (.cons (.parameter (binding := ⟨4, ⟨.text, []⟩, true⟩) (by simp [params]) rfl rfl) .nil))
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (translateExpr comparison) (some ⟨.bool, true⟩)
     [.numbered 1, .numbered 2, .numbered 3, .numbered 4] :=

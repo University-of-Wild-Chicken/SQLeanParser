@@ -132,14 +132,44 @@ SELECT json_agg(row_to_json(t)) FROM """ + name + " t; ROLLBACK;"
                 [dict(c,type=native_type(c["type"])) for c in report["viewColumns"]],expected[i]], (i,report,rows)
 
 
+def scoped():
+    projection = "SELECT z.n"
+    for depth in (2, 3, 5):
+        names = list("defgh"[:depth])
+        for lateral in ("", "LATERAL "):
+            for doc in [n + ".data" for n in names] + ["data"]:
+                xml = lateral + "XMLTABLE('/ROWS/ROW' PASSING " + doc + " COLUMNS n FOR ORDINALITY) z"
+                source = xml
+                for n in reversed(names):
+                    source = "xmldata " + n + " CROSS JOIN " + (source if n == names[-1] else "(" + source + ")")
+                yield (projection + " FROM " + source, "42702" if doc == "data" else "00000")
+
+
+
 def scope_controls(binary, pg, schema):
-    suffix=" FROM xmldata d CROSS JOIN (xmldata e CROSS JOIN XMLTABLE('/ROWS/ROW' PASSING "
-    sources=["SELECT z.n"+suffix+doc+" COLUMNS n FOR ORDINALITY) z)" for doc in ("d.data","data")]
-    native_results=native(pg,sources)
-    assert native_results[0][3]==[{"n":1},{"n":2}] and native_results[1]==["42702"],native_results
-    for source in sources:
-        result=cli(binary,["--assurance","contract","--schema",str(schema)],source,3)
-        assert result["status"]=="unsupported" and result["diagnostic"]["code"]=="xmltable_outer_scope",result
+    observations = []
+    for query, state in scoped():
+        rendered = cli(binary, ["--render-assurance", "postgres"], query, 0)["sql"]
+        for sql in (query, rendered):
+            for tier in ("contract", "checked"):
+                args = ["--assurance",tier,"--schema",str(schema)]
+                report = cli(binary, args, sql, int(state != "00000"))
+                if state == "00000":
+                    assert report["status"] == ("valid" if tier == "contract" else "checked"), (sql,report)
+                    if tier == "contract":
+                        assert report["typePrecision"] == "exact", (sql,report)
+                        assert report_columns(report) == fields(INT("n",False)), (sql,report)
+                    else:
+                        assert report["typePrecision"] == "family", (sql,report)
+                        assert report["outputColumns"] == [{"name":"n","nullable":False,"type":"int"}], (sql,report)
+                else:
+                    assert report["status"] == ("invalid" if tier == "contract" else "rejected"), report
+                    assert report["diagnostic"]["code"] == "postgresql."+state, (sql,report)
+            answer = [state,fields(INT("n")),"00000",[{"n":1},{"n":2}]] if state == "00000" else [state]
+            observations.append((sql,answer))
+    for (sql,expected),result in zip(observations,native(pg,[s for s,_ in observations]),strict=True):
+        assert expected == result, (sql,expected,result)
+    return len(observations)
 
 
 def parameter_control(binary,pg):
@@ -191,10 +221,10 @@ def main():
             for (source,expected),result in zip(records,native(pg,[q for q,_ in records],setting),strict=True):
                 assert result==expected, (setting,source,result,expected)
         pinned_views(args.binary,pg,schema)
-        scope_controls(args.binary,pg,schema)
+        nested = scope_controls(args.binary,pg,schema)
         parameter_control(args.binary,pg)
     print(f"PASS: {len(VALID)} typed XMLTABLE queries, {len(INVALID)} refutations, {len(SYNTAX)} parser boundaries, "
-          f"{2*len(records)} native comparisons, two stored upstream XMLTABLE view catalogs and ordered results.")
+          f"{2*len(records)} native comparisons, {nested} nested scope checks, two stored upstream XMLTABLE view catalogs and ordered results.")
 
 
 if __name__=="__main__":

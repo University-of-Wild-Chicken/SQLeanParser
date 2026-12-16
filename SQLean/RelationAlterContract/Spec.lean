@@ -86,6 +86,20 @@ structure ClusterIndex where
   clustered : Bool
   deriving Repr, BEq, DecidableEq, Inhabited
 
+/-- Extra facts for isolated heap edits. Each independent heap has an
+exact owner and no unlisted dependent objects, event hooks, replication
+or partition dependencies. Role names are complete. The collation inventory
+is complete for the indicated names in the active database encoding. -/
+structure Environment where
+  actor : Name
+  sessionRole : Name
+  roles : List Name
+  independentHeaps : List (TypeId × Name)
+  stockScalars : Bool
+  closedCollations : List Name
+  collations : List TypeId
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 /-- Complete indexes of the selected tables and the physical attributes and
 direct parents recorded for inheritance or typed-table edits. -/
 structure Relationships where
@@ -93,6 +107,7 @@ structure Relationships where
   indexes : List ClusterIndex
   types : List CompositeType
   closedTypes : List Name
+  environment : Option Environment := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
 structure State where
@@ -110,7 +125,19 @@ structure State where
   relationships : Option Relationships := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
+def Environment.legal (s : State) (l : Relationships) (e : Environment) : Bool :=
+  e.roles.Nodup && e.roles.all DDLContract.exactName &&
+  e.roles.contains e.actor && e.roles.contains e.sessionRole &&
+  e.closedCollations.Nodup && e.closedCollations.all DDLContract.exactName &&
+  e.collations.Nodup && e.collations.all (fun i => s.schemas.contains i.schema && e.closedCollations.contains i.name) &&
+  (e.independentHeaps.map Prod.fst).Nodup &&
+  e.independentHeaps.all fun (id,owner) =>
+    e.roles.contains owner && (l.tables.any (·.id == id)) &&
+    s.relations.any fun r => r.id == id && r.kind == "r" && r.accessMethod == some "heap" &&
+      !r.systemProtected && (owner != e.actor || r.owned)
+
 def Relationships.legal (s : State) (l : Relationships) : Bool :=
+  l.environment.all (Environment.legal s l) &&
   (l.tables.map (·.id)).Nodup && (l.indexes.map (·.id)).Nodup && (l.types.map (·.id)).Nodup &&
   (l.indexes.filter (·.clustered) |>.map (·.table)).Nodup && l.closedTypes.Nodup &&
   l.types.all (fun t => l.closedTypes.contains t.id.name && s.schemas.contains t.id.schema &&
@@ -208,15 +235,152 @@ private def editOptions (r : Relation) (col : Option Name) (reset : Bool) (entri
         else if key == "vacuum_index_cleanup" then
           unless ["auto","on","off","yes","no","true","false","1","0"].contains value.toLower do
             outside "index cleanup option input"
+        else if !toast && r.accessMethod == some "heap" &&
+            !DDLContract.TableStorage.heapOptions.contains key then err "22023"
         else outside "registered relation option"
       let next := setOption old key value reset
       changed := if toast then {changed with toastOptions := some next} else {changed with options := next}
   return changed
 
+private def details (s : State) : Eval Environment := do
+  let some env := s.relationships.bind (·.environment) | outside "complete alteration environment"
+  return env
+
+private def heapOwner (s : State) (r : Relation) : Eval Name := do
+  let some (_,owner) := (← details s).independentHeaps.find? (·.1 == r.id)
+    | outside "independent heap and exact ownership"
+  return owner
+
+/-- Restrict changes to local attributes with neither inheritance nor
+indexes or defaults whose dependencies would require a separate pass. -/
+private def plainHeap (s : State) (r : Relation) : Eval TableLinks := do
+  let _ ← heapOwner s r
+  let some links := s.relationships | outside "physical attributes"
+  let some t := links.tables.find? (·.id == r.id) | outside "physical table"
+  unless t.permanent && t.ofType.isNone && !t.partition && !t.transitionTrigger &&
+      t.parents.isEmpty && !r.hasChildren && t.fields.all (fun a => a.isLocal && a.inheritanceCount == 0) &&
+      r.constraints.isEmpty && !links.indexes.any (·.table == r.id) &&
+      r.columns.all (fun c => c.generated.isEmpty && c.identity.isEmpty && c.defaultSql.isNone) do
+    outside "heap dependencies"
+  return t
+
+private def ownerChange (s : State) (r : Relation) (role : SchemaRole) : Eval Relation := do
+  unless r.kind == "r" do outside "relation owner target kind"
+  let env ← details s
+  let requested ← match role with
+    | .currentUser | .currentRole => pure env.actor
+    | .sessionUser => pure env.sessionRole
+    | .named n => if env.roles.contains n then pure n else err "42704"
+    | .publicRole => outside "PUBLIC owner"
+  unless requested == (← heapOwner s r) do outside "ownership transfer and dependent objects"
+  return r
+
+private def noncollatable (s : State) (path : List Name) : Eval Unit := do
+  let (spaces,n) ← match path with
+    | [n] => pure (s.searchPath,n)
+    | [ns,n] =>
+      if ns == "pg_temp" then outside "temporary collation schema"
+      unless s.schemas.contains ns do err "3F000"
+      unless s.usableSchemas.contains ns do err "42501"
+      pure ([ns],n)
+    | _ => outside "database-qualified collation"
+  let env ← details s
+  unless env.closedCollations.contains n do outside "closed collation name"
+  unless spaces.any (fun ns => env.collations.contains ⟨ns,n⟩) do err "42704"
+  err "42804"
+
+private def builtinCast (t : DataType) : Eval Unit := do
+  unless t.modifiers.isEmpty && [TypeName.int,.bigInt,.smallInt,.bool,.doublePrecision].contains t.name do
+    outside "USING cast target resolution"
+
+/-- A USING expression is transformed before looking up the column being
+changed. Subqueries have their own prohibition, ahead of test operands.
+A whole-row reference and a named user type may need separate resolution. -/
+private def transformUsing (r : Relation) (e : Advanced.Expr) : Eval Unit := do
+  match ← DDLContract.firstInput builtinCast (.uncovered "USING expression recursion budget") 1024 e with
+  | .defaultMarker => err "42601"
+  | .sublink => err "0A000"
+  | .column none n none =>
+    if n == r.id.name then outside "whole-row USING reference"
+    let _ ← findColumn r n
+    outside "USING column expression typing"
+  | .column .. => outside "qualified USING reference"
+  | .ordinary =>
+    let .decimal raw := e | outside "USING expression typing"
+    let [whole,fraction] := raw.splitOn "." | outside "USING numeric notation"
+    unless 0 < whole.length && whole.length ≤ 10 && 0 < fraction.length && fraction.length ≤ 32 &&
+        (whole ++ fraction).toList.all Char.isDigit do outside "USING numeric literal range"
+
+/-- The same integer type can preserve the catalog projection even when
+a USING expression rewrites the heap. No row or dependency outcomes are
+inferred from the type alone. -/
+private def changeInteger (s : State) (r : Relation) (name : Name) (target : RoutineTargetType)
+    (collation : Option (List Name)) (expr : Option Advanced.Expr) : Eval Relation := do
+  unless r.kind == "r" do outside "ALTER TYPE relation kind"
+  let .named t := target | outside "ALTER TYPE target syntax"
+  unless t.base == ⟨.int,[]⟩ do outside "ALTER TYPE target"
+  if let some x := expr then transformUsing r x
+  let c ← findColumn r name
+  let table ← plainHeap s r
+  unless c.type == "int4" && table.fields.any (fun f => f.name == name && f.typeOid == 23 &&
+      f.modifier == -1 && f.collation == 0) do outside "ALTER TYPE source"
+  if let some path := collation then noncollatable s path
+  unless (← details s).stockScalars do outside "stock assignment casts"
+  if t.lookupType.name.isArray then
+    if expr.isNone then err "42804" else outside "array USING coercion"
+  if let some x := expr then
+    unless r.empty do outside "USING rewrite of stored rows"
+    let .decimal raw := x | outside "USING integer assignment"
+    let [whole,fraction] := raw.splitOn "." | outside "USING decimal input"
+    let some n := whole.toNat? | outside "USING decimal range"
+    let some digit := fraction.toList.head? | outside "USING decimal scale"
+    if n > 2147483647 || (n == 2147483647 && digit >= '5') then err "22003"
+  return r
+
+/-- The compact parser retains these single-action ALTER TABLE statements
+separately. Map only those forms carrying exactly the unguarded, ordinary
+inheritance lookup semantics of a relation alteration. -/
+def bindAttribute (name : Name) : List AlterAction → Option RelationAlteration
+  | [a] =>
+    if a matches .setType .. | .setNotNull _ | .dropNotNull _ | .setDefault .. |
+        .dropDefault _ | .dropColumn _ _ true then
+      some ⟨.table,.relation false .descendants ⟨[name],[]⟩ [.legacy a]⟩
+    else none
+  | _ => none
+
+private def simpleAttribute (s : State) (r : Relation) (a : AlterAction) : Eval Relation := do
+  let _ ← plainHeap s r
+  match a with
+  | .dropColumn n guarded _ =>
+    if guarded && DDLContract.userColumn n && !r.columns.any (·.name == n) then return r
+    let _ ← findColumn r n
+    return {r with columns := r.columns.filter (·.name != n)}
+  | .setType n ty =>
+    let written : ObjectTypeName := match ty.name with
+      | .array e => ⟨{ty with name := e},false,false,[none]⟩
+      | .declaredArray e keyword bounds => ⟨{ty with name := e},false,keyword,bounds⟩
+      | _ => ⟨ty,false,false,[]⟩
+    changeInteger s r n (.named written) none none
+  | .setDefault n .setToDefault =>
+    let _ ← findColumn r n
+    err "42601"
+  | .dropDefault n =>
+    let _ ← findColumn r n
+    return r
+  | .setNotNull n | .dropNotNull n =>
+    let c ← findColumn r n
+    let required := a matches .setNotNull _
+    if required && !c.notNull && !r.empty then outside "NOT NULL verification scan"
+    return updateColumn r {c with notNull := required}
+  | _ => outside "legacy alteration scheduling"
+
 private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eval Relation := do
   if r.systemProtected || r.hasChildren then outside "protected relation or inherited operations"
   match cmd with
   | .reloptions c reset opts => editOptions r c reset opts
+  | .owner role => ownerChange s r role
+  | .legacy action => simpleAttribute s r action
+  | .changeType name ty collation expr => changeInteger s r name ty collation expr
   | .foreignOptions name opts =>
     unless r.kind == "f" do err "42809"
     match name with
@@ -240,8 +404,12 @@ private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eva
     match cmd with
     | .changeIdentity _ opts =>
       if c.identity.isEmpty then err "55000"
-      if let [.numericRestart literal] := opts then
+      match opts with
+      | [.numericRestart literal] | [.numericLiteral _ literal] =>
         if literal.toList.any (fun ch => ['.','e','E'].contains ch) then err "22P02"
+      | [.logged _] => err "XX000"
+      | [.sequenceName _] => err "42601"
+      | _ => pure ()
       outside "owned sequence alteration"
     | _ =>
       if !c.notNull then err "55000"
@@ -263,24 +431,59 @@ private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eva
     let some c := r.constraints.find? (·.name == n) | if guarded then return r else err "42704"
     unless c.independent && c.kind == "c" do outside "constraint dependencies"
     return {r with constraints := r.constraints.filter (·.name != n)}
+  | .detach child false true =>
+    -- FINALIZE searches for the pending pg_inherits entry. Ordinary
+    -- nonpartitioned relations cannot have a pending partition detach.
+    if r.kind == "r" then
+      let _ ← findRelation s child false
+      err "42P01"
+    else outside "pending partition detach"
   | .detach .. | .attach .. =>
     if r.kind == "r" then err "42P17"
     unless ["I","p"].contains r.kind do err "42809"
     outside "partition relationships, bounds and dependencies"
   | .column guarded defn =>
     unless ["r","p","f"].contains r.kind do err "42809"
-    let .table (.column col rules) := defn | outside "foreign or complex column definition"
+    if let .columnOptions c [] [_] := defn then
+      unless c.type == ⟨.int,[]⟩ && !c.primaryKey && !c.unique && c.defaultValue.isNone do
+        outside "column option target"
+      if r.columns.any (·.name == c.name) then if guarded then return r else err "42701"
+      unless DDLContract.userColumn c.name && r.physicalSlots < 1600 do outside "column option capacity"
+      if r.kind == "r" then err "42809"
+    let (col,rules) ← match defn with
+      | .table (.column col rules) => pure (col,rules)
+      | .table (.modifiedColumn col target [] rules) => do
+        -- ATExecAddColumn takes the type OID and dimensions even when the
+        -- written Typename includes SETOF.
+        unless target.setOf && col.type == target.lookupType do outside "column type spelling"
+        pure (col,rules)
+      | _ => outside "foreign or complex column definition"
     if r.columns.any (·.name == col.name) then if guarded then return r else err "42701"
     unless DDLContract.userColumn col.name do outside "reserved column name"
     if r.physicalSlots == 1600 then err "54011"
-    unless rules.all (fun c => c.name.isNone && c.attributes.isEmpty &&
-        (c.clause == .defaultStorage || c.clause == .defaultCompression)) &&
+    if col.type == ⟨.int,[]⟩ && !col.primaryKey && !col.unique && col.defaultValue.isNone then
+      match rules with
+      | [⟨none,.compression _,[]⟩] => err "0A000"
+      | [⟨none,.storage mode,[]⟩] =>
+        unless ["plain","main","external","extended"].contains mode.toLower do err "22023"
+        if mode.toLower != "plain" then err "0A000"
+      | _ => pure ()
+    let simpleStorage := match rules with
+      | [⟨none,.storage mode,[]⟩] => r.kind == "r" && col.type == ⟨.int,[]⟩ && mode.toLower == "plain"
+      | _ => false
+    unless (simpleStorage || rules.all (fun c => c.name.isNone && c.attributes.isEmpty &&
+        (c.clause == .defaultStorage || c.clause == .defaultCompression))) &&
       (rules.map (·.clause)).eraseDups.length == rules.length && !col.unique && !col.primaryKey && col.defaultValue.isNone do outside "new column constraints or defaults"
     unless col.type.modifiers.isEmpty do outside "column modifiers"
-    unless [TypeName.int,.smallInt,.bigInt,.bool,.text].contains col.type.name do outside "new column type"
+    unless [TypeName.int,.smallInt,.bigInt,.bool,.text].contains col.type.name.scalarBase do outside "new column type"
     if col.nullable == some false && !r.empty then err "23502"
-    let c : Attribute := ⟨col.name,SelectContract.typeNameLabel col.type.name,r.physicalSlots+1,col.nullable == some false,"","",none,[],[]⟩
-    return {r with columns := r.columns ++ [c], physicalSlots := r.physicalSlots+1}
+    let type := (if col.type.name.isArray then "_" else "") ++ SelectContract.typeNameLabel col.type.name
+    let c : Attribute := ⟨col.name,type,r.physicalSlots+1,col.nullable == some false,"","",none,[],[]⟩
+    -- An int4 array is unbounded. A stock heap that lacked a TOAST
+    -- relation receives one on ADD COLUMN, even when it contains no rows.
+    let toast := if type == "_int4" && r.toastOptions.isNone && r.kind == "r" &&
+        r.accessMethod == some "heap" then some [] else r.toastOptions
+    return {r with columns := r.columns ++ [c], physicalSlots := r.physicalSlots+1, toastOptions := toast}
   | .accessMethod n =>
     unless ["r","m"].contains r.kind do err "42809"
     unless s.methods.contains n do err "42704"
@@ -293,6 +496,13 @@ private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eva
     outside "storage and tablespace dependencies"
   | .constraint (.check rule) =>
     if let .check .setToDefault := rule.clause then err "42601"
+    if let .check e := rule.clause then
+      if r.kind == "r" && rule.attributes.isEmpty &&
+          !rule.name.any (fun n => r.constraints.any (·.name == n)) then
+        match ← DDLContract.firstInput builtinCast (.uncovered "CHECK expression recursion budget") 1024 e with
+        | .defaultMarker => err "42601"
+        | .sublink => err "0A000"
+        | _ => pure ()
     outside "constraint analysis and data scan"
   | _ => outside "relation alteration and dependent catalog effects"
 
@@ -386,7 +596,15 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
     let some r ← findRelation s name guarded | return s
     unless RelationSettingsContract.accepts cmd.kind r.kind do err "42809"
     unless r.owned || s.superuser do err "42501"
-    let [step] := steps | outside "multi-pass ALTER TABLE scheduling"
+    let step ← match steps with
+      | [step] => pure step
+      | [.logged true,step] => do
+        -- SET LOGGED on an already permanent standalone heap contributes
+        -- no rewrite. Do not generalize to arbitrary textual action order.
+        let _ ← plainHeap s r
+        if step matches .logged _ | .attach .. | .detach .. then outside "multi-pass ALTER TABLE scheduling"
+        pure step
+      | _ => outside "multi-pass ALTER TABLE scheduling"
     if r.systemProtected then outside "protected relation"
     match step with
     | .cluster i => return ← cluster s r i
@@ -397,12 +615,19 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
     let mut links := s.relationships
     if let some l := links then
       if let some t := l.tables.find? (·.id == r.id) then
+        if let .legacy (.dropColumn n ..) := step then
+          -- Dropped attributes leave attnum holes in pg_attribute.
+          let fields := t.fields.filter (·.name != n)
+          let types := l.types.map fun (ty : CompositeType) =>
+            if !ty.freestanding && ty.id == r.id then {ty with fields := fields.map (·.toPhysicalField)} else ty
+          links := some (replaceLinks {l with types} {t with fields})
         if let .column .. := step then
           if t.ofType.isSome then err "42809"
           if let some c := next.columns[r.columns.length]? then
             let (oid,collation) ← match c.type with
               | "int2" => pure (21,0) | "int4" => pure (23,0) | "int8" => pure (20,0)
-              | "bool" => pure (16,0) | "text" => pure (25,100) | _ => outside "new physical column type"
+              | "bool" => pure (16,0) | "text" => pure (25,100) | "_int4" => pure (1007,0)
+              | _ => outside "new physical column type"
             let field : InheritanceField := ⟨⟨c.name,oid,-1,collation⟩,0,true⟩
             let fields := t.fields ++ [field]
             let types := l.types.map fun (ty : CompositeType) =>

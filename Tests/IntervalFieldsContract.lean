@@ -6,10 +6,11 @@ import Lean.Data.Json
 
 namespace SQLean.Tests
 
-example : SelectContract.ExprValid [] .empty
-    (.cast (.literal (.text "1")) ⟨.intervalRange .year, []⟩)
+example (s : String) (input : SelectContract.LiteralInput.classify (.intervalRange .year []) s = .accepted) :
+    SelectContract.ExprValid [] .empty
+    (.cast (.literal (.text s)) ⟨.intervalRange .year, []⟩)
     (some ⟨.intervalRange .year [], false⟩) [] :=
-  .cast .text rfl trivial rfl trivial
+  .cast .text rfl trivial rfl input
 
 example : SelectContract.ExprValid
     [⟨1, ⟨.array (.intervalRange .dayToSecond), [2]⟩, false⟩] .empty
@@ -284,12 +285,17 @@ def intervalFieldsConcreteContractTests : IO Nat := do
         | _ => throw (IO.userError s!"{id}: registered interval literal expression changed")
     | _ => throw (IO.userError s!"{id}: registered SELECT structure changed")
     let scalar : SelectContract.ScalarType := .intervalRange registered.2.1 registered.2.2
-    SQLean.Tests.assert (sameOutputTypes (← intervalCertificate query) [{name := "interval", type := ⟨scalar, false⟩}]) s!"{id}: exact concrete interval output"
+    if [108,111,114,117,120,136,140,143].any (fun n => id.endsWith s!"statement-{n}") then
+      let .error (.invalid d) := SelectContract.checkQuery .basicV37 [] [] query
+        | throw (IO.userError s!"{id}: expected invalid interval input")
+      SQLean.Tests.assert (d.code == "postgresql.22007") s!"{id}: interval qualifier input SQLSTATE"
+    else
+      SQLean.Tests.assert (sameOutputTypes (← intervalCertificate query) [{name := "interval", type := ⟨scalar, false⟩}]) s!"{id}: exact concrete interval output"
     observed := id :: observed
     statements := sql :: statements
   SQLean.Tests.assert (decide observed.Nodup && decide statements.Nodup &&
       expected.all (fun entry => observed.contains entry.1))
-    "interval concrete certificates must cover every registered identity exactly once"
+    "interval concrete judgments must cover every registered identity exactly once"
   pure observed.length
 
 end SQLean.Tests

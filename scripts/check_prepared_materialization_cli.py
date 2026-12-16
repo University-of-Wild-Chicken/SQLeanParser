@@ -192,6 +192,78 @@ def post(pg,head,sql,doc,expected_oncommit):
     elif expected_oncommit=="delete":
         assert native(pg,head+sql+f";COMMIT;SELECT count(*) FROM {qname};").splitlines()[-1]=="0"
 
+MATH = [
+    ("selectsource(1/0) WITH NO DATA","22012"),
+    ("selectsource(3%0)","22012"), ("selectsource(-7/3)",None), ("selectsource(-7%3)",None),
+    ("selectsource(7 / -3)",None), ("selectsource(-2147483648 / -1)","22003"),
+    ("selectsource(-2147483648 % -1)",None), ("selectsource(2147483647+1)","22003"),
+    ("selectsource(2147483648-1)",None), ("selectsource(65536*65536)","22003"),
+    ("selectsource(9223372036854775807+1)","22003"), ("selectsource(1/0,2)","42601"),
+    ("selectsource(3+2*4)",None), ("q5(7-10,'word')",None), ("narrow(32768-1)",None),
+    ("narrow(32767+1)","22003"), ("narrow(1/0)","22012"),
+    ("select1(1/0)",None), ("select1(unknown_column)",None), ("select1((SELECT 1))",None),
+]
+
+WRITERS = [
+    "PREPARE ins AS INSERT INTO app.seed(id,note) VALUES (9,'extra') RETURNING id",
+    "PREPARE param_ins(integer) AS INSERT INTO app.seed(id,note) VALUES ($1,'arg') RETURNING note AS marker,id",
+    "PREPARE write_only AS INSERT INTO app.seed(id,note) VALUES (10,'skip')",
+]
+
+
+def extended_cases():
+    for prefix in ["", "EXPLAIN ", "EXPLAIN ANALYZE "]:
+        stmt = prefix + "CREATE TABLE dst AS EXECUTE "
+        for tail, error in MATH:
+            yield stmt + tail, error
+        for name in ["ins", "ins(1/0)", "param_ins(7)", "param_ins(-3+5)", "write_only"]:
+            for suffix in ["", " WITH NO DATA"]:
+                yield stmt + name + suffix, None if prefix else "42809"
+        yield stmt + "param_ins(1/0)", "22012"
+        yield stmt + "param_ins", "42601"
+
+
+def extended(pg, exe, head, path, plans):
+    for command in WRITERS:
+        step = invoke(exe, ["--schema", str(path), "--prepared-state", str(plans), "--assurance", "contract"], command)
+        answer = json.loads(step.stdout)
+        assert answer["status"] == "valid", (command, answer)
+        plans.write_text(json.dumps(answer["outputPreparedState"]))
+    setup = head + ";".join(WRITERS) + ";"
+    n = 0
+    for sql, error in extended_cases():
+        for text in [sql, canon(exe, sql)]:
+            for tier in ["contract", "checked"]:
+                result = invoke(exe, ["--schema", str(path), "--prepared-state", str(plans), "--assurance", tier], text)
+                model = json.loads(result.stdout)
+                want = ("invalid" if error else "valid") if tier == "contract" else ("rejected" if error else "checked")
+                assert (result.returncode, model["status"]) == (EXIT_CODES[want], want), (text, tier, model)
+                assert model["profile"] == (EXPLAIN if sql.startswith("EXPLAIN") else PROFILE)
+                if error:
+                    assert model["diagnostic"]["code"] == "postgresql." + error, (text, tier, model)
+                    assert "outputMaterializationState" not in model
+            if error:
+                native(pg, setup + text, error)
+            else:
+                if "write_only" not in sql:
+                    post(pg, setup, text, model, None)
+                else:
+                    assert "outputTablePlacement" not in model
+                    actual = dynamic(pg, setup + text + ";", "SELECT to_regclass('dst') IS NULL")
+                    assert actual, (text, model)
+                if sql.startswith("EXPLAIN ANALYZE"):
+                    state = model["outputMaterializationState"]
+                    seed, = [r for r in state["stores"] if r["id"] == {"name": "seed", "schema":"app"}]
+                    actual = dynamic(pg, setup + text + ";",
+                                     "SELECT json_agg(ARRAY[id::text,note] ORDER BY id,note) FROM app.seed")
+                    assert sorted(actual, key=str) == sorted(seed["rows"], key=str), (text, actual, seed)
+                elif sql.startswith("EXPLAIN "):
+                    assert model.get("catalogUnchanged") and "outputMaterializationState" not in model
+            n += 1
+    assert n == 192
+    return n
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--sqlean",type=Path,default=ROOT/".lake/build/bin/sqlean")
     ap.add_argument("--local-bin",required=True);args=ap.parse_args();exe=args.sqlean.resolve()
@@ -221,12 +293,19 @@ def main():
                         action="drop" if "ON COMMIT DROP" in sql else ("delete" if "ON COMMIT DELETE" in sql else None)
                         post(pg,head,stmt,doc,action)
                     count+=1
-            for sql in ["CREATE TABLE dst AS EXECUTE other","EXPLAIN ANALYZE CREATE TABLE dst AS EXECUTE other",
-                        "CREATE TABLE dst AS EXECUTE selectsource(1/0) WITH NO DATA"]:
+            for sql in ["CREATE TABLE dst AS EXECUTE other","EXPLAIN ANALYZE CREATE TABLE dst AS EXECUTE other"]:
                 doc=json.loads(invoke(exe,["--schema",str(path),"--prepared-state",str(plans),"--assurance","contract"],sql).stdout)
                 assert doc["status"]=="unsupported",(sql,doc)
             native(pg,head+"CREATE TABLE dst AS EXECUTE other","42809")
             native(pg,head+"CREATE TABLE dst AS EXECUTE selectsource(1/0) WITH NO DATA","22012")
+            if actor == "sqlean_test":
+                count += extended(pg,exe,head,path,plans)
+            else:
+                for tier in ["contract","checked"]:
+                    result=invoke(exe,["--schema",str(path),"--prepared-state",str(plans),"--assurance",tier],
+                                  "CREATE TABLE dst AS EXECUTE selectsource(1/0) WITH NO DATA")
+                    assert json.loads(result.stdout)["diagnostic"]["code"]=="postgresql.22012"
+
     print(f"PASS: 48 accepted synthetic witnesses and two native grammar-action rejections; {count} source/canonical prepared table and EXPLAIN comparisons, real relation rows, tuple descriptors, persistence, tablespaces and transaction-end actions")
 
 if __name__=="__main__":main()

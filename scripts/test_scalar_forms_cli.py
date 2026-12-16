@@ -27,9 +27,9 @@ class ScalarFormRunnerTests(unittest.TestCase):
 
     def test_catalog_checks_exact_types_and_strictness(self):
         sql, expected = runner.catalog_script()
-        self.assertEqual(len(expected), 96)
-        self.assertEqual(sql.count("SELECT unnest(proargtypes::oid[])"), 96)
-        self.assertEqual(sql.count("AND (proisstrict OR pronargs=0)"), 96)
+        self.assertEqual(len(expected), 100)
+        self.assertEqual(sql.count("SELECT unnest(proargtypes::oid[])"), 100)
+        self.assertEqual(sql.count("AND (proisstrict OR pronargs=0)"), 100)
         self.assertEqual(sql.count("pronargdefaults >= 1"), 1)
         self.assertIn("pronamespace='pg_catalog'::regnamespace", sql)
         self.assertNotIn("CREATE", sql)

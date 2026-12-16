@@ -14,8 +14,46 @@ def builtin (name : List Name) : Bool :=
 def series (name : List Name) : Bool :=
   name == ["generate_series"] || name == ["pg_catalog","generate_series"]
 
+def pathTarget : Advanced.SelectItem →
+    Option (List Name × List (Option Name) × List Advanced.Expr × Option Name)
+  | .expression (.call name es) label => some (name,es.map fun _ => none,es,label)
+  | .expression (.namedCall name args) label =>
+    some (name,args.map CallArgument.name?,args.map CallArgument.expression,label)
+  | _ => none
+
+def isPathQuery (name : List Name) : Bool :=
+  jsonSetTarget name
+
+def unnestWrapper (path : List Name) : Bool :=
+  (builtinName path).any (fun n => n == "pg_typeof" || n == "abs")
+
+/-- UNNEST emits scalar elements at the top projection level. The ordinary
+function signature then applies to each element, including a padded NULL. -/
+def wrappedColumn? (path : List Name) (alias : Option Name) (element : ScalarType) :
+    Option OutputColumn := do
+  let label ← builtinName path
+  let result ← callSignature path [.known ⟨element.unmodified,true⟩]
+  guard (!result.base.collatable)
+  return ⟨alias.getD label,result,none⟩
+
+/-- PostgreSQL vectors expose their own element OID to UNNEST. An array
+*of* vectors is one level higher and returns a vector. -/
+def unnestType : ExprType → Option ScalarType
+  | some ⟨.array element,_⟩ => some element
+  | some ⟨.catalogAtom .int2vector,_⟩ => some .smallInt
+  | some ⟨.catalogAtom .oidvector,_⟩ => some (.catalogAtom .oid)
+  | some ⟨.catalogAtom atom,_⟩ => do
+    let t := ScalarType.catalogAtom atom
+    let range ← t.singleRange?
+    guard (range != t)
+    return range
+  | _ => none
+
 def direct : Advanced.SelectItem → Bool
-  | .expression (.call name _) _ => builtin name || series name
+  | .expression (.call wrapper [.call name [_]]) _ =>
+    (unnestWrapper wrapper && builtin name) || builtin wrapper || series wrapper || isPathQuery wrapper
+  | .expression (.call name _) _ => builtin name || series name || isPathQuery name
+  | .expression (.namedCall name _) _ => isPathQuery name
   | _ => false
 
 def handles (q : Advanced.Query) : Bool :=
@@ -31,6 +69,15 @@ inductive Items (p : Profile) (cat : Catalog) (params : SelectContract.Parameter
       (value : ItemsValidCore (QueryValid p cat params) p params env scope [item] cols uses)
       (tail : Items p cat params env scope rest out remaining) :
       Items p cat params env scope (item :: rest) (cols ++ out) (uses ++ remaining)
+  | pathQuery (syntaxShape : pathTarget item = some (name,keys,es,alias))
+      (function : pathSetName? p name = some fn)
+      (arguments : ExprListValidCore (QueryValid p cat params) params env scope es types uses)
+      (collations : ExprCollationListValidCore (QueryValid p cat params) p params env scope es types ds)
+      (signature : pathSetColumn? fn keys (scalarInputs es types) (es.map pgStringLiteral) = some column)
+      (label : ∀ n ∈ alias, n ≠ "" ∧ n.utf8ByteSize < 64)
+      (tail : Items p cat params env scope rest out remaining) :
+      Items p cat params env scope (item :: rest)
+        ({column with name := alias.getD column.name} :: out) (uses ++ remaining)
   | generateSeries (function : series name = true)
       (arguments : ExprListValidCore (QueryValid p cat params) params env scope es types uses)
       (collations : ExprCollationListValidCore (QueryValid p cat params) p params env scope es types ds)
@@ -40,21 +87,34 @@ inductive Items (p : Profile) (cat : Catalog) (params : SelectContract.Parameter
       Items p cat params env scope (.expression (.call name es) alias :: rest)
         (⟨alias.getD "generate_series",⟨base,true⟩,none⟩ :: out) (uses ++ remaining)
   | unnest (function : builtin name = true)
-      (typed : ExprValidCore (QueryValid p cat params) params env scope arg (some ⟨.array elem, nullable⟩) uses)
-      (coll : ExprCollationValidCore (QueryValid p cat params) p params env scope arg (some ⟨.array elem, nullable⟩) c)
+      (typed : ExprValidCore (QueryValid p cat params) params env scope arg input uses)
+      (coll : ExprCollationValidCore (QueryValid p cat params) p params env scope arg input c)
+      (element : unnestType input = some elem)
       (label : ∀ n ∈ alias, n ≠ "" ∧ n.utf8ByteSize < 64)
       (tail : Items p cat params env scope rest out remaining) :
       Items p cat params env scope (.expression (.call name [arg]) alias :: rest)
         (unnestColumn alias elem c :: out) (uses ++ remaining)
+  | wrappedUnnest (wrapper : unnestWrapper path = true) (function : builtin name = true)
+      (typed : ExprValidCore (QueryValid p cat params) params env scope arg input uses)
+      (coll : ExprCollationValidCore (QueryValid p cat params) p params env scope arg input c)
+      (element : unnestType input = some elem)
+      (result : wrappedColumn? path alias elem = some col)
+      (label : ∀ n ∈ alias, n ≠ "" ∧ n.utf8ByteSize < 64)
+      (tail : Items p cat params env scope rest out remaining) :
+      Items p cat params env scope (.expression (.call path [.call name [arg]]) alias :: rest)
+        (col :: out) (uses ++ remaining)
 
 inductive Valid (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv) (env : CTEEnv) :
     Advanced.Query → List OutputColumn → List Parameter → Prop where
   | select (present : items.any direct = true)
       (source : SourceValid p cat params env src scope sourceUses)
       (projection : Items p cat params env scope items output projectionUses)
-      (predicate : PredicateValidCore (QueryValid p cat params) p params env scope filterExpr predicateUses) :
-      Valid p cat params env ⟨.select ⟨items,src,filterExpr,[],none,false,[]⟩,[],false,[],none,none,[],false⟩
-        output (projectionUses ++ sourceUses ++ predicateUses)
+      (predicate : PredicateValidCore (QueryValid p cat params) p params env scope filterExpr predicateUses)
+      (limitOk : PaginationValidCore (QueryValid p cat params) p params env limit limitUses)
+      (offsetOk : PaginationValidCore (QueryValid p cat params) p params env offset offsetUses) :
+      Valid p cat params env ⟨.select ⟨items,src,filterExpr,[],none,false,[]⟩,[],false,[],limit,offset,[],offsetFirst⟩
+        output (if offsetFirst then projectionUses ++ sourceUses ++ predicateUses ++ offsetUses ++ limitUses
+          else projectionUses ++ sourceUses ++ predicateUses ++ limitUses ++ offsetUses)
 
 structure Certificate (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv) (q : Advanced.Query) where
   output : List OutputColumn

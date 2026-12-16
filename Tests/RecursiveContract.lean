@@ -109,7 +109,7 @@ private theorem recDefinition_valid :
       (left := {name := "x", input := .known ⟨.int32, false⟩})
       (right := {name := "x", input := .known ⟨.int32, false⟩})
       (base := .int32) (derivation := .none)
-      (by decide) (by decide) (by decide) (by decide) rfl (Or.inl ⟨rfl, rfl⟩) .nil
+      (by decide) (by decide) (by decide) rfl rfl (by decide) rfl (Or.inl ⟨rfl, rfl⟩) .nil
   · rfl
   · rfl
   · rfl

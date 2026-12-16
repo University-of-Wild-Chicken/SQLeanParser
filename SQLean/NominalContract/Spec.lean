@@ -128,8 +128,18 @@ def applies (q : Advanced.Query) : Bool :=
 name to a different object. Ordinary names continue to require the catalog. -/
 def requiresNominal (state : Option Snapshot) (type : DataType) : Bool :=
   match type.name.scalarBase with
+  -- BIT '101' names the built-in unconstrained bit input type. Ordinary
+  -- BIT casts have a default width of one and use a distinct type spelling.
+  | .named (some "pg_catalog") "bit" => type.name.isArray || !type.modifiers.isEmpty
   | .named schema name =>
-    if type.name.inStockCatalog.scalarBase matches .named .. then true
+    -- These built-in types retain a named spelling in the AST. Apply the
+    -- same search-path shadow check as for short names such as int4.
+    let stock := recordTarget type || (concreteType type).any fun t =>
+      t.arrayElement.singleRange?.isSome ||
+      match t.arrayElement with
+      | .catalogAtom a => a.stockInput || a == .regconfig || a == .regdictionary
+      | _ => false
+    if !stock && (type.name.inStockCatalog.scalarBase matches .named ..) then true
     else state.any fun s =>
       let path := schema.map List.singleton |>.getD s.searchPath
       let first := path.find? fun ns => ns == "pg_catalog" ||

@@ -56,6 +56,21 @@ def cases():
         valid("CAST(NULL AS pg_catalog.xml) IS DOCUMENT", None, nullable=True),
         valid("NULL IS NOT DOCUMENT", None, nullable=True),
         valid("'<tag9/>' IS DOCUMENT", True), valid("'<a/>' IS NOT DOCUMENT", False),
+        valid("""'<?xml version="1.1" standalone="yes"?><root/>' IS DOCUMENT""", True),
+        valid("""'<?xml version="1.0" encoding="UTF-8"?><root/>' IS DOCUMENT""", True),
+        valid("'<!DOCTYPE a><a/>' IS DOCUMENT", True),
+        valid("""'<x name="A &amp; B" id="1"><y/></x>' IS DOCUMENT""", True),
+        valid("""'<p:x xmlns:p="http://example.test"><p:y/><z/></p:x>' IS DOCUMENT""", True),
+        valid("""'<r xmlns="relative"/>' IS DOCUMENT""", True),
+        valid("'<r><!-- a --><![CDATA[<&>]]><?item contents?></r>' IS DOCUMENT", True),
+        Case("""SELECT '<p:x xmlns:p="http://example.test"><p:y/><z/></x>' IS DOCUMENT""",
+             "invalid", prepare="2200N", document_prepare="2200M"),
+        Case("""SELECT '<p:x xmlns:p="a" xmlns:p="b"/>' IS DOCUMENT""",
+             "invalid", prepare="2200N", document_prepare="2200M"),
+        Case("""SELECT '<x name="a" name="b"/>' IS DOCUMENT""", "invalid",
+             prepare="2200N", document_prepare="2200M"),
+        Case("SELECT '<r>&unknown;</r>' IS DOCUMENT", "invalid",
+             prepare="2200N", document_prepare="2200M"),
         valid("'<x/>'::pg_catalog.xml IS DOCUMENT IS TRUE", True),
         valid("NULL::varchar(6) IS NORMALIZED", None, label="is_normalized", nullable=True),
         valid("NULL::pg_catalog.pg_node_tree IS NFD NORMALIZED", None, label="is_normalized", nullable=True),
@@ -64,8 +79,8 @@ def cases():
         valid("'[]'::bytea IS JSON ARRAY", True), valid("'no'::name IS JSON", False),
         valid("NULL::pg_catalog.\"char\" IS NFC NORMALIZED", None, label="is_normalized", nullable=True),
         Case("SELECT '\\xff'::bytea IS JSON", execution="22021"),
-        Case("SELECT 'content' IS DOCUMENT", "unsupported", "false", document_prepare="2200M"),
-        Case("SELECT '<unclosed' IS DOCUMENT", "unsupported", prepare="2200N", document_prepare="2200M"),
+        Case("SELECT 'content' IS DOCUMENT", "valid", "false", document_prepare="2200M"),
+        Case("SELECT '<unclosed' IS DOCUMENT", "invalid", prepare="2200N", document_prepare="2200M"),
     ])
     for expr, state in [
         ("1 IS NOT JSON", "42804"), ("TRUE IS JSON OBJECT WITHOUT UNIQUE", "42804"),
@@ -130,7 +145,8 @@ def main():
     for case in records:
         rendered = cli(args.binary, ["--render-assurance", "postgres"], case.sql, 0)["sql"]
         for sql in (case.sql, rendered):
-            code = {"valid": 0, "invalid": 1, "unsupported": 3}[case.status]
+            # The bootstrap setting is CONTENT. A DOCUMENT session is tested independently below.
+            code = {"valid": 0, "invalid": 1}[case.status]
             output = cli(args.binary, ["--assurance", "contract"], sql, code)
             assert output["status"] == case.status, (sql, output)
             if case.status == "valid":

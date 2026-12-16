@@ -4,6 +4,7 @@ import argparse
 import json
 
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_pagination_cli import ROOT, replay, prepare_capture
@@ -147,6 +148,7 @@ def label_cases():
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "array_predicates")
     invalid = [
         f"SELECT {left} {operator} {right}" for operator in ("@>", "<@", "&&") for left, right in (
             ("ARRAY[1]", "ARRAY[1::BIGINT]"), ("ARRAY['x'::VARCHAR]", "ARRAY['x'::TEXT]"),
@@ -157,7 +159,6 @@ def boundaries():
     unsupported = [
         f"SELECT {left} {operator} {right}" for operator in ("@>", "<@", "&&") for left, right in (
             ("ARRAY[]::JSON[]", "ARRAY[]::JSON[]"), ("NULL::JSON[]", "'{}'"),
-            ("unknown_function()", "ARRAY[1]"),
         )
     ]
     valid = ["SELECT ARRAY[1] && '{1}'", "SELECT '{1}' && ARRAY[1]",
@@ -182,7 +183,7 @@ def boundaries():
     for operator in ("@>", "<@", "&&"):
         assert_report(["--assurance", "checked", f"SELECT ARRAY[1] {operator} ARRAY[1]"],
                       "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(valid) + len(scalar_arrays) + len(syntax) + len(operator_forms) + 3
+    return open_count + len(invalid) + len(unsupported) + len(valid) + len(scalar_arrays) + len(syntax) + len(operator_forms) + 3
 
 
 def main():

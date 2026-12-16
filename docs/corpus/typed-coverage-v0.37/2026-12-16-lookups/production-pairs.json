@@ -1,0 +1,99 @@
+{
+  "acceptedStatic": {
+    "default": {
+      "emptyScript": 3,
+      "invalid": 1349,
+      "unsupported": 4304,
+      "valid": 551
+    },
+    "plpgsql-assign1": {
+      "invalid": 6
+    },
+    "plpgsql-assign2": {
+      "invalid": 1
+    },
+    "plpgsql-assign3": {
+      "invalid": 1
+    },
+    "plpgsql-expr": {
+      "invalid": 9633,
+      "valid": 143
+    },
+    "type-name": {
+      "unsupported": 359,
+      "valid": 103
+    }
+  },
+  "boundary": "Raw acceptance, statement counts or fragment tags. Static outcomes are observations. No execution or equivalence claim. Edge positions are zero-based.",
+  "byMode": {
+    "default": {
+      "nativeAcceptedTyped": 6207,
+      "nativeRejectedByAction": 344,
+      "nativeRejectedTyped": 381
+    },
+    "plpgsql-assign1": {
+      "nativeAcceptedTyped": 6
+    },
+    "plpgsql-assign2": {
+      "nativeAcceptedTyped": 1
+    },
+    "plpgsql-assign3": {
+      "nativeAcceptedTyped": 1
+    },
+    "plpgsql-expr": {
+      "nativeAcceptedTyped": 9776,
+      "nativeRejectedByAction": 525,
+      "syntaxRejected": 726
+    },
+    "type-name": {
+      "nativeAcceptedTyped": 462
+    }
+  },
+  "contextualInputs": 228,
+  "driverSha256": "03b1b8bb014355cdf66ca1567f0f73cb27e7103f75eb7731d6e8dc5f7cd93860",
+  "grammarSha256": "e110a618f5d88e0b0bf871d0181143f675a9ec63af6d6ed31e2d6ba9b4d01324",
+  "initialContext": {
+    "default": "implicit",
+    "type-name": {
+      "rawModeInitialTypes": true,
+      "rawModeVariables": [],
+      "tables": []
+    }
+  },
+  "initialOutcomesSha256": "da2f4947a771f47f1eae781f6e40043c1ec825a5978e1b37a64501f5c0799bf8",
+  "initialStatic": {
+    "default": {
+      "emptyScript": 3,
+      "invalid": 5255,
+      "valid": 949
+    },
+    "type-name": {
+      "invalid": 356,
+      "valid": 106
+    }
+  },
+  "inputs": 18429,
+  "inventorySha256": "a3257255d318e89ed86a573f682f01cd87fa8512015e2993d7b87cb6c76a9e5a",
+  "nativeAcceptedCanonical": 16453,
+  "nativeAcceptedEdges": 19531,
+  "observedEdges": 20892,
+  "observedInTargetContext": 20889,
+  "outcomesSha256": "c4851062414f142111181e61ccd98df90ffbb93b46e14f3e6916512dbc5d9212",
+  "parserSha256": "3f4be2ecc52436c1b925fe6698dd8cf5c2cd276ec5156099b559f776a42383b2",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "postgresqlCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "probesSha256": "a7a573e8c4884a8838a959bd12ce27e67092b697e8d028513ab7cfacbcd17c38",
+  "rejectedSqlstates": {
+    "0A000": 283,
+    "22023": 89,
+    "42601": 1495,
+    "42939": 36,
+    "42P20": 73
+  },
+  "serverVersion": "160015",
+  "staticContext": {
+    "rawModeVariables": [],
+    "tables": []
+  },
+  "targetEdges": 24266
+}

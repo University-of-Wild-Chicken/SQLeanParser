@@ -45,7 +45,7 @@ def load_boundaries():
  rows=json.loads((FIXTURES/'boundaries.json').read_text(),object_pairs_hook=unique_json)
  assert frozen(rows)==frozen(boundary_cases()),'VALUES stage boundary registry changed'
  assert len(rows)==len({r['id'] for r in rows})==13
- assert Counter(r['status'] for r in rows)=={'invalid':8,'valid':5}
+ assert Counter(r['status'] for r in rows)=={'invalid':9,'valid':4}
  return rows
 
 def validate_static(result,row):

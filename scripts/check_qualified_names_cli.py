@@ -92,13 +92,13 @@ BOUNDARIES = [
     ("SELECT qa.users.absent FROM qa.users", "unsupported", "42703"),
     ("SELECT qa.users.to_json FROM qa.users", "unsupported", "00000"),
     ("SELECT users.to_json FROM qa.users", "unsupported", "00000"),
-    ("SELECT users FROM qa.users", "unsupported", "00000"),
-    ("SELECT ctid FROM qa.users", "unsupported", "00000"),
-    ("SELECT xmin FROM qa.users", "unsupported", "00000"),
-    ("SELECT xmax FROM qa.users", "unsupported", "00000"),
-    ("SELECT cmin FROM qa.users", "unsupported", "00000"),
-    ("SELECT cmax FROM qa.users", "unsupported", "00000"),
-    ("SELECT tableoid FROM qa.users", "unsupported", "00000"),
+    ("SELECT users FROM qa.users", "valid", "00000"),
+    ("SELECT ctid FROM qa.users", "valid", "00000"),
+    ("SELECT xmin FROM qa.users", "valid", "00000"),
+    ("SELECT xmax FROM qa.users", "valid", "00000"),
+    ("SELECT cmin FROM qa.users", "valid", "00000"),
+    ("SELECT cmax FROM qa.users", "valid", "00000"),
+    ("SELECT tableoid FROM qa.users", "valid", "00000"),
     ("SELECT ctid FROM qa.users, (SELECT 1 AS ctid) d", "unsupported", "42702"),
     ("SELECT ctid FROM qa.users CROSS JOIN (SELECT 1 AS ctid) d", "unsupported", "00000"),
     ("SELECT d.absent FROM (SELECT qa.users.id FROM qa.users) d", "unsupported", "42703"),
@@ -108,8 +108,17 @@ BOUNDARIES = [
 
 def boundaries():
     for sql, status, _ in BOUNDARIES:
-        assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), sql],
-                      status, "contract")
+        profile = "sqlean-pg16-base-projection-v0.1" if status == "valid" else None
+        result = assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), sql],
+                               status, "contract", profile=profile)
+        if status == "valid":
+            column, = result["outputColumns"]
+            name, typ = column["name"], column["type"]
+            assert name == sql.split()[1] and typ == {
+                "users": '"qa"."users"', "ctid": "tid", "tableoid": "oid",
+                "xmin": "xid", "xmax": "xid", "cmin": "cid", "cmax": "cid",
+            }[name], result
+            assert not result["outputColumns"][0]["nullable"] and result["externalConditions"], result
     return len(BOUNDARIES)
 
 

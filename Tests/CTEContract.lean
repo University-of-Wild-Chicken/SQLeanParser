@@ -129,6 +129,10 @@ def cteContractTests : IO Nat := do
     ("WITH RECURSIVE c AS (SELECT 1 AS x) SELECT x FROM c", cteColumns),
     ("WITH c AS (SELECT 1 AS x UNION SELECT 2) SELECT x FROM c", cteColumns),
     ("WITH c AS (SELECT NULL AS x) SELECT x FROM c", [{name := "x", type := ⟨.text, true⟩}]),
+    ("WITH c AS (SELECT 1 AS x) SELECT c FROM c",
+      [{name := "c", type := ⟨.catalogAtom .anonymousRecord, false⟩}]),
+    ("WITH c AS (SELECT 1 AS x) SELECT d FROM c d",
+      [{name := "d", type := ⟨.catalogAtom .anonymousRecord, false⟩}]),
     ("WITH c AS (SELECT 1 AS x) SELECT * FROM (WITH c AS (SELECT x+1 AS x FROM c) SELECT x FROM c) d",
       cteColumns),
     ("WITH a AS (SELECT 1 AS x), b AS (SELECT x AS y FROM a) SELECT y FROM b",
@@ -165,8 +169,6 @@ def cteContractTests : IO Nat := do
     | result => throw (IO.userError s!"CTE Invalid expected: {sql}: {reprStr (result.map (fun _ => ()))}")
   let unsupported := [
     "WITH c AS (SELECT COUNT(*) AS x FROM items) SELECT x FROM c",
-    "WITH c AS (SELECT 1 AS x) SELECT c FROM c",
-    "WITH c AS (SELECT 1 AS x) SELECT d FROM c d",
     "WITH c AS (SELECT 1 AS x) SELECT c.unknown FROM c",
     "WITH c AS (SELECT 1 AS x) SELECT * FROM LATERAL (SELECT x FROM c) d",
     "WITH c AS (SELECT 1 AS x) SELECT c.x FROM (SELECT 1 AS y) d LEFT JOIN c ON FALSE FOR UPDATE OF d",

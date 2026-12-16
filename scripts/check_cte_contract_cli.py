@@ -89,15 +89,15 @@ def boundary_cases():
         ("WITH unused AS (SELECT 1 = TRUE AS x) SELECT 1", "invalid", "42883", "42883"),
         ("WITH unused AS (SELECT DISTINCT id FROM items FOR UPDATE) SELECT 1", "invalid", "0A000", "0A000"),
         ("WITH unused AS (SELECT r.id FROM items l LEFT JOIN labels r ON FALSE FOR UPDATE OF r) SELECT 1",
-         "unsupported", "00000", "00000"),
+         "valid", "00000", "00000"),
         ("WITH c AS (SELECT r.id FROM items l LEFT JOIN labels r ON FALSE FOR UPDATE OF r) SELECT * FROM c",
-         "unsupported", "00000", "0A000"),
+         "valid", "00000", "0A000"),
         ("WITH RECURSIVE c AS (SELECT 1 AS x) SELECT x FROM c", "valid", "00000", "00000"),
-        ("WITH c AS (SELECT COUNT(*) AS n FROM items) SELECT n FROM c", "unsupported", "00000", "00000"),
+        ("WITH c AS (SELECT COUNT(*) AS n FROM items) SELECT n FROM c", "valid", "00000", "00000"),
         ("WITH c AS (SELECT 1 AS x UNION ALL SELECT 2) SELECT x FROM c", "valid", "00000", "00000"),
         ("WITH c AS (SELECT (SELECT 1) AS x) SELECT x FROM c", "valid", "00000", "00000"),
         ("WITH c AS (SELECT 1 AS x) SELECT d.x FROM c CROSS JOIN LATERAL (SELECT c.x) d",
-         "unsupported", "00000", "00000"),
+         "valid", "00000", "00000"),
         ("WITH c AS (SELECT 1 AS x) SELECT d.x FROM c CROSS JOIN (SELECT c.x) d",
          "invalid", "42P01", "42P01"),
         ("WITH unused AS (WITH inner_cte AS (SELECT 1 AS x) SELECT x FROM inner_cte) SELECT * FROM inner_cte",
@@ -116,6 +116,13 @@ def boundary_cases():
 
 def boundaries():
     for row in boundary_cases():
+        if any(key in row["sql"] for key in ("FOR UPDATE OF r", "COUNT(*)", "LATERAL")):
+            report = assert_report(
+                ["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), row["sql"]],
+                row["status"], "contract", profile="sqlean-pg16-derived-query-v0.1")
+            if "FOR UPDATE OF r" in row["sql"]:
+                assert report["lockingPlan"]["sqlstate"] == row["execute_state"], report
+            continue
         if row["sql"] == "WITH c AS (SELECT (SELECT 1) AS x) SELECT x FROM c":
             assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), row["sql"]],
                           row["status"], "contract", (("x", "int32", True),))

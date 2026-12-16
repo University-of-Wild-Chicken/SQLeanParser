@@ -39,6 +39,7 @@ inductive SequenceOption where
   | owned (column : Option SequenceColumn)
   | numericLiteral (kind : SequenceNumberKind) (literal : String)
   | asNamed (names : List Name)
+  | asInterval (precision : Option Nat)
   | ownedName (names : List Name)
   | logged (enabled : Bool)
   | sequenceName (names : List Name)
@@ -61,6 +62,7 @@ def SequenceDDL.sql (cmd : SequenceDDL) : String := Id.run do
   let cond := if cmd.conditional then (if cmd.create then "IF NOT EXISTS " else "IF EXISTS ") else ""
   let opts := cmd.options.map fun o => " " ++ match o with
     | .numericLiteral k v => k.sql ++ " " ++ v
+    | .asInterval p => "AS INTERVAL" ++ (p.map (fun n => "(" ++ toString n ++ ")")).getD ""
     | .asNamed ns => "AS " ++ String.intercalate "." (ns.map quote)
     | .ownedName ns => "OWNED BY " ++ String.intercalate "." (ns.map quote)
     | .sequenceName ns => "SEQUENCE NAME " ++ String.intercalate "." (ns.map quote)

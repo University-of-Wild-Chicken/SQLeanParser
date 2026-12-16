@@ -105,18 +105,31 @@ class SubstringCliTests(unittest.TestCase):
                     self.fixtures(rows, source)), self.assertRaises(AssertionError):
                 checker.load_cases()
 
-    def test_six_native_declarations_require_exact_signature_strictness_and_scalar_return(self):
+    def test_bit_substrings_keep_unmodified_descriptors_including_runtime_errors(self):
+        rows = checker.bit_cases()
+        self.assertEqual(len({row["sql"] for row in rows}), 12)
+        descriptors, expected = checker.describe_script(rows, [row["sql"] for row in rows])
+        self.assertEqual(expected, ['v|"bit"'] * 24)
+        self.assertEqual(descriptors.count("FOR -2147483646"), 4)
+        errors = [row for row in rows if "sqlstate" in row]
+        self.assertEqual([row["sqlstate"] for row in errors], ["22011"] * 2)
+        for row in rows:
+            self.assertEqual(row["output_columns"], [
+                {"name": "v", "type": "bit", "nullable": "NULL::int" in row["sql"]}])
+
+    def test_eight_native_declarations_require_exact_signature_strictness_and_scalar_return(self):
         declarations = json.loads((checker.FIXTURES / "function_signatures.json").read_text())
         expected_signatures = {
             (("text", "integer"), "text"), (("text", "integer", "integer"), "text"),
             (("bytea", "integer"), "bytea"), (("bytea", "integer", "integer"), "bytea"),
+            (("bit", "integer"), "bit"), (("bit", "integer", "integer"), "bit"),
             (("text", "text"), "text"), (("text", "text", "text"), "text")}
         self.assertEqual({(tuple(row["inputs"]), row["output"]) for row in declarations}, expected_signatures)
         sql, expected = checker.function_script()
-        self.assertEqual(expected, [f"{index}|t" for index in range(6)])
+        self.assertEqual(expected, [f"{index}|t" for index in range(8)])
         for predicate in ("p.pronamespace='pg_catalog'::regnamespace", "p.proname='substring'",
                           "p.proisstrict", "p.provolatile='i'", "p.prokind='f'", "NOT p.proretset"):
-            self.assertEqual(sql.count(predicate), 6)
+            self.assertEqual(sql.count(predicate), 8)
         for mutation in ("missing", "duplicate", "output", "input", "name"):
             rows = deepcopy(declarations)
             if mutation == "missing":
@@ -276,10 +289,11 @@ class SubstringCliTests(unittest.TestCase):
                  transcript("extract_null", ["true"], 2)) if nulls is None else nulls
         errors = transcript("extract_error", ["22011"]) if errors is None else errors
         descriptors = "v|text\n" * 4 + "substring|text\n" * 2 if descriptors is None else descriptors
-        functions = "\n".join(f"{i}|t" for i in range(6)) + "\n" if functions is None else functions
+        functions = "\n".join(f"{i}|t" for i in range(8)) + "\n" if functions is None else functions
         results = [subprocess.CompletedProcess([], 0, text, "") for text in
                    (values, nulls, errors, descriptors, functions, "16.15\n")]
         with patch.object(checker, "load_cases", return_value=([row], source)), \
+                patch.object(checker, "bit_cases", return_value=[]), \
                 patch.object(checker, "null_shortcuts", return_value=[shortcut]), \
                 patch.object(checker, "runtime_cases", return_value=[error]), \
                 patch.object(checker, "label_cases", return_value=[label]), \
@@ -324,7 +338,7 @@ class SubstringCliTests(unittest.TestCase):
                             "substring|text\n" * 2 + "v|text\n" * 4):
             with self.subTest(descriptors=descriptors), self.assertRaises(AssertionError):
                 self.exercise_main(descriptors=descriptors)
-        good = [f"{i}|t" for i in range(6)]
+        good = [f"{i}|t" for i in range(8)]
         for lines in ([], good[:-1], good + good[:1], list(reversed(good)),
                       ["0|f", *good[1:]], ["0|true", *good[1:]]):
             with self.subTest(lines=lines), self.assertRaises(AssertionError):
@@ -342,9 +356,9 @@ class SubstringCliTests(unittest.TestCase):
         good = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
         with patch.object(checker, "assert_report") as report, patch.object(checker, "invoke", return_value=good) as invoke:
-            self.assertEqual(checker.boundaries(), 23)
+            self.assertEqual(checker.boundaries(), 25)
         self.assertEqual([sum(call.args[1] == status for call in report.call_args_list)
-                          for status in ("invalid", "unsupported")], [10, 2])
+                          for status in ("invalid", "unsupported")], [12, 2])
         self.assertEqual(len(invoke.call_args_list), 10)
         bad = subprocess.CompletedProcess([], 3, json.dumps({
             "status": "unsupported", "diagnostic": {"code": "input.parse"}}), "")

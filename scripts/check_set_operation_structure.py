@@ -3,8 +3,8 @@
 
 The optional raw-AST oracle is pinned pglast v7.21 / PostgreSQL 17.7, restricted
 to mutually accepted syntax. PostgreSQL 16 accepts four documented wrapper
-forms which the current typed parser excludes; two also differ from PG17's
-raw parser. Neither parser acceptance nor roundtrip establishes SQL validity.
+forms. PG17's raw parser rejects two of them. Compare all four original and
+rendered forms using PostgreSQL 16 PREPARE.
 Only the fixed authored SQLite cases and optional native PostgreSQL anchors
 execute. No downloaded source corpus is read or executed.
 """
@@ -64,14 +64,12 @@ def rejected(sql, mode, status, code):
 
 def postgres_renderings(rows, gaps):
     canonical = []
-    for row in rows:
+    for row in rows + gaps:
         replay("identity", row["sql"])
         rendered = replay("postgres", row["sql"])["sql"]
         assert parameters(rendered, "postgres") == [
             ("numbered", index) for _, index in parameters(row["sql"], "postgres")]
         canonical.append(rendered)
-    for row in gaps:
-        rejected(row["sql"], "postgres", "invalid", "input.parse")
     return canonical
 
 
@@ -159,16 +157,17 @@ def check_postgres_ast(rows, canonical, gaps):
     return len(rows), len(gaps)
 
 
-def native_script(gaps, canonical_anchors):
-    assert len(gaps) == 4 and len(canonical_anchors) == len(ANCHORS)
+def native_script(gaps, rendered_wrappers, canonical_anchors):
+    assert len(gaps) == len(rendered_wrappers) == 4 and len(canonical_anchors) == len(ANCHORS)
     commands = [
         "BEGIN;", "SET LOCAL statement_timeout = '5s';",
         "CREATE FUNCTION pg_temp.set_analysis(q TEXT) RETURNS TEXT LANGUAGE plpgsql AS $$ "
         "BEGIN EXECUTE 'PREPARE set_probe AS ' || q; DEALLOCATE set_probe; RETURN '00000'; "
         "EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$;",
     ]
-    for row in gaps:
-        commands.append("SELECT pg_temp.set_analysis(" + sql_literal(row["sql"]) + ");")
+    for row, rendered in zip(gaps, rendered_wrappers, strict=True):
+        for sql in (row["sql"], rendered):
+            commands.append("SELECT pg_temp.set_analysis(" + sql_literal(sql) + ");")
     for (source, _, _), canonical in zip(ANCHORS, canonical_anchors):
         for sql in (source, canonical):
             commands.append("SELECT COALESCE(json_agg(v ORDER BY v), '[]'::json) FROM (" +
@@ -179,10 +178,11 @@ def native_script(gaps, canonical_anchors):
 
 def validate_native(stdout, gaps):
     observed = stdout.splitlines()
-    assert len(observed) == len(gaps) + 2 * len(ANCHORS), observed
-    assert observed[:len(gaps)] == [r["postgres16_sqlstate"] for r in gaps], observed
+    limit = 2 * len(gaps)
+    assert len(observed) == limit + 2 * len(ANCHORS), observed
+    assert observed[:limit] == [r["postgres16_sqlstate"] for r in gaps for _ in range(2)], observed
     expected = [values for _, values, _ in ANCHORS for _ in range(2)]
-    actual = [json.loads(line) for line in observed[len(gaps):]]
+    actual = [json.loads(line) for line in observed[limit:]]
     assert all(isinstance(row, list) and all(type(v) is int for v in row) for row in actual), actual
     assert actual == expected, (actual, expected)
 
@@ -198,10 +198,10 @@ def main():
     rows, gaps = load_cases()
     canonical = postgres_renderings(rows, gaps)
     observations, exclusions = check_sqlite()
-    print(f"PASS: {len(rows)} authored PostgreSQL tree roundtrips; {len(gaps)} explicit typed-parser wrapper gaps")
+    print(f"PASS: {len(rows)} authored PostgreSQL tree roundtrips; {len(gaps)} parenthesized query roundtrips")
     print(f"PASS: SQLite {sqlite3.sqlite_version}: {observations} source/canonical observations; {exclusions} exclusions")
     if args.postgres_ast:
-        count, boundaries = check_postgres_ast(rows, canonical, gaps)
+        count, boundaries = check_postgres_ast(rows, canonical[:len(rows)], gaps)
         print(f"PASS: optional pglast v7.21 / PG17.7: {count} raw-AST pairs; {boundaries} separately classified wrappers")
     if args.local_bin or args.dsn:
         canonical_anchors = [replay("postgres", source)["sql"] for source, _, _ in ANCHORS]
@@ -209,9 +209,9 @@ def main():
             version = int(run([*psql, "-X", "-qAt", "-c", "SHOW server_version_num;"]).stdout.strip())
             assert 160000 <= version < 170000, "these wrapper observations target PostgreSQL 16"
             result = run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"],
-                         input=native_script(gaps, canonical_anchors), timeout=30)
+                         input=native_script(gaps, canonical[len(rows):], canonical_anchors), timeout=30)
             validate_native(result.stdout, gaps)
-        print("PASS: native PostgreSQL 16: 4 accepted wrapper gaps; 4 dialect-specific source/canonical value observations")
+        print("PASS: native PostgreSQL 16: 8 successful wrapper PREPARE checks; 4 dialect-specific source/canonical value observations")
     print("Scope: finite authored structure and target-native observations; no cross-dialect semantic equivalence claim.")
 
 

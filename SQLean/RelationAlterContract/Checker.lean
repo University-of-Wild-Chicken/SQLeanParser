@@ -2,13 +2,29 @@ import SQLean.RelationAlterContract.Spec
 namespace SQLean.RelationAlterContract
 open Advanced
 
-def check (s : State) (cmd : RelationAlteration) : Eval (Certificate s cmd) := do
+/-- Every decisive result carries either a successor or the precise
+evaluation failure together with the impossibility of any successor. -/
+inductive Decision (s : State) (cmd : RelationAlteration) where
+  | accepted (cert : Certificate s cmd)
+  | rejected (code : String) (consistent : legal s = true)
+      (first : evaluate s cmd = .error (.rejected code))
+      (impossible : ¬ ∃ after, Transition s cmd after)
+  | uncovered (obligation : String)
+
+def decideRelation (s : State) (cmd : RelationAlteration) : Decision s cmd :=
   if h₀ : legal s = true then
     match h : evaluate s cmd with
-    | .error issue => throw issue
+    | .error (.rejected code) => .rejected code h₀ h (noSuccessor h)
+    | .error (.uncovered why) => .uncovered why
     | .ok after =>
-      if h₁ : legal after = true then return ⟨after,h₀,h,h₁⟩ else .error (.uncovered "consistent successor")
-  else .error (.uncovered "consistent catalog")
+      if h₁ : legal after = true then .accepted ⟨after,h₀,h,h₁⟩ else .uncovered "consistent successor"
+  else .uncovered "consistent catalog"
+
+def check (s : State) (cmd : RelationAlteration) : Eval (Certificate s cmd) :=
+  match decideRelation s cmd with
+  | .accepted cert => .ok cert
+  | .rejected code _ _ _ => .error (.rejected code)
+  | .uncovered why => .error (.uncovered why)
 
 def Registered (cmd : RelationAlteration) : Option State → Type
   | none => Empty

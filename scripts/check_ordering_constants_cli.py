@@ -23,14 +23,41 @@ def load_cases():
     return rows
 
 
+SIGNED = {
+    "ordering-constant-083": "42725",
+    "ordering-constant-086": "00000",
+    "ordering-constant-089": "42725",
+}
+SIGNED_PROFILE = "sqlean-pg16-initial-scalar-boundaries-v0.1"
+
+
+def current_diagnostic(row):
+    if row["id"] in SIGNED and row["postgres_sqlstate"] != "00000":
+        return "postgresql." + SIGNED[row["id"]]
+    return row["diagnostic"]
+
+
+def current_status(row):
+    # The historical registry is immutable. Recheck the previously deferred
+    # row constructor against its original PostgreSQL success receipt.
+    if row["sql"] == "SELECT 11 AS x,22 AS y ORDER BY ROW(1,2)":
+        assert row["expected_status"] == "unsupported" and row["postgres_sqlstate"] == "00000"
+        return "valid"
+    if row["id"] in SIGNED:
+        assert row["expected_status"] == "unsupported" and row["postgres_sqlstate"] == SIGNED[row["id"]]
+        return "valid" if row["postgres_sqlstate"] == "00000" else "invalid"
+    return row["expected_status"]
+
+
 def static_check(row):
     args = ["--assurance", "contract"]
     if row["parameter_types"]:
         args += ["--param-types", row["parameter_types"]]
-    columns = (("x", "int32", False), ("y", "int32", False)) if row["expected_status"] == "valid" else None
-    report = assert_report([*args, row["sql"]], row["expected_status"], "contract", columns)
-    if row["diagnostic"] is not None:
-        assert report["diagnostic"]["code"] == row["diagnostic"], (row["id"], report)
+    columns = (("x", "int32", False), ("y", "int32", False)) if current_status(row) == "valid" else None
+    profile = SIGNED_PROFILE if row["id"] in SIGNED else None
+    report = assert_report([*args, row["sql"]], current_status(row), "contract", columns, profile=profile)
+    if current_diagnostic(row) is not None:
+        assert report["diagnostic"]["code"] == current_diagnostic(row), (row["id"], report)
 
 
 def analysis_script(rows, canonical):

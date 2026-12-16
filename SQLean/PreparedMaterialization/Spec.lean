@@ -126,28 +126,63 @@ def destinationPlacement (s : State) (x : Site) (c : IntoDestination) (id : Id) 
 def target (s : State) (x : Site) (c : ExecuteInto) := destinationTarget s x c.destination
 def placement (s : State) (x : Site) (c : ExecuteInto) := destinationPlacement s x c.destination
 
-/-- EXECUTE always evaluates its arguments, even for a plan or WITH NO DATA.
-These constant operands have exact values under their declared input types. -/
+/-- Integer constants in a prepared argument have a width before the
+assignment to the declared parameter. Int.tdiv truncates towards zero.
+The int4/8 remainder functions return zero on MIN % (-1). -/
+private def fits (bits : Nat) (v : Int) : Bool :=
+  -(2 ^ (bits - 1) : Int) ≤ v && v < (2 ^ (bits - 1) : Int)
+
+private def literalInt (n : Int) : Result (Int × Nat) := do
+  if fits 32 n then return (n,32)
+  if fits 64 n then return (n,64)
+  throw (.outside "numeric literal outside int8")
+
+private def integral : Advanced.Expr → Result (Int × Nat)
+  | .literal (.int n) => literalInt n
+  | .unary .neg (.literal (.int n)) => literalInt (-Int.ofNat n)
+  | .binary op l r => do
+    covered ([BinOp.add,.sub,.mul,.div,.mod].contains op) "integer operator"
+    let (a,w) ← integral l
+    let (b,x) ← integral r
+    let width := max w x
+    let v ← match op with
+      | .add => pure (a+b)
+      | .sub => pure (a-b)
+      | .mul => pure (a*b)
+      | .div => do need (b != 0) "22012"; pure (a.tdiv b)
+      | .mod => do need (b != 0) "22012"; pure (a.tmod b)
+      | _ => throw (.outside "integer operator")
+    need (fits width v) "22003"
+    return (v,width)
+  | _ => .error (.outside "non-integer operand")
+
+private def integerExpr (n : Int) : Advanced.Expr :=
+  if n < 0 then .unary .neg (.literal (.int n.natAbs)) else .literal (.int n.natAbs)
+
+/-- EXECUTE evaluates nonempty parameter lists even for EXPLAIN and
+WITH NO DATA. Assignment may narrow a successfully evaluated integer. -/
 def inputValue (e : Advanced.Expr) (t : DataType) : Result Advanced.Expr := do
-  if e == .null then return .null
-  let integer : Option Int := match e with
-    | .literal (.int n) => some (Int.ofNat n)
-    | .unary .neg (.literal (.int n)) => some (-(Int.ofNat n))
-    | _ => none
-  if let some n := integer then
-    let bits : Nat ← match t.name with
-      | .smallInt => pure 16 | .int => pure 32 | .bigInt => pure 64
-      | _ => throw (.outside "integer argument conversion")
-    need (-(2 ^ (bits - 1) : Int) ≤ n && n < (2 ^ (bits - 1) : Int)) "22003"
-    return e
+  if let .null := e then return .null
   match e with
   | .literal (.text _) => covered ([TypeName.text,.varchar].contains t.name) "string argument conversion"; return e
   | .literal (.bool _) => covered (t.name == TypeName.bool) "Boolean argument conversion"; return e
-  | _ => throw (.outside "EXECUTE argument evaluation")
+  | _ =>
+    let bits : Nat ← match t.name with
+      | .smallInt => pure 16 | .int => pure 32 | .bigInt => pure 64
+      | _ => throw (.outside "integer argument conversion")
+    let (n,_) ← integral e
+    need (fits bits n) "22003"
+    return integerExpr n
 
 def arguments (c : ExecuteInto) (e : PreparedContract.Entry) : Result (List Advanced.Expr) := do
-  need (e.definition.types.length == c.args.length) "42601"
-  (c.args.zip e.definition.types).mapM fun (a,t) => inputValue a t
+  let args := PreparedContract.effectiveOperands e.definition.types c.args
+  need (e.definition.types.length == args.length) "42601"
+  (args.zip e.definition.types).mapM fun (a,t) => inputValue a t
+
+theorem arguments.noParameters {e : PreparedContract.Entry} (c : ExecuteInto)
+    (empty : e.definition.types = []) : arguments c e = .ok [] := by
+  simp [arguments, empty, PreparedContract.effectiveOperands, need]
+  <;> rfl
 
 private def cell (args : List Advanced.Expr) : Advanced.Expr → Option Advanced.Expr
   | .parameter (.numbered n) => do guard (0 < n); args[n-1]?
@@ -201,23 +236,74 @@ def storage (s : State) (x : Site) (c : ExecuteInto) (id : Id) (q : Advanced.Que
   let some rows := MaterializationContract.dataRows s s.actor q out c.withData | throw (.outside "exact prepared result rows")
   return (MaterializationContract.createStore s id c.aliases none out rows c.withData,physical)
 
+/-- EXPLAIN EXECUTE may plan a write. With ANALYZE it can materialize
+RETURNING rows as well as changing the target of the INSERT. The source
+table must be an ordinary fully specified heap with no additional effects. -/
+private def insertedRow (cols : List MaterializationContract.StoredColumn)
+    (args row : List Advanced.Expr) : Result (List Advanced.Expr) := do
+  covered (cols.length == row.length) "complete INSERT value list"
+  (cols.zip row).mapM fun (col,e) => do
+    let some value := cell args e | throw (.outside "INSERT expressions")
+    covered (col.type.modifiers.isEmpty) "INSERT column type modifiers"
+    if value == .null then
+      covered col.nullable "nullable INSERT cell"
+      return value
+    inputValue value col.type
+
+private def returning (cols : List MaterializationContract.StoredColumn)
+    (values : List Advanced.Expr) (items : List Advanced.SelectItem) : Result (List Advanced.Expr) := do
+  items.mapM fun item => do
+    let .expression (.column none n none) _ := item | throw (.outside "direct RETURNING columns")
+    let some idx := cols.findIdx? (·.name == n) | throw (.outside "RETURNING name")
+    let some e := values[idx]? | throw (.outside "RETURNING position")
+    return e
+
+def explainInsert (s : State) (x : Site) (c : ExecuteInto) (id : Id)
+    (args : List Advanced.Expr) (i : WrittenInsert) (out : List OutputColumn) (run : Bool) :
+    Result (Option State × Option Placement) := do
+  let [ns,n] := i.target.path | throw (.outside "schema-qualified INSERT target")
+  let some r := MaterializationContract.lookup s ⟨ns,n⟩ | throw (.outside "INSERT table inventory")
+  covered (r.definition.isNone && r.indexes.isEmpty && (s.superuser || s.actor == r.owner) &&
+    i.overriding.isNone && i.intoTarget.isNone && i.conflict.isNone && i.target.alias.isNone &&
+    (i.columns.isEmpty || (i.columns.map (·.name) == r.columns.map (·.name) &&
+      i.columns.all (·.steps.isEmpty)))) "ordinary writable heap and full column order"
+  let .values [row] := i.source | throw (.outside "one literal INSERT tuple")
+  if !run then return (none,none)
+  let inputs ← insertedRow r.columns args row
+  let some [cells] := MaterializationContract.resultRows s s.actor {body := .values [inputs]}
+    | throw (.outside "exact INSERT row")
+  let updated := if c.withData then MaterializationContract.refresh s r (r.rows ++ [cells]) true else s
+  if i.returning.isEmpty then return (some updated,none)
+  let projected ← returning r.columns inputs i.returning
+  let (after,phys) ← storage updated x c id {body := .values [projected]} out
+  return (some after,some phys)
+
 inductive Valid (p : Profile) (s : State) (x : Site) (reg : PreparedContract.Registry)
-    (c : ExecuteInto) (id : Id) : Bool → Option State → Option Placement → Type where
+    (c : ExecuteInto) (id : Id) (explained : Bool) : Bool → Option State → Option Placement → Type where
   | skipped (present : MaterializationContract.occupied s id = true) (guarded : c.guarded = true) :
-      Valid p s x reg c id run (if run then some s else none) none
+      Valid p s x reg c id explained run (if run then some s else none) none
   | planned (free : MaterializationContract.occupied s id = false) (entry : PreparedContract.named reg c.prepared = [e])
       (exec : PreparedContract.Certificate p (MaterializationContract.catalog s) reg (.execute c.prepared c.args))
       (args : arguments c e = .ok values) (bound : boundDefinition s values e.definition.body = .ok query) :
-      Valid p s x reg c id false none none
+      Valid p s x reg c id explained false none none
   | created (free : MaterializationContract.occupied s id = false) (entry : PreparedContract.named reg c.prepared = [e])
       (exec : PreparedContract.Certificate p (MaterializationContract.catalog s) reg (.execute c.prepared c.args))
       (shape : exec.output = e.output) (args : arguments c e = .ok values)
       (bound : boundDefinition s values e.definition.body = .ok query)
       (stored : storage s x c id query e.output = .ok (after,physical)) (wellFormed : MaterializationContract.legal after = true) :
-      Valid p s x reg c id true (some after) (some physical)
+      Valid p s x reg c id explained true (some after) (some physical)
+
+  | insert (plan : explained = true) (free : MaterializationContract.occupied s id = false)
+      (entry : PreparedContract.named reg c.prepared = [e])
+      (write : e.definition.body = .mutation (.insert ins))
+      (exec : PreparedContract.Certificate p (MaterializationContract.catalog s) reg (.execute c.prepared c.args))
+      (shape : exec.output = e.output) (args : arguments c e = .ok values)
+      (effects : explainInsert s x c id values ins e.output run = .ok (after,phys))
+      (wellFormed : after.all MaterializationContract.legal = true) :
+      Valid p s x reg c id explained run after phys
 
 structure Certificate (p : Profile) (st : Option State) (site : Option Site) (reg : PreparedContract.Registry)
-    (c : ExecuteInto) (run : Bool) where
+    (c : ExecuteInto) (run : Bool) (explained : Bool := false) where
   before : State
   supplied : st = some before
   context : Site
@@ -227,6 +313,6 @@ structure Certificate (p : Profile) (st : Option State) (site : Option Site) (re
   resolved : target before context c = .ok id
   after : Option State
   physical : Option Placement
-  valid : Valid p before context reg c id run after physical
+  valid : Valid p before context reg c id explained run after physical
 
 end SQLean.PreparedMaterialization

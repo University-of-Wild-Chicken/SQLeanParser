@@ -1,15 +1,144 @@
+import SQLean.RoutineContract.MembershipExecution
+import SQLean.AggregateContract.Resolution
+import SQLean.PLpgSQL.RowEntry
+import SQLean.PLpgSQL.ForeachEntry
+import SQLean.PLpgSQL.InputBinding
+import SQLean.PLpgSQL.ValueEntry
+import SQLean.PLpgSQL.LocalEntry
+import SQLean.PLpgSQL.SiteEntry
+import SQLean.PLpgSQL.CollationInspection
+import SQLean.PLpgSQL.DynamicObligation
+import SQLean.RoutineContract.PolymorphicObligation
+import SQLean.InitialCatalog.SignatureObligation
 import SQLean.PostgresScript
+import SQLean.RecordContract
+import SQLean.LateralContract.Refutation
+import SQLean.AggregateProjection
+import SQLean.AggregateAnalysis
+import SQLean.RoutineContract.InitialCatalog
+import SQLean.RoutineContract.Invocation
+import SQLean.InitialCatalog.ExtensionSQL
+import SQLean.InitialCatalog.ExtensionEntry
+import SQLean.InitialCatalog.GuardedDefinitions
+import SQLean.RoutineContract.CatalogSQL
+import SQLean.RoutineContract.FinalProjection
+import SQLean.RoutineContract.LiteralResult
+import SQLean.RoutineContract.ReadOnly
+import SQLean.RoutineContract.LocalSettings
+import SQLean.PLpgSQL.LocalValue
+import SQLean.PLpgSQL.AssignmentEntry
+import SQLean.PLpgSQL.TriggerSite
+import SQLean.PLpgSQL.TriggerBranch
+import SQLean.PLpgSQL.TriggerTransfer
+import SQLean.PLpgSQL.ControlEntry
+import SQLean.PLpgSQL.InvocationFlow
+import SQLean.RoutineContract.InformationSQL
+import SQLean.InitialCatalog.Settings
+import SQLean.InitialCatalog.PreparedQueries
+import SQLean.RoutineContract.CompositeArguments
+import SQLean.InitialCatalog.Recursive
+import SQLean.InitialCatalog.Creation
+import SQLean.InitialCatalog.ExternalRegistration
+import SQLean.InitialCatalog.RoutineOptions
+import SQLean.InitialCatalog.UnexpandedModule
+import SQLean.InitialCatalog.SQLBodies
+import SQLean.InitialCatalog.Roles
+import SQLean.InitialCatalog.RoleRegistration
+import SQLean.InitialCatalog.RoleDefaults
+import SQLean.InitialCatalog.SchemaChildren
+import SQLean.InitialCatalog.EarlyUtility
+import SQLean.InitialCatalog.DescribedTable
+import SQLean.InitialCatalog.Session
+import SQLean.InitialCatalog.Procedure
+import SQLean.InitialCatalog.Replication
+import SQLean.InitialCatalog.Standalone
+import SQLean.InitialCatalog.Foreign
+import SQLean.InitialCatalog.Definitions
+import SQLean.InitialCatalog.Access
+import SQLean.InitialCatalog.Operators
+import SQLean.InitialCatalog.OperatorDDL
+import SQLean.InitialCatalog.CreateTable
+import SQLean.InitialCatalog.Objects
+import SQLean.InitialCatalog.ObjectAlterations
+import SQLean.InitialCatalog.Descriptions
+import SQLean.InitialCatalog.Administration
+import SQLean.InitialCatalog.Transfer
+import SQLean.InitialCatalog.MaterializationRegistration
+import SQLean.InitialCatalog.SeriesPopulation
+import SQLean.InitialCatalog.DestinationAnalysis
+import SQLean.InitialCatalog.QueryRegistration
+import SQLean.InitialCatalog.Functions
+import SQLean.InitialCatalog.QueryObligations
+import SQLean.InitialCatalog.CallResolution
+import SQLean.InitialCatalog.TableCalls
+import SQLean.InitialCatalog.Xml
+import SQLean.InitialCatalog.CollatedSelect
+import SQLean.InitialCatalog.SystemRelations
+import SQLean.InitialCatalog.CatalogSelect
+import SQLean.InitialCatalog.QueryScopes
+import SQLean.InitialCatalog.CallContexts
+import SQLean.InitialCatalog.Callable
+import SQLean.DefinitionPrerequisiteJson
+import SQLean.InitialCatalog.CheckedCalls
+import SQLean.InitialCatalog.ScalarOperators
+import SQLean.InitialCatalog.ScalarCalls
+import SQLean.BoundaryContract
+import SQLean.SuppliedBoundary
+import SQLean.SuppliedUtility
+import SQLean.SuppliedCatalogChecks
+import SQLean.SuppliedCall
+import SQLean.InitialCatalog.ScalarBoundaries
+import SQLean.InitialCatalog.QueryChild
+import SQLean.InitialCatalog.LookupInputs
+import SQLean.InitialCatalog.WindowCall
+import SQLean.SuppliedSeries
+import SQLean.SuppliedSubquery
+import SQLean.SuppliedWindow
+import SQLean.SuppliedField
+import SQLean.RoutineContract.InitialExecution
+import SQLean.RoutineContract.SessionExecution
+import SQLean.RoutineContract.PolymorphicFamily
+import SQLean.PLpgSQL.Initial
+import SQLean.PLpgSQL.BodyDefect
+import SQLean.PLpgSQL.BodyTransfer
+import SQLean.PLpgSQL.InitialValidator
+import SQLean.PLpgSQL.InitialUtilities
+import SQLean.PLpgSQL.BodyEffects
+import SQLean.PLpgSQL.BodyDynamic
+import SQLean.PLpgSQL.EntryFlow
+import SQLean.PLpgSQL.CommandBinding
+import SQLean.PLpgSQL.ScalarQueries
+import SQLean.PLpgSQL.CommandArguments
+import SQLean.PLpgSQL.RaiseInvocation
+import SQLean.SystemAttributeContract.Checker
+import SQLean.RoutineContract.AliasProjection
+import SQLean.PLpgSQL.SessionCommand
+import SQLean.PLpgSQL.StockRelations
+import SQLean.PLpgSQL.CatalogInvocation
+import SQLean.PLpgSQL.CatalogUse
 import SQLean.PostgresGrammar.TypedModes.Report
 import SQLean
+import SQLean.PLpgSQL.SourceEntry
+import SQLean.PLpgSQL.ConcreteEntry
+import SQLean.PLpgSQL.SuppliedResolution
+import SQLean.PLpgSQL.CursorEntry
+import SQLean.PLpgSQL.CursorTransfer
+import SQLean.PLpgSQL.DatabaseLocale
+import SQLean.PLpgSQL.ResolvedLocals
+import SQLean.PLpgSQL.PolymorphicEntry
+import SQLean.PLpgSQL.ClosedQuery
 import SQLean.SchemaJson
 import SQLean.SelectContract.ProfileJson
+import SQLean.SelectContract.SearchObject
 import SQLean.RoutineContract.TriggerJson
 import SQLean.BackendEffectContract.Checker
 import SQLean.PgCatalogContract.Checker
+import SQLean.OrderedAggregateContract
 import SQLean.PgCatalogContract.Json
 import SQLean.SystemViewContract.Checker
 import SQLean.SystemViewContract.Json
 import SQLean.AggregateContract.Checker
+import SQLean.GroupingContract
 import SQLean.GucContract.Json
 import SQLean.SessionGucContract.Checker
 import SQLean.PreparedContract.Report
@@ -17,6 +146,7 @@ import SQLean.TruncateContract.SchemaJson
 import SQLean.TransactionReport
 import SQLean.TransactionControl.Json
 import SQLean.CursorContract.Report
+import SQLean.CursorContract.Requirements
 import SQLean.IndexInferenceContract.Json
 import SQLean.IndexDefinitionContract.Json
 import SQLean.IndexContract.Json
@@ -42,12 +172,14 @@ import SQLean.RowPolicyContract.Json
 import SQLean.CompositeContract.Json
 import SQLean.CollationVersionContract.Json
 import SQLean.LibraryLoadContract.Json
+import SQLean.LanguageRoutineContract.PLBindings
 import SQLean.LanguageRoutineContract.Json
 import SQLean.RoutinePropertyContract.Json
 import SQLean.AlterObjectContract.Json
 import SQLean.OwnershipContract.Json
 import SQLean.PrivilegeContract.Json
 import SQLean.RoleContract.Json
+import SQLean.RoleContract.PrerequisiteJson
 import SQLean.SchemaContract.Json
 import SQLean.SchemaContract.Checker
 import SQLean.ViewContract.Json
@@ -68,7 +200,7 @@ private def usage : String :=
    --tablespace-state FILE  Cluster tablespaces and storage clearance for tablespace DDL\n\
    --comment-state FILE    Object addresses, physical columns and comments for COMMENT ON\n\
    --sequence-state FILE   Sequence counters, ownership dependencies and effective schema privileges\n\
-   --prepared-state FILE   Prepared statement session registry for --assurance contract (default empty)\n\
+   --prepared-state FILE   Prepared statement registry for contract or checked (default empty)\n\
    --transaction-state FILE  Session state for transaction contract/checked reports (default idle)\n\
    --param-types TYPES    Parameter types in position order (int,text,bool,real; suffix ? permits NULL)\n\
    --postgres             Render anonymous ? parameters as PostgreSQL $n\n\
@@ -355,6 +487,12 @@ private def ddlCatalogJson (catalog : Advanced.Catalog) (schemaSource : String) 
 private structure AssuranceReply where
   result : Lean.Json
   exitCode : UInt32
+  /-- Carry the inline compiler's chosen context through the typed script
+  wrapper, including successful compilation followed by a body decision. -/
+  initialInline : Bool := false
+
+private def optionError (message : String) : AssuranceReply :=
+  {result := Lean.Json.mkObj [("status","option-error"),("message",toJson message)],exitCode := 2}
 
 private def report (level : Assurance.Level) (status : String)
     (columns : Option (List Lean.Json) := none) (diagnostic : Option SelectContract.Diagnostic := none)
@@ -382,9 +520,10 @@ private def report (level : Assurance.Level) (status : String)
   if let some after := outputCatalog then
     fields := fields ++ [("catalogUnchanged", toJson catalogUnchanged), ("outputCatalog", after)]
   else if catalogUnchanged then fields := fields ++ [("catalogUnchanged", toJson true)]
-  return ⟨Lean.Json.mkObj fields,match status with
+  let exitCode : UInt32 := match status with
     | "valid" | "checked" | "parsed" => 0
-    | "unsupported" => 3 | "inconclusive" => 4 | _ => 1⟩
+    | "unsupported" => 3 | "inconclusive" => 4 | _ => 1
+  return {result := Lean.Json.mkObj fields,exitCode}
 
 private def reportCteRows? (level : Assurance.Level) (profile : SelectContract.Profile) (cat : Advanced.Catalog)
     (params : SelectContract.ParameterEnv) (snap : Option NominalContract.Snapshot) (q : Advanced.Query) (fuel : Nat) : IO (Option AssuranceReply) := do
@@ -397,6 +536,30 @@ private def registeredFieldJson : CatalogStatementContract.Rows.Field → Lean.J
   | .ordinary c => contractColumnJson c
   | .named c => NominalContract.Column.toJson c
   | .void name nullable => Lean.Json.mkObj [("name",toJson name),("type",toJson "void"),("nullable",toJson nullable)]
+
+private def nominalFallback? (level : Assurance.Level) (profile : SelectContract.Profile)
+    (catalog : Advanced.Catalog) (params : SelectContract.ParameterEnv) (schema : String)
+    (snapshot : NominalContract.Snapshot) (stmt : Advanced.Statement) (fuel : Nat)
+    (name : Option String) : IO (Option AssuranceReply) := do
+  unless params.isEmpty do return none
+  let .ok fields := (Lean.Json.parse schema).bind Lean.Json.getObj? | return none
+  unless fields.toList.all (fun f => ["tables","typeCatalog"].contains f.1) do return none
+  let state ← match stmt with
+    | .query q =>
+      match WithContract.Nominal.checkReadOnly? profile snapshot catalog q fuel with
+      | some (.accepted _ c) =>
+        return some (← report level "valid" (some (c.output.map registeredFieldJson)) none true
+          (some (c.output.map (fun col => col.collation.map CollationId.label))) name NominalContract.reportConditions)
+      | some (.refused _ code _) => pure code
+      | none => return none
+    | _ =>
+      let some cert := WithContract.Nominal.Refusal.check? profile snapshot catalog stmt fuel | return none
+      pure cert.val
+  some <$> report level (if level == .declarative then "invalid" else "rejected") none
+    (some (WithContract.Nominal.Refusal.diagnostic state))
+    (profileName := name) (externalConditions :=
+      "The supplied base tables are complete and mutation targets are writable. Function, operator and cast lookup uses stock PostgreSQL 16 definitions."
+        :: NominalContract.reportConditions)
 
 private def reportCatalogStatement? (level : Assurance.Level) (profile : SelectContract.Profile)
     (catalog : Advanced.Catalog) (params : SelectContract.ParameterEnv) (schemaSource : String)
@@ -441,13 +604,23 @@ private def reportCatalogStatement? (level : Assurance.Level) (profile : SelectC
     | .error (.unsupported d) =>
       if let .query q := stmt then
         if let some code ← reportCteRows? level profile catalog params (some snapshot) q fuel then return some code
+      if d.code == "column_type" then
+        if let some result ← nominalFallback? level profile catalog params schemaSource snapshot stmt fuel p then
+          return some result
       some <$> report level "unsupported" none (some d) (profileName := p)
     | .error (.inconclusive d) => some <$> report level "inconclusive" none (some d) (profileName := p)
 
 private def reportNestedAggregate? (level : Assurance.Level) (profile : SelectContract.Profile)
     (catalog : Advanced.Catalog) (params : SelectContract.ParameterEnv) (query : Advanced.Query) (fuel : Nat) : IO (Option AssuranceReply) := do
+  if params.isEmpty then
+    if let some failure := NestedAggregateContract.refute? profile catalog query fuel then
+      return some (← report level (if level == .declarative then "invalid" else "rejected") none
+        (some ⟨"postgresql." ++ failure.val,"The nested aggregate comparison fails namespace, width or grouping checks"⟩)
+        (profileName := some NestedAggregateContract.profileName)
+        (externalConditions := ["The supplied table namespaces and stock aggregate signatures determine the comparison."])
+        (extraFields := [("refutation",toJson "nested-aggregate-comparison")]))
   let .ok c := NestedAggregateContract.check profile catalog params query fuel | return none
-  some <$> report level "valid" (some (c.output.map contractColumnJson)) none true
+  some <$> report level (if level == .declarative then "valid" else "checked") (some (c.output.map contractColumnJson)) none true
     (some (c.output.map (fun col => col.collation.map CollationId.label))) NestedAggregateContract.profileName
     ["Built-in scalar aggregates use the supplied relation types and collations. Lexical scopes determine correlated predicate bindings. Runtime scalar-subquery cardinality, arithmetic overflow and data values are external."]
 
@@ -479,9 +652,118 @@ private def reportAggregate (level : Assurance.Level) (profile : SelectContract.
     | .unsupported d => report level "unsupported" none (some d) (profileName := p)
     | .inconclusive d => report level "inconclusive" none (some d) (profileName := p)
 
+private def reportCycleType? (level : Assurance.Level) (catalog : Advanced.Catalog)
+    (schema : String) (query : Advanced.Query) (diagnostic : SelectContract.Diagnostic) :
+    IO (Option AssuranceReply) := do
+  unless diagnostic.code == "cycle_mark" do return none
+  let .ok (some registry) := NominalContract.decode? schema | return none
+  let some missing := NominalContract.Cycle.missing? registry catalog query | return none
+  let status := if level == .declarative then "invalid" else "rejected"
+  some <$> report level status none
+    (some ⟨"postgresql.42704",s!"CYCLE constant type '{missing.name}' is not in the effective search path"⟩)
+    (profileName := some NominalContract.Cycle.profileName)
+    (externalConditions := ["The typeCatalog search path is effective and all listed namespaces are complete, including user-defined types and table row types."])
+
+/-- This bridge takes the ordinary-table snapshot only. Do not erase
+relation-kind annotations, view definitions or search-path overrides
+when validating implicit columns and built-in return types. -/
+private def ordinaryTablesOnly (schema : String) : Bool := Id.run do
+  let .ok obj := (Lean.Json.parse schema).bind Lean.Json.getObj? | return false
+  unless obj.toList.all (fun x => ["tables","collations"].contains x.1) do return false
+  let some tables := obj.get? "tables" | return false
+  let .ok rows := tables.getArr? | return false
+  for row in rows do
+    let .ok fields := row.getObj? | return false
+    unless fields.toList.all (fun x => ["name","schema","exposeUnqualified","columns","uniqueKeys",
+        "primaryKey","namedKeys","columnCollations"].contains x.1) do return false
+    let .ok cols := (row.getObjVal? "columns").bind Lean.Json.getArr? | return false
+    for column in cols do
+      let .ok info := column.getObj? | return false
+      unless info.toList.all (fun x => ["name","type","nullable","modifiers","default"].contains x.1) do return false
+  return true
+
+private def physicalConditions := [
+  "The supplied tables are ordinary physical tables. Each schema-qualified table identity also names its own PostgreSQL composite type. Visible operators, casts and built-in types have stock PostgreSQL 16 identities."]
+
+private def physicalCandidate (q : Advanced.Query) : Bool :=
+  (SystemAttributeContract.plain? q).any (fun s =>
+    s.source.isSome && s.items.any (fun i => i matches .expression (.column ..) _))
+
+private def physicalColumn : SystemAttributeContract.Field → Lean.Json
+  | .regular column => contractColumnJson column
+  | .system _ label _ type nullable =>
+    Lean.Json.mkObj [("name",toJson label),("type",toJson type.name),("nullable",toJson nullable)]
+  | .composite schema table label nullable =>
+    Lean.Json.mkObj [("name",toJson label),("type",toJson (quoteIdent schema ++ "." ++ quoteIdent table)),
+      ("nullable",toJson nullable),("typeIdentity",Lean.Json.mkObj [("schema",toJson schema),
+        ("name",toJson table),("array",toJson false)])]
+
+private def reportPhysical? (level : Assurance.Level) (profile : SelectContract.Profile)
+    (cat : Advanced.Catalog) (params : SelectContract.ParameterEnv) (schema : String)
+    (q : Advanced.Query) (fuel : Nat) (d : SelectContract.Diagnostic) : IO (Option AssuranceReply) := do
+  unless ["whole_row_reference","whole_row_function","system_column","relation_source"].contains d.code &&
+      ordinaryTablesOnly schema do return none
+  let some c := SystemAttributeContract.check? fuel profile cat params q | return none
+  let name := some "sqlean-pg16-base-projection-v0.1"
+  match c.outcome with
+  | .predicate state =>
+    -- SQL routine arity is closed. A standalone query may still receive a bind signature.
+    if state == "42P02" then return none
+    let message := if state == "22P02" then "Invalid input syntax for type boolean" else "WHERE requires a Boolean expression"
+    some <$> report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql." ++ state,message⟩) (profileName := name) (externalConditions := physicalConditions)
+  | .hidden =>
+    some <$> report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql.42703","The JOIN row has no such unqualified system column"⟩)
+      (profileName := name) (externalConditions := physicalConditions)
+  | .typed fields =>
+    let collations := fields.map fun f => match f with
+      | .regular col => col.collation.map CollationId.label
+      | _ => none
+    let attributes := fields.zipIdx.filterMap fun (f,i) => match f with
+      | .system table _ attr t _ => some (Lean.Json.mkObj [("position",toJson (i+1)),
+        ("schema",toJson table.schema),("table",toJson table.name),("name",toJson attr),("typeOid",toJson t.oidNumber)])
+      | _ => none
+    some <$> report level (if level == .declarative then "valid" else "checked")
+      (some (fields.map physicalColumn)) none true (some collations) name physicalConditions
+      (extraFields := if attributes.isEmpty then [] else [("systemAttributes",toJson attributes)])
+
+private def reportDerivedQuery? (level : Assurance.Level) (profile : SelectContract.Profile)
+    (catalog : Advanced.Catalog) (params : SelectContract.ParameterEnv) (schema : String)
+    (q : Advanced.Query) (fuel : Nat) (diagnostic : SelectContract.Diagnostic) :
+    IO (Option AssuranceReply) := do
+  unless DerivedQuery.applies diagnostic.code q do return none
+  let .ok fields := (Lean.Json.parse schema).bind Lean.Json.getObj? | return none
+  unless fields.toList.all (fun x => ["tables","collations"].contains x.1) do return none
+  let name := some "sqlean-pg16-derived-query-v0.1"
+  let rejected := if level == .declarative then "invalid" else "rejected"
+  match DerivedQuery.check? fuel profile catalog params q with
+  | none => return none
+  | some (.forbidden ..) =>
+    some <$> report level rejected none (some DerivedQuery.lockDiagnostic) (profileName := name)
+  | some (.binding _ state _) =>
+    some <$> report level rejected none (some (DerivedQuery.bindingDiagnostic state)) (profileName := name)
+  | some (.typed out _ plan _) =>
+    let (conditions,extra) : List String × List (String × Lean.Json) := match plan with
+      | .conditional =>
+        (["A row mark reaches a nullable input. Planning depends on outer join reduction and may fail with SQLSTATE 0A000."],
+         [("lockingPlan",Lean.Json.mkObj [("status","conditional"),("possibleSqlstate","0A000")])])
+      | .nullable =>
+        (["Parse and Describe succeed. Planning fails with SQLSTATE 0A000 because a row lock reaches the nullable side of an outer join."],
+         [("lockingPlan",Lean.Json.mkObj [("status","blocked"),("sqlstate","0A000")])])
+      | .unreferenced =>
+        (["The unused read-only CTE is analyzed but omitted during planning. Its nullable-side row lock is never planned."],
+         [("lockingPlan",Lean.Json.mkObj [("status","unreferenced"),("sqlstate","00000")])])
+      | _ => ([],[])
+    some <$> report level (if level == .declarative then "valid" else "checked")
+      (some (out.map contractColumnJson)) none true
+      (some (out.map (fun col => col.collation.map CollationId.label))) name
+      (conditions ++ ["The supplied relations and stock operators determine the row descriptor. Privileges, row effects and lock acquisition are external."])
+      (extraFields := extra)
+
 private def reportQueryContract (level : Assurance.Level) (profile : SelectContract.Profile)
     (catalog : Advanced.Catalog) (params : SelectContract.ParameterEnv) (schemaSource : String)
-    (query : Advanced.Query) (fuel : Nat) : IO AssuranceReply := do
+    (query : Advanced.Query) (fuel : Nat) (supplied : Bool) : IO AssuranceReply := do
   let failure (p : String) (f : SelectContract.Failure) := match f with
     | .invalid d => report level "invalid" none (some d) (profileName := p)
     | .unsupported d => report level "unsupported" none (some d) (profileName := p)
@@ -540,12 +822,13 @@ private def reportQueryContract (level : Assurance.Level) (profile : SelectContr
     | .ok cert =>
       return ← report level "valid" (some (cert.output.map contractColumnJson)) none true
         (some (cert.output.map (fun c => c.collation.map CollationId.label))) p
-        ["UNNEST resolves to the built-in array overload. Array contents determine the output row count."]
+        ["Built-in set-returning functions resolve in pg_catalog. The actual inputs determine the row count."]
     | .error f => return ← failure p f
   if CatalogStatementContract.Rows.handles catalog query then
     if let some code ← reportCatalogStatement? level profile catalog params schemaSource (.query query) fuel then return code
   if AggregateContract.handles query then return ← reportAggregate level profile catalog params query fuel
-  if WindowContract.handles query then return ← reportWindow level profile catalog params query fuel
+  if WindowContract.routes profile catalog params query fuel then
+    return ← reportWindow level profile catalog params query fuel
   if NominalContract.applies query then
     let p := NominalContract.profileName
     match NominalContract.decode? schemaSource with
@@ -569,6 +852,12 @@ private def reportQueryContract (level : Assurance.Level) (profile : SelectContr
   | .unsupported diagnostic =>
     if ["aggregate","group_by"].contains diagnostic.code then
       if let some code ← reportNestedAggregate? level profile catalog params query fuel then return code
+    if supplied then
+      if let some reply ← reportCycleType? level catalog schemaSource query diagnostic then return reply
+      if let some reply ← reportPhysical? level profile catalog params schemaSource query fuel diagnostic then
+        return reply
+      if let some reply ← reportDerivedQuery? level profile catalog params schemaSource query fuel diagnostic then
+        return reply
     if CorrelatedContract.handles query && diagnostic.code == "subquery_correlation" then
       match CorrelatedContract.check profile catalog params query fuel with
       | .ok cert =>
@@ -610,14 +899,23 @@ private def decodePLArrayInvocation (schema : String) : Except String (Option PL
   unless toJson array == raw do throw "Unexpected PL/pgSQL array invocation fields"
   return some array
 
-private def decodeRoutineInvocation (schema : String) : Except String (Option (List SelectContract.ScalarType)) := do
-  let some raw := (← (← Lean.Json.parse schema).getObj?).get? "routineInvocationTypes" | return none
+private def decodeRoutineInvocation (schema : String) :
+    Except String (Option (List SelectContract.ScalarType) × Option (NominalContract.Snapshot × Advanced.DataType)) := do
+  let some raw := (← (← Lean.Json.parse schema).getObj?).get? "routineInvocationTypes" | return (none,none)
   let names : List String ← Lean.fromJson? raw
-  return some (← names.mapM fun name => do
+  let types ← names.mapM fun name => do
     let t ← (Advanced.parseDataType name).mapError toString
     unless decide (SelectContract.DataTypeWellFormed t) do throw "Invalid type modifier in routineInvocationTypes"
-    let some oid := RoutineContract.routineType t | throw ("Unrepresented invocation type " ++ name)
-    return oid.unmodified)
+    return t
+  if let [t] := types then
+    if (RoutineContract.routineType t).isNone then
+      if let some s ← NominalContract.decode? schema then
+        unless decide (NominalContract.WellFormed s) do throw "Invalid typeCatalog for routine invocation"
+        if let some ⟨.enumeration _,false⟩ := NominalContract.resolve s t then return (none,some (s,t))
+  let oids ← types.mapM fun t => do
+    let some oid := RoutineContract.routineType t | throw "Unrepresented invocation type"
+    return oid.unmodified
+  return (some oids,none)
 
 private def decodePLCompositeRows (rows : Lean.Json) : Except String Advanced.Catalog := do
   for row in (← rows.getArr?) do
@@ -663,7 +961,7 @@ private def plCaller (schema : String) (transactionPath : Option String) : IO (E
     let objects ← (CatalogObjectContract.decode schema).mapError (SelectContract.invalid "object_address.catalog")
     let (compositeTypes,expectedRecord) ← (decodePLRowContext schema).mapError (SelectContract.invalid "plpgsql_composite_types")
     let array ← (decodePLArrayInvocation schema).mapError (SelectContract.invalid "plpgsql_array_invocation")
-    let routineInvocationTypes ← (decodeRoutineInvocation schema).mapError (SelectContract.invalid "environment.routineInvocationTypes")
+    let (routineInvocationTypes,enumInvocation) ← (decodeRoutineInvocation schema).mapError (SelectContract.invalid "environment.routineInvocationTypes")
     let heaps ← (decodePLHeaps schema).mapError (SelectContract.invalid "plpgsql_heaps")
     let foreign ← (ForeignContract.decode schema).mapError (SelectContract.invalid "foreign.catalog")
     let foreignTables ← (ForeignTableContract.decode schema).mapError (SelectContract.invalid "foreign_table.catalog")
@@ -680,12 +978,17 @@ private def plCaller (schema : String) (transactionPath : Option String) : IO (E
       let obj ← (← Lean.Json.parse schema).getObj?
       if let some value := obj.get? "plpgsqlStrictMultiAssignment" then value.getBool? else pure false
       : Except String Bool).mapError (SelectContract.invalid "plpgsql_strict_multi_assignment")
-    return {privileges, registry := reg, atomic := env.state != .idle, catalogObjects := objects, arrayInvocation := array, routineInvocationTypes, heaps, settings, materialization, placement, indexes, foreign, foreignTables, extensions, callables, routineCreation, tableNamespace, views, strictMultiAssignment, compositeTypes, expectedRecord}
+    return {privileges, registry := reg, atomic := env.state != .idle, catalogObjects := objects, arrayInvocation := array, routineInvocationTypes, enumInvocation, heaps, settings, materialization, placement, indexes, foreign, foreignTables, extensions, callables, routineCreation, tableNamespace, views, strictMultiAssignment, compositeTypes, expectedRecord}
 
 private def plCatalogStable (ctx : PLpgSQL.Caller) (body : Advanced.PLProgram) :=
   ctx.registry.isNone && ctx.catalogObjects.isNone && !PLpgSQL.containsTableEffect body.core
 
 private def plExecutionConditions := "The compiled strict_multi_assignment error flag is supplied by plpgsqlStrictMultiAssignment (default false). Unqualified refcursor resolves to pg_catalog.refcursor. Portal names and scrollability are transaction-local execution inputs. Transaction termination requires a non-atomic DO or CALL chain outside an explicit transaction block. The supplied routineRegistry includes every visible candidate for referenced user functions and procedures, including any competing built-ins in the effective path. Callee privileges, body execution and side effects are external."
+
+private def boundCommandConditions :=
+  ["The supplied routineInvocationArguments, when used, are the complete evaluated inputs. The command uses those values and literal locals at its first execution.",
+   "Stock format, text concatenation and conversions, quote_all_identifiers off, standard_conforming_strings on and no shadowing. Only the static contract of the expanded SQL and the enclosing body is checked.",
+   plExecutionConditions]
 
 private def transactionEnvironment (path : Option String) : IO (Except String TransactionContract.Environment) := do
   match path with
@@ -783,7 +1086,16 @@ private def reportCursor (level : Assurance.Level) (profile : SelectContract.Pro
        "Top-level client commands outside security-restricted operations, with declared transaction and portal state. Data, fetched row count, planner choices and query execution are external."]
       (extraFields := [("outputCursorState", state)])
   | .error (.invalid d) => report level (if level == .declarative then "invalid" else "rejected") none (some d) (profileName := name)
-  | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := name)
+  | .error (.unsupported d) =>
+    if d.code == "cursor_environment" then
+      if let some contract := CursorContract.Requirements.derive? profile catalog params fuel cmd then
+        let fields := [("staticContract",contract.val.report contractColumnJson)]
+        if let .impossible code := contract.val then
+          return ← report level (if level == .declarative then "invalid" else "rejected")
+            none (some ⟨"postgresql." ++ code,"The cursor declaration is excluded in every live session"⟩)
+            (profileName := name) (extraFields := fields)
+        return ← report level "unsupported" none (some d) (profileName := name) (extraFields := fields)
+    report level "unsupported" none (some d) (profileName := name)
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := name)
 
 private def reportIndexDefinition (level : Assurance.Level) (profile : SelectContract.Profile) (catalog : Advanced.Catalog)
@@ -898,7 +1210,7 @@ private def reportProcedureCall (level : Assurance.Level) (profile : SelectContr
       ("inputTypes", toJson ((RoutineContract.inputArgs cert.definition).map (fun a => a.type.toSql)))]
     report level (if level == .declarative then "valid" else "checked") (some (cert.output.map contractColumnJson)) none false
       (some (cert.output.map (fun c => c.collation.map CollationId.label))) name
-      ["Declared ordinary routines and effective search path account for all competing signatures. CALL supplies every declared argument position.",
+      ["The registry and effective search path cover all competing ordinary routines. PostgreSQL 16 stock implicit casts, input functions, type categories and preferred types apply. Omitted arguments use checked defaults.",
        "Namespace USAGE, routine EXECUTE privilege, dependencies, input values, body effects and execution are external."]
       (extraFields := [("resolvedProcedure", signature)])
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
@@ -982,8 +1294,11 @@ private def reportRelationSettings (level : Assurance.Level) (source : String) (
     | .error e => return ← report level bad none (some ⟨"relation_settings.catalog",e⟩) (profileName := name)
   match RelationSettingsContract.check state cmd fuel with
   | .ok c =>
+    let extra := if c.before.sequenceLinks.isSome then
+      ["The supplied sequenceLinks exhaust automatic and identity sequence ownership edges for the registered tables. A table persistence rewrite updates these sequences and the registered plain indexes."]
+      else []
     report level (if level == .declarative then "valid" else "checked") (some []) none (c.after == c.before) (some []) name
-      ["The supplied catalog identifies owners, loaded compression support, physical columns, trigger and rule modes, indexes and persistence dependencies. The successor projects settings on registered relations. File rewrites and concurrent operations are external."]
+      (["The supplied catalog identifies owners, loaded compression support, physical columns, trigger and rule modes, indexes and persistence dependencies. The successor projects settings on registered relations. File rewrites and concurrent operations are external."] ++ extra)
       (extraFields := [("outputRelationSettings",toJson c.after)])
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := name)
@@ -1080,11 +1395,11 @@ private def reportTrigger (level : Assurance.Level) (catalog : Advanced.Catalog)
   let name := some TriggerContract.profileName
   let bad := if level == .declarative then "invalid" else "rejected"
   if params then return ← report level "unsupported" none (some ⟨"trigger.parameters","CREATE TRIGGER has no external parameter slots"⟩) (profileName := name)
-  let parsed := do return (← Advanced.decodeCollationEnvJson source, ← TriggerContract.decode source)
-  let (collations,state) ← match parsed with
+  let parsed := do return (← Advanced.decodeCollationEnvJson source, ← TriggerContract.decode source, ← DDLContract.SchemaCreate.decode source)
+  let (collations,state,namespaceState) ← match parsed with
     | .ok x => pure x
     | .error msg => return ← report level bad none (some ⟨"trigger.catalog",msg⟩) (profileName := name)
-  match TriggerContract.check (SelectContract.Profile.basicV37.withCollations collations) catalog state cmd fuel with
+  match TriggerContract.check (SelectContract.Profile.basicV37.withCollations collations) catalog state cmd fuel namespaceState with
   | .ok c =>
     report level (if level == .declarative then "valid" else "checked") (some []) none false (some []) name
       ["The inventory supplies accessible relations, trigger and handler privileges, physical attributes, and trigger identities. The descriptor projects the resulting catalog row. The WHEN derivation binds OLD and NEW. Handler effects depend on its invocation."]
@@ -1135,11 +1450,11 @@ private def reportPolicy (level : Assurance.Level) (profile : SelectContract.Pro
   let name := some RowPolicyContract.profileName
   let bad := if level == .declarative then "invalid" else "rejected"
   if params then return ← report level "unsupported" none (some ⟨"policy.parameters","Stored row policies have no parameter slots"⟩) (profileName := name)
-  let parsed := do return (← PrivilegeContract.decode source, ← RowPolicyContract.decode source, ← CompositeContract.decode source)
-  let (roles,policies,composites) ← match parsed with
+  let parsed := do return (← PrivilegeContract.decode source, ← RowPolicyContract.decode source, ← CompositeContract.decode source, ← DDLContract.SchemaCreate.decode source)
+  let (roles,policies,composites,namespaceState) ← match parsed with
     | .ok s => pure s
     | .error e => return ← report level bad none (some ⟨"policy.catalog",e⟩) (profileName := name)
-  match RowPolicyContract.check profile tables roles policies cmd fuel composites with
+  match RowPolicyContract.check profile tables roles policies cmd fuel composites namespaceState with
   | .ok c =>
     report level (if level == .declarative then "valid" else "checked") (some []) none false (some []) name
       ["Stable, directly owned ordinary table with complete user-column types, effective roles and current policy inventory. Supplied stored conditions describe the server's existing policies. Composite metadata lists actual pg_type_is_visible, effective schema usage, and ordered live int4 or default-collation text attributes under stock operator resolution.",
@@ -1354,7 +1669,7 @@ private def reportRoutineProperties (level : Assurance.Level) (source : String) 
   match RoutinePropertyContract.check objects attrs cmd fuel with
   | .ok c =>
     report level (if level == .declarative then "valid" else "checked") (some []) none (c.before == c.after)
-      (some []) name ["The object inventory covers input-only routine identities, effective namespace lookup and ownership. Supplied routine attributes, internal-argument support functions, pinning and effective Boolean configuration values reflect the session. Hooks, concurrent changes and commit are external."]
+      (some []) name ["The object inventory covers input-only routine identities, effective namespace lookup and ownership. Routine attributes include stored binary32 estimates. Support functions, pinning, stock PostgreSQL 16 setting definitions and supplied effective values reflect this session. Decimal conversion uses binary64 and round-to-nearest, ties-to-even. Hooks, concurrent changes and commit are external."]
       (extraFields := [("outputRoutinePropertyState",toJson c.after)])
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := name)
@@ -1464,6 +1779,34 @@ private def reportRole (level : Assurance.Level) (source : String) (params : Boo
   reportRoleCatalog level source params "role" RoleContract.profileName
     "Standalone session and current role, complete role names and effective privileges. DROP clearance accounts for all shared dependencies and memberships across the cluster. Locks, hooks, concurrent DDL and commit are external." fun schema roles =>
       (RoleContract.check schema roles cmd fuel).map (fun c => (c.output,c.output == c.before))
+
+/-- A missing role catalog does not imply an empty role set. Keep the
+ordinary transition checker authoritative whenever a catalog was supplied.
+Only discharge facts independent of its omitted entries. -/
+private def reportRoleWithPrerequisites (level : Assurance.Level) (source : String) (params : Bool)
+    (cmd : Advanced.RoleDDL) (fuel : Nat) (supplied : Bool) : IO AssuranceReply := do
+  let prior ← reportRole level source params cmd fuel
+  unless supplied && !params && prior.exitCode == 3 do return prior
+  let .ok diagnostic := prior.result.getObjVal? "diagnostic" | return prior
+  unless (diagnostic.getObjValAs? String "code").toOption == some "role.catalog" do return prior
+  let .ok before := Lean.Json.parse source | return prior
+  let .ok fields := before.getObj? | return prior
+  unless fields.contains "tables" && fields.toList.all (fun (key,_) =>
+      ["tables","schemaState","rawModeVariables"].contains key) &&
+      (fields.get? "rawModeVariables").all (· == .arr #[]) do return prior
+  let .ok schema := SchemaContract.decodeEnvironment source | return prior
+  let some cert := RoleContract.Prerequisites.check? ⟨schema,none⟩ cmd | return prior
+  let name := some RoleContract.profileName
+  let conditions := RoleContract.Prerequisites.conditions
+  match cert.residual with
+  | .unchanged =>
+    report level (if level == .declarative then "valid" else "checked") (some []) none true
+      (some []) name conditions (outputCatalog := some before)
+  | .reject state =>
+    report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql." ++ state, RoleContract.Prerequisites.detail state⟩)
+      (profileName := name) (externalConditions := conditions)
+  | _ => return {prior with result := prior.result.setObjVal! "staticContract" cert.report}
 
 private def reportMaterialization (level : Assurance.Level) (source : String) (params : Bool)
     (cmd : Advanced.MaterializationDDL) (fuel : Nat) : IO AssuranceReply := do
@@ -1659,8 +2002,11 @@ private def reportRelationAlteration (level : Assurance.Level) (source : String)
     | .error e => return ← report level bad none (some ⟨"relation_alter.catalog",e⟩) (profileName := name)
   match RelationAlterContract.check state cmd with
   | .ok c =>
+    let extra := if (state.relationships.bind (·.environment)).isSome then
+      ["The alteration environment supplies exact heap owners, complete roles and visible collations for closed names. The independent heaps have no unlisted dependencies. Stock scalar casts apply when asserted. The successor compares projected catalog fields. A physical rewrite may still occur."]
+      else []
     report level (if level == .declarative then "valid" else "checked") (some []) none (state == c.after) (some []) name
-      ["The relation inventory closes the requested names across the search path. Local catalog transitions use the supplied ownership, storage, dependency and row metadata. Locks, event triggers and concurrent changes are external."]
+      (["The relation inventory closes the requested names across the search path. Local catalog transitions use the supplied ownership, storage, dependency and row metadata. Locks, event triggers and concurrent changes are external."] ++ extra)
       (extraFields := [("outputRelationAlterState",toJson c.after)])
   | .error (.rejected sqlstate) => report level bad none (some ⟨"postgresql." ++ sqlstate,"PostgreSQL rejects this relation alteration in the supplied catalog"⟩) (profileName := name)
   | .error (.uncovered detail) => report level "unsupported" none (some ⟨"relation_alter.coverage",detail⟩) (profileName := name)
@@ -1919,6 +2265,16 @@ private def reportSchemaElements (level : Assurance.Level) (source : String) (h 
   | .error (.unsupported d) => return ← report level "unsupported" none (some d) (profileName := name)
   | .error (.inconclusive d) => return ← report level "inconclusive" none (some d) (profileName := name)
 
+private def misplacedDestination (level : Assurance.Level) (site : Advanced.IntoPlacement)
+    (target : Advanced.SelectIntoTarget) (child : Advanced.Query) : IO AssuranceReply := do
+  let profile := some SelectIntoContract.profileName
+  if let some _ := SelectIntoContract.reject? site target child then
+    return ← report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql.42601","INTO is only allowed on the first SELECT of the outer query"⟩)
+      (profileName := profile)
+  report level "unsupported" none (some ⟨"select_into.left","Check the earlier set operand first"⟩)
+    (profileName := profile)
+
 private def reportSelectInto (level : Assurance.Level) (tables : Advanced.Catalog) (ps : SelectContract.ParameterEnv)
     (source : String) (t : Advanced.SelectIntoTarget) (q : Advanced.Query) (fuel : Nat) : IO AssuranceReply := do
   let name := some SelectIntoContract.profileName
@@ -1999,7 +2355,8 @@ private def reportPrepared (level : Assurance.Level) (profile : SelectContract.P
     if parametersPresent then throw (SelectContract.unsupported "prepared_parameters" "SQL PREPARE declares its own parameter types")
     let state ← if registry.isNone then pure (default : PreparedContract.Snapshot)
       else PreparedContract.decode profile catalog snapshot fuel contractColumnJson
-    let cert ← PreparedContract.check profile catalog state.registry command fuel
+    let session ← PreparedContract.checkSession profile catalog state.registry command registry.isSome fuel
+    let cert := session.checked
     let sources := match command with
       | .prepare d => (d.name, source) :: state.sources
       | _ => state.sources
@@ -2046,16 +2403,20 @@ private def reportWith (level : Assurance.Level) (profile : SelectContract.Profi
           return ← report level (if level == .declarative then "valid" else "checked") (some (c.output.map registeredFieldJson))
             none true (some (c.output.map (fun col => col.collation.map CollationId.label))) ScopedWithContract.profileName
             ["CTE and UPDATE inputs retain their lexical bindings. Row-number keys, enum branches, immutable functions, assignments and RETURNING fields use the supplied snapshot. Row populations, concurrency, triggers and privileges are external."]
+      if let .unsupported d := f then
+        if d.code == "column_type" then
+          if let some result ← nominalFallback? level profile catalog params source s (.withStatement cmd) fuel name then
+            return result
     match f with
     | .invalid d => report level (if level == .declarative then "invalid" else "rejected") none (some d) (profileName := name)
     | .unsupported d => report level "unsupported" none (some d) (profileName := name)
     | .inconclusive d => report level "inconclusive" none (some d) (profileName := name)
 
 private def reportSessionGuc (level : Assurance.Level) (s : SessionGucContract.State)
-    (cmd : Advanced.GucCommand) (fuel : Nat) : IO AssuranceReply := do
+    (cmd : Advanced.GucCommand) (fuel : Nat) (site : SessionGucContract.Site := .supplied) : IO AssuranceReply := do
   let p := some SessionGucContract.profileName
   let bad := if level == .declarative then "invalid" else "rejected"
-  match SessionGucContract.check s cmd fuel with
+  match SessionGucContract.check s cmd fuel site with
   | .error (.invalid d) => report level bad none (some d) (profileName := p)
   | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := p)
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := p)
@@ -2100,23 +2461,80 @@ private def reportAssertion (level : Assurance.Level) (a : Advanced.CreateAssert
   report level (if level == .declarative then "invalid" else "rejected") none
     (some ⟨"postgresql." ++ result.sqlstate, message⟩) (profileName := some AssertionContract.profileName)
 
+private def reportIdentity? (level : Assurance.Level) (catalog : Advanced.Catalog)
+    (st : DDLContract.TableStorage.State) (statement : Advanced.Statement)
+    (source : String) : IO (Option AssuranceReply) := do
+  let .ok raw := Lean.Json.parse source | return none
+  let .ok fields := raw.getObj? | return none
+  unless fields.toList.all (fun (name,_) =>
+      ["tables","tableStorage","tableNamespace","collations"].contains name) do return none
+  let .ok (some setup) := DDLContract.SchemaCreate.decode source | return none
+  let .ok profile := SelectContract.decodeProfileJson source | return none
+  let some proof := DDLContract.TableStorage.Identity.check profile catalog setup st statement | return none
+  let name := some DDLContract.TableStorage.profileName
+  let good := if level == .declarative then "valid" else "checked"
+  let conditions := [
+    "The catalog gives schema privileges, one ordinary permanent heap, its row and array types and all identity dependencies. The caller owns the table. No outside dependents, inheritance, rules, row security, triggers or concurrent changes intervene."]
+  match proof.effect with
+  | .reject reason =>
+    let message := match reason with
+      | .always => "An explicit assignment to a GENERATED ALWAYS identity is forbidden here"
+      | .missingColumn => "Column does not exist"
+      | .missingRelation => "Relation does not exist"
+      | .sequence => "The target is an owned sequence"
+      | .identityAttribute => "An identity column needs its NOT NULL flag and its own sequence default"
+      | .notIdentity => "Column is not an identity column"
+      | .duplicateColumn => "The new column name is already in use"
+      | .systemColumn => "A system column cannot be dropped"
+      | .identityPrerequisite => "ADD IDENTITY requires a NOT NULL column without an identity"
+      | .sequenceType => "An identity sequence requires a smallint, integer or bigint column"
+    some <$> report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql." ++ reason.code,message⟩) (profileName := name)
+      (externalConditions := conditions) (extraFields := [("refutation",toJson "table-identity-derivation")])
+  | .write defaults =>
+    some <$> report level good (some []) none true (some []) name
+      (conditions ++ ["The identity rewrite is static. Row constraints, privileges, current sequence values, exhaustion and execution effects are external."])
+      (extraFields := [("identityDefaults",toJson defaults)])
+  | .ddl out changed =>
+    let result := ((ddlCatalogJson out.tables source).setObjVal! "tableNamespace" (toJson out.namespaceState)).setObjVal! "tableStorage" (toJson out.storage)
+    some <$> report level good (some []) none (!changed) (some []) name
+      (conditions ++ ["The successor projects live columns and sequence declarations. Physical attribute slots and sequence counters are external."])
+      (some result)
+
 private def reportRegisteredCreate (level : Assurance.Level) (profile : SelectContract.Profile) (catalog : Advanced.Catalog)
     (params : SelectContract.ParameterEnv) (setup : TableNamespace.State) (cmd : Advanced.CreateTable)
-    (source : String) (fuel : Nat) : IO AssuranceReply := do
+    (source : String) (fuel : Nat) (initial : Option DDLContract.TableStorage.State := none) :
+    IO AssuranceReply := do
   let name := some DDLContract.SchemaCreate.profileName
   let bad := if level == .declarative then "invalid" else "rejected"
-  match DDLContract.TableStorage.decode source with
+  let storage := if initial.isSome then .ok initial else DDLContract.TableStorage.decode source
+  match storage with
   | .error msg => return ← report level bad none (some ⟨"environment.table_storage",msg⟩) (profileName := name)
   | .ok (some st) =>
     let prof := some DDLContract.TableStorage.profileName
-    match DDLContract.TableStorage.analyze profile catalog params setup st cmd with
+    let keyConditions :=
+      if st.defaultPartitionKeys.isSome && (cmd.options.origin matches .partition ..) then
+        ["The partition tree records all direct leaves. tableStorage.defaultPartitionKeys gives the complete distinct int4 key projection, including NULL when present, of the ordinary default leaf at the bound check. No concurrent writes or trigger effects intervene."]
+      else []
+    match DDLContract.TableStorage.analyze profile catalog params setup st cmd initial.isNone with
+    | .ok (.definition cert) =>
+      return ← report level bad none (some ⟨"postgresql." ++ cert.error.code,cert.error.detail⟩)
+        (profileName := prof)
+        (externalConditions := ["The supplied relation, type and schema inventories and privileges are complete. Stock PostgreSQL 16 builtins are unshadowed. Supplied routine, operator class and collation inventories cover all additional visible names. Event triggers and concurrent changes are external."] ++
+          if st.builtinCasts == some true then ["The input pg_cast inventory is the stock PostgreSQL 16.15 catalog."] else [])
+        (extraFields := [("refutation",toJson "table-storage-derivation"),("declarationFailure",toJson true)])
     | .ok (.refuted code _) =>
       return ← report level bad none (some ⟨"postgresql." ++ code,"CREATE TABLE fails a registered PostgreSQL catalog or definition rule"⟩) (profileName := prof)
+        (externalConditions := if code == "23514" then keyConditions else [])
         (extraFields := [("refutation",toJson "table-storage-derivation")])
     | .ok (.certified c) =>
       let out := ((ddlCatalogJson c.result.tables source).setObjVal! "tableNamespace" (toJson c.result.namespaceState)).setObjVal! "tableStorage" (toJson c.result.storage)
       return ← report level (if level == .declarative then "valid" else "checked") (some []) none (setup == c.result.namespaceState) (some []) prof
-        ["The snapshot describes the active session, TEMP and schema privileges, source table ownership, usable types, and unshadowed executable stock types, operators, functions and collations. Default heap storage, default tablespace and stock operator classes are assumed. The successor describes the statement before transaction-end actions. Physical allocation, event triggers and concurrent changes are external."] (some out)
+        (["The snapshot describes the active session, TEMP and schema privileges, source table ownership, usable types, and unshadowed executable stock types, operators, functions and collations. Default heap storage, default tablespace and stock operator classes are assumed. The successor describes the statement before transaction-end actions. Physical allocation, event triggers and concurrent changes are external."] ++
+          keyConditions ++
+          if st.indexOidOrder.isSome && c.result.storage.indexOidOrder.isNone then
+            ["If a self-reference has multiple eligible immediate indexes, their ascending pg_index.indexrelid order must agree with tableStorage.indexOidOrder for this creation. PostgreSQL allocates the actual OIDs."]
+          else []) (some out)
     | .error (.invalid d) => return ← report level bad none (some d) (profileName := prof)
     | .error (.unsupported d) => return ← report level "unsupported" none (some d) (profileName := prof)
     | .error (.inconclusive d) => return ← report level "inconclusive" none (some d) (profileName := prof)
@@ -2132,7 +2550,7 @@ private def reportRegisteredCreate (level : Assurance.Level) (profile : SelectCo
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := name)
 
 private def reportQueryInto (level : Assurance.Level) (source : String) (params : Bool)
-    (c : Advanced.QueryInto) (fuel : Nat) : IO AssuranceReply := do
+    (c : Advanced.QueryInto) (fuel : Nat) (supplied : Bool) : IO AssuranceReply := do
   let name := some QueryMaterialization.profileName
   let bad := if level == .declarative then "invalid" else "rejected"
   if params then return ← report level "unsupported" none (some ⟨"query_materialization.parameters","Outer parameters require a call-site binding"⟩) (profileName := name)
@@ -2140,7 +2558,7 @@ private def reportQueryInto (level : Assurance.Level) (source : String) (params 
     let s ← (MaterializationContract.decode source).mapError (SelectContract.invalid "materialization.catalog")
     let x ← (PreparedMaterialization.decode source).mapError (SelectContract.invalid "query_materialization.catalog")
     let profile ← (SelectContract.decodeProfileJson source).mapError (SelectContract.invalid "environment.collations.decode")
-    let cert ← QueryMaterialization.check profile s x c .create fuel
+    let cert ← QueryMaterialization.check profile s x c .create fuel supplied
     let extra := cert.after.toList.map (fun a => ("outputMaterializationState",MaterializationContract.encode a)) ++
       cert.physical.toList.map (fun p => ("outputTablePlacement",toJson p))
     return (cert.after == s,extra)
@@ -2178,6 +2596,14 @@ private def reportExecuteInto (level : Assurance.Level) (source : String) (param
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := name)
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := name)
+
+private def reportExplainedQuery (level : Assurance.Level) (output : List ExplainContract.PlanColumn) :
+    IO AssuranceReply := do
+  let columns := output.map fun col =>
+    Lean.Json.mkObj [("name", toJson col.name), ("type", toJson col.type.name), ("nullable", toJson col.nullable)]
+  report level (if level == .declarative then "valid" else "checked") (some columns) none true
+    (some (output.map (fun col => col.type.collation.map CollationId.label))) (some ExplainContract.profileName)
+    ["Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."]
 
 private def reportExplainedCommand (level : Assurance.Level) (catalog : Advanced.Catalog)
     (source paramTypes : String) (preparedFile : Option String) (opts : List Advanced.ExplainOption)
@@ -2220,12 +2646,34 @@ private def reportExplainedCommand (level : Assurance.Level) (catalog : Advanced
   | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := name)
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := name)
 
+private def reportSessionBody (level : Assurance.Level)
+    {r : Advanced.Routine} {site : SessionGucContract.Site} {s : SessionGucContract.State}
+    (cert : RoutineContract.SessionExecution.Certificate r site s)
+    (extra : List String := []) : IO AssuranceReply := do
+  let assumptions := extra ++ RoutineContract.SessionExecution.conditions
+  let profile := some RoutineContract.profileName
+  match cert.trace.result with
+  | .error d =>
+    report level (if level == .declarative then "invalid" else "rejected") none (some d)
+      (profileName := profile) (externalConditions := assumptions) (extraFields := cert.fields)
+  | .ok _ =>
+    report level (if level == .declarative then "valid" else "checked") (some []) none false
+      (some []) profile assumptions (extraFields := cert.fields)
+
 private def reportBuiltinRoutine (level : Assurance.Level) (profile : SelectContract.Profile) (catalog : Advanced.Catalog)
     (schemaSource : String) (transactionPath : Option String) (parametersPresent : Bool)
-    (sourceDefinition : Advanced.Routine) (fuel : Nat) : IO AssuranceReply := do
+    (sourceDefinition : Advanced.Routine) (fuel : Nat)
+    (registered : Option LanguageRoutineContract.State := none)
+    (activeSettings : Option LanguageRoutineContract.State := none) : IO AssuranceReply := do
   let statementProfile := some RoutineContract.profileName
   let good := if level == .declarative then "valid" else "checked"
   let bad := if level == .declarative then "invalid" else "rejected"
+  if !parametersPresent && transactionPath.isNone && catalog.isEmpty && registered.isNone &&
+      profile == .basicV37 && fuel == 1024 then
+    if let some certificate := InitialCatalog.ExtensionSQL.bind? sourceDefinition schemaSource then
+      return ← report level good (some []) none false (some []) statementProfile
+        ["SQL body typing only. The supplied signatures are visible and unambiguous under the stock PostgreSQL 16.15 search path. All other operators, casts and types are stock. Creation, library loading and execution require separate evidence."]
+        (extraFields := certificate.report)
   let definition ← match RoutineContract.resolveSignature catalog sourceDefinition with
     | .ok r => pure r
     | .error e => match RoutineContract.signatureFailure e with
@@ -2234,8 +2682,10 @@ private def reportBuiltinRoutine (level : Assurance.Level) (profile : SelectCont
       | .inconclusive d => return ← report level "inconclusive" none (some d) (profileName := statementProfile)
   let caller ← plCaller schemaSource transactionPath
   let instance? := caller.toOption >>= fun ctx =>
-    (RoutineContract.invocationRoutine definition ctx.routineInvocationTypes (RoutineContract.arrayPolymorphic definition)).toOption
-  let outputFields : List (String × Lean.Json) := match instance? >>= RoutineContract.outputColumns? with
+    (RoutineContract.invocationRoutine definition ctx.routineInvocationTypes (RoutineContract.arrayPolymorphic definition) ctx.enumInvocation).toOption
+  let columns? := instance? >>= fun r =>
+    caller.toOption >>= fun ctx => RoutineContract.resultColumnsAt? catalog ctx r
+  let outputFields : List (String × Lean.Json) := match columns? with
     | some (first :: rest) => [("routineOutputColumns", toJson ((first :: rest).map contractColumnJson))]
     | _ => []
   let behavior := if definition.properties.isEmpty then none else (RoutineContract.functionBehavior definition).toOption
@@ -2245,7 +2695,7 @@ private def reportBuiltinRoutine (level : Assurance.Level) (profile : SelectCont
     | .security _ | .parallelSafety _ | .cost _ | .rows _ | .leakproof _ => true | _ => false
   let outputFields := outputFields ++ (if extraProperties then behavior.toList.flatMap fun b =>
     [("securityDefiner",toJson b.securityDefiner),("parallelSafety",toJson b.parallelSafety),
-     ("plannerCost",toJson b.cost),("plannerRows",toJson b.rows)] else [])
+     ("plannerCost",.num ⟨b.cost,b.costScale⟩),("plannerRows",.num ⟨b.rows,b.rowsScale⟩)] else [])
   let outputFields := outputFields ++ (if definition.defaults.isEmpty then [] else
     [("defaultArgumentPositions", toJson (definition.defaults.map fun (i,_) => i+1))])
   let outputFields := outputFields ++ (match RoutineContract.variadicElement definition with
@@ -2254,7 +2704,10 @@ private def reportBuiltinRoutine (level : Assurance.Level) (profile : SelectCont
   let rowConditions : List String := match definition.result with
     | .scalar ⟨.named schema "record",[]⟩ | .setOf ⟨.named schema "record",[]⟩ =>
       if (RoutineContract.outputArgs definition).isEmpty && (schema.isNone || schema == some "pg_catalog") then
-        ["A caller-supplied descriptor for anonymous record output must match the returned column types and modifiers."] else []
+        if RoutineContract.anonymousSqlRecord definition then
+          ["Anonymous SQL record results use the supplied descriptor. Each projected column needs an assignment cast. Invocation can still fail on values or type modifiers."]
+        else ["A caller-supplied descriptor for anonymous record output must match the returned column types and modifiers."]
+      else []
     | _ => []
   if parametersPresent then
     return ← report level "unsupported" none
@@ -2262,14 +2715,23 @@ private def reportBuiltinRoutine (level : Assurance.Level) (profile : SelectCont
       (profileName := statementProfile)
   let .ok site := RoutineContract.decodeTriggerSite schemaSource
     | return ← report level bad none (some ⟨"environment.triggerInvocation", "Expected trigger invocation metadata"⟩) (profileName := statementProfile)
-  let checkSite : Except SelectContract.Failure Unit := do
+  let checkedSite : Except SelectContract.Failure (List (String × Lean.Json)) := do
     let ctx ← caller
     if let some firing := site then
-      let _ ← RoutineContract.checkTrigger profile catalog definition firing fuel ctx
-      pure ()
-  let outputFields := outputFields ++ (if site.isSome then [("triggerInvocationChecked",toJson true)] else [])
+      let certificate ← RoutineContract.checkTrigger profile catalog definition firing fuel ctx
+      return PLpgSQL.TriggerSite.projectedFields certificate
+    return []
+  let checkSite := checkedSite.map (fun _ => ())
+  let outputFields := outputFields ++ (if site.isSome then [("triggerInvocationChecked",toJson true)] else []) ++
+    checkedSite.toOption.getD []
+  let rowConditions := rowConditions ++ (if (match definition.body with
+      | .quotedCommands cmds => RoutineContract.tablePlan cmds
+      | _ => false) then [
+    "The catalog is the complete public namespace of independent ordinary tables at entry. DDL privileges, absence of other name conflicts and dependencies, and a stable starting catalog for a single invocation are assumed. Queries bind before table changes."] else [])
   let rowConditions := rowConditions ++ (if RoutineContract.hasPolySignature definition then [
     "Polymorphic body validity is specific to this invocation. The caller supplies the actual input OIDs for the selected declaration and the built-in pg_catalog type identities."] else [])
+  let rowConditions := rowConditions ++ (if behavior.any (·.leakproof) then [
+    "LEAKPROOF requires a superuser at creation. The declared property is an external assertion."] else [])
   let rowConditions := rowConditions ++ (if behavior.isSome then [
     "Volatility is the declaration supplied by the author. Nonvolatile execution uses PostgreSQL's read-only snapshot and SQL-command rules. Actual argument nullness determines whether a STRICT function runs, returns NULL or produces an empty set."] else [])
   let rowConditions := rowConditions ++ (if site.isSome then [
@@ -2297,6 +2759,447 @@ private def reportBuiltinRoutine (level : Assurance.Level) (profile : SelectCont
   let body : Except SelectContract.Failure Unit := do
     let ctx ← caller
     if site.isSome then checkSite else (RoutineContract.check profile catalog definition fuel ctx).map (fun _ => ())
+  -- An actual firing is opt-in. A descriptor checks the whole body,
+  -- whereas the firing follows only reached commands on these images.
+  let deferredPlan := match body with
+    | .error (.invalid d) => d.code == "relation_binding"
+    | .error (.inconclusive _) => false
+    | _ => true
+  if deferredPlan && caller.isOk && !parametersPresent && transactionPath.isNone && registered.isNone &&
+      profile == .basicV37 && fuel == 1024 && sourceDefinition == definition then
+    if let some firing := site then
+      if let .ok doc := Lean.Json.parse schemaSource then
+        if ["triggerDepth","triggerBinding","triggerImages"].all (fun k => (doc.getObjVal? k).isOk) then
+          if let some program := PLpgSQL.TriggerTransfer.certify definition then
+            let some proof := PLpgSQL.TriggerTransfer.instantiate? program catalog firing doc
+              | return ← report level "unsupported" none
+                  (some ⟨"plpgsql_trigger_transfer","The supplied binding, images or reached commands do not establish this firing"⟩)
+                  (profileName := statementProfile)
+            let (status,reason) := match body with
+              | .ok _ => ("valid",none)
+              | .error (.invalid d) => ("invalid",some d.code)
+              | .error (.unsupported d) => ("unsupported",some d.code)
+              | .error (.inconclusive d) => ("inconclusive",some d.code)
+            let fields := [("triggerTransfer",proof.report status reason)] ++ outputFields
+            let conditions := PLpgSQL.TriggerTransfer.conditions
+            if let some issue := proof.issue then
+              return ← report level bad none (some issue) (profileName := statementProfile)
+                (externalConditions := conditions) (extraFields := fields)
+            return ← report level good (some []) none false (some []) statementProfile conditions
+              (extraFields := fields)
+  if let .error (.invalid prior) := body then
+    if prior.code == "relation_binding" && caller.isOk && !parametersPresent &&
+        transactionPath.isNone && registered.isNone && profile == .basicV37 &&
+        fuel == 1024 && sourceDefinition == definition then
+      if let some firing := site then
+        if let .ok doc := Lean.Json.parse schemaSource then
+          if (doc.getObjVal? "triggerImages").isOk then
+            let some proof := PLpgSQL.TriggerBranch.check? catalog definition firing doc
+              | return ← report level "unsupported" none
+                  (some ⟨"plpgsql_trigger_images","The supplied firing does not determine the first reached command"⟩)
+                  (profileName := statementProfile)
+            let fields := [("controlStage",toJson "trigger-firing"), ("controlRule",toJson "trigger-images"),
+              ("triggerOid",toJson proof.binding.triggerOid),
+              ("wholeBodyDiagnostic",Lean.Json.mkObj [("code",toJson prior.code),("message",toJson prior.message)])] ++ outputFields
+            let conditions := ["The installed trigger fires on the declared ordinary table with these exact OLD and NEW values. The attributes are ordinary, live and writable, with stock operators and deterministic text equality.",
+              "Every absent target is missing from all visible schemas, including any temporary namespace. No prior plan, hooks or concurrent changes intervene. This result covers only the supplied firing."]
+            match proof.result with
+            | .failed target =>
+              return ← report level bad none (some ⟨"postgresql.42P01",s!"The reached mutation target {target} is absent"⟩)
+                (profileName := statementProfile) (externalConditions := conditions)
+                (extraFields := [("ifCondition",toJson true),("missingTarget",toJson target)] ++ fields)
+            | .returned image condition =>
+              return ← report level good (some []) none false (some []) statementProfile conditions
+                (extraFields := [("ifCondition",toJson condition),("returnedImage",toJson image)] ++ fields)
+  -- Only refine an existing success or a deferred property. An explicit
+  -- language catalog is consulted after a successful registration.
+  if let .error (.unsupported issue) := body then
+    if issue.code == "routine_property" && site.isNone && profile == .basicV37 &&
+        transactionPath.isNone && fuel == 1024 && sourceDefinition == definition then
+      if let some state := activeSettings then
+        if let .ok ctx := caller then
+          if let some denied := RoutineContract.LocalSettings.denied? definition catalog ctx state then
+            return ← report level bad none (some denied.issue) (profileName := statementProfile)
+              (externalConditions := RoutineContract.LocalSettings.conditions)
+              (extraFields := denied.fields)
+  let settingFields : Option (List (String × Lean.Json)) := do
+    guard (site.isNone && profile == .basicV37 && transactionPath.isNone && fuel == 1024 &&
+      sourceDefinition == definition && definition.properties.any (fun p => p matches .config _))
+    match body with
+    | .ok _ => pure ()
+    | .error (.unsupported d) => guard (d.code == "routine_property")
+    | _ => none
+    let supplied ← (LanguageRoutineContract.decode schemaSource).toOption
+    guard (supplied == activeSettings)
+    let cert ← RoutineContract.LocalSettings.check? definition catalog (← caller.toOption) activeSettings
+    let stage := if definition.body matches .plpgsql _ then "plpgsql-body" else "sql-body"
+    return ("stage",toJson stage) :: cert.fields
+  let outputFields := outputFields ++ settingFields.getD []
+  let rowConditions := rowConditions ++ (if settingFields.isSome then RoutineContract.LocalSettings.conditions else [])
+  let body := if settingFields.isSome then (.ok () : Except SelectContract.Failure Unit) else body
+  if let .error (.unsupported d) := body then
+    if d.code == "routine_property" && site.isNone && !parametersPresent &&
+        profile == .basicV37 && transactionPath.isNone && fuel == 1024 &&
+        registered.isNone && activeSettings.isNone && sourceDefinition == definition then
+      if let .ok ctx := caller then
+        if let some argument := RoutineContract.SettingStack.argument? definition schemaSource then
+          if let some cert := RoutineContract.SettingStack.check? definition catalog ctx then
+            let facts := rowConditions ++ RoutineContract.SettingStack.conditions
+            let details := cert.fields argument ++ outputFields
+            if RoutineContract.SettingStack.zero cert.plan.divide argument then
+              return ← report level bad none (some ⟨"postgresql.22012","Division by zero during the supplied call"⟩)
+                (profileName := statementProfile) (externalConditions := facts) (extraFields := details)
+            return ← report level good (some []) none false (some []) statementProfile facts (extraFields := details)
+    if d.code == "routine_utility_execution" && site.isNone && !parametersPresent &&
+        profile == .basicV37 && transactionPath.isNone && fuel == 1024 then
+      if registered.isNone && sourceDefinition == definition then
+        if let some cert := RoutineContract.MembershipExecution.check? definition schemaSource then
+          let conditions := RoutineContract.MembershipExecution.conditions
+          match cert.trace.result with
+          | .error diagnostic =>
+            let issue := RoutineContract.MembershipExecution.nativeIssue diagnostic
+            return ← report level bad none (some issue) (profileName := statementProfile)
+              (externalConditions := conditions) (extraFields := cert.fields)
+          | .ok _ =>
+            return ← report level good (some []) none false (some []) statementProfile conditions
+              (extraFields := cert.fields ++ outputFields)
+      if let .ok ctx := caller then
+        if let some s := ctx.settings then
+          if let some _ := RoutineContract.SessionExecution.missingResult? definition then
+            return ← report level bad none (some ⟨"postgresql.42P13","A session command cannot supply a scalar SQL function result"⟩)
+              (profileName := statementProfile)
+              (externalConditions := ["The SQL validator is enabled and signature and namespace checks succeeded."])
+              (extraFields := [("stage",toJson "sql-body"),("failurePhase",toJson "validation")])
+          if let some cert := RoutineContract.SessionExecution.check? definition .supplied s then
+            return ← reportSessionBody level cert
+    if d.code == "routine_signature" && site.isNone && profile == .basicV37 &&
+        transactionPath.isNone && registered.isNone && fuel == 1024 then
+      if let .ok ctx := caller then
+        if ctx.registry.isNone && ctx.routineInvocationTypes.isNone && ctx.enumInvocation.isNone then
+          if let some cert := RoutineContract.CompositeArguments.check? false (catalog ++ ctx.compositeTypes) definition then
+            let assumes := RoutineContract.CompositeArguments.conditions ++ rowConditions
+            if !cert.accepted then
+              return ← report level bad none (some ⟨"postgresql.42P13","The projection cannot be assigned to the declared result type"⟩)
+                (profileName := statementProfile) (externalConditions := assumes) (extraFields := cert.report)
+            return ← report level good (some []) none false (some []) statementProfile assumes
+              (extraFields := cert.report ++ outputFields)
+  -- A polymorphic declaration can register before a concrete SQL-language
+  -- body is analyzed. Refine only the corresponding call-time failures.
+  let invocationFailure := match body with
+    | .error (.invalid d) => d.code == "parameter_binding" || d.code == "column_binding"
+    | .error (.unsupported d) => d.code == "cast_type"
+    | _ => false
+  if let .error (.unsupported d) := body then
+    if ["function_signature","named_function_signature","call_overload","call_coercion",
+        "function_binding","call_named_overload","call_named_variadic"].contains d.code &&
+        site.isNone && profile == .basicV37 && catalog.isEmpty && !parametersPresent &&
+        transactionPath.isNone && registered.isNone && fuel == 1024 then
+      if let some proof := SuppliedCall.body? schemaSource definition then
+        let conditions := SuppliedCall.conditions proof.analysis.snapshot
+        let fields := ("stage",toJson "sql-body") :: outputFields
+        if let some code := proof.error then
+          return ← report level bad none (some ⟨"postgresql." ++ code,SuppliedCall.message code⟩)
+            (profileName := statementProfile) (externalConditions := conditions) (extraFields := fields)
+        return ← report level good (some []) none false (some []) statementProfile conditions (extraFields := fields)
+  if invocationFailure && site.isNone && profile == .basicV37 && catalog.isEmpty &&
+      !parametersPresent && transactionPath.isNone && registered.isNone && fuel == 1024 then
+    if let .ok ctx := caller then
+      if let some actual := ctx.routineInvocationTypes then
+        if let some p := RoutineContract.InformationSQL.invalidCall? definition actual schemaSource then
+          let reason := match p.error with
+            | .parameter => "Parameter number exceeds the fixed SQL routine input count"
+            | .field => "The subscript references an unbound column or SQL routine argument"
+            | .overload => "No pg_catalog function or operator accepts the supplied text operands"
+            | .incompatible => "Incompatible SQL expression types"
+          return ← report level bad none (some ⟨"postgresql." ++ p.error.code,reason⟩)
+            (profileName := statementProfile)
+            (externalConditions := RoutineContract.InformationSQL.invalidConditions)
+            (extraFields := [("stage",toJson "sql-body"),("sqlBodyFailure",p.report)])
+  if let .error (.unsupported d) := body then
+    if ["whole_row_function","whole_row_reference","system_column","relation_source","routine_signature"].contains d.code &&
+        site.isNone && !parametersPresent && transactionPath.isNone && registered.isNone &&
+        definition == sourceDefinition && caller.isOk && ordinaryTablesOnly schemaSource then
+      if let some proof := SystemAttributeContract.functionBody? fuel profile catalog definition then
+        let conditions := physicalConditions ++ [
+          "The built-in SQL language is installed, the creation schema and signature are available, and the caller has the required privileges. Only the SQL body and result conversion are checked."]
+        let fields := [("stage",toJson "sql-body"),("baseTableProjection",toJson true)] ++ outputFields
+        if let some err := proof.error then
+          let reason := if err == "42703" then "The JOIN row has no such unqualified system column"
+            else if err == "42P02" then "The SQL function has no such positional argument"
+            else if err == "22P02" then "Invalid input syntax for type boolean"
+            else if err == "42804" then "WHERE requires a Boolean expression"
+            else "The projected columns do not match the declared SQL function result"
+          return ← report level bad none (some ⟨"postgresql." ++ err,reason⟩)
+            (profileName := statementProfile) (externalConditions := conditions) (extraFields := fields)
+        return ← report level good (some []) none false (some []) statementProfile conditions (extraFields := fields)
+    if d.code == "whole_row_function" && site.isNone && !parametersPresent &&
+        transactionPath.isNone && profile == .basicV37 && registered.isNone then
+      if let .ok ctx := caller then
+        if let some proof := RoutineContract.AliasProjection.resolve? profile catalog ctx definition fuel then
+          let condition := rowConditions ++ [
+            "The complete public function registry and ordinary, noninherited tables are visible after stock pg_catalog. No custom cast converts their row types.",
+            "Whole-row lookup uses the supplied stored signature. Routine availability, access and execution are external."]
+          let fields := [("argumentQualifier",toJson definition.name),("qualifiedField",toJson proof.field),
+            ("qualifiedBinding",toJson proof.selection.label)] ++ outputFields
+          match proof.verdict with
+          | .valid =>
+            return ← report level good (some []) none false (some []) statementProfile condition (extraFields := fields)
+          | .missing =>
+            return ← report level bad none (some ⟨"postgresql.42703","No such column, applicable whole-row function or SQL argument"⟩)
+              (profileName := statementProfile) (externalConditions := condition) (extraFields := fields)
+          | .wrongResult =>
+            return ← report level bad none (some ⟨"postgresql.42P13","The selected whole-row function result cannot be assigned to the declared SQL function result"⟩)
+              (profileName := statementProfile) (externalConditions := condition) (extraFields := fields)
+        if let some proof := RoutineContract.AliasProjection.check? profile catalog ctx definition fuel then
+          let condition := rowConditions ++ [
+            "The visible function registry is complete for function-on-row notation on this ordinary table, including any applicable built-ins, and the alias is the routine name."]
+          let fields := ("argumentQualifier",toJson definition.name) :: outputFields
+          if proof.accepted then
+            return ← report level good (some []) none false (some []) statementProfile condition (extraFields := fields)
+          return ← report level bad none (some ⟨"postgresql.42703","No such column, whole-row function or SQL argument"⟩)
+            (profileName := statementProfile) (externalConditions := condition) (extraFields := fields)
+    if ["plpgsql_raise_dynamic_code","plpgsql_raise_nullable"].contains d.code &&
+        site.isNone && !parametersPresent && transactionPath.isNone && profile == .basicV37 &&
+        registered.isNone then
+      if let .ok ctx := caller then
+        if let some proof := PLpgSQL.RaiseInvocation.check? profile catalog ctx definition schemaSource fuel then
+          let condition := rowConditions ++ [
+            "At the first RAISE, routineInvocationArguments gives the evaluated text inputs in declaration order. A well-formed RAISE EXCEPTION still raises an error when executed."]
+          let fields := [("stage",toJson "plpgsql-body"),("raiseSeverity",toJson proof.site.severity.keyword),
+            ("raiseOptions",toJson (proof.site.options.map (·.1.keyword)))] ++ outputFields
+          if let some issue := proof.issue then
+            return ← report level bad none (some issue.diagnostic)
+              (profileName := statementProfile) (externalConditions := condition) (extraFields := fields)
+          return ← report level good (some []) none false (some []) statementProfile condition (extraFields := fields)
+    if d.code == "nonvolatile_function_body" && site.isNone && !parametersPresent &&
+        transactionPath.isNone && profile == .basicV37 && registered.isNone then
+      if let .ok ctx := caller then
+        let nulls ← match RoutineContract.ReadOnly.decode schemaSource definition.arguments.length with
+          | .ok flags => pure flags
+          | .error _ =>
+            return ← report level bad none (some ⟨"environment.routineInvocationNulls","Expected one Boolean null flag per input"⟩)
+              (profileName := statementProfile)
+        let some nulls := PLpgSQL.CommandArguments.callNulls definition.arguments schemaSource nulls |
+          return ← report level bad none (some ⟨"environment.routineInvocationArguments",
+            "Expected evaluated arguments matching the declared input types and any supplied null flags"⟩)
+            (profileName := statementProfile)
+        if let some proof := RoutineContract.ReadOnly.check? profile catalog definition ctx nulls fuel then
+          let condition := rowConditions ++ [
+            "The selected routine uses stock read-only execution rules and independent ordinary tables. Arguments have already been evaluated. SQL NULL is recorded by a true routineInvocationNulls flag or a null routineInvocationArguments entry."]
+          let fields := [("readOnlyOperation", toJson proof.action.label)] ++ outputFields
+          match proof.result with
+          | .blocked =>
+            return ← report level bad none (some ⟨"postgresql.0A000","A nonvolatile function cannot execute this write or row lock"⟩)
+              (profileName := statementProfile) (externalConditions := condition)
+              (extraFields := ("routineBodySkipped",toJson false) :: fields)
+          | .conditional =>
+            return ← report level "unsupported" none (some d) (profileName := statementProfile)
+              (externalConditions := condition)
+              (extraFields := ("strictCallOutcomes",Lean.Json.mkObj
+                [("anyNull",toJson "returns-null"),("allPresent",toJson (if proof.action == .unusedCTE then "read" else "postgresql.0A000"))]) :: fields)
+          | .skipped | .read =>
+            return ← report level good (some []) none false (some []) statementProfile condition
+              (extraFields := ("routineBodySkipped",toJson (proof.result == .skipped)) :: fields)
+    if ["plpgsql_assignment_cast","plpgsql_subscript_bound"].contains d.code &&
+        site.isNone && caller.isOk && !parametersPresent && transactionPath.isNone &&
+        profile == .basicV37 && fuel == 1024 && registered.isNone &&
+        PLpgSQL.LocalValue.tablesOnly schemaSource then
+      if let some proof := PLpgSQL.LocalValue.firstFailure? definition then
+        if proof.site.reason == d.code then
+          return ← report level bad none (some proof.site.diagnostic) (profileName := statementProfile)
+            (externalConditions := ["First call of the selected zero-input PL/pgSQL function using stock type input, assignment and subscript coercions. Registration is checked separately."])
+            (extraFields := [("localValueRule",toJson proof.site.rule)])
+    if site.isNone && !parametersPresent && transactionPath.isNone && registered.isNone &&
+        profile == .basicV37 && fuel == 1024 &&
+        ["plpgsql_record_assignment","plpgsql_expression","plpgsql_query_null","plpgsql_nullable_value",
+         "plpgsql_query_width","plpgsql_into_width"].contains d.code then
+      if let .ok ctx := caller then
+        if let some proof := PLpgSQL.AssignmentEntry.check? catalog ctx schemaSource definition then
+          let fields := [("assignmentEntry",Lean.Json.mkObj proof.plan.shape.fields)]
+          let conditions := rowConditions ++ proof.plan.shape.conditions
+          if let some state := proof.code then
+            return ← report level bad none (some ⟨"postgresql." ++ state,
+              PLpgSQL.AssignmentEntry.message state⟩) (profileName := statementProfile)
+              (externalConditions := conditions) (extraFields := fields)
+          return ← report level good (some []) none false (some []) statementProfile
+            conditions (extraFields := fields ++ outputFields)
+    if site.isNone && !parametersPresent && transactionPath.isNone && registered.isNone &&
+        profile == .basicV37 && fuel == 1024 && sourceDefinition == definition && catalog.isEmpty &&
+        ["plpgsql_assignment_cast","plpgsql_return_record","plpgsql_record_assignment","function_signature"].contains d.code then
+      if let .ok ctx := caller then
+        if let some proof := PLpgSQL.ConcreteEntry.check? schemaSource ctx definition d.code then
+          let fields := [("concreteInvocation",proof.report)]
+          if let some issue := proof.issue then
+            return ← report level bad none (some issue) (profileName := statementProfile)
+              (externalConditions := proof.conditions) (extraFields := fields)
+          return ← report level good (some []) none false (some []) statementProfile proof.conditions
+            (extraFields := fields ++ outputFields)
+    if caller.isOk && !parametersPresent && transactionPath.isNone && registered.isNone &&
+        profile == .basicV37 && fuel == 1024 &&
+        ["plpgsql_label_shadow","routine_plpgsql_fallthrough","trigger_invocation_context",
+         "plpgsql_assignment_cast","plpgsql_query_null","plpgsql_expression"].contains d.code then
+      if let some witness := PLpgSQL.ControlEntry.check? catalog definition site schemaSource then
+        let result := witness.result
+        if result.reason == d.code then
+          if let some issue := result.issue then
+            return ← report level bad none (some issue) (profileName := statementProfile)
+              (externalConditions := result.conditions) (extraFields := result.fields)
+          return ← report level good (some []) none false (some []) statementProfile
+            result.conditions (extraFields := result.fields ++ outputFields)
+    if ["plpgsql_field_assignment","plpgsql_expression","pg_scalar_operands","cast_type",
+        "routine_plpgsql_fallthrough","plpgsql_assignment_cast","plpgsql_dynamic_sql"].contains d.code && site.isNone && caller.isOk &&
+        !parametersPresent && transactionPath.isNone && registered.isNone && profile == .basicV37 &&
+        fuel == 1024 && sourceDefinition == definition && PLpgSQL.LocalValue.tablesOnly schemaSource then
+      if let some projected := PLpgSQL.TriggerSite.projection? definition then
+        return ← report level "unsupported" none (some d) (profileName := statementProfile)
+          (extraFields := [("staticContract",projected.report)])
+      if let some program := PLpgSQL.TriggerTransfer.certify definition then
+        return ← report level "unsupported" none (some d) (profileName := statementProfile)
+          (extraFields := [("staticContract",program.report)])
+    if caller.isOk && !parametersPresent && transactionPath.isNone && registered.isNone &&
+        profile == .basicV37 && fuel == 1024 && sourceDefinition == definition && site.isSome then
+      if let some firing := site then
+        if let .ok doc := Lean.Json.parse schemaSource then
+          if d.code == "plpgsql_assignment_cast" then
+            if let some proof := PLpgSQL.TriggerSite.check? catalog definition firing doc then
+              let outcome := proof.val
+              if outcome matches .conditional _ then
+                return ← report level "unsupported" none (some d) (profileName := statementProfile)
+                  (extraFields := outcome.fields)
+              let conditions := PLpgSQL.TriggerSite.conditions
+              if let some issue := outcome.issue then
+                return ← report level bad none (some issue) (profileName := statementProfile)
+                  (externalConditions := conditions) (extraFields := outcome.fields ++ outputFields)
+              return ← report level good (some []) none false (some []) statementProfile
+                conditions (extraFields := outcome.fields ++ outputFields)
+          if d.code == "routine_plpgsql_fallthrough" then
+            if let some path := PLpgSQL.TriggerSite.path? catalog definition firing doc then
+              let conditions := ["The installed trigger fires at the supplied event, timing and level on the stated ordinary table, under stock text comparison and no conflicting objects or hooks."]
+              if !path.returned then
+                return ← report level bad none (some ⟨"postgresql.2F005","The supplied firing reaches the end of the trigger function"⟩)
+                  (profileName := statementProfile) (externalConditions := conditions) (extraFields := path.fields ++ outputFields)
+              return ← report level good (some []) none false (some []) statementProfile
+                conditions (extraFields := path.fields ++ outputFields)
+    if d.code == "routine_plpgsql_fallthrough" && site.isNone && !parametersPresent &&
+        profile == .basicV37 && transactionPath.isNone && registered.isNone && fuel == 1024 then
+      if let .ok ctx := caller then
+        if let some call := PLpgSQL.InvocationFlow.check? definition schemaSource catalog ctx then
+          if let some issue := call.result.issue then
+            return ← report level bad none (some issue) (profileName := statementProfile)
+              (externalConditions := PLpgSQL.InvocationFlow.conditions) (extraFields := call.fields)
+          return ← report level good (some []) none false (some []) statementProfile
+            PLpgSQL.InvocationFlow.conditions (extraFields := call.fields ++ outputFields)
+    if ["routine_plpgsql_fallthrough","plpgsql_query_shape"].contains d.code && site.isNone &&
+        profile == .basicV37 && catalog.isEmpty && transactionPath.isNone && fuel == 1024 &&
+        registered.isNone && sourceDefinition == definition then
+      if let some cert := PLpgSQL.ScalarQueries.check? definition (some schemaSource) then
+        return ← report level bad none (some cert.result.diagnostic) (profileName := statementProfile)
+          (externalConditions := PLpgSQL.ScalarQueries.conditions) (extraFields := cert.fields)
+    if d.code == "cast_type" && site.isNone && profile == .basicV37 && catalog.isEmpty &&
+        transactionPath.isNone && registered.isNone && fuel == 1024 then
+      if let .ok ctx := caller then
+        if ctx.registry.isNone && ctx.enumInvocation.isNone then
+          if let some ts := ctx.routineInvocationTypes then
+            if let some _ := RoutineContract.InformationSQL.textCall? definition ts then
+              return ← report level good (some []) none false (some []) statementProfile
+                (rowConditions ++ ["Only the selected input vector is checked. Explicit pg_catalog.text casts and overloaded operators use stock implementations and compatible collations. Value conversion and display settings remain external."])
+                (extraFields := [("stage",toJson "sql-body"),("sqlBodyResultTypes",toJson ["text"])] ++ outputFields)
+    if d.code == "function_signature" && site.isNone && profile == .basicV37 && catalog.isEmpty &&
+        transactionPath.isNone && registered.isNone && fuel == 1024 then
+      if let .ok _ := caller then
+        if let some proof := RoutineContract.Invocation.Temporary.supplied? definition schemaSource then
+          return ← report level good (some []) none false (some []) statementProfile
+            RoutineContract.Invocation.Temporary.suppliedConditions
+            (extraFields := ("temporaryImage",proof.report) :: outputFields)
+    if d.code == "function_signature" && site.isNone && caller.isOk &&
+        catalog.isEmpty && !parametersPresent && transactionPath.isNone && profile == .basicV37 then
+      if let some boundSource := PLpgSQL.CommandArguments.commandSource definition.arguments schemaSource then
+        if let some c := PLpgSQL.CollationInspection.check? profile definition boundSource fuel then
+          let fields := c.fields.map fun a => Lean.Json.mkObj
+            [("attnum",toJson a.number),("name",toJson a.name),("type",toJson (contractSqlTypeName a.type)),
+             ("collation",toJson (a.collation.map CollationId.label))]
+          return ← report level good (some []) none false (some []) statementProfile
+            (PLpgSQL.CollationInspection.conditions ++ [plExecutionConditions] ++ rowConditions)
+            (extraFields := [("dynamicCommandBinding",toJson "collation-inspection"),
+              ("preparedName",toJson c.shape.frame.planName),("temporaryViewName",toJson c.shape.frame.viewName),
+              ("viewAttributes",toJson fields)] ++ outputFields)
+        if let some c := PLpgSQL.CollationInspection.handled? profile definition boundSource fuel then
+          let (prep,view) := c.phase.codes
+          let caught := Lean.Json.mkObj [("prepare",toJson prep),("view",toJson view),("columns",Lean.Json.null)]
+          return ← report level good (some []) none false (some []) statementProfile
+            (PLpgSQL.CollationInspection.caughtConditions ++ [plExecutionConditions] ++ rowConditions)
+            (extraFields := [("dynamicCommandBinding",toJson "collation-inspection"),
+              ("preparedName",toJson c.shape.frame.planName),("temporaryViewName",toJson c.shape.frame.viewName),
+              ("caughtCommand",caught)] ++ outputFields)
+    if d.code == "plpgsql_dynamic_sql" && site.isNone then
+      if let .ok ctx := caller then
+        if let some boundSource := PLpgSQL.CommandArguments.commandSource definition.arguments schemaSource then
+          let mode := if boundSource == schemaSource then "argument" else "invocation"
+          if catalog.isEmpty && !parametersPresent && transactionPath.isNone && profile == .basicV37 then
+            let assumptions := ["The supplied text and optional second argument are the complete non-null invocation inputs. Stock PL/pgSQL and SQL resolution with a fresh temporary schema and empty prepared statement registry.",
+              "Default search path, unshadowed system views and built-ins, temporary object privileges and no intervening catalog changes. Session cleanup is checked on the normal path. Planner, data and runtime exceptions are external.",
+              plExecutionConditions]
+            if let some c := PLpgSQL.SessionCommand.check? profile definition boundSource fuel then
+              return ← report level good (some []) none false (some []) statementProfile
+                (assumptions ++ rowConditions)
+                (extraFields := [("dynamicCommandBinding",toJson "prepared-statement"),
+                  ("preparedName",toJson c.plan.definition.name),("checksExecute",toJson c.plan.executes),
+                  ("checksExplain",toJson c.plan.explains)] ++ outputFields)
+            if let some c := PLpgSQL.SessionCommand.checkView? profile definition boundSource fuel then
+              return ← report level good (some []) none false (some []) statementProfile
+                (assumptions ++ rowConditions)
+                (extraFields := [("dynamicCommandBinding",toJson "temporary-view"),
+                  ("temporaryViewName",toJson c.view.name),("viewColumnCount",toJson c.created.output.length)] ++ outputFields)
+          if let some proof := PLpgSQL.CommandBinding.check? profile catalog ctx definition boundSource fuel then
+            let (binding,condition) := match proof.binding.input with
+              | some _ => (mode, "The supplied text equals the sole non-null argument at entry.")
+              | none => ("initializer", "The first command reads a literal text initializer or uses stock pg_catalog.format with one %s and a literal integer initializer. No other function shadows format.")
+            let initial := if proof.binding.initial then
+                ["Fresh PostgreSQL 16.15 stock catalogs with no event triggers, no foreign tables, bootstrap access and default search path."]
+              else []
+            return ← report level good (some []) none false (some []) statementProfile
+              ([condition, "Stock built-ins and operator resolution, the supplied table catalog, default PL/pgSQL name resolution and no shadowing by extra objects. Only static analysis of the bound command and body is checked.",
+                plExecutionConditions] ++ initial ++ rowConditions)
+              (extraFields := ("dynamicCommandBinding",toJson binding) :: outputFields)
+          if let some failure := PLpgSQL.CommandBinding.refute? profile catalog ctx definition boundSource fuel then
+            return ← report level bad none (some ⟨"postgresql." ++ failure.sqlstate,failure.reason.message⟩)
+              (profileName := statementProfile)
+              (externalConditions := ["At entry the argument equals the supplied text. The body contains one unhandled RETURN QUERY EXECUTE with no USING values."])
+              (extraFields := [("dynamicCommandBinding",toJson mode)])
+        if let some failure := PLpgSQL.CommandArguments.formatFailure? definition schemaSource then
+          let tag := if definition.arguments.isEmpty then "locals" else "invocation"
+          return ← report level bad none (some failure.issue.issue) (profileName := statementProfile)
+            (externalConditions := boundCommandConditions)
+            (extraFields := [("dynamicCommandBinding",toJson tag),("failurePhase",toJson "format")])
+        if let some evidence := PLpgSQL.CommandArguments.routine? profile catalog ctx definition schemaSource fuel then
+          let tag := if definition.arguments.isEmpty then "locals" else "invocation"
+          let fields := [("dynamicCommandBinding",toJson tag)]
+          if let some issue := evidence.diagnostic then
+            return ← report level bad none (some issue) (profileName := statementProfile)
+              (externalConditions := boundCommandConditions) (extraFields := fields)
+          return ← report level good (some []) none false (some []) statementProfile
+            (boundCommandConditions ++ rowConditions) (extraFields := fields ++ outputFields)
+  -- Apply catalog-specific first-use rules only after a successful
+  -- registration. A failed or deferred declaration gives no body evidence.
+  if let some state := registered then
+    if let .error (.unsupported d) := body then
+      if let .ok ctx := caller then
+        if site.isNone then
+          if let some decision := PLpgSQL.CatalogUse.decide? schemaSource state definition d.code profile catalog ctx fuel then
+            match decision with
+            | .ok condition =>
+              return ← report level good (some []) none false (some []) statementProfile
+                (condition :: rowConditions) (extraFields := outputFields)
+            | .error issue => return ← report level bad none (some issue) (profileName := statementProfile)
+        if let some facts := PLpgSQL.CatalogInvocation.decode schemaSource then
+          if let some issue := PLpgSQL.CatalogInvocation.refute? state facts ctx definition d.code then
+            return ← report level bad none (some issue) (profileName := statementProfile)
+              (extraFields := if site.isSome then [("triggerInvocationChecked",toJson true)] else [])
+          if site.isNone && ["routine_signature","routine_plpgsql_arguments","plpgsql_local_type"].contains d.code then
+            if let some _ := PLpgSQL.CatalogInvocation.check state facts ctx definition profile catalog fuel then
+              return ← report level good (some []) none false (some []) statementProfile
+                (["The supplied pg_type, pg_cast and domain constraints apply at first use with stock built-in operators and functions. Arguments, domain checks on runtime values, numeric rounding and bounds, and array dimensions are execution conditions.",
+                  plExecutionConditions] ++ rowConditions) (extraFields := outputFields)
   match body with
   | .ok _ =>
     report level good (some []) none false (some []) statementProfile
@@ -2307,28 +3210,314 @@ private def reportBuiltinRoutine (level : Assurance.Level) (profile : SelectCont
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := statementProfile)
 
 
-private def statementReport (options : Options) (level : Assurance.Level) (source : String)
-    (statement : Advanced.Statement) (schemaInput : Option String := none) : IO AssuranceReply := do
+private def reportResolvedLocal (level : Assurance.Level) (out : PLpgSQL.ResolvedLocals.Result)
+    (isInline : Bool) : IO AssuranceReply := do
+  let profile := some (if isInline then PLpgSQL.profileName else RoutineContract.profileName)
+  let fields := [("resolvedLocal",out.report isInline)]
+  if let some issue := out.issue then
+    return ← report level (if level == .declarative then "invalid" else "rejected") none (some issue)
+      (profileName := profile) (externalConditions := PLpgSQL.ResolvedLocals.conditions) (extraFields := fields)
+  report level (if level == .declarative then "valid" else "checked") (some []) none isInline (some [])
+    profile PLpgSQL.ResolvedLocals.conditions (extraFields := fields)
+
+private def reportClosedEntry (level : Assurance.Level) (out : PLpgSQL.ClosedQuery.Result)
+    (isInline : Bool) (prior : Option (Advanced.PLProgram × String) := none) : IO AssuranceReply := do
+  let profile := some (if isInline then PLpgSQL.profileName else RoutineContract.profileName)
+  -- Retain both proofs on the intersection with the earlier local-value
+  -- analysis, provided the same rule is applicable and the results agree.
+  let localEvidence := do
+    let (body,reason) ← prior
+    let localProof ← PLpgSQL.LocalValue.check? body
+    guard (localProof.val.reason == reason &&
+      localProof.val.diagnostic.map SelectContract.Diagnostic.code == out.issue.map SelectContract.Diagnostic.code)
+    return [("stage",toJson "plpgsql-body"),("localValueRule",toJson localProof.val.rule)]
+  let fields := ("closedEntry",out.report isInline) :: localEvidence.getD []
+  if let some issue := out.issue then
+    return ← report level (if level == .declarative then "invalid" else "rejected") none (some issue)
+      (profileName := profile) (externalConditions := out.conditions) (extraFields := fields)
+  report level (if level == .declarative then "valid" else "checked") (some []) none isInline (some [])
+    profile out.conditions (extraFields := fields)
+
+/-- A static command binding can be valid even when its later consumer
+fails on the supplied values. Keep that binding and its evidence intact. -/
+private def reportCursorTransfer (level : Assurance.Level) (r : Advanced.Routine)
+    (schema : String) (reply : AssuranceReply) : IO AssuranceReply := do
+  let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
+  let deferred := reply.exitCode == 3 && reason.any
+    (fun d => d == "plpgsql_dynamic_sql" || d == "plpgsql_setting")
+  let priorBinding := reply.exitCode == 0 && (reply.result.getObjVal? "dynamicCommandBinding").isOk
+  unless deferred || priorBinding do return reply
+  if deferred && (Lean.Json.parse schema).toOption == some (Lean.Json.mkObj [("tables",.arr #[])]) then
+    let some symbolic := PLpgSQL.CursorTransfer.certify r | return reply
+    return {reply with result := reply.result.setObjVal! "staticContract" symbolic.report}
+  let some entry := PLpgSQL.CursorTransfer.check? schema r | return reply
+  if priorBinding then
+    return {reply with result := reply.result.setObjVal! "cursorTransfer" entry.report}
+  let fields := [("cursorTransfer",entry.report)]
+  let profile := some RoutineContract.profileName
+  if let some issue := entry.issue then
+    return ← report level (if level == .declarative then "invalid" else "rejected") none
+      (some issue) (profileName := profile) (externalConditions := entry.obligations)
+      (extraFields := fields)
+  report level (if level == .declarative then "valid" else "checked") (some []) none false
+    (some []) profile entry.obligations (extraFields := fields)
+
+private def reportLocaleBody (level : Assurance.Level) (issue : SelectContract.Diagnostic)
+    (body : Advanced.PLProgram) (schema : String) : IO (Option AssuranceReply) := do
+  unless issue.code == "plpgsql_dynamic_sql" do return none
+  let some w := PLpgSQL.DatabaseLocale.certify body | return none
+  let profile := some PLpgSQL.profileName
+  if (Lean.Json.parse schema).toOption == some (Lean.Json.mkObj [("tables",.arr #[])]) then
+    return some (← report level "unsupported" none (some issue) (profileName := profile)
+      (extraFields := [("staticContract",w.report)]))
+  let some out := PLpgSQL.DatabaseLocale.execute? w schema | return none
+  if let some diag := out.issue then
+    return some (← report level (if level == .declarative then "invalid" else "rejected") none
+      (some diag) (profileName := profile) (externalConditions := PLpgSQL.DatabaseLocale.conditions)
+      (extraFields := out.fields))
+  return some (← report level (if level == .declarative then "valid" else "checked") (some [])
+    none false (some []) profile PLpgSQL.DatabaseLocale.conditions (extraFields := out.fields))
+
+private def reportSourceEntry (level : Assurance.Level) (r : Advanced.Routine)
+    (schema : String) (reply : AssuranceReply) : IO AssuranceReply := do
+  let .ok d := reply.result.getObjVal? "diagnostic" | return reply
+  let .ok reason := d.getObjValAs? String "code" | return reply
+  let good := if level == .declarative then "valid" else "checked"
+  let bad := if level == .declarative then "invalid" else "rejected"
+  let profile := some RoutineContract.profileName
+  if reason == "routine_signature" then
+    if let some cert := PLpgSQL.SuppliedResolution.recordCall? schema r then
+      let fields := [("concreteInvocation",cert.report)]
+      let conditions := PLpgSQL.SuppliedResolution.recordConditions
+      if let some issue := cert.issue then
+        return ← report level bad none (some issue) (profileName := profile)
+          (externalConditions := conditions) (extraFields := fields)
+      return ← report level good (some []) none false (some []) profile conditions (extraFields := fields)
+  if reason == "function_signature" then
+    if let some cert := PLpgSQL.SuppliedResolution.guardedCall? schema r then
+      let fields := [("concreteInvocation",cert.report)]
+      if let some issue := cert.issue then
+        return ← report level bad none (some issue) (profileName := profile)
+          (externalConditions := cert.conditions) (extraFields := fields)
+      return ← report level good (some []) none false (some []) profile cert.conditions (extraFields := fields)
+  if ["function_signature","plpgsql_expression","nonvolatile_function_body"].contains reason then
+    if let some cert := PLpgSQL.SuppliedResolution.absentCall? schema r then
+      let fields := [("concreteInvocation",cert.report)]
+      let conditions := PLpgSQL.SuppliedResolution.absenceConditions
+      if let some issue := cert.issue then
+        return ← report level bad none (some issue) (profileName := profile)
+          (externalConditions := conditions) (extraFields := fields)
+      return ← report level good (some []) none false (some []) profile conditions (extraFields := fields)
+  if ["plpgsql_dynamic_sql","plpgsql_setting"].contains reason then
+    if let some cert := PLpgSQL.CursorEntry.check? schema r then
+      let fields := [("dynamicInvocation",cert.report)]
+      if let some issue := cert.issue then
+        return ← report level bad none (some issue) (profileName := profile)
+          (externalConditions := cert.conditions) (extraFields := fields)
+      return ← report level good (some []) none false (some []) profile cert.conditions (extraFields := fields)
+  if reason == "cast_type" then
+    if let some cert := PLpgSQL.ResolvedLocals.explicit? schema r then
+      return ← reportResolvedLocal level cert.result false
+  if reason == "plpgsql_local_type" then
+    if let some cert := PLpgSQL.ResolvedLocals.invocation? schema r then
+      return ← reportResolvedLocal level cert.result false
+  if reason == "routine_polymorphic_invocation" then
+    if let some contract := PLpgSQL.PolymorphicEntry.report? r schema then
+      return {reply with result := reply.result.setObjVal! "staticContract" contract}
+  if let some cert := PLpgSQL.ClosedQuery.function? schema r reason then
+    return ← reportClosedEntry level cert.result false
+  if let some cert := PLpgSQL.SourceEntry.function? r schema reason then
+    if let some issue := cert.result.diagnostic then
+      return ← report level bad none (some issue) (profileName := profile)
+        (externalConditions := cert.result.conditions) (extraFields := cert.result.fields r)
+    return ← report level good (some []) none false (some []) profile cert.result.conditions
+      (extraFields := cert.result.fields r)
+  if let some cert := PLpgSQL.SourceEntry.lookup? r reason then
+    if PLpgSQL.LocalValue.tablesOnly schema then
+      return {reply with result := reply.result.setObjVal! "staticContract" cert.lookup.report}
+    if cert.lookup.bound schema then
+      return ← report level bad none (some cert.lookup.issue) (profileName := profile)
+        (externalConditions := cert.lookup.conditions)
+        (extraFields := [("controlStage","trigger-firing"),("eventTriggerBinding",cert.lookup.report)])
+  let some cert := PLpgSQL.SourceEntry.event? r reason | return reply
+  if PLpgSQL.LocalValue.tablesOnly schema then
+    return {reply with result := reply.result.setObjVal! "staticContract" cert.report}
+  let some firing := cert.firing? schema | return reply
+  let fields := [("controlStage",toJson "trigger-firing"),("eventTriggerBinding",cert.report)]
+  match firing with
+  | .matching =>
+    report level good (some []) none false (some []) profile PLpgSQL.SourceEntry.eventConditions
+      (extraFields := fields)
+  | .wrong actual _ _ =>
+    report level bad none (some ⟨"postgresql.39P03","The event helper requires a different firing context"⟩)
+      (profileName := profile) (externalConditions := PLpgSQL.SourceEntry.eventConditions)
+      (extraFields := ("actualEvent",toJson actual.name) :: fields)
+
+private def reportSourceInline (level : Assurance.Level) (outcome : PLpgSQL.SourceEntry.InlineResult) :
+    IO AssuranceReply := do
+  let profile := some PLpgSQL.profileName
+  if let some issue := outcome.diagnostic then
+    return ← report level (if level == .declarative then "invalid" else "rejected") none (some issue)
+      (profileName := profile) (externalConditions := PLpgSQL.SourceEntry.conditions) (extraFields := outcome.fields)
+  report level (if level == .declarative then "valid" else "checked") (some []) none true (some [])
+    profile PLpgSQL.SourceEntry.conditions (extraFields := outcome.fields)
+
+private def reportForeachEntry (level : Assurance.Level) (definition : Advanced.Routine)
+    (schema : String) (reply : AssuranceReply) : IO AssuranceReply := do
+    if let some w := PLpgSQL.ForeachEntry.certify definition then
+      if let .ok doc := Lean.Json.parse schema then
+        let code := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
+        if doc == Lean.Json.mkObj [("tables",.arr #[])] && reply.exitCode == 3 &&
+            code == some "routine_plpgsql_arguments" then
+          return {reply with result := reply.result.setObjVal! "staticContract" w.plan.openReport}
+        if (doc.getObjVal? "plpgsqlForeachArray").isOk &&
+            (reply.exitCode == 0 || reply.exitCode == 3) then
+          let profileName := some RoutineContract.profileName
+          let some e := (decodePLArrayInvocation schema).toOption >>= PLpgSQL.ForeachEntry.execute? w doc
+            | return ← report level "unsupported" none
+                (some ⟨"plpgsql_foreach_value","The supplied array needs matching bounds, element types and cells"⟩)
+                (profileName := profileName)
+          let fields := [("foreachInvocation",e.report)]
+          if let some state := e.trace.error then
+            return ← report level (if level == .declarative then "invalid" else "rejected") none
+              (some ⟨"postgresql." ++ state,"The supplied FOREACH stops at its first array or target error"⟩)
+              (profileName := profileName) (externalConditions := PLpgSQL.ForeachEntry.conditions)
+              (extraFields := fields)
+          return ← report level (if level == .declarative then "valid" else "checked") (some []) none
+            false (some []) profileName PLpgSQL.ForeachEntry.conditions (extraFields := fields)
+    return reply
+
+/-- A body judgment can require relations that SPI resolves on first execution.
+Preserve the direct assurance profile and report CREATE separately in scripts. -/
+private def reportUnregisteredRoutine (script : Bool) (level : Assurance.Level) (profile : SelectContract.Profile)
+    (catalog : Advanced.Catalog) (schema : String) (transaction : Option String) (hasParams : Bool)
+    (definition : Advanced.Routine) (fuel : Nat) (supplied : Bool := false) : IO AssuranceReply := do
+  let reply ← reportBuiltinRoutine level profile catalog schema transaction hasParams definition fuel
+  unless definition.body matches .plpgsql _ do return reply
+  let reply ← if supplied && catalog.isEmpty && transaction.isNone && !hasParams &&
+      fuel == 1024 && profile == .basicV37 then
+    reportForeachEntry level definition schema reply
+    else pure reply
+  let reply ← if supplied && catalog.isEmpty && reply.exitCode == 3 && transaction.isNone &&
+      !hasParams && fuel == 1024 && profile == .basicV37 then
+    reportSourceEntry level definition schema reply
+    else pure reply
+  let reply ← if supplied && catalog.isEmpty && transaction.isNone && !hasParams &&
+      fuel == 1024 && profile == .basicV37 then
+    reportCursorTransfer level definition schema reply
+    else pure reply
+  let reply ← if supplied && reply.exitCode == 3 && transaction.isNone && !hasParams &&
+      fuel == 1024 && profile == .basicV37 then do
+    let .ok diagnostic := reply.result.getObjVal? "diagnostic" | pure reply
+    let .ok reason := diagnostic.getObjValAs? String "code" | pure reply
+    let some witness := PLpgSQL.ControlEntry.closedFlow? definition schema reason | pure reply
+    let some issue := witness.outcome.diagnostic | pure reply
+    report level (if level == .declarative then "invalid" else "rejected") none (some issue)
+      (profileName := some RoutineContract.profileName)
+      (externalConditions := ["First invocation after successful installation with stock PL/pgSQL, default settings and no interfering hooks. This zero-input route reads no tables or external routines.",witness.outcome.condition])
+      (extraFields := [("controlStage","function-invocation"),("controlRule",toJson witness.outcome.rule),
+        ("entryFlow",witness.outcome.describe diagnostic)])
+    else pure reply
+  if let .ok (some _) := CallContract.decodeCreation schema then
+    return {reply with result := reply.result.setObjVal! "stage" "plpgsql-installation"}
+  let body := reply.result.setObjVal! "stage" "plpgsql-body"
+  let creation ← report level "unsupported" none (some PostgresScript.PLDefinition.missingCatalog)
+    (profileName := some LanguageRoutineContract.profileName) (extraFields := [("stage","plpgsql-creation")])
+  if script then return {creation with result := creation.result.setObjVal! "bodyAssurance" body}
+  return {reply with result := body.setObjVal! "creationAssurance" creation.result}
+
+private def reportAtomic (level : Assurance.Level) (profile : SelectContract.Profile)
+    (catalog : Advanced.Catalog) (schema : String) (transaction : Option String) (hasParams : Bool)
+    (d : Advanced.RoutineDeclaration) (steps : List (Advanced.AtomicStep Advanced.Statement))
+    (fuel : Nat) : IO AssuranceReply := do
+  let checked : Except SelectContract.Failure Advanced.Routine := do
+    let r ← StatementContract.atomicDefinition d steps
+    let state ← (LanguageRoutineContract.decode schema).mapError (SelectContract.invalid "language_routine.catalog")
+    discard <| LanguageRoutineContract.checkBuiltinAccess state r
+    return r
+  let name := some RoutineContract.profileName
+  match checked with
+  | .ok r => reportBuiltinRoutine level profile catalog schema transaction hasParams r fuel
+  | .error (.invalid e) => report level (if level == .declarative then "invalid" else "rejected") none (some e) (profileName := name)
+  | .error (.unsupported e) => report level "unsupported" none (some e) (profileName := name)
+  | .error (.inconclusive e) => report level "inconclusive" none (some e) (profileName := name)
+
+/-- A failed declaration can prevent a parameter namespace from existing.
+Successful registrations can resolve a nominal type which the standalone
+scalar expression checker cannot name. Keep creation and body distinct. -/
+private def refinePLBindings (level : Assurance.Level) (source schema : String)
+    (state : LanguageRoutineContract.State) (decl : Advanced.RoutineDeclaration)
+    (creation body : AssuranceReply) : IO AssuranceReply := do
+  let good := if level == .declarative then "valid" else "checked"
+  let bad := if level == .declarative then "invalid" else "rejected"
+  let profile := some RoutineContract.profileName
+  let diagnostic := fun (reply : AssuranceReply) =>
+    (reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+  let blocked := body.exitCode == 3 && (diagnostic body).any fun code =>
+    ["routine_signature","routine_plpgsql_arguments","routine_signature_type"].contains code
+  if creation.exitCode == 1 && blocked then
+    if let some rejection := LanguageRoutineContract.PLBindings.reject? state decl then
+      let code := "postgresql." ++ rejection.code
+      if diagnostic creation == some code then
+        return ← report level bad none (some ⟨code,"The declaration cannot bind its PL/pgSQL parameter and result types or positional aliases"⟩)
+          (profileName := profile) (extraFields := [("bindingRule","declaration-failure"),("invocationReached",toJson false)])
+  let shadow := decl.result == .voidFunction && state.closedTypes &&
+    state.types.any (fun t => t.name == "void" && t.oid != 2278)
+  let nominal := body.exitCode == 0 && state.closedTypes && state.searchPath.head? != some "pg_catalog" &&
+    decl.arguments.length == 1 && (decl.result matches .scalar _)
+  unless creation.exitCode == 0 && (blocked || shadow || nominal) do return body
+  match parsed : Advanced.parse source with
+  | .ok (.routine r) =>
+    let assumptions := LanguageRoutineContract.PLBindings.conditions
+    if let some c := LanguageRoutineContract.PLBindings.direct? source state r parsed then
+      unless blocked || c.shadowsBuiltin do return body
+      return ← report level good (some []) none false (some []) profile assumptions
+        (extraFields := LanguageRoutineContract.PLBindings.details c.registration.registration.certificate.row.result "same-input-oid")
+    if let some c := LanguageRoutineContract.PLBindings.shadow? source state r parsed then
+      if let some _ := LanguageRoutineContract.PLBindings.assignment? c schema then
+        return ← report level good (some []) none false (some []) profile assumptions
+          (extraFields := LanguageRoutineContract.PLBindings.details c.target.oid "int4-domain")
+      return ← report level "unsupported" none
+        (some ⟨"routine_domain_assignment", "The visible type named void requires its own result assignment evidence"⟩)
+        (profileName := profile) (extraFields := LanguageRoutineContract.PLBindings.details c.target.oid "shadowed-void")
+    return body
+  | _ => return body
+
+private def collatedLogical (query : Advanced.Query) : Bool :=
+  match query.body with
+  | .select s => s.items.any fun
+    | .expression (.binary op a b) _ =>
+      (op == .and || op == .or) && ((a matches .collate ..) || (b matches .collate ..))
+    | _ => false
+  | _ => false
+
+private def statementReportCore (options : Options) (level : Assurance.Level) (source : String)
+    (statement : Advanced.Statement) (schemaInput : Option String := none)
+    (reduction : Option PostgresGrammar.ReductionErrors.Failure := PostgresScript.reductionError? source) : IO AssuranceReply := do
   if options.tablespaceState.isSome && !(statement matches .tablespaceDDL _) then
-    return ⟨Lean.Json.mkObj [("status","option-error"),("message","--tablespace-state requires tablespace DDL")],2⟩
+    return optionError "--tablespace-state requires tablespace DDL"
   if options.commentState.isSome && !(statement matches .commentOn _ | .catalogObject (.comment ..)) then
-    return ⟨Lean.Json.mkObj [("status","option-error"),("message","--comment-state requires COMMENT ON")],2⟩
+    return optionError "--comment-state requires COMMENT ON"
   if options.sequenceState.isSome && !(statement matches .sequenceDDL _ | .defaultPrivileges _) then
-    return ⟨Lean.Json.mkObj [("status","option-error"),("message","--sequence-state requires sequence DDL or ALTER DEFAULT PRIVILEGES")],2⟩
+    return optionError "--sequence-state requires sequence DDL or ALTER DEFAULT PRIVILEGES"
   if options.gucState.isSome && !(statement matches .guc _) then
-    return ⟨Lean.Json.mkObj [("status","option-error"),("message","--guc-state requires a setting command")],2⟩
+    return optionError "--guc-state requires a setting command"
   if options.preparedState.isSome && level == .executable &&
-      !(statement matches .executeInto _ | .explainCommand _ (.executeInto _)) then
-    return ⟨Lean.Json.mkObj [("status","option-error"),("message","--prepared-state at the checked tier requires CREATE TABLE AS EXECUTE")],2⟩
+      !(statement matches .prepared _ | .executeInto _ | .explainCommand _ (.executeInto _)) then
+    return optionError "--prepared-state at the checked tier requires a prepared command or CREATE TABLE AS EXECUTE"
   if options.preparedState.isSome && !(statement matches .prepared _ | .executeInto _ | .explainCommand _ (.executeInto _) | .explainCommand _ (.execute ..)) then
-    return ⟨Lean.Json.mkObj [("status","option-error"),("message","--prepared-state requires PREPARE, EXECUTE or DEALLOCATE")],2⟩
-  if options.transactionState.isSome && !(statement matches .transaction _ | .twoPhase _ | .maintenance _ | .indexMaintenance _ | .systemConfig _ | .doBlock _ | .doOptions _ | .routine _ | .routineDeclaration _ | .quotedRoutine ..) then
-    return ⟨Lean.Json.mkObj [("status","option-error"),("message","--transaction-state requires a transaction, maintenance command, ALTER SYSTEM, DO block or routine")],2⟩
+    return optionError "--prepared-state requires PREPARE, EXECUTE or DEALLOCATE"
+  if options.transactionState.isSome && !(statement matches .transaction _ | .twoPhase _ | .maintenance _ | .indexMaintenance _ | .systemConfig _ | .doBlock _ | .doOptions _ | .routine _ | .routineDeclaration _ | .quotedRoutine .. | .atomicRoutine ..) then
+    return optionError "--transaction-state requires a transaction, maintenance command, ALTER SYSTEM, DO block or routine"
   if level == .syntax then
     if let .roleDDL cmd := statement then
       if let some code := RoleContract.roleAction cmd then
         return ← report level "rejected" none (some ⟨"postgresql." ++ code,"PostgreSQL role grammar action rejected the name or option"⟩)
     return ← report level "parsed"
+  let schemaSource ← match schemaInput,options.schemaFile with
+    | some raw,_ => pure raw
+    | none,some path => IO.FS.readFile path
+    | none,none => pure "{\"tables\":[]}"
   let statementProfile := match level, statement with
     | .declarative, .createTable _ | .declarative, .alterTable .. | .declarative, .dropTable .. =>
         some DDLContract.profileName
@@ -2396,14 +3585,16 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | _, .enumDDL _ => some EnumContract.profileName
     | _, .schemaElements .. => some SchemaElementContract.profileName
     | _, .createSchema _ => some SchemaContract.profileName
-    | _, .selectInto .. => some SelectIntoContract.profileName
+    | _, .misplacedInto .. | _, .selectInto .. => some SelectIntoContract.profileName
     | _, .view (.define _) => some ViewDefinitionContract.profileName
     | _, .view _ => some ViewContract.profileName
     | _, .withStatement _ => some WithContract.profileName
-    | .declarative, .guc _ => some GucContract.profileName
+    | _, .guc _ =>
+      if let .ok (some _) := SessionGucContract.decode schemaSource then some SessionGucContract.profileName
+      else some GucContract.profileName
     | _, .prepared _ => some PreparedContract.profileName
     | .declarative, .truncate _ => some TruncateContract.profileName
-    | _, .routine _ => some RoutineContract.profileName
+    | _, .routine _ | _, .atomicRoutine .. => some RoutineContract.profileName
     | _, .explainCommand .. | .declarative, .explain .. => some ExplainContract.profileName
     | .declarative, .createAssertion _ => some AssertionContract.profileName
     | _, .doBlock _ => some PLpgSQL.profileName
@@ -2411,37 +3602,108 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | .declarative, .merge _ | .declarative, .delete _ | .declarative, .update _ | .declarative, .insert _ =>
         some "sqlean-pg16-mutation-v0.1"
     | _, _ => none
-  if let some failed := PostgresScript.jsonEncodingRejection? source then
+  if let some failed := reduction then
     let bad := if level == .declarative then "invalid" else "rejected"
     return ← report level bad none (some ⟨"postgresql." ++ failed.reason.sqlstate,failed.reason.description⟩)
       (profileName := statementProfile) (extraFields := [("refutation",toJson "postgresql-raw-action"),("productionId",toJson failed.production)])
+  -- Only the default, empty catalog closes the text-search namespace.
+  if schemaInput.isNone && options.schemaFile.isNone && options.parameterTypes.isNone && options.maxDepth.isNone then
+    if let .query q := statement then
+      if let some ⟨dictionary,_,_⟩ := SelectContract.SearchObject.refute? q then
+        let object := if dictionary then "dictionary" else "configuration"
+        return ← report level (if level == .declarative then "invalid" else "rejected") none
+          (some ⟨"postgresql.42704","The text search " ++ object ++ " is absent from the stock catalog"⟩)
+          (profileName := some SelectContract.Profile.basicV37.name)
+          (externalConditions := ["Only the stock PostgreSQL 16 text search objects are visible."])
+          (extraFields := [("refutation",toJson "text-search-object")])
   if let .createAssertion a := statement then return ← reportAssertion level a
   if let some code := StatementContract.rawDefinitionError statement then
     let bad := if level == .declarative then "invalid" else "rejected"
     return ← report level bad none (some ⟨"postgresql." ++ code,"PostgreSQL rejects this definition during its grammar reductions"⟩)
       (profileName := statementProfile) (extraFields := [("refutation",toJson "postgresql-raw-action")])
-  let schemaSource ← match schemaInput,options.schemaFile with
-    | some raw,_ => pure raw
-    | none,some path => IO.FS.readFile path
-    | none,none => pure "{\"tables\":[]}"
   let catalog ← match Advanced.decodeCatalogJson schemaSource with
     | .ok catalog => pure catalog
     | .error error =>
       return ← report level (if level == .declarative then "invalid" else "rejected") none
         (some ⟨"environment.decode", error⟩) (profileName := statementProfile)
-  if level == .declarative && !(statement matches .createTable _) then
+  let heapAction := statement matches .insert .. | .update .. | .delete .. | .alterTable .. | .dropTable ..
+  let identityEdit := statement matches .relationAlteration ..
+  if (level == .declarative || (level == .executable && (heapAction || identityEdit))) && !(statement matches .createTable _) then
     match DDLContract.TableStorage.decode schemaSource with
-    | .error err => return ← report level "invalid" none (some ⟨"environment.table_storage",err⟩) (profileName := statementProfile)
+    | .error err =>
+      if level == .declarative then
+        return ← report level "invalid" none (some ⟨"environment.table_storage",err⟩) (profileName := statementProfile)
     | .ok (some st) =>
-      if DDLContract.TableStorage.blocksPlainContract st statement then
+      let blocked := DDLContract.TableStorage.blocksPlainContract st statement
+      let identity := identityEdit || (blocked && heapAction &&
+        st.stored.any (fun t => t.properties.attributes.any (·.identity.isSome)))
+      if identity && (options.parameterTypes.getD "").isEmpty then
+        if let some result ← reportIdentity? level catalog st statement schemaSource then return result
+      if blocked && (identity || level == .declarative) then
         return ← report level "unsupported" none (some ⟨"ddl.storage_sensitive_target","A mutation or dependent DDL transition for this storage snapshot needs table-specific rules"⟩)
           (profileName := statementProfile)
     | .ok none => pure ()
   let fuel := options.maxDepth.getD 1024
+  if level != .syntax && (schemaInput.isSome || options.schemaFile.isSome) &&
+      options.parameterTypes.isNone then
+    if let .query q := statement then
+      if let some cert := SuppliedWindow.check? schemaSource q fuel then
+        let name := some WindowContract.profileName
+        if cert.accepted then
+          return ← report level (if level == .declarative then "valid" else "checked")
+            (some (cert.output.map contractColumnJson)) none true
+            (some (cert.output.map (fun c => c.collation.map CollationId.label))) name
+            SuppliedWindow.conditions
+        return ← report level (if level == .declarative then "invalid" else "rejected") none
+          (some ⟨"postgresql.42803","The window key is ungrouped and the grouping columns do not determine it"⟩)
+          (profileName := name) (externalConditions := SuppliedWindow.conditions)
+          (extraFields := [("refutation",toJson "window-grouping")])
+      if let some proof := SuppliedField.check? schemaSource q fuel then
+        let name := some SuppliedField.profileName
+        if let some (binding,field) := proof.val then
+          return ← report level (if level == .declarative then "valid" else "checked")
+            (some [contractColumnJson field]) none true (some [field.collation.map CollationId.label])
+            name SuppliedField.conditions (extraFields := [("qualifiedBinding",toJson binding)])
+        return ← report level (if level == .declarative then "invalid" else "rejected") none
+          (some ⟨"postgresql.42703","No visible column or whole-row function has this name"⟩)
+          (profileName := name) (externalConditions := SuppliedField.conditions)
+          (extraFields := [("refutation",toJson "missing-qualified-field")])
+      if let some _ := SuppliedSubquery.refute? schemaSource q fuel then
+        return ← report level (if level == .declarative then "invalid" else "rejected") none
+          (some ⟨"postgresql.42703","The inner alias has no such field or visible whole-row function"⟩)
+          (profileName := some CorrelatedContract.profileName)
+          (externalConditions := SuppliedSubquery.conditions)
+          (extraFields := [("refutation",toJson "inner-alias-field")])
+  if level != .syntax && (schemaInput.isSome || options.schemaFile.isSome) &&
+      options.parameterTypes.isNone && options.maxDepth.isNone then
+    if let .query q := statement then
+      if let some _ := SuppliedSeries.check? schemaSource q fuel then
+        return ← report level (if level == .declarative then "invalid" else "rejected") none
+          (some ⟨"postgresql.42725","The integer, bigint and numeric generate_series overloads are tied"⟩)
+          (profileName := some SuppliedSeries.profileName) (externalConditions := SuppliedSeries.conditions)
+          (extraFields := [("refutation",toJson "supplied-series-overload")])
   let modified := match statement with
     | .query q => TypeModifierContract.appliesQuery q
     | .createTable t => TypeModifierContract.appliesTable t
     | _ => false
+  if !modified && options.parameterTypes.isNone && (schemaInput.isSome || options.schemaFile.isSome) then
+    if let .query q := statement then
+      if let .select s := q.body then
+        if s.items.any AggregateContract.direct || !s.groupBy.isEmpty then
+          if let .ok fields := Lean.Json.parse schemaSource >>= Lean.Json.getObj? then
+            if fields.toList.all (fun x => ["tables","routineRegistry"].contains x.1) then
+              if let .ok profile := SelectContract.decodeProfileJson schemaSource then
+                let stock := match CallContract.decodeRegistry schemaSource with
+                  | .ok (some reg) => reg.searchPath == ["public"] && reg.definitions.isEmpty
+                  | _ => false
+                if stock || (fields.get? "routineRegistry").isNone then
+                  if let some proof := AggregateContract.Resolution.refute? stock profile catalog fuel q then
+                    return ← report level (if level == .declarative then "invalid" else "rejected")
+                      none (some proof.fault.issue) (profileName := some AggregateContract.profileName)
+                      (externalConditions := ["The supplied table definitions include all primary keys. Stock PostgreSQL aggregates, operators and collations apply. Overload failures require the complete routine inventory."])
+                  if level == .executable && AggregateContract.Resolution.extended q then
+                    if let .ok _ := AggregateContract.check profile catalog [] q fuel then
+                      return ← reportAggregate level profile catalog [] q fuel
   if modified then
     let name := some TypeModifierContract.profileName
     let bad := if level == .declarative then "invalid" else "rejected"
@@ -2472,6 +3734,13 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         | .ok j => pure j
         | .error e => return ← failure (.invalid ⟨"environment.type_modifiers",e⟩)
       if (env.getObjVal? "tableNamespace").isOk || (env.getObjVal? "tableStorage").isOk then
+        -- A missing type precedes modifier input. An application type or
+        -- incomplete inventory still needs a combined storage transition.
+        if snap.isNone && (env.getObjVal? "tableStorage").isOk then
+          if let .ok (some setup) := DDLContract.SchemaCreate.decode schemaSource then
+            let registered ← reportRegisteredCreate level prof catalog params setup cmd schemaSource fuel
+            if (registered.result.getObjVal? "declarationFailure").toOption == some (toJson true) then
+              return registered
         return ← failure (.unsupported ⟨"type_modifier_namespace","Registered namespaces require a combined storage transition"⟩)
       match TypeModifierContract.checkTable prof catalog params snap cmd fuel with
       | .error e => return ← failure e
@@ -2488,31 +3757,48 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     match ObjectDropContract.decode schemaSource with
     | .ok none => pure ()
     | _ => return ← reportObjectRemoval level schemaSource (!(options.parameterTypes.getD "").isEmpty) cmd fuel
-  if let .quotedRoutine d _ := statement then
+  let declarationWithBody := match statement with
+    | .routineDeclaration d | .quotedRoutine d _ => some d
+    | _ => none
+  if let some d := declarationWithBody then
     if let .ok (some state) := LanguageRoutineContract.decode schemaSource then
-      let bad := if level == .declarative then "invalid" else "rejected"
-      let profile ← match SelectContract.decodeProfileJson schemaSource with
-        | .ok p => pure p
-        | .error msg => return ← report level bad none (some ⟨"environment.decode",msg⟩)
-      let ctx : StatementContract.Context := {profile,catalog,languageRoutines := some state}
-      return ← reportLanguageRoutine level schemaSource (!(options.parameterTypes.getD "").isEmpty)
-        catalog options.transactionState (.inl d) fuel (PostgresScript.registeredRow? source ctx fuel)
+      if (statement matches .quotedRoutine ..) || PostgresScript.windowRegistrationApplies (some state) d then
+        let bad := if level == .declarative then "invalid" else "rejected"
+        let profile ← match SelectContract.decodeProfileJson schemaSource with
+          | .ok p => pure p
+          | .error msg => return ← report level bad none (some ⟨"environment.decode",msg⟩)
+        let ctx : StatementContract.Context := {profile,catalog,languageRoutines := some state}
+        return ← reportLanguageRoutine level schemaSource (!(options.parameterTypes.getD "").isEmpty)
+          catalog options.transactionState (.inl d) fuel (PostgresScript.registeredRow? source ctx fuel)
   if let .routine r := statement then
     if let .ok (some state) := LanguageRoutineContract.decode schemaSource then
-      if let some header := Advanced.quotedRoutineHeader? source then
+      let inlineSQL := PostgresScript.sqlInlineApplies (some state) r
+      let header := if inlineSQL then some (PostgresScript.inlineHeader r) else Advanced.quotedRoutineHeader? source
+      if let some header := header then
         let hasParams := !(options.parameterTypes.getD "").isEmpty
-        if !state.checkFunctionBodies then
+        if !state.checkFunctionBodies && !inlineSQL && !(r.body matches .plpgsql _) then
           return ← reportLanguageRoutine level schemaSource hasParams catalog options.transactionState (.inl header) fuel
-        if PostgresScript.PLDefinition.plRegistrationApplies (some state) r then
+        let sqlCreation := inlineSQL || PostgresScript.sqlRegistrationApplies (some state) r
+        if sqlCreation || PostgresScript.PLDefinition.plRegistrationApplies (some state) r then
           let profile ← match SelectContract.decodeProfileJson schemaSource with
             | .ok p => pure p
             | .error msg => return ← report level (if level == .declarative then "invalid" else "rejected") none (some ⟨"environment.decode",msg⟩)
           let ctx : StatementContract.Context := {profile,catalog,languageRoutines := some state}
           let creation ← reportLanguageRoutine level schemaSource hasParams catalog options.transactionState
             (.inl header) fuel (PostgresScript.registeredRow? source ctx fuel)
+          let stage := if sqlCreation then "sql-creation" else "plpgsql-creation"
+          let mut result := creation.result.setObjVal! "stage" (toJson stage)
+          if !state.checkFunctionBodies && !inlineSQL then
+            return {creation with result := result.setObjVal! "checkFunctionBodies" false}
           let body ← reportBuiltinRoutine level profile catalog schemaSource options.transactionState hasParams r fuel
-          let mut result := creation.result.setObjVal! "bodyAssurance" body.result
-          result := result.setObjVal! "stage" "plpgsql-creation"
+            (if !sqlCreation && creation.exitCode == 0 then some state else none)
+            (activeSettings := if creation.exitCode == 0 then some state else none)
+          let body ← if !sqlCreation && !hasParams && options.transactionState.isNone &&
+              profile == .basicV37 && fuel == 1024 then
+            refinePLBindings level source schemaSource state header creation body
+            else pure body
+          let bodyStage := if sqlCreation then "sql-body" else "plpgsql-body"
+          result := result.setObjVal! "bodyAssurance" (body.result.setObjVal! "stage" (toJson bodyStage))
           if creation.exitCode == 0 then
             for key in ["functionVolatility","strictOnNullInput","securityDefiner","parallelSafety","plannerCost","plannerRows"] do
               if let .ok value := body.result.getObjVal? key then result := result.setObjVal! key value
@@ -2547,6 +3833,10 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         return ← report level "unsupported" none (some ⟨"guc_parameters","GUC commands have no parameter slots"⟩) (profileName := some SessionGucContract.profileName)
       return ← reportSessionGuc level env cmd fuel
   if let .alterTable table actions := statement then
+    if let some cmd := RelationAlterContract.bindAttribute table actions then
+      match RelationAlterContract.decode schemaSource with
+      | .ok none => pure ()
+      | _ => return ← reportRelationAlteration level schemaSource (!(options.parameterTypes.getD "").isEmpty) cmd fuel
     if let some cmd := RenameContract.tableAction table actions then
       match RenameContract.decode schemaSource with
       | .ok none => pure ()
@@ -2614,8 +3904,9 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | .writtenDomain cmd => reportWrittenDomain level schemaSource (!params.isEmpty) cmd fuel
     | .typeDefinition cmd => reportTypeDefinition level schemaSource (!params.isEmpty) cmd fuel
     | .explainCommand opts child => reportExplainedCommand level catalog schemaSource (options.parameterTypes.getD "") options.preparedState opts child fuel
+    | .misplacedInto site target child => misplacedDestination level site target child
     | .selectInto t q => reportSelectInto level catalog params schemaSource t q fuel
-    | .queryInto c => reportQueryInto level schemaSource (!params.isEmpty) c fuel
+    | .queryInto c => reportQueryInto level schemaSource (!params.isEmpty) c fuel (schemaInput.isSome || options.schemaFile.isSome)
     | .executeInto c => reportExecuteInto level schemaSource (!params.isEmpty) options.preparedState c fuel
     | .materialization cmd => reportMaterialization level schemaSource (!params.isEmpty) cmd fuel
     | .conversionDDL cmd => reportConversion level schemaSource (!params.isEmpty) cmd fuel
@@ -2646,7 +3937,7 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | .ownedCommand cmd => reportOwnership level schemaSource (!params.isEmpty) cmd fuel
     | .extendedPrivileges cmd => reportExtendedPrivileges level schemaSource (!params.isEmpty) cmd fuel
     | .objectPrivileges cmd => reportPrivileges level schemaSource (!params.isEmpty) cmd fuel
-    | .roleDDL cmd => reportRole level schemaSource (!params.isEmpty) cmd fuel
+    | .roleDDL cmd => reportRoleWithPrerequisites level schemaSource (!params.isEmpty) cmd fuel (schemaInput.isSome || options.schemaFile.isSome)
     | .enumDDL cmd => reportEnum level schemaSource (!params.isEmpty) cmd fuel
     | .schemaElements h es => reportSchemaElements level schemaSource h es fuel
     | .createSchema cmd => reportCreateSchema level schemaSource cmd fuel
@@ -2655,13 +3946,43 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | .guc cmd => reportGuc level cmd options.gucState params fuel
     | .twoPhase cmd => reportTwoPhase level cmd schemaSource options.transactionState fuel
     | .transaction cmd => reportTransaction level cmd options.transactionState fuel
-    | .routine definition => reportBuiltinRoutine level profile catalog schemaSource options.transactionState (!params.isEmpty) definition fuel
+    | .atomicRoutine d steps => reportAtomic level profile catalog schemaSource options.transactionState (!params.isEmpty) d steps fuel
+    | .routine definition => reportUnregisteredRoutine options.postgresTyped level profile catalog schemaSource options.transactionState (!params.isEmpty) definition fuel (schemaInput.isSome || options.schemaFile.isSome)
     | .doBlock body =>
       let caller ← plCaller schemaSource options.transactionState
       let checked : Except SelectContract.Failure Bool := do
         let ctx ← caller
         let _ ← PLpgSQL.check profile fuel body catalog ctx
         return plCatalogStable ctx body
+      if let .error (.unsupported issue) := checked then
+        if let .ok ctx := caller then
+          if (schemaInput.isSome || options.schemaFile.isSome) && options.transactionState.isNone &&
+              params.isEmpty && catalog.isEmpty && profile == .basicV37 && fuel == 1024 then
+            if issue.code == "plpgsql_local_type" then
+              if let some cert := PLpgSQL.ResolvedLocals.inline? schemaSource body then
+                return ← reportResolvedLocal level cert.result true
+            if let some answer ← reportLocaleBody level issue body schemaSource then return answer
+            if let some cert := PLpgSQL.ClosedQuery.inline? schemaSource body issue.code then
+              return ← reportClosedEntry level cert.result true (some (body,issue.code))
+            if let some cert := PLpgSQL.SourceEntry.inline? body schemaSource issue.code then
+              return ← reportSourceInline level cert.val
+          if issue.code == "system_column" && fuel == 1024 then
+            if let some contract := PLpgSQL.heapReview? profile (ctx.anonymous catalog) body then
+              return ← report level "unsupported" none (some issue) (profileName := statementProfile)
+                (extraFields := [("staticContract",contract.report)])
+          if issue.code == "plpgsql_dynamic_sql" then
+            if let some evidence := PLpgSQL.CommandArguments.inline? profile catalog ctx body schemaSource fuel then
+              let fields := [("dynamicCommandBinding",toJson "locals")]
+              if let some diag := evidence.diagnostic then
+                return ← report level "invalid" none (some diag) (profileName := statementProfile)
+                  (externalConditions := boundCommandConditions) (extraFields := fields)
+              return ← report level "valid" (some []) none (plCatalogStable ctx evidence.bound) (some []) statementProfile
+                boundCommandConditions (extraFields := fields)
+          if let some outcome := PLpgSQL.CatalogInvocation.decideInline schemaSource source body
+              profile catalog ctx fuel issue.code then
+            match outcome with
+            | .ok condition => return ← report level "valid" (some []) none true (some []) statementProfile [condition]
+            | .error d => return ← report level "invalid" none (some d) (profileName := statementProfile)
       match checked with
       | .ok unchanged =>
         report level "valid" (some []) none unchanged (some []) statementProfile
@@ -2689,16 +4010,11 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
       | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := statementProfile)
     | .explain opts query =>
       match ExplainContract.check profile catalog params opts query fuel with
-      | .ok certificate =>
-        let columns := certificate.output.map fun col =>
-          Lean.Json.mkObj [("name", toJson col.name), ("type", toJson col.type.name), ("nullable", toJson col.nullable)]
-        report level "valid" (some columns) none true
-          (some (certificate.output.map (fun col => col.type.collation.map CollationId.label))) statementProfile
-          ["Plans depend on the server, statistics and settings. ANALYZE executes the child query; privileges, locks, expression effects and runtime errors are external."]
+      | .ok certificate => reportExplainedQuery level certificate.output
       | .error (.invalid d) => report level "invalid" none (some d) (profileName := statementProfile)
       | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := statementProfile)
       | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := statementProfile)
-    | .query query => reportQueryContract level profile catalog params schemaSource query fuel
+    | .query query => reportQueryContract level profile catalog params schemaSource query fuel (schemaInput.isSome || options.schemaFile.isSome)
     | .merge _ | .insert _ | .update _ | .delete _ =>
       if let some code ← reportCatalogStatement? level profile catalog params schemaSource statement fuel then return code
       match MutationContract.check profile catalog params statement fuel with
@@ -2711,7 +4027,15 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
       | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := statementProfile)
       | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := statementProfile)
     | .createTable _ | .alterTable .. | .dropTable .. =>
-      match DDLContract.check profile catalog params statement fuel with
+      -- An omitted schema is not a closed empty namespace. Even in a plain
+      -- supplied catalog a pg_catalog name needs explicit resolution.
+      let stockName := match statement with
+        | .alterTable n _ | .dropTable n _ _ => InitialCatalog.relationNames.contains n
+        | _ => false
+      let closedTargets := !stockName && (schemaInput.isSome || options.schemaFile.isSome) &&
+        (Lean.Json.parse schemaSource >>= Lean.Json.getObj?).toOption.any (fun fields =>
+          fields.toList.all fun field => ["tables","collations","rawModeVariables"].contains field.1)
+      match DDLContract.check profile catalog params statement fuel closedTargets with
       | .ok certificate =>
         report level "valid" (some []) none (catalog == certificate.outputCatalog) (some []) statementProfile
           ["Closed snapshot of standalone base tables and named key indexes; no external dependencies or namespace objects.",
@@ -2750,12 +4074,18 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         | .ok ps => pure ps
         | .error msg => return ← report level "rejected" none (some ⟨"environment.parameters", msg⟩) (profileName := statementProfile)
       reportCursor level (SelectContract.Profile.basicV37.withCollations collations) catalog exact schemaSource source (options.parameterTypes.getD "") cmd fuel
-    | .routine definition =>
-      let collations ← match Advanced.decodeCollationEnvJson schemaSource with
+    | .atomicRoutine d steps =>
+      let profile ← match SelectContract.decodeProfileJson schemaSource with
         | .ok cs => pure cs
-        | .error err => return ← report level "rejected" none (some ⟨"environment.collations.decode",err⟩) (profileName := statementProfile)
-      reportBuiltinRoutine level (SelectContract.Profile.basicV37.withCollations collations) catalog schemaSource
-        options.transactionState (!params.isEmpty) definition fuel
+        | .error err => return ← report level "rejected" none (some ⟨"environment.decode",err⟩) (profileName := statementProfile)
+      reportAtomic level profile catalog schemaSource
+        options.transactionState (!params.isEmpty) d steps fuel
+    | .routine definition =>
+      let profile ← match SelectContract.decodeProfileJson schemaSource with
+        | .ok cs => pure cs
+        | .error err => return ← report level "rejected" none (some ⟨"environment.decode",err⟩) (profileName := statementProfile)
+      reportUnregisteredRoutine options.postgresTyped level profile catalog schemaSource
+        options.transactionState (!params.isEmpty) definition fuel (schemaInput.isSome || options.schemaFile.isSome)
     | .doBlock body =>
       let caller ← plCaller schemaSource options.transactionState
       let checked : Except SelectContract.Failure Bool := do
@@ -2763,6 +4093,36 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         let coll ← (Advanced.decodeCollationEnvJson schemaSource).mapError (SelectContract.invalid "environment.collations.decode")
         let _ ← PLpgSQL.check (SelectContract.Profile.basicV37.withCollations coll) fuel body catalog ctx
         return plCatalogStable ctx body
+      if let .error (.unsupported issue) := checked then
+        if let .ok ctx := caller then
+          if let .ok coll := Advanced.decodeCollationEnvJson schemaSource then
+            if (schemaInput.isSome || options.schemaFile.isSome) && options.transactionState.isNone &&
+                params.isEmpty && catalog.isEmpty && SelectContract.Profile.basicV37.withCollations coll == .basicV37 && fuel == 1024 then
+              if issue.code == "plpgsql_local_type" then
+                if let some cert := PLpgSQL.ResolvedLocals.inline? schemaSource body then
+                  return ← reportResolvedLocal level cert.result true
+              if let some answer ← reportLocaleBody level issue body schemaSource then return answer
+              if let some cert := PLpgSQL.ClosedQuery.inline? schemaSource body issue.code then
+                return ← reportClosedEntry level cert.result true (some (body,issue.code))
+              if let some cert := PLpgSQL.SourceEntry.inline? body schemaSource issue.code then
+                return ← reportSourceInline level cert.val
+            if issue.code == "system_column" && fuel == 1024 then
+              if let some contract := PLpgSQL.heapReview? (SelectContract.Profile.basicV37.withCollations coll) (ctx.anonymous catalog) body then
+                return ← report level "unsupported" none (some issue) (profileName := (some PLpgSQL.profileName))
+                  (extraFields := [("staticContract",contract.report)])
+            if issue.code == "plpgsql_dynamic_sql" then
+              if let some evidence := PLpgSQL.CommandArguments.inline? (SelectContract.Profile.basicV37.withCollations coll) catalog ctx body schemaSource fuel then
+                let fields := [("dynamicCommandBinding",toJson "locals")]
+                if let some diag := evidence.diagnostic then
+                  return ← report level "rejected" none (some diag) (profileName := (some PLpgSQL.profileName))
+                    (externalConditions := boundCommandConditions) (extraFields := fields)
+                return ← report level "checked" (some []) none (plCatalogStable ctx evidence.bound) (some []) (some PLpgSQL.profileName)
+                  boundCommandConditions (extraFields := fields)
+            if let some outcome := PLpgSQL.CatalogInvocation.decideInline schemaSource source body
+                (SelectContract.Profile.basicV37.withCollations coll) catalog ctx fuel issue.code then
+              match outcome with
+              | .ok condition => return ← report level "checked" (some []) none true (some []) (some PLpgSQL.profileName) [condition]
+              | .error d => return ← report level "rejected" none (some d) (profileName := some PLpgSQL.profileName)
       match checked with
       | .ok unchanged => report level "checked" (some []) none unchanged (some []) (some PLpgSQL.profileName)
       | .error (.invalid d) => report level "rejected" none (some d) (profileName := some PLpgSQL.profileName)
@@ -2818,12 +4178,13 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | .writtenDomain cmd => reportWrittenDomain level schemaSource (!params.isEmpty) cmd fuel
     | .typeDefinition cmd => reportTypeDefinition level schemaSource (!params.isEmpty) cmd fuel
     | .explainCommand opts child => reportExplainedCommand level catalog schemaSource (options.parameterTypes.getD "") options.preparedState opts child fuel
+    | .misplacedInto site target child => misplacedDestination level site target child
     | .selectInto t q =>
       let exact ← match Assurance.parseContractParameterTypes (options.parameterTypes.getD "") with
         | .ok ps => pure ps
         | .error e => return ← report level "rejected" none (some ⟨"environment.parameters",e⟩) (profileName := statementProfile)
       reportSelectInto level catalog exact schemaSource t q fuel
-    | .queryInto c => reportQueryInto level schemaSource (!params.isEmpty) c fuel
+    | .queryInto c => reportQueryInto level schemaSource (!params.isEmpty) c fuel (schemaInput.isSome || options.schemaFile.isSome)
     | .executeInto c => reportExecuteInto level schemaSource (!params.isEmpty) options.preparedState c fuel
     | .materialization cmd => reportMaterialization level schemaSource (!params.isEmpty) cmd fuel
     | .conversionDDL cmd => reportConversion level schemaSource (!params.isEmpty) cmd fuel
@@ -2860,7 +4221,7 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | .ownedCommand cmd => reportOwnership level schemaSource (!params.isEmpty) cmd fuel
     | .extendedPrivileges cmd => reportExtendedPrivileges level schemaSource (!params.isEmpty) cmd fuel
     | .objectPrivileges cmd => reportPrivileges level schemaSource (!params.isEmpty) cmd fuel
-    | .roleDDL cmd => reportRole level schemaSource (!params.isEmpty) cmd fuel
+    | .roleDDL cmd => reportRoleWithPrerequisites level schemaSource (!params.isEmpty) cmd fuel (schemaInput.isSome || options.schemaFile.isSome)
     | .enumDDL cmd => reportEnum level schemaSource (!params.isEmpty) cmd fuel
     | .schemaElements h es => reportSchemaElements level schemaSource h es fuel
     | .createSchema cmd => reportCreateSchema level schemaSource cmd fuel
@@ -2882,9 +4243,61 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
           | .error msg => return ← report level "rejected" none (some ⟨"environment.collations.decode",msg⟩)
         if aggregate then return ← reportAggregate level profile catalog exact query fuel
         return ← reportWindow level profile catalog exact query fuel
-      match Assurance.checkExpanded catalog params query fuel with
+      if WindowContract.handles query then
+        if let .ok exact := Assurance.parseContractParameterTypes (options.parameterTypes.getD "") then
+          if let .ok profile := SelectContract.decodeProfileJson schemaSource then
+            if WindowContract.refinesExpanded profile catalog exact query fuel then
+              return ← reportWindow level profile catalog exact query fuel
+      let expanded := Assurance.checkExpanded catalog params query fuel
+      if (schemaInput.isSome || options.schemaFile.isSome) && collatedLogical query then
+        if let .ok exact := Assurance.parseContractParameterTypes (options.parameterTypes.getD "") then
+          if let .ok p := SelectContract.decodeProfileJson schemaSource then
+            match Assurance.checkContract p catalog exact query fuel with
+            | .valid cert =>
+              return ← report level "checked" (some (cert.output.map contractColumnJson)) none true
+                (some (cert.output.map fun c => c.collation.map CollationId.label))
+                (some SelectContract.Profile.basicV37.name)
+            | .invalid diag =>
+              return ← report level "rejected" none (some diag) (profileName := some SelectContract.Profile.basicV37.name)
+            | _ => pure ()
+      if (schemaInput.isSome || options.schemaFile.isSome) &&
+          (expanded matches .rejected _) && physicalCandidate query then
+        if let .ok exact := Assurance.parseContractParameterTypes (options.parameterTypes.getD "") then
+          if let .ok p := SelectContract.decodeProfileJson schemaSource then
+            if let .unsupported d := Assurance.checkContract p catalog exact query fuel then
+              if let some reply ← reportPhysical? level p catalog exact schemaSource query fuel d then
+                return reply
+      if (schemaInput.isSome || options.schemaFile.isSome) &&
+          (!query.ctes.isEmpty || !query.locking.isEmpty ||
+            ((DerivedQuery.lateral? query).isSome && (expanded matches .rejected _))) then
+        if let .ok exact := Assurance.parseContractParameterTypes (options.parameterTypes.getD "") then
+          if let .ok p := SelectContract.decodeProfileJson schemaSource then
+            if let .unsupported diagnostic := Assurance.checkContract p catalog exact query fuel then
+              if let some reply ← reportCycleType? level catalog schemaSource query diagnostic then return reply
+              if let some reply ← reportDerivedQuery? level p catalog exact schemaSource query fuel diagnostic then
+                return reply
+      match expanded with
       | .checked certificate => report level "checked" (some (certificate.output.map expandedColumnJson)) none true
       | .rejected diagnostic =>
+        if (schemaInput.isSome || options.schemaFile.isSome) &&
+            (NestedAggregateContract.hasLink query || CorrelatedContract.handles query) then
+          if let .ok exact := Assurance.parseContractParameterTypes (options.parameterTypes.getD "") then
+            if let .ok p := SelectContract.decodeProfileJson schemaSource then
+              if NestedAggregateContract.hasLink query then
+                if let some r ← reportNestedAggregate? level p catalog exact query fuel then return r
+              if CorrelatedContract.handles query then
+                match CorrelatedContract.check p catalog exact query fuel with
+                | .ok c =>
+                  return ← report level "checked" (some (c.output.map contractColumnJson)) none true
+                    (some (c.output.map (fun col => col.collation.map CollationId.label))) CorrelatedContract.profileName
+                    ["EXISTS targets and predicates bind in the nearest scope. Row counts remain execution dependent."]
+                | .error (.invalid d) =>
+                  if ["postgresql.42804","postgresql.42P10"].contains d.code then
+                    return ← report level "rejected" none (some d) (profileName := some CorrelatedContract.profileName)
+                | .error (.unsupported d) =>
+                  if d.code == "whole_row_function" && (SuppliedSubquery.field? query).isSome then
+                    return ← report level "unsupported" none (some d) (profileName := some CorrelatedContract.profileName)
+                | _ => pure ()
         let deferred := diagnostic.message == Advanced.rangeRequiresDescriptor || (match
           Advanced.checkQueryFuel fuel catalog.toSchema params [] query with
           | .error e => e.message == Advanced.rangeRequiresDescriptor | .ok _ => false)
@@ -2896,7 +4309,9 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
             | .error msg => return ← report level "rejected" none (some ⟨"environment.collations.decode",msg⟩)
           match Assurance.expandedRangeOutput profile catalog exact query fuel with
           | .ok cols => report level "checked" (some (cols.map expandedColumnJson)) none true
-          | .error (.invalid d) | .error (.unsupported d) => report level "rejected" none (some d)
+          | .error (.invalid d) => report level "rejected" none (some d)
+          | .error (.unsupported d) =>
+            report level (if d.code == "database_reference" then "unsupported" else "rejected") none (some d)
           | .error (.inconclusive d) => report level "inconclusive" none (some d)
         else report level "rejected" none (some diagnostic)
       | .inconclusive diagnostic => report level "inconclusive" none (some diagnostic)
@@ -2912,6 +4327,1896 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
             report level "inconclusive" none (some ⟨"resource.depth", error.message⟩)
           else report level "rejected" none (some ⟨"expanded.rejected", error.message⟩)
 
+private def withAssumptions (reply : AssuranceReply) (conditions : List String) : AssuranceReply :=
+  let existing := (reply.result.getObjVal? "externalConditions" >>= Lean.Json.getArr?).toOption.getD #[]
+  {reply with result := reply.result.setObjVal! "externalConditions" (.arr (existing ++ conditions.toArray.map toJson))}
+
+deriving instance Lean.ToJson for InitialCatalog.Access.Row
+deriving instance Lean.ToJson for InitialCatalog.Access.Output
+deriving instance Lean.ToJson for InitialCatalog.Replication.PublisherPlan
+deriving instance Lean.ToJson for InitialCatalog.Operators.Output, InitialCatalog.OperatorDDL.Added
+deriving instance Lean.ToJson for InitialCatalog.Descriptions.Change
+deriving instance Lean.ToJson for InitialCatalog.Objects.Grant, InitialCatalog.Objects.Change
+instance : Lean.ToJson InitialCatalog.Objects.Row where
+  toJson r := Lean.Json.mkObj ([("skipped",toJson r.skipped),("kind",toJson r.kind),
+    ("name",toJson r.name),("detail",toJson r.detail)] ++
+    (if r.initOptions.isEmpty then []
+     else if r.kind == "parser" || r.kind == "template" then [("methods",toJson r.initOptions)]
+     else [("initOptions",toJson r.initOptions)]))
+deriving instance Lean.ToJson for InitialCatalog.TypeCreation.Created, InitialCatalog.Administration.Effect
+
+private def initialAccess (level : Assurance.Level) (statement : Advanced.Statement)
+    (prior : AssuranceReply) : IO (Option AssuranceReply) := do
+  let ok := if level == .declarative then "valid" else "checked"
+  let bad := if level == .declarative then "invalid" else "rejected"
+  let reject := fun profile assumes code => report level bad none
+    (some ⟨"postgresql." ++ code,"Object lookup or definition failed in the initial catalog"⟩)
+    (profileName := some profile) (externalConditions := assumes)
+  if let .opFamily cmd := statement then
+    let some r := InitialCatalog.Definitions.decide? (InitialCatalog.Operators.evaluate cmd) | return none
+    let profile := OpFamilyContract.profileName
+    let assumes := InitialCatalog.Operators.conditions
+    match r with
+    | .reject code _ => return some (← reject profile assumes code)
+    | .accept row _ =>
+      return some (← report level ok (some []) none row.skipped (some []) (some profile) assumes
+        (extraFields := [("outputOperatorObject",toJson row)]))
+  if let .callableDefinition cmd := statement then
+    let some r := InitialCatalog.Callable.decide? cmd | return none
+    let profile := CallableDefinitionContract.profileName
+    let assumes := InitialCatalog.Callable.conditions
+    match r with
+    | .reject code _ => return some (← reject profile assumes code)
+    | .accept row _ =>
+      return some (← report level ok (some []) none false (some []) (some profile) assumes
+        (extraFields := [("outputCallableDefinitionState",toJson row.after),("aggregateSupportOids",toJson row.extra)]))
+  if let some r := InitialCatalog.Definitions.decide? (InitialCatalog.Descriptions.evaluate statement) then
+    let profile := InitialCatalog.Objects.profileName
+    let assumes := InitialCatalog.Descriptions.conditionsFor statement
+    match r with
+    | .reject code _ => return some (← reject profile assumes code)
+    | .accept change _ =>
+      let same := change.before == change.after
+      return some (← report level ok (some []) none same (some []) (some profile) assumes
+        (extraFields := [("outputInitialDescription",toJson change)]))
+  if let some r := InitialCatalog.Objects.change? statement then
+    return some (← report level ok (some []) none r.val.unchanged (some [])
+      (some InitialCatalog.Objects.profileName) InitialCatalog.Objects.changeConditions
+      (extraFields := [("outputInitialChange",toJson r.val)]))
+  if let some r := InitialCatalog.Definitions.decide? (InitialCatalog.Objects.evaluate statement) then
+    -- Preserve the original catalog certificate when it already settles
+    -- a DROP, RENAME or SET SCHEMA on an absent object.
+    if (InitialCatalog.analyze statement).isSome then return none
+    let profile := InitialCatalog.Objects.profileName
+    let assumes := InitialCatalog.Objects.conditionsFor statement
+    match r with
+    | .reject code _ => return some (← reject profile assumes code)
+    | .accept row _ =>
+      return some (← report level ok (some []) none row.skipped (some []) (some profile) assumes
+        (extraFields := [("outputInitialObject",toJson row)]))
+  let some r := InitialCatalog.Access.decide? statement | return none
+  let .ok profile := prior.result.getObjVal? "profile" >>= Lean.Json.getStr? | return none
+  let assumes := InitialCatalog.Access.conditionsFor statement
+  match r with
+  | .reject code _ => return some (← reject profile assumes code)
+  | .accept row _ =>
+    return some (← report level ok (some []) none false (some []) (some profile) assumes
+      (extraFields := [("outputInitialPrivileges",toJson row)]))
+
+/-- Only the implicit fresh cluster has closed namespaces and empty user catalogs.
+Keep an unresolved command open if a projection does not give a certificate
+or an exact PostgreSQL error. -/
+private def initialDefinition (level : Assurance.Level) (statement : Advanced.Statement)
+    (prior : AssuranceReply) : IO (Option AssuranceReply) := do
+  let assumptions := InitialCatalog.Definitions.conditionsFor statement
+  let ok := if level == .declarative then "valid" else "checked"
+  let bad := if level == .declarative then "invalid" else "rejected"
+  let reject := fun profile code => report level bad none
+    (some ⟨"postgresql." ++ code,"Object definition failed in the initial catalog"⟩)
+    (profileName := some profile) (externalConditions := assumptions)
+  if let .sequenceDDL cmd := statement then
+    let some r := InitialCatalog.Definitions.decide? (InitialCatalog.Definitions.sequence cmd) | return none
+    let profile := SequenceContract.profileName
+    match r with
+    | .reject code _ => return some (← reject profile code)
+    | .accept row _ =>
+      return some (← report level ok (some []) none false (some []) (some profile) assumptions
+        (extraFields := [("outputSequence",toJson row)]))
+  if let .enumDDL cmd := statement then
+    let profile := EnumContract.profileName
+    if let some ⟨code,_⟩ := InitialCatalog.Definitions.enumRejection? cmd then return some (← reject profile code)
+    let .create _ := cmd.edit | return none
+    unless cmd.schema.all (· == "public") && cmd.database.isNone do return none
+    let snapshot : NominalContract.Snapshot :=
+      {searchPath := ["pg_catalog","public"], enums := [], relations := []
+       closedNamespaces := ["public"], creationSchema := some "public", database := some "postgres"}
+    match EnumContract.check (some snapshot) cmd 1024 with
+    | .ok cert =>
+      return some (← report level ok (some []) none false (some []) (some profile) assumptions
+        (extraFields := [("outputEnumCatalog",EnumContract.outputJson (Lean.Json.mkObj []) cert.output)]))
+    | _ => return none
+  if statement matches .typeDefinition _ | .writtenDomain _ then
+    let domain := match statement with
+      | .typeDefinition cmd => WrittenDomainContract.ofTypeDefinition cmd
+      | .writtenDomain cmd => some cmd
+      | _ => none
+    if let some cmd := domain then
+      let some state := InitialCatalog.Definitions.domainState cmd | return none
+      let profile := WrittenDomainContract.profileName
+      match WrittenDomainContract.check state cmd with
+      | .ok cert =>
+        return some (← report level ok (some []) none false (some []) (some profile) assumptions
+          (extraFields := [("outputDomainState",toJson cert.after)]))
+      | .error (.rejected code) => return some (← reject profile code)
+      | .error (.uncovered _) =>
+        let some (.reject code _) := InitialCatalog.Definitions.decide?
+          (InitialCatalog.Definitions.domainLookup cmd) | return none
+        return some (← reject profile code)
+    let .typeDefinition cmd := statement | return none
+    let some r := InitialCatalog.Definitions.decide? (InitialCatalog.Definitions.composite cmd) | return none
+    let profile := TypeDefinitionContract.profileName
+    match r with
+    | .reject code _ => return some (← reject profile code)
+    | .accept row _ =>
+      return some (← report level ok (some []) none false (some []) (some profile) assumptions
+        (extraFields := [("outputComposite",toJson row)]))
+  unless statement matches .createSchema _ | .schemaElements .. do return none
+  let source := (Lean.Json.mkObj [("schemaState",RoleContract.schemaJson InitialCatalog.roleState.schema),
+                 ("tableNamespace",toJson (InitialCatalog.tableNamespace false))]).compress
+  let result ← match statement with
+    | .createSchema cmd => reportCreateSchema level source cmd 1024
+    | .schemaElements h es => reportSchemaElements level source h es 1024
+    | _ => return none
+  let code := result.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?
+  if result.exitCode == 0 then return some (withAssumptions result assumptions)
+  let .ok diagnostic := code | return none
+  let .ok profile := prior.result.getObjVal? "profile" >>= Lean.Json.getStr? | return none
+  if let .schemaElements h es := statement then
+    if let some proof := InitialCatalog.SchemaChildren.refute? h es then
+      return some (← reject profile proof.code)
+    if let some cert := InitialCatalog.SchemaChildren.check h es then
+      let c := cert.checked
+      let views := c.after.views.views.map fun v => Lean.Json.mkObj [
+        ("name",toJson v.name),("columns",toJson (v.columns.map (·.name)))]
+      return some (← report level ok (some []) none false (some []) (some profile)
+        (assumptions ++ InitialCatalog.SchemaChildren.conditions)
+        (extraFields := [("schemaCreated",toJson true),("outputNamespaces",SchemaContract.namespacesJson c.header.after),
+          ("schemaTables",ddlCatalogJson c.after.tables "{}"),("schemaRegistration",toJson cert.physical.tables),
+          ("schemaViews",toJson views),("schemaIndexes",toJson (c.after.indexes.map (·.name)))]))
+  match diagnostic with
+  | "schema.role" | "schema.authorization" => return some (← reject profile "42704")
+  | "schema.reserved" => return some (← reject profile "42939")
+  | "schema.duplicate" => return some (← reject profile "42P06")
+  | "postgresql.42P15" | "postgresql.42P16" => return some (withAssumptions result assumptions)
+  | _ => return none
+
+/-- Resolve a missing registration without replacing an invocation judgment.
+A script checks CREATE first. Direct assurance still checks the body first
+and preserves the original exit code, even when registration succeeds. -/
+private def initialRegistration (script : Bool) (level : Assurance.Level) (source : String)
+    (statement : Advanced.Statement) (reply : AssuranceReply) : IO (Option AssuranceReply) := do
+  let pl := match statement with
+    | .routine r => (r.body matches .plpgsql _)
+    | _ => false
+  let prior := if pl && !script then (reply.result.getObjVal? "creationAssurance").toOption else some reply.result
+  let some prior := prior | return none
+  let reason := prior.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?
+  let deferred := match statement with
+    | .routine r =>
+      reason.toOption == some "routine_polymorphic_invocation" && PostgresScript.rawPolymorphicBody r
+    | _ => false
+  let some d := (match statement with
+    | .routine _ =>
+      if deferred || (pl && reason.toOption == some "plpgsql.creation_catalog") then
+        Advanced.quotedRoutineHeader? source else none
+    | .routineDeclaration d =>
+      if reason.toOption == some "language_routine.catalog" then some d else none
+    | _ => none) | return none
+  let temporary := pl && d.schema == some "pg_temp"
+  let external := !pl && d.languages != ["sql"]
+  let state := if deferred then
+      (InitialCatalog.polymorphicCreation? d).orElse fun _ =>
+        RoutineContract.InformationSQL.inventory? d InitialCatalog.initialRoutineState
+    else if temporary then InitialCatalog.temporaryPLCreation? d
+    else if external then InitialCatalog.externalCreation? d
+    else InitialCatalog.creation? d
+  let some state := state | return none
+  let ctx : StatementContract.Context := {profile := .basicV37, catalog := [], languageRoutines := some state}
+  let row ← match PostgresScript.registeredRow? source ctx 1024 with
+    | some (.error (.unsupported _)) =>
+      unless pl && !temporary do return none
+      let some answer := PLpgSQL.InitialValidator.row? source state | return none
+      pure answer
+    | some row => pure row
+    | none =>
+      if pl || deferred then return none
+      pure ((LanguageRoutineContract.check (some state) d [] 1024).map (·.certificate.row))
+  let registered ← reportLanguageRoutine level "{}" false [] none (.inl d) 1024 (some row)
+  unless registered.exitCode == 0 || registered.exitCode == 1 do return none
+  let conditions := if temporary then
+      ["The session can allocate a fresh temporary namespace. The output schema pg_temp denotes its backend-assigned name."]
+    else if d.languages == ["c"] then InitialCatalog.cCreationConditions
+    else if external then
+      ["Only the four stock languages are installed. Internal symbols refer to the stock PostgreSQL binary. Registration checks the link name only. No function invocation or calling convention is certified."]
+    else []
+  let creation := withAssumptions registered (InitialCatalog.creationConditions ++ conditions)
+  let stage := if pl then "plpgsql-creation" else if external then "language-creation" else "sql-creation"
+  let result := creation.result.setObjVal! "stage" (toJson stage)
+  let result := if temporary then result.setObjVal! "temporaryNamespace" "backend-assigned" else result
+  if let some name := LanguageRoutineContract.shellResult? state d then
+    if registered.exitCode == 0 then
+      let .ok proc := result.getObjVal? "outputRoutine" | return none
+      let shell := Lean.Json.mkObj [("schema","public"),("name",toJson name),("defined",false),("allocation","fresh-shell")]
+      let allocated := result.setObjVal! "outputRoutine" (proc.setObjVal! "result" shell)
+      let array := match d.result with
+        | .scalar t | .setOf t => t.name.isArray
+        | _ => false
+      if array then
+        let diff := Lean.Json.mkObj [("release", "REL_16_15"),("grammarSourceCommit", "f0595c3d839debdb140903621c1b44a4f4d86256"),
+          ("sourceSqlstate","42704")]
+        return some {creation with result := allocated.setObjVal! "arrayShellResolution" diff}
+      return some {creation with result := allocated}
+  if !pl && !deferred then return some {creation with result}
+  let body := if deferred then some (reply.result.setObjVal! "stage" "sql-body")
+    else if script then (reply.result.getObjVal? "bodyAssurance").toOption
+    else some reply.result
+  let some body := body | return none
+  let body := if deferred && !pl && registered.exitCode == 0 then
+      match statement with
+      | .routine r =>
+        match RoutineContract.PolymorphicFamily.report? r with
+        | some family => body.setObjVal! "polymorphicFamily" family
+        | none => body
+      | _ => body
+    else body
+  let body := if deferred && !pl then
+      match statement with
+      | .routine r =>
+        let fail := (result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+        match RoutineContract.Invocation.supplement? r (registered.exitCode == 0) fail with
+        | some fact => body.setObjVal! "independentBody" fact
+        | none => body
+      | _ => body
+    else body
+  if pl && !temporary && registered.exitCode == 0 &&
+      (body.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption == some "plpgsql_query_shape" then
+    if let .routine r := statement then
+      if let some cert := PLpgSQL.ScalarQueries.check? r none then
+        let answer ← report level (if level == .declarative then "invalid" else "rejected")
+          none (some cert.result.diagnostic) (profileName := some RoutineContract.profileName)
+          (externalConditions := InitialCatalog.creationConditions ++ PLpgSQL.ScalarQueries.conditions)
+          (extraFields := ("stage",toJson "plpgsql-body") :: cert.fields)
+        if !script then return some {answer with result := answer.result.setObjVal! "creationAssurance" result}
+        return some {creation with result := result.setObjVal! "bodyAssurance" answer.result}
+  if pl && !temporary && registered.exitCode == 0 &&
+      (body.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption == some "routine_property" then
+    if let .routine r := statement then
+      if let some denied := RoutineContract.LocalSettings.denied? r [] {} state then
+        let answer ← report level (if level == .declarative then "invalid" else "rejected")
+          none (some denied.issue) (profileName := some RoutineContract.profileName)
+          (externalConditions := InitialCatalog.creationConditions ++ RoutineContract.LocalSettings.conditions)
+          (extraFields := ("stage",toJson "plpgsql-body") :: denied.fields)
+        if !script then return some {answer with result := answer.result.setObjVal! "creationAssurance" result}
+        return some {creation with result := result.setObjVal! "bodyAssurance" answer.result}
+      if let some cert := RoutineContract.LocalSettings.check? r [] {} (some state) then
+        let answer ← report level (if level == .declarative then "valid" else "checked")
+          (some []) none false (some []) (some RoutineContract.profileName)
+          (InitialCatalog.creationConditions ++ RoutineContract.LocalSettings.conditions)
+          (extraFields := ("stage",toJson "plpgsql-body") :: cert.fields)
+        if !script then return some {answer with result := answer.result.setObjVal! "creationAssurance" result}
+        return some {creation with result := result.setObjVal! "bodyAssurance" answer.result}
+  if !script then return some {reply with result := body.setObjVal! "creationAssurance" result}
+  return some {creation with result := result.setObjVal! "bodyAssurance" body}
+
+private def entryFlowReply (script : Bool) (level : Assurance.Level) (reply : AssuranceReply)
+    (body : Lean.Json) (o : PLpgSQL.EntryFlow.Outcome) (temporary := false) : IO AssuranceReply := do
+  let .ok profile := body.getObjVal? "profile" >>= Lean.Json.getStr? | return reply
+  let .ok prior := body.getObjVal? "diagnostic" | return reply
+  let fields := [("entryFlow",o.describe prior)]
+  let conditions := if temporary then
+      ["Fresh PostgreSQL 16.15 database with stock PL/pgSQL, bootstrap access, default settings and search path, no hooks, sufficient resources and a newly allocated temporary namespace.",o.condition]
+    else ["Fresh PostgreSQL 16.15 database with stock PL/pgSQL, bootstrap access, default settings and search path, no hooks or preexisting user or session objects. Use the qualified public function, sufficient resources and only the specified additional environment.",o.condition]
+  let answer ← match o.diagnostic with
+    | some d =>
+      report level (if level == .declarative then "invalid" else "rejected")
+        none (some d) (profileName := some profile) (externalConditions := conditions) (extraFields := fields)
+    | none =>
+      report level (if level == .declarative then "valid" else "checked")
+        (some []) none false (some []) (some profile) conditions (extraFields := fields)
+  let result := answer.result.setObjVal! "stage" "plpgsql-body"
+  if script then return {reply with result := reply.result.setObjVal! "bodyAssurance" result}
+  let .ok creation := reply.result.getObjVal? "creationAssurance" | return reply
+  return {answer with result := result.setObjVal! "creationAssurance" creation}
+
+private def initialPLBody (script : Bool) (level : Assurance.Level) (source : String) (statement : Advanced.Statement)
+    (reply : AssuranceReply) : IO AssuranceReply := do
+  let named := statement matches .routine _
+  let body := if named && script then reply.result.getObjVal? "bodyAssurance" else .ok reply.result
+  let .ok body := body | return reply
+  let status := (body.getObjVal? "status" >>= Lean.Json.getStr?).toOption
+  let typed := if named && (status == some "valid" || status == some "checked") then
+    PLpgSQL.Initial.typedInvocation? statement else none
+  let diagnostic := (body.getObjVal? "diagnostic").toOption
+  let reason := diagnostic.bind fun d => (d.getObjVal? "code" >>= Lean.Json.getStr?).toOption
+  let stock := if (status == some "invalid" || status == some "rejected") &&
+      reason == some "relation_binding" then PLpgSQL.StockRelations.certify? statement else none
+  unless status == some "unsupported" || typed.isSome || stock.isSome do return reply
+  if named then
+    let creation := if script then .ok reply.result else reply.result.getObjVal? "creationAssurance"
+    let .ok registered := creation >>= (·.getObjVal? "status") >>= Lean.Json.getStr? | return reply
+    unless registered == "valid" || registered == "checked" do
+      -- Independent body facts do not change registration or count as invocations.
+      if status == some "unsupported" && (registered == "invalid" || registered == "rejected") then
+        let .routine r := statement | return reply
+        let rejected := (creation >>= (·.getObjVal? "diagnostic") >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+        if let some blocker := PLpgSQL.EntryFlow.blocked? source r reason rejected then
+          match blocker.report with
+          | .inr fact => return ← entryFlowReply script level reply body fact
+          | .inl fact =>
+            let detail := body.setObjVal! "independentBody" (PLpgSQL.BodyDefect.withConditions fact)
+            return {reply with result := if script then reply.result.setObjVal! "bodyAssurance" detail else detail}
+        let some fact := (PLpgSQL.BodyDefect.report? r <|> PLpgSQL.BodyTransfer.report? r <|>
+          PLpgSQL.BodyDynamic.report? r <|> PLpgSQL.BodyEffects.report? r) | return reply
+        let detail := body.setObjVal! "independentBody" (PLpgSQL.BodyDefect.withConditions fact)
+        return {reply with result := if script then reply.result.setObjVal! "bodyAssurance" detail else detail}
+      return reply
+  let .ok profile := body.getObjVal? "profile" >>= Lean.Json.getStr? | return reply
+  if let .doBlock block := statement then
+    -- The inline handler compiles the entire block before running its
+    -- first instruction. Keep the deferred body separate from that decision.
+    let some stored := Advanced.inlinePLSource? source | return reply
+    let some state := InitialCatalog.initialRoutineState [] | return reply
+    unless (LanguageRoutineContract.checkPLAccess (some state)).isOk do return reply
+    match PostgresScript.PLDefinition.checkBlock stored block
+        (PostgresScript.PLDefinition.inlineContext (some state)) with
+    | .ok _ =>
+      if reason == some "plpgsql_local_type" then
+        if let some info := InitialCatalog.ExtensionSQL.preludeInfo block then
+          if let some cert := InitialCatalog.ExtensionEntry.check? block then
+            let some previous := diagnostic | return reply
+            let fields := [("independentBody",info),("extensionEntry",cert.describe previous),
+              ("stage",toJson "plpgsql-body")]
+            let result ← match cert.diagnostic with
+              | some d =>
+                report level (if level == .declarative then "invalid" else "rejected")
+                  none (some d) (profileName := some profile) (externalConditions := cert.conditions)
+                  (extraFields := fields)
+              | none =>
+                report level (if level == .declarative then "valid" else "checked")
+                  (some []) none false (some []) (some profile) cert.conditions (extraFields := fields)
+            return {result with initialInline := true}
+          return {reply with initialInline := true, result := reply.result.setObjVal! "independentBody" info}
+    | .error (.invalid d) =>
+      let body := match PLpgSQL.BodyTransfer.inlineReport? block with
+        | some fact => body.setObjVal! "independentBody" (PLpgSQL.BodyDefect.withConditions fact)
+        | none => body
+      let rejected ← report level (if level == .declarative then "invalid" else "rejected")
+        none (some d) (profileName := some profile)
+        (externalConditions := ["Fresh PostgreSQL 16.15 database with the stock PL/pgSQL inline handler, visible types and relations, default search path and no session objects."])
+        (extraFields := [("stage", toJson "plpgsql-inline-compilation"), ("bodyAssurance", body)])
+      return {rejected with initialInline := true}
+    | .error _ => return reply
+  if let some fact := stock then
+    -- A stock binding replaces only a failed lookup under the explicit empty
+    -- catalog. No invocation receipt or claim about effects follows from it.
+    let some previous := diagnostic | return reply
+    let conditions := ["Fresh PostgreSQL 16.15 database with PL/pgSQL, stock catalogs and built-ins, bootstrap access, default settings and search path, no hooks, additional objects or session state.", fact.val.detail]
+    let fields := [("stockRelation",fact.val.report previous)]
+    let answer ← match fact.val.absent with
+      | some n =>
+        report level (if level == .declarative then "invalid" else "rejected")
+          none (some ⟨"postgresql.42P01",(InitialCatalog.QueryLookup.Error.noRelation n).detail⟩)
+          (profileName := some profile) (externalConditions := conditions) (extraFields := fields)
+      | none =>
+        report level (if level == .declarative then "valid" else "checked")
+          (some []) none false (some []) (some profile) conditions (extraFields := fields)
+    if !named then return {answer with initialInline := true}
+    let result := answer.result.setObjVal! "stage" "plpgsql-body"
+    if script then return {reply with result := reply.result.setObjVal! "bodyAssurance" result}
+    let .ok creation := reply.result.getObjVal? "creationAssurance" | return reply
+    return {answer with result := result.setObjVal! "creationAssurance" creation}
+  if let .routine r := statement then
+    if status == some "unsupported" then
+      if let some cert := InitialCatalog.GuardedDefinitions.check? r then
+        return ← entryFlowReply script level reply body cert.outcome
+  let utility := match statement with
+    | .doBlock b => reason.bind fun reason =>
+        (PLpgSQL.InitialUtilities.check? b reason).map (·.outcome)
+    | _ => none
+  let some decision := (typed.map Prod.snd).orElse (fun _ =>
+      (reason.bind (PLpgSQL.Initial.decide? statement)).orElse (fun _ => utility)) | do
+    let .routine r := statement | return reply
+    unless status == some "unsupported" do return reply
+    if reason == some "function_signature" then
+      if let some missing := RoutineContract.Invocation.Temporary.missing? r then
+        return ← entryFlowReply script level reply body missing.outcome true
+    let some fact := reason.bind (PLpgSQL.EntryFlow.derive? r) | return reply
+    return ← entryFlowReply script level reply body fact.outcome
+  let witness := (typed.map Prod.fst).orElse (fun _ => reason.bind (PLpgSQL.Initial.entryCondition? statement))
+  let firing : Bool := match statement with
+    | .routine r => RoutineContract.triggerKind? r == some .data
+    | _ => false
+  let assumptions := ["A fresh PostgreSQL 16.15 cluster, bootstrap superuser sqlean_test, database postgres, port 5432, default search path, stock settings, PL/pgSQL loaded, no foreign data wrappers or servers."] ++
+    if let some detail := witness then [detail]
+    else if firing then ["A BEFORE INSERT row trigger on a new ordinary public.probe with no transition tables, other triggers or new routine bindings."]
+    else if named then ["First invocation immediately after creation, with the declared inputs and no intervening effects."]
+    else []
+  let checked ← match decision with
+    | .error d =>
+      let assumptions := assumptions ++ if firing && witness.isNone then
+        ["The firing relation is public.probe(i integer)."] else []
+      report level (if level == .declarative then "invalid" else "rejected")
+        none (some d) (profileName := some profile) (externalConditions := assumptions)
+    | .ok detail =>
+      report level (if level == .declarative then "valid" else "checked")
+        (some []) none (!named && reason != some "plpgsql_nested_function") (some []) (some profile) (assumptions ++ [detail])
+        (extraFields := if reason == some "plpgsql_nested_function" && utility.isSome then
+          [("catalogUnchanged",toJson false)] else [])
+  if !named then return {checked with initialInline := true}
+  let result := checked.result.setObjVal! "stage" "plpgsql-body"
+  if script then return {reply with result := reply.result.setObjVal! "bodyAssurance" result}
+  let .ok creation := reply.result.getObjVal? "creationAssurance" | return reply
+  return {checked with result := result.setObjVal! "creationAssurance" creation}
+
+private def reportScalarBoundary? (level : Assurance.Level) (statement : Advanced.Statement)
+    (prior : AssuranceReply) (conditions : List String) : IO (Option AssuranceReply) := do
+  let .query q := statement | return none
+  unless prior.exitCode == 3 || collatedLogical q do return none
+  let some c := InitialCatalog.ScalarBoundaries.check? q | return none
+  let d := c.decision
+  -- Keep the fresh catalog's collation evidence when the general
+  -- Boolean derivation independently reaches the same result.
+  if prior.exitCode != 3 then
+    unless d.rule == "contextual-literals" do return none
+    match d.result with
+    | .projection .. => unless prior.exitCode == 0 do return none
+    | .failure state _ =>
+      let code := prior.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")
+      unless code.toOption == some ("postgresql." ++ state) do return none
+  let profile := some InitialCatalog.ScalarBoundaries.profileName
+  let scope := conditions ++ InitialCatalog.ScalarBoundaries.conditions d
+  let proof := ("scalarRule",toJson d.rule)
+  match d.result with
+  | .failure state detail =>
+    let bad := if level == .declarative then "invalid" else "rejected"
+    return some (← report level bad none (some ⟨"postgresql." ++ state,detail⟩)
+      (profileName := profile) (externalConditions := scope) (extraFields := [proof]))
+  | .projection output params =>
+    let good := if level == .declarative then "valid" else "checked"
+    return some (← report level good (some (output.map contractColumnJson)) none true
+      (some (output.map (fun c => c.collation.map CollationId.label))) profile scope
+      (extraFields := [proof,("inferredParameterTypes",toJson (params.map contractSqlTypeName)),
+        ("sqlOutputTypes",toJson (output.map (fun c => contractSqlTypeName c.type.base)))]))
+
+private def reportBoundary? (options : Options) (level : Assurance.Level) (source : String)
+    (statement : Advanced.Statement) (reply : AssuranceReply)
+    (reduction : Option PostgresGrammar.ReductionErrors.Failure) : IO (Option AssuranceReply) := do
+  let .query q := statement | return none
+  let profile := (reply.result.getObjVal? "profile" >>= Lean.Json.getStr?).toOption
+  let expanded := level == .executable && profile == some "sqlean-expanded-v0"
+  unless reply.exitCode == 3 || expanded do return none
+  let some decision := BoundaryContract.check q | return none
+  let prior ← if expanded then
+      statementReportCore options .declarative source statement none reduction
+    else pure reply
+  unless prior.exitCode == 3 do return none
+  let code := (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+  unless code.any (fun n => ["unknown_string_context","subscript_dimensions","function_signature",
+      "geometric_input"].contains n) do return none
+  let profile := some BoundaryContract.profileName
+  let conditions := ["A fresh PostgreSQL 16.15 database with the default search path, an empty public schema, stock catalogs, and no session objects or loaded extensions beyond plpgsql."]
+  match decision.val with
+  | .projected output =>
+    let good := if level == .declarative then "valid" else "checked"
+    return some (← report level good (some (output.map contractColumnJson)) none true
+      (some (output.map (fun c => c.collation.map CollationId.label))) profile conditions)
+  | .rejected issue =>
+    -- Keep the original initial-catalog derivation when both paths prove
+    -- the same absent routine, including its first-lookup diagnostic.
+    if let .query child := statement then
+      if issue.sqlstate == "42883" then
+        if let some (.noRoutine _) := InitialCatalog.QueryLookup.refute? child then return none
+    let bad := if level == .declarative then "invalid" else "rejected"
+    return some (← report level bad none (some ⟨"postgresql." ++ issue.sqlstate,issue.detail⟩)
+      (profileName := profile) (externalConditions := conditions))
+
+/-- The expanded type domain erases time zones and some scalar input
+details. Delegate these targets only when the precise checker can decide
+the whole query, including all other projected expressions. -/
+private def stockInputCast (target : Advanced.DataType) : Bool :=
+  (SelectContract.concreteType target).any (fun t => match t.arrayElement with
+    | .catalogAtom a => a.stockInput
+    | _ => false)
+
+private def arrayInputTarget : Advanced.Expr → Bool
+  | .array _ | .arrayQuery _ => true
+  | .cast _ target => target.name.isArray
+  | _ => false
+
+private def stockOutput (output : List SelectContract.OutputColumn) : Bool :=
+  output.any (fun c => match c.type.base.arrayElement with
+    | .catalogAtom a => a.stockInput
+    | _ => false)
+
+private def exactInputTarget : Nat → Advanced.Expr → Bool
+  | 0, _ => false
+  | fuel+1, e =>
+    SelectContract.requiresExactScalarInput e || match e with
+    | .cast (.literal (.text _)) target =>
+      stockInputCast target || SelectContract.recordTarget target || match target.name with
+      | .date | .time | .timeTZ | .timestamp | .timestampTZ | .interval | .intervalRange _
+      | .array .text | .declaredArray .text .. => true
+      | .named _ n => ["tstzrange","timestamptz","timetz","tsquery"].contains n
+      | _ => false
+    | .row _ | .fieldSelect .. => true
+    | .namedCall path args =>
+      SelectContract.builtinName path == some "parse_ident" ||
+        args.any (fun arg => exactInputTarget fuel arg.expression)
+    | .array args => args.any (exactInputTarget fuel)
+    | .quantifiedComparison _ _ a b => exactInputTarget fuel a || exactInputTarget fuel b
+    | .inList a es => exactInputTarget fuel a || es.any (exactInputTarget fuel)
+    | .quantifiedQuery _ _ (.row fields) _ | .inQuery (.row fields) _ =>
+      fields.any (fun arg => (arg matches .collate ..) || exactInputTarget fuel arg)
+    | .binary _ (.row xs) (.row ys) | .distinctFrom (.row xs) (.row ys) _ =>
+      (xs ++ ys).any (fun arg => (arg matches .collate ..) || exactInputTarget fuel arg)
+    | .cast arg target => stockInputCast target || SelectContract.recordTarget target || exactInputTarget fuel arg
+    | .arrayQuery q => match q.body with
+      | .select s => s.items.any (fun item => match item with
+        | .expression a _ => exactInputTarget fuel a
+        | _ => false)
+      | _ => false
+    | .binary op a b =>
+      (((op matches .add | .sub | .mul | .div | .mod) || arrayInputTarget a || arrayInputTarget b) &&
+       ((SelectContract.pgStringLiteral a).isSome || (SelectContract.pgStringLiteral b).isSome)) ||
+        exactInputTarget fuel a || exactInputTarget fuel b
+    | .distinctFrom a b _ => exactInputTarget fuel a || exactInputTarget fuel b
+    | .isNull arg _ | .unary _ arg => exactInputTarget fuel arg
+    | .call path args =>
+      (SelectContract.builtinName path).any (fun name =>
+        SelectContract.stockScalarTarget name ||
+          ["ts_headline","hash_range","hash_multirange","hash_range_extended","hash_multirange_extended"].contains name) ||
+        args.any (exactInputTarget fuel)
+    | .concat a b | .containment a b _ => exactInputTarget fuel a || exactInputTarget fuel b
+    | _ => false
+
+private def lateralInput : Advanced.From → Bool
+  | .join _ a b _ => lateralInput a || lateralInput b
+  | .rangeFunction _ _ _ lateral _ | .derivedAnonymous _ lateral | .derived _ _ _ lateral => lateral
+  | .functionTable spec _ => spec.lateral
+  | _ => false
+
+private def exactInputSelect (s : Advanced.Select) : Bool :=
+  s.source.any lateralInput ||
+  s.source.any SelectContract.containsXmlTable || s.source.any SelectContract.containsStockTableCall ||
+    s.whereClause.any (exactInputTarget 1024) ||
+    s.items.any (fun item => match item with
+      | .expression e _ => exactInputTarget 1024 e
+      | _ => false)
+
+private def reportOrderedAggregate? (level : Assurance.Level) (statement : Advanced.Statement)
+    (prior : AssuranceReply) (conditions : List String) : IO (Option AssuranceReply) := do
+  unless prior.exitCode == 3 do return none
+  let code := (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+  unless code.any (fun n => ["group_by","aggregate","aggregate_signature","function_signature"].contains n) do return none
+  let some decision := OrderedAggregateContract.statement? statement | return none
+  let profile := some OrderedAggregateContract.profileName
+  match decision.val with
+  | .projected output =>
+    let good := if level == .declarative then "valid" else "checked"
+    return some (← report level good (some (output.map contractColumnJson)) none true
+      (some (output.map (fun c => c.collation.map CollationId.label))) profile conditions)
+  | .explained output => return some (← reportExplainedQuery level output)
+  | .rejected issue =>
+    let bad := if level == .declarative then "invalid" else "rejected"
+    return some (← report level bad none (some ⟨"postgresql." ++ issue.sqlstate,issue.detail⟩)
+      (profileName := profile) (externalConditions := conditions))
+
+/-- Anonymous record values may be produced below a set operation or
+propagated from a VALUES source without a row constructor in the projection. -/
+private def recordQuery : Nat → Advanced.Query → Bool
+  | 0, _ => false
+  | fuel+1, q =>
+    q.ctes.any (fun cte => recordQuery fuel cte.query) || match q.body with
+    | .values rows => rows.any (fun row => row.any SelectContract.rowConstructor)
+    | .set _ _ a b => recordQuery fuel a || recordQuery fuel b
+    | .select s =>
+      s.items.any (fun item => match item with
+        | .expression (.column none n none) _ =>
+          (SelectContract.sourceDerivedNames s.source).contains n ||
+            match s.source with
+            | some (.table name alias _ none) =>
+              alias.getD name == n && q.ctes.any (·.name == name)
+            | _ => false
+        | .expression (.quantifiedQuery _ _ (.row fields) _) _
+        | .expression (.inQuery (.row fields) _) _ => fields.any SelectContract.rowConstructor
+        | .expression (.binary _ (.row _) (.scalarQuery _)) _ => true
+        | .expression (.cast _ target) _ => SelectContract.recordTarget target
+        | .expression (.row _) _ | .expression (.fieldSelect ..) _ => true
+        | _ => false) ||
+      match s.source with
+      | some (.derived child ..) | some (.derivedAnonymous child _) => recordQuery fuel child
+      | _ => false
+    | _ => false
+
+private def reportGrouping? (level : Assurance.Level) (statement : Advanced.Statement)
+    (prior : AssuranceReply) (conditions : List String) : IO (Option AssuranceReply) := do
+  unless prior.exitCode == 3 do return none
+  let code := (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+  unless code.any (fun n => ["group_by","group_key_binding","aggregate_query"].contains n) do return none
+  let some decision := GroupingContract.statement? statement | return none
+  let profile := some GroupingContract.profileName
+  match decision.val with
+  | .projected output =>
+    let good := if level == .declarative then "valid" else "checked"
+    return some (← report level good (some (output.map contractColumnJson)) none true
+      (some (output.map (fun c => c.collation.map CollationId.label))) profile conditions)
+  | .explained output => return some (← reportExplainedQuery level output)
+  | .rejected issue =>
+    let bad := if level == .declarative then "invalid" else "rejected"
+    return some (← report level bad none (some ⟨"postgresql." ++ issue.sqlstate,issue.detail⟩)
+      (profileName := profile) (externalConditions := conditions))
+
+private def reportAggregateAnalysis? (level : Assurance.Level) (statement : Advanced.Statement)
+    (prior : AssuranceReply) (conditions : List String) : IO (Option AssuranceReply) := do
+  unless prior.exitCode == 3 do return none
+  let code := (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+  unless code.any (fun c => ["aggregate","aggregate_item","aggregate_query","aggregate_arithmetic",
+      "function_signature","group_by","group_key","ungrouped_column","pg_scalar_operands",
+      "set_returning_select","aggregate_signature"].contains c) do return none
+  let some decision := AggregateAnalysis.statement? statement | return none
+  let profile := some AggregateAnalysis.profileName
+  let conditions := conditions ++ ["The server uses UTF8, C locale settings and the default DateStyle."]
+  match decision.val with
+  | .projected output =>
+    let good := if level == .declarative then "valid" else "checked"
+    return some (← report level good (some (output.map contractColumnJson)) none true
+      (some (output.map (fun c => c.collation.map CollationId.label))) profile conditions)
+  | .rejected state =>
+    let bad := if level == .declarative then "invalid" else "rejected"
+    let message := match state with
+      | "42803" => "An aggregate is nested, used as a grouping key, or combined with ungrouped inputs"
+      | "42883" => "The stock aggregate, function or operator has no matching signature"
+      | "42804" => "The hypothetical value and sort key have incompatible type categories"
+      | "XX000" => "PostgreSQL cannot find the required hypothetical input conversion"
+      | _ => "A literal is invalid for the contextual aggregate or scalar input type"
+    return some (← report level bad none (some ⟨"postgresql." ++ state,message⟩)
+      (profileName := profile) (externalConditions := conditions))
+
+private def reportProjection? (level : Assurance.Level) (statement : Advanced.Statement)
+    (prior : AssuranceReply) (conditions : List String) : IO (Option AssuranceReply) := do
+  unless prior.exitCode == 3 do return none
+  let code := (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+  unless code.any (fun c => ["aggregate","aggregate_query","aggregate_arithmetic","function_signature",
+      "group_by","group_key","pg_scalar_operands","aggregate_signature"].contains c) do return none
+  let some decision := AggregateProjection.statement? statement | return none
+  match decision.val with
+  | .projected out =>
+    let good := if level == .declarative then "valid" else "checked"
+    return some (← report level good (some (out.map contractColumnJson)) none true
+      (some (out.map (fun c => c.collation.map CollationId.label))) (some AggregateProjection.profileName) conditions)
+  | .explained out => return some (← reportExplainedQuery level out)
+
+private def reportRecord? (level : Assurance.Level) (statement : Advanced.Statement)
+    (prior : AssuranceReply) (conditions : List String) : IO (Option AssuranceReply) := do
+  unless prior.exitCode == 3 do return none
+  let code := (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+  let legacy := code.any (fun n => ["function_signature","composite_field","pg_scalar_operands",
+      "subquery_correlation","distinct_composite"].contains n)
+  unless legacy || code.any (fun n => ["record_comparison","unknown_string_context",
+      "literal_input","jsonpath_input","aggregate_query","row_sublink"].contains n) do return none
+  let primary := if legacy then RecordContract.statement? statement else none
+  let some decision := primary <|> RecordContract.closedStatement? statement | return none
+  let profile := some RecordContract.profileName
+  let good := if level == .declarative then "valid" else "checked"
+  match decision.val with
+  | .rejected state =>
+    let bad := if level == .declarative then "invalid" else "rejected"
+    let message := match state with
+      | "42883" => "No stock operator, routine, cast or tuple field matches these arguments"
+      | "42809" => "The selected column is not a composite type"
+      | "XX000" => "An untyped tuple field has no conversion to a top-level text result"
+      | "22P02" => "Invalid literal input for the selected row operand"
+      | "0A000" => "Unsupported row comparison or anonymous composite input"
+      | "42703" => "The tuple has no such field or applicable function"
+      | "42702" => "More than one tuple field has this name"
+      | "42601" => "Row constructors have different numbers of fields"
+      | _ => "Multi-column row comparisons require a common B-tree strategy"
+    return some (← report level bad none (some ⟨"postgresql." ++ state,message⟩)
+      (profileName := profile) (externalConditions := conditions))
+  | .cstring name =>
+    let column := Lean.Json.mkObj [("name",toJson name),("type",toJson "cstring"),("nullable",toJson false)]
+    return some (← report level good (some [column]) none true (some [none]) profile conditions)
+  | .projected output =>
+    return some (← report level good (some (output.map contractColumnJson)) none true
+      (some (output.map (fun c => c.collation.map CollationId.label))) profile conditions)
+  | .explained output =>
+    return some (← reportExplainedQuery level output)
+  | .view target columns =>
+    let descriptor := columns.map fun c => Lean.Json.mkObj [
+      ("name",toJson c.name),("type",toJson (contractSqlTypeName c.type.base)),
+      ("nullable",toJson c.type.nullable),("collation",toJson (c.collation.map CollationId.label))]
+    return some (← report level good (some []) none false (some []) profile conditions
+      (extraFields := [("outputViews",ViewContract.catalogJson [target]),("viewColumns",toJson descriptor)]))
+
+private def lateralGap (statement : Advanced.Statement) (prior : AssuranceReply) : Bool :=
+  prior.exitCode == 3 &&
+    ((prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption.any
+      (fun name => ["lateral_source","lateral_function_scope","table_function_outer_scope",
+        "table_function_descriptor","subquery_correlation"].contains name ||
+        (name == "function_signature" && LateralContract.setSource statement)))
+
+private def reportLateral? (level : Assurance.Level) (statement : Advanced.Statement)
+    (conditions : List String) : IO (Option AssuranceReply) := do
+  let some decision := LateralContract.statement? statement | return none
+  let profile := some LateralContract.profileName
+  match decision.val with
+  | .projected output =>
+    let good := if level == .declarative then "valid" else "checked"
+    return some (← report level good (some (output.map contractColumnJson)) none true
+      (some (output.map (fun c => c.collation.map CollationId.label))) profile conditions)
+  | .explained output => return some (← reportExplainedQuery level output)
+  | .rejected issue =>
+    -- Keep the original initial-catalog derivation when both paths prove
+    -- the same absent routine, including its first-lookup diagnostic.
+    if let .query child := statement then
+      if issue.sqlstate == "42883" then
+        if let some (.noRoutine _) := InitialCatalog.QueryLookup.refute? child then return none
+    let bad := if level == .declarative then "invalid" else "rejected"
+    return some (← report level bad none (some ⟨"postgresql." ++ issue.sqlstate,issue.detail⟩)
+      (profileName := profile) (externalConditions := conditions))
+
+private def reportDescription (level : Assurance.Level) (conditions : List String)
+    {s : Advanced.Statement} (prepared : InitialCatalog.PreparedQueries.Certificate s) : IO AssuranceReply := do
+  let profile := some InitialCatalog.PreparedQueries.profileName
+  let assumptions := conditions ++ [
+    "Parse and Describe with initially unspecified parameter types and bootstrap access to stock catalogs. Function effects, row values and execution are external."]
+  match prepared.result with
+  | .error err =>
+    report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql." ++ err.code, err.detail⟩)
+      (profileName := profile) (externalConditions := assumptions)
+  | .ok desc =>
+    let cols := desc.row.map (·.column)
+    let types := desc.row.map fun f => match f.domain with
+      | some d => "information_schema." ++ d
+      | none => contractSqlTypeName f.column.type.base
+    report level (if level == .declarative then "valid" else "checked")
+      (some (cols.map contractColumnJson)) none true
+      (some (cols.map (fun c => c.collation.map CollationId.label))) profile assumptions
+      (extraFields := [("inferredParameterTypes",toJson (desc.parameters.map contractSqlTypeName)),
+        ("sqlOutputTypes",toJson types)])
+
+/-- Use closed initial-cluster facts only for a missing default decision.
+Supplying even an empty JSON snapshot opts into the caller's environment.
+An explicit role, transaction or parameter context cannot be replaced here. -/
+private def initialStatementReport (options : Options) (level : Assurance.Level) (source : String)
+    (statement : Advanced.Statement) (schemaInput : Option String := none)
+    (reduction : Option PostgresGrammar.ReductionErrors.Failure := PostgresScript.reductionError? source) : IO AssuranceReply := do
+  let reply ← statementReportCore options level source statement schemaInput reduction
+  unless level != .syntax && schemaInput.isNone && options.schemaFile.isNone &&
+      options.parameterTypes.isNone && options.transactionState.isNone && options.maxDepth.isNone &&
+      options.sequenceState.isNone && options.tablespaceState.isNone && options.commentState.isNone &&
+      options.gucState.isNone && options.preparedState.isNone do return reply
+  if statement matches .routine _ | .routineDeclaration _ then
+    if let some creation ← initialRegistration options.postgresTyped level source statement reply then
+      if let .routine r := statement then
+        if r.body matches .plpgsql _ then
+          return ← initialPLBody options.postgresTyped level source statement creation
+      return creation
+  if let some d := (match statement with
+      | .routineDeclaration d | .quotedRoutine d _ => some d
+      | _ => none) then
+    let reason := reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?
+    if reason.toOption == some "language_routine.catalog" then
+      if reply.exitCode == 3 && (statement matches .routineDeclaration _) then
+        if let some refusal := InitialCatalog.UnexpandedModule.refute? d then
+          return ← report level (if level == .declarative then "invalid" else "rejected") none
+            (some ⟨"postgresql." ++ refusal.code,refusal.detail⟩)
+            (profileName := some LanguageRoutineContract.profileName)
+            (externalConditions := InitialCatalog.creationConditions ++ InitialCatalog.UnexpandedModule.conditions)
+            (extraFields := [("stage",toJson "language-creation"),
+              ("refutation",toJson "initial-unexpanded-module"),("moduleLookup",refusal.report)])
+      if let some result := InitialCatalog.ExternalRegistration.check? source then
+        let registered ← reportLanguageRoutine level "{}" false [] none (.inl d) 1024 (some result)
+        if registered.exitCode == 0 || registered.exitCode == 1 then
+          let checked := withAssumptions registered (InitialCatalog.creationConditions ++
+            InitialCatalog.ExternalRegistration.conditions d)
+          let stage := if d.languages == ["sql"] then "sql-creation" else if d.languages == ["plpgsql"] then
+            "plpgsql-creation" else "language-creation"
+          return {checked with result := checked.result.setObjVal! "stage" (toJson stage)}
+  if let .doOptions opts := statement then
+    if let [body] := LanguageRoutineContract.doBodies opts then
+      if (Advanced.plStructureError? body).isSome then
+        let state := InitialCatalog.initialRoutineState []
+        if let .error (.invalid d) := LanguageRoutineContract.checkDo state opts .basicV37 [] {} [] 1024 then
+          return ← report level (if level == .declarative then "invalid" else "rejected") none (some d)
+            (profileName := some LanguageRoutineContract.profileName)
+            (externalConditions := InitialCatalog.creationConditions)
+            (extraFields := [("stage",toJson "inline-handler")])
+  if statement matches .doBlock _ then
+    return ← initialPLBody options.postgresTyped level source statement reply
+  if let some decided ← reportBoundary? options level source statement reply reduction then return decided
+  -- A COLLATE name must resolve before contextual function input. Preserve
+  -- the more specific input diagnostic when the name is known.
+  let bad := if level == .declarative then "invalid" else "rejected"
+  let conditions := ["A fresh PostgreSQL 16.15 database with the default search path, an empty public schema, stock catalogs, and no session objects or loaded extensions beyond plpgsql."]
+  -- Preserve an existing fresh-cluster CYCLE refutation when the
+  -- independent mark derivation reaches the same first error.
+  if reply.exitCode == 1 && reduction.isNone then
+    if let .query q := statement then
+      if q.ctes.any (fun c => c.options.cycle.isSome) then
+        let reason := reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?
+        if let some refutation := InitialCatalog.Recursive.refute? statement then
+          if reason.toOption == some ("postgresql." ++ refutation.val) then
+            return ← report level bad none
+              (some ⟨"postgresql." ++ refutation.val, "Invalid recursive dependency, mark type, aggregate or target relation"⟩)
+              (profileName := some InitialCatalog.Recursive.profileName) (externalConditions := conditions)
+              (extraFields := [("refutation",toJson "recursive-with")])
+  -- The declared-binding checker can reject a CTE before reaching its
+  -- parameter casts. Only replace it with a complete inferred signature.
+  if let .query q := statement then
+    if !q.ctes.isEmpty && reply.exitCode != 0 then
+      if let some cert := InitialCatalog.PreparedQueries.check? statement then
+        if let .ok desc := cert.result then
+          if !desc.parameters.isEmpty then return ← reportDescription level conditions cert
+  if let some decided ← reportScalarBoundary? level statement reply conditions then return decided
+  if let some decided ← reportOrderedAggregate? level statement reply conditions then return decided
+  if let some decided ← reportGrouping? level statement reply conditions then return decided
+  if let some decided ← reportRecord? level statement reply conditions then return decided
+  let mut lexical := lateralGap statement reply
+  if let some decided ← reportProjection? level statement reply conditions then return decided
+  if let some decided ← reportAggregateAnalysis? level statement reply conditions then return decided
+  let callContextGap := fun (r : AssuranceReply) =>
+    r.exitCode == 3 && (r.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>=
+      Lean.Json.getStr?).toOption.any (fun k => ["function_signature","pg_scalar_operands",
+        "named_function_signature","array_element_operator","geometric_input"].contains k)
+  let mut callGap := callContextGap reply
+  let mut catalogGap := false
+  if reply.exitCode != 3 then
+    let profile := (reply.result.getObjVal? "profile" >>= Lean.Json.getStr?).toOption
+    let prior ← if level == .executable && profile == some "sqlean-expanded-v0" &&
+        ((statement matches .query _ | .explain .. | .guc _ | .createTable _ | .dropTable .. | .alterTable ..) ||
+          ((statement matches .truncate _) && (InitialCatalog.Administration.evaluate statement).isSome)) then
+        statementReportCore options .declarative source statement schemaInput reduction
+      else pure reply
+    if let some decided ← reportScalarBoundary? level statement prior conditions then return decided
+    if let some decided ← reportOrderedAggregate? level statement prior conditions then return decided
+    if let some decided ← reportGrouping? level statement prior conditions then return decided
+    if let some decided ← reportRecord? level statement prior conditions then return decided
+    lexical := lexical || lateralGap statement prior
+    callGap := callGap || callContextGap prior
+    if let some decided ← reportProjection? level statement prior conditions then return decided
+    if let some decided ← reportAggregateAnalysis? level statement prior conditions then return decided
+    if let .explain opts q := statement then
+      if level == .executable && profile == some "sqlean-expanded-v0" && prior.exitCode == 0 then
+        let stockTable := match q.body with
+          | .select s => s.source.any SelectContract.containsStockTableCall
+          | _ => false
+        let stockSet := match q.body with
+          | .set .. =>
+            match SelectContract.checkQuery .basicV37 [] [] q 1024 with
+            | .ok cert => stockOutput cert.output
+            | _ => false
+          | _ => false
+        if stockTable || stockSet || WindowContract.handles q || AggregateContract.handles q ||
+            recordQuery 1024 q then
+          if let .ok cert := ExplainContract.check .basicV37 [] [] opts q 1024 then
+            return ← reportExplainedQuery level cert.output
+    if let .query q := statement then
+      if level == .executable && profile == some "sqlean-expanded-v0" then
+        let exact := match q.body with
+          | .select s => exactInputSelect s || q.ctes.any (fun cte => match cte.query.body with
+              | .select child => exactInputSelect child
+              | _ => false)
+          | _ => false
+        let priorProfile := (prior.result.getObjVal? "profile" >>= Lean.Json.getStr?).toOption
+        if prior.exitCode == 0 && reply.exitCode == 1 then
+          if priorProfile == some AggregateContract.profileName then
+            return ← reportAggregate level .basicV37 [] [] q 1024
+          if priorProfile == some WindowContract.profileName then
+            return ← reportWindow level .basicV37 [] [] q 1024
+        if priorProfile == some SetReturningContract.profileName then
+          match SetReturningContract.check 1024 .basicV37 [] [] q with
+          | .ok cert =>
+            if prior.exitCode == 0 && (exact || reply.exitCode == 1 ||
+                cert.output.any (fun c => c.type.base == .catalogAtom .anonymousRecord)) then
+              return ← report level "checked" (some (cert.output.map contractColumnJson)) none true
+                (some (cert.output.map (fun c => c.collation.map CollationId.label))) priorProfile
+          | .error (.invalid diagnostic) =>
+            if prior.exitCode == 1 && exact && diagnostic.code.startsWith "postgresql." then
+              return ← report level bad none (some diagnostic) (profileName := priorProfile)
+          | _ => pure ()
+        let targeted := exact || recordQuery 1024 q
+        if (targeted || (prior.exitCode == 0 && reply.exitCode == 1)) &&
+            priorProfile == some SelectContract.Profile.basicV37.name then
+          match SelectContract.checkQuery .basicV37 [] [] q 1024 with
+          | .ok cert =>
+            -- A set operation may expose the exact type only in its derived
+            -- output. Keep ordinary coarse-tier comparison boundaries intact.
+            if prior.exitCode == 0 && (targeted || stockOutput cert.output) then
+              return ← report level "checked" (some (cert.output.map contractColumnJson)) none true
+                (some (cert.output.map (fun c => c.collation.map CollationId.label))) priorProfile
+          | .error (.invalid diagnostic) =>
+            if prior.exitCode == 1 && diagnostic.code.startsWith "postgresql." then
+              return ← report level bad none (some diagnostic) (profileName := priorProfile)
+          | _ => pure ()
+      -- The expanded checker delegates exact SUBSTRING overloads to the
+      -- independent query checker. Keep the result's bit typmod from it.
+      if level == .executable && reply.exitCode == 1 then
+        if let .select s := q.body then
+          if let [.expression (.substring ..) _] := s.items then
+            if let .ok cert := SelectContract.checkQuery .basicV37 [] [] q 1024 then
+              return ← report level "checked" (some (cert.output.map contractColumnJson)) none true
+                (some (cert.output.map (fun c => c.collation.map CollationId.label)))
+                (some SelectContract.Profile.basicV37.name)
+      if let .ok d := prior.result.getObjVal? "diagnostic" then
+        -- The empty application catalog cannot refute a stock relation.
+        -- This filter only withdraws a diagnosis. Positive answers still
+        -- require a complete derivation, including any CTE shadowing.
+        let code := (d.getObjVal? "code" >>= Lean.Json.getStr?).toOption
+        if q.recursive && level == .executable && code == some "postgresql.0A000" then
+          return ← report level bad none
+            (some ⟨"postgresql.0A000",(d.getObjVal? "message" >>= Lean.Json.getStr?).toOption.getD "Invalid recursive query"⟩)
+            (profileName := (prior.result.getObjVal? "profile" >>= Lean.Json.getStr?).toOption)
+        if code == some "relation_binding" then
+          catalogGap := (Advanced.queryTableReferences 1024 q).any fun (ns,n) =>
+            ns == some "information_schema" ||
+              (ns.all (· == "pg_catalog") && InitialCatalog.relationNames.contains n)
+          -- The contextual ON rule now checks the two sources first.
+          -- Retain the stock lookup refutation for a missing join input.
+          if !catalogGap then
+            if let .select s := q.body then
+              if let some (.join _ _ _ (.on e)) := s.source then
+                if (SelectContract.functionStringLiteral e).isSome then
+                  if let some (.noRelation n) := InitialCatalog.QueryLookup.refute? q then
+                    let issue := InitialCatalog.QueryLookup.Error.noRelation n
+                    return ← report level bad none (some ⟨"postgresql." ++ issue.code, issue.detail⟩)
+                      (profileName := some InitialCatalog.profileName) (externalConditions := conditions)
+          -- Resolve stock relations first. For an absent user relation the
+          -- aggregate source judgment already gives the specific diagnostic.
+          if !catalogGap && level == .executable && profile == some "sqlean-expanded-v0" &&
+              (prior.result.getObjVal? "profile" >>= Lean.Json.getStr?).toOption == some AggregateContract.profileName then
+            return ← reportAggregate level .basicV37 [] [] q 1024
+        if code == some "system_catalog_snapshot" then catalogGap := true
+        -- FROM is transformed before a duplicate WINDOW specification.
+        if code == some "postgresql.42P20" && (q.body matches .namedWindows ..) then
+          if let some (.noRelation n) := InitialCatalog.QueryLookup.refute? q then
+            let issue := InitialCatalog.QueryLookup.Error.noRelation n
+            return ← report level bad none (some ⟨"postgresql." ++ issue.code, issue.detail⟩)
+              (profileName := some InitialCatalog.profileName) (externalConditions := conditions)
+        if code == some "postgresql.22P02" then
+          if let some cert := InitialCatalog.CollatedSelect.decide? q then
+            if let .error n := cert.result then
+              return ← report level bad none (some ⟨"postgresql.42704",s!"No visible collation '{n}' for UTF8"⟩)
+                (profileName := some InitialCatalog.CollatedSelect.profileName)
+                (externalConditions := conditions ++ InitialCatalog.CollatedSelect.conditions)
+          if level == .executable && reply.exitCode == 1 then
+            if let .select s := q.body then
+              if let [.expression (.call _ args) _] := s.items then
+                if args.any (· matches .collate ..) then
+                  return ← report level bad none
+                    (some ⟨"postgresql.22P02",(d.getObjVal? "message" >>= Lean.Json.getStr?).toOption.getD "Invalid input"⟩)
+                    (profileName := (prior.result.getObjVal? "profile" >>= Lean.Json.getStr?).toOption)
+    -- The empty user-table projection cannot settle a DROP on a
+    -- system object. Retain only exact stock decisions.
+    let stockTarget := reduction.isNone && (statement matches .dropTable ..) &&
+      (InitialCatalog.Administration.evaluate statement).isSome
+    unless prior.exitCode == 3 || catalogGap || stockTarget do return reply
+  let reply ← if catalogGap then
+      report level "unsupported" none (some ⟨"system_catalog_snapshot",
+        "The query needs a complete stock catalog derivation"⟩)
+        (profileName := some PgCatalogContract.profileName) (externalConditions := conditions)
+    else pure reply
+  if let some proof := InitialCatalog.EarlyUtility.refute? statement then
+    return ← report level bad none
+      (some ⟨"postgresql." ++ proof.val, "A required utility option, name or input is invalid"⟩)
+      (profileName := some InitialCatalog.profileName)
+      (externalConditions := conditions ++ InitialCatalog.EarlyUtility.conditions statement)
+      (extraFields := [("refutation",toJson "initial-utility")])
+  if let some cert := InitialCatalog.WindowCall.refuteColumn? statement then
+    return ← report level bad none (some ⟨"postgresql." ++ cert.val,
+      "A column reference failed while binding the joined window target"⟩)
+      (profileName := some InitialCatalog.profileName) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "initial-window-column")])
+  if let some cert := InitialCatalog.WindowCall.refute? statement then
+    let failure := InitialCatalog.QueryLookup.Error.noRoutine cert.val
+    return ← report level bad none (some ⟨"postgresql." ++ failure.code,failure.detail⟩)
+      (profileName := some InitialCatalog.profileName) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "initial-window-call")])
+  if let some cert := InitialCatalog.QueryChild.refute? statement then
+    return ← report level bad none (some ⟨"postgresql." ++ cert.error.code, cert.error.detail⟩)
+      (profileName := some InitialCatalog.profileName) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "initial-query-child")])
+  if let some cert := InitialCatalog.QueryRegistration.explained statement then
+    return ← reportExplainedQuery level cert.val
+  if let some cert := InitialCatalog.QueryRegistration.check statement then
+    return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+      (some InitialCatalog.QueryRegistration.profileName)
+      (conditions ++ InitialCatalog.QueryRegistration.conditions)
+      (extraFields := [("queryRegistration",toJson cert.val)])
+  if let some (code,detail) := InitialCatalog.SystemRelations.viewFailure? statement then
+    return ← report level bad none (some ⟨"postgresql." ++ code,detail⟩)
+      (profileName := some InitialCatalog.profileName) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "initial-query-child")])
+  if let some refutation := InitialCatalog.Recursive.refute? statement then
+    return ← report level bad none
+      (some ⟨"postgresql." ++ refutation.val, "Invalid recursive dependency, mark type, aggregate or target relation"⟩)
+      (profileName := some InitialCatalog.Recursive.profileName) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "recursive-with")])
+  if let .query q := statement then
+    if let some proof := InitialCatalog.ScalarCalls.check? q then
+      let profile := some InitialCatalog.ScalarCalls.profileName
+      let assumes := conditions ++ ["Stock pg_proc signatures and pg_cast edges. Only Parse and Describe are covered, including pseudo-type results. No routine is executed."]
+      match proof.decision with
+      | .error code =>
+        return ← report level bad none (some ⟨"postgresql." ++ code, "No matching call or invalid input for the selected signature"⟩)
+          (profileName := profile) (externalConditions := assumes)
+      | .ok cols =>
+        return ← report level (if level == .declarative then "valid" else "checked")
+          (some (cols.map contractColumnJson)) none true
+          (some (cols.map (fun c => c.collation.map CollationId.label))) profile assumes
+    if let some cert := InitialCatalog.Recursive.check? q then
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some (cert.val.map contractColumnJson)) none true
+        (some (cert.val.map (fun c => c.collation.map CollationId.label)))
+        (some InitialCatalog.Recursive.profileName)
+        (conditions ++ ["The descriptor does not establish termination, row counts or runtime arithmetic bounds."])
+  if let .explain opts q := statement then
+    if (InitialCatalog.Recursive.explain? opts q).isSome then
+      let plan ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
+      return withAssumptions plan conditions
+  if let some issue := InitialCatalog.Transfer.utilityRejection? statement then
+    return ← report level bad none (some ⟨"postgresql." ++ issue.val.code,issue.val.detail⟩)
+      (profileName := some InitialCatalog.profileName) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "initial-utility-query")])
+  if let .explainCommand opts child := statement then
+    if (InitialCatalog.Transfer.catalogPlan? opts child).isSome then
+      let plan := ExplainContract.resultType opts
+      let col := Lean.Json.mkObj [("name", toJson "QUERY PLAN"),("type",toJson plan.name),("nullable",toJson false)]
+      return ← report level (if level == .declarative then "valid" else "checked") (some [col]) none true
+        (some [plan.collation.map CollationId.label]) (some ExplainContract.profileName)
+        (conditions ++ InitialCatalog.Transfer.conditions ++ ["Planning only. No destination is created."])
+    if let some ⟨_,cert⟩ := InitialCatalog.Transfer.explainProjection? opts child then
+      let columns := cert.output.map fun col => Lean.Json.mkObj
+        [("name",toJson col.name),("type",toJson col.type.name),("nullable",toJson col.nullable)]
+      let extra := cert.after.toList.map (fun s => ("outputMaterializationState",MaterializationContract.encode s)) ++
+        cert.placement?.toList.map (fun p => ("outputTablePlacement",toJson p))
+      let extra := if cert.after.isNone then extra else ("catalogUnchanged",toJson false) :: extra
+      return ← report level (if level == .declarative then "valid" else "checked") (some columns) none
+        cert.after.isNone (some (cert.output.map (fun c => c.type.collation.map CollationId.label)))
+        (some ExplainContract.profileName)
+        (conditions ++ InitialCatalog.Transfer.conditions ++
+          ["EXPLAIN ANALYZE runs the creation. The successor reflects that execution. Plan text and instrumentation are external."])
+        (extraFields := extra)
+  if let some cert := InitialCatalog.Transfer.decide? statement then
+    let profile := some InitialCatalog.Transfer.profileName
+    let assumes := conditions ++ InitialCatalog.Transfer.conditions
+    match cert.result with
+    | .error d => return ← report level bad none (some d) (profileName := profile) (externalConditions := assumes)
+    | .ok (after,physical) =>
+      if let .explainCommand opts _ := statement then
+        let plan := ExplainContract.resultType opts
+        let col := Lean.Json.mkObj [("name", toJson "QUERY PLAN"),("type",toJson plan.name),("nullable",toJson false)]
+        return ← report level (if level == .declarative then "valid" else "checked") (some [col]) none false
+          (some [plan.collation.map CollationId.label]) (some ExplainContract.profileName)
+          (assumes ++ ["EXPLAIN ANALYZE runs the creation. Plan text and instrumentation are external."])
+          (extraFields := [("catalogUnchanged",toJson false),("outputMaterializationState", MaterializationContract.encode after),
+            ("outputTablePlacement", toJson physical)])
+      return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+        profile assumes (extraFields := [("outputMaterializationState", MaterializationContract.encode after),
+          ("outputTablePlacement", toJson physical)])
+  if let some issue := InitialCatalog.Transfer.refuteDestination? statement then
+    let population := match issue.val with
+      | "23514" => ["Stock information_schema.yes_or_no based on varchar(3) with the YES or NO check constraint."]
+      | "2201B" => ["The stock pg_catalog.pg_class contains rows with non-null relname."]
+      | _ => []
+    return ← report level bad none
+      (some ⟨"postgresql." ++ issue.val,"Invalid source input, query or destination in a creating utility"⟩)
+      (profileName := some InitialCatalog.Transfer.profileName)
+      (externalConditions := conditions ++ InitialCatalog.Transfer.conditions ++ population)
+  if let some cert := InitialCatalog.LookupInputs.decide? statement then
+    let profile := some InitialCatalog.LookupInputs.profileName
+    let assumptions := conditions ++ InitialCatalog.LookupInputs.conditions
+    match cert.result with
+    | .error e =>
+      return ← report level bad none (some ⟨"postgresql." ++ e.code,e.detail⟩)
+        (profileName := profile) (externalConditions := assumptions)
+    | .ok cols =>
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some (cols.map contractColumnJson)) none true
+        (some (cols.map (fun c => c.collation.map CollationId.label))) profile assumptions
+  if let .query q := statement then
+    if let some cert := InitialCatalog.TableCalls.decide? q then
+      let profile := some InitialCatalog.TableCalls.profileName
+      match cert.val with
+      | .error state =>
+        return ← report level bad none
+          (some ⟨"postgresql." ++ state, "PostgreSQL rejects this table function invocation or descriptor"⟩)
+          (profileName := profile) (externalConditions := conditions)
+          (extraFields := [("refutation",toJson "table-call")])
+      | .ok cols =>
+        return ← report level (if level == .declarative then "valid" else "checked")
+          (some (cols.map contractColumnJson)) none true
+          (some (cols.map (fun c => c.collation.map CollationId.label))) profile
+          (conditions ++ ["Set-returning function effects, cardinality and runtime value conversions are external."])
+  if let .explain opts q := statement then
+    if (InitialCatalog.TableCalls.explain? opts q).isSome then
+      let plan ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
+      return withAssumptions plan conditions
+  if let some cert := InitialCatalog.MaterializationRegistration.check statement then
+    return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+      (some InitialCatalog.MaterializationRegistration.profileName)
+      (conditions ++ InitialCatalog.MaterializationRegistration.conditions)
+      (extraFields := [("materializationRegistration",toJson cert.registration)])
+  if let some cert := InitialCatalog.SeriesPopulation.check statement then
+    return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+      (some InitialCatalog.SeriesPopulation.profileName)
+      (conditions ++ InitialCatalog.SeriesPopulation.conditions)
+      (extraFields := [("catalogUnchanged",toJson false),("symbolicPopulation",toJson cert.val)])
+  if lexical then
+    if let some decided ← reportLateral? level statement conditions then return decided
+  if let some cert := InitialCatalog.DescribedTable.check statement then
+    return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+      (some InitialCatalog.DescribedTable.profileName)
+      (conditions ++ InitialCatalog.DescribedTable.conditions)
+      (extraFields := [("describedSource",toJson cert.val)])
+  if let some cert := InitialCatalog.DestinationAnalysis.check statement then
+    let profile := some InitialCatalog.DestinationAnalysis.profileName
+    let assumptions := conditions ++ InitialCatalog.DestinationAnalysis.conditions
+    let valid := if level == .declarative then "valid" else "checked"
+    match cert.verdict with
+    | .failure code =>
+      return ← report level bad none (some ⟨"postgresql." ++ code,"Invalid creating query or destination"⟩)
+        (profileName := profile) (externalConditions := assumptions)
+    | .registration table =>
+      return ← report level valid (some []) none false (some []) profile assumptions
+        (extraFields := [("destinationDescriptor",toJson table)])
+    | .explanation created =>
+      let col := Lean.Json.mkObj [("name","QUERY PLAN"),("type","text"),("nullable",toJson false)]
+      return ← report level valid (some [col]) none created.isNone (some [some "default"]) profile assumptions
+        (extraFields := [("explainedDestination",toJson created)])
+  if let .copyCommand c := statement then
+    let streamTable := (c.subject matches .relation ..) &&
+      ((c.endpoint == .stdin && c.fromInput) || (c.endpoint == .stdout && !c.fromInput))
+    unless streamTable do
+      let profile := some InitialCatalog.Transfer.profileName
+      let assumes := conditions ++ ["Bootstrap superuser in postgres, UTF8. Transfer data and external I/O are outside the static check."]
+      if let some issue := InitialCatalog.Transfer.copyPreparation? c then
+        let reason := if issue.val == "42601" then "Unrecognized COPY option" else "Division by zero while planning COPY"
+        return ← report level bad none (some ⟨"postgresql." ++ issue.val,reason⟩)
+          (profileName := profile) (externalConditions := assumes)
+      if let some cert := InitialCatalog.Transfer.copyRejection? c then
+        return ← report level bad none (some ⟨"postgresql." ++ cert.error.code,cert.error.detail⟩)
+          (profileName := profile) (externalConditions := assumes)
+      -- PostgreSQL transforms the query and rejects a SELECT INTO
+      -- utility before opening a destination file or checking its path.
+      if let .selectInto _ _ q := c.subject then
+        if let .file _ := c.endpoint then
+          unless !c.fromInput && c.predicate.isNone && c.options.isEmpty &&
+              (SelectContract.checkQuery .basicV37 [] [] q).isOk do return reply
+          return ← report level bad none (some ⟨"postgresql.0A000","COPY cannot execute SELECT INTO"⟩)
+            (profileName := profile) (externalConditions := assumes)
+      unless c.endpoint == .stdout || InitialCatalog.Transfer.extraCopyEndpoint c do return reply
+      match CopyContract.check .basicV37 [] (some InitialCatalog.Transfer.copyState) c 1024 with
+      | .ok cert =>
+        return ← report level (if level == .declarative then "valid" else "checked") (some []) none true (some [])
+          profile assumes (extraFields := [("copyColumns",toJson (cert.columns.map contractColumnJson)),
+            ("copyOptions",toJson cert.format)])
+      | .error (.invalid d) =>
+        unless d.code.startsWith "postgresql." do return reply
+        return ← report level bad none (some d) (profileName := profile) (externalConditions := assumes)
+      | _ => return reply
+  if let some decision := InitialCatalog.Standalone.decide? statement then
+    let common := "A top-level autocommit command by the bootstrap superuser on a writable primary with stock settings, no hooks, event triggers or concurrent changes."
+    let (detail,premise) := if decision.val == "08006" then
+      ("The subscription port is outside the libpq range.",
+       "Empty replication catalogs and free replication capacity, stock libpq 16 with an empty local Unix socket directory and no host address, service or port override. Port validation precedes publisher contact.")
+    else
+      ("The tablespace directory does not exist.",
+       "POSIX tablespace support, only pg_default and pg_global, a searchable filesystem root and no /no entry or link.")
+    return ← report level bad none (some ⟨"postgresql." ++ decision.val,detail⟩)
+      (profileName := some InitialCatalog.Standalone.profileName) (externalConditions := conditions ++ [common,premise])
+  if let .replicationDDL cmd := statement then
+    if let some cert := InitialCatalog.Replication.admission? cmd then
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some []) none false (some []) (some InitialCatalog.Replication.publisherProfile)
+        InitialCatalog.Replication.publisherConditions
+        (extraFields := [("stage",toJson "publisher-connection"),("subscriptionRequest",toJson cert.plan)])
+    let some result := InitialCatalog.replication cmd | return reply
+    match result with
+    | .error (d,_) =>
+      return ← report level bad none (some d)
+        (profileName := some ReplicationContract.profileName)
+        (externalConditions := InitialCatalog.replicationConditions)
+    | .ok state =>
+      let snapshot := (Lean.Json.mkObj [("replicationState",toJson state)]).compress
+      let checked ← reportReplication level snapshot false cmd 1024
+      if checked.exitCode == 3 then return reply
+      return withAssumptions checked InitialCatalog.replicationConditions
+  if let .foreignDDL cmd := statement then
+    let some verdict := InitialCatalog.Foreign.decide? cmd | return reply
+    let profile := some ForeignContract.profileName
+    let assumes := InitialCatalog.Foreign.conditions
+    match verdict with
+    | .accepted c =>
+      return ← report level (if level == .declarative then "valid" else "checked") (some []) none
+        (c.after == InitialCatalog.Foreign.initial) (some []) profile assumes
+        (extraFields := [("outputForeignState",toJson c.after)])
+    | .rejected code _ =>
+      return ← report level bad none (some ⟨"postgresql." ++ code,"Foreign catalog lookup or wrapper definition failed"⟩)
+        (profileName := profile) (externalConditions := assumes)
+  if let .foreignTable cmd := statement then
+    let some (.rejected code _) := InitialCatalog.Foreign.refuteTable? cmd | return reply
+    return ← report level bad none (some ⟨"postgresql." ++ code,"Foreign table definition or lookup failed"⟩)
+      (profileName := some ForeignTableContract.profileName)
+      (externalConditions := InitialCatalog.Foreign.conditions)
+  if let some result ← initialAccess level statement reply then return result
+  if let .callableDefinition cmd := statement then
+    if let some row := InitialCatalog.Callable.projected? cmd then
+      return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+        (some InitialCatalog.OperatorDDL.profileName) InitialCatalog.Callable.conditions
+        (extraFields := [("outputInitialOperator",toJson row.val)])
+  if let some result := InitialCatalog.Definitions.decide? (InitialCatalog.OperatorDDL.evaluate statement) then
+    let profile := some InitialCatalog.OperatorDDL.profileName
+    let assumptions := InitialCatalog.OperatorDDL.conditions
+    match result with
+    | .reject code _ =>
+      return ← report level bad none (some ⟨"postgresql." ++ code,"Operator family or class definition failed"⟩)
+        (profileName := profile) (externalConditions := assumptions)
+    | .accept rows _ =>
+      return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+        profile assumptions (extraFields := [("addedOperatorFamilyRows",toJson rows)])
+  if let some result ← initialDefinition level statement reply then return result
+  if statement matches .procedureCall _ | .withStatement _ then
+    if let some cert := InitialCatalog.PreparedQueries.check? statement then
+      return ← reportDescription level conditions cert
+  if let .procedureCall cmd := statement then
+    let some (d,proof) := InitialCatalog.Procedure.refute? cmd | return reply
+    if let .inferredParameter .. := proof then
+      let parse := "Extended protocol Parse and Describe with no predeclared parameter OIDs. The cast fixes $1 as integer. Simple-query analysis and a supplied procedure registry use separate contexts."
+      return ← report level bad none (some d) (profileName := some CallContract.profileName)
+        (externalConditions := conditions ++ [parse]) (extraFields := [
+          ("refutation",toJson "initial-procedure"),("inferredParameterTypes",toJson [contractSqlTypeName .int32])])
+    return ← report level bad none (some d) (profileName := some CallContract.profileName)
+      (externalConditions := conditions) (extraFields := [("refutation", toJson "initial-procedure")])
+  if let .roleDDL cmd := statement then
+    if let some cert := InitialCatalog.RoleRegistration.check cmd then
+      return ← report level (if level == .declarative then "valid" else "checked") (some []) none false
+        (some []) (some RoleContract.profileName) InitialCatalog.RoleRegistration.conditions
+        (extraFields := [("catalogUnchanged",toJson false),("outputRoleRegistration",cert.report)])
+    unless InitialCatalog.useRoleCatalog cmd || InitialCatalog.RoleRegistration.missing cmd do return reply
+    let checked ← reportRole level (InitialCatalog.roleSourceFor cmd) false cmd 1024
+    if checked.exitCode != 3 then return withAssumptions checked InitialCatalog.roleConditions
+    let some decision := InitialCatalog.Definitions.decide? (InitialCatalog.RoleDefaults.evaluate cmd)
+      | return reply
+    let profile := some InitialCatalog.RoleDefaults.profileName
+    let assumes := InitialCatalog.RoleDefaults.conditions
+    match decision with
+    | .reject code _ =>
+      return ← report level bad none (some ⟨"postgresql." ++ code, "Invalid persistent role setting"⟩)
+        (profileName := profile) (externalConditions := assumes)
+    | .accept output _ =>
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some []) none (output == InitialCatalog.roleState) (some []) profile assumes
+        (outputCatalog := some (InitialCatalog.RoleDefaults.report output))
+  if let some session := InitialCatalog.Session.check statement source contractColumnJson then
+    let assumptions := conditions ++ session.conditions
+    if let some d := session.failure then
+      return ← report level bad none (some d) (profileName := some session.profile)
+        (externalConditions := assumptions) (extraFields := session.fields)
+    return ← report level (if level == .declarative then "valid" else "checked") (some []) none true
+      (some []) (some session.profile) assumptions (extraFields := session.fields)
+  if reply.exitCode == 3 then
+    if let some issue := InitialCatalog.RoutineOptions.refute? statement then
+      let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+      let body := statement matches .routine _
+      if reason == some (if body then "routine_return" else "language_routine.catalog") then
+        let profile := if body then RoutineContract.profileName else LanguageRoutineContract.profileName
+        let assumptions := conditions ++
+          ["Bootstrap superuser with stock language handlers and validators, check_function_bodies enabled, and no hooks or concurrent catalog changes."]
+        return ← report level bad none (some ⟨"postgresql." ++ issue.val.code,issue.val.detail⟩)
+          (profileName := some profile) (externalConditions := assumptions)
+          (extraFields := [("refutation",toJson "initial-routine-options"),("stage",toJson issue.val.stage)])
+  if let .routine r := statement then
+    let code := reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?
+    if let .ok reason := code then
+      if reply.exitCode == 3 && ["routine_signature","operator_signature"].contains reason then
+        if let some p := RoutineContract.CatalogSQL.refute? r then
+          let assumptions := conditions ++ [
+            "Stock PostgreSQL 16.15 resolves the SQL-standard body at definition, with check_function_bodies enabled and no altered hooks or catalogs. No routine is executed."]
+          return ← report level bad none (some ⟨"postgresql." ++ p.issue.code,p.issue.detail⟩)
+            (profileName := some RoutineContract.profileName) (externalConditions := assumptions)
+            (extraFields := [("stage",toJson "sql-body"),("catalogSQLFailure",toJson p.issue.rule)])
+        if let some cert := RoutineContract.CatalogSQL.check? r then
+          let fields := if cert.signature.outColumns.isEmpty then [] else
+            [("routineOutputColumns",toJson (cert.signature.outColumns.map contractColumnJson))]
+          let behavior := (RoutineContract.functionBehavior r).toOption.toList.flatMap fun b =>
+            [("functionVolatility",toJson b.volatility.keyword),("strictOnNullInput",toJson b.strict),
+             ("securityDefiner",toJson b.securityDefiner),("parallelSafety",toJson b.parallelSafety),
+             ("plannerCost",.num ⟨b.cost,b.costScale⟩),("plannerRows",.num ⟨b.rows,b.rowsScale⟩)]
+          let assumptions := conditions ++ [
+            "The stock SQL validator resolves pg_catalog declarations and system relation columns during definition. Function execution, privileges and result cardinality are external."]
+          return ← report level (if level == .declarative then "valid" else "checked") (some []) none false
+            (some []) (some RoutineContract.profileName) assumptions
+            (extraFields := [("stage",toJson "sql-body")] ++ fields ++ behavior)
+      if reply.exitCode == 3 && reason == "routine_utility_execution" then
+        if let some bound := RoutineContract.SessionExecution.fresh? source then
+          return ← reportSessionBody level bound.cert (conditions ++ InitialCatalog.settingsConditions)
+        if r.arguments.isEmpty && !r.replace && r.schema.all (· == "public") &&
+            !InitialCatalog.routineNames.contains r.name && !InitialCatalog.catalogNames.contains r.name then
+          if let some _ := RoutineContract.SessionExecution.missingResult? r then
+            return ← report level bad none (some ⟨"postgresql.42P13","A session command cannot supply a scalar SQL function result"⟩)
+              (profileName := some RoutineContract.profileName) (externalConditions := conditions)
+              (extraFields := [("stage",toJson "sql-body"),("failurePhase",toJson "validation")])
+      if let some body := RoutineContract.InitialExecution.check? source r reason then
+        let stage := [("stage",toJson "sql-body")]
+        let assumptions := conditions ++ body.conditions
+        if let some failure := body.failure then
+          return ← report level bad none (some failure) (profileName := some RoutineContract.profileName)
+            (externalConditions := assumptions) (extraFields := stage)
+        return ← report level (if level == .declarative then "valid" else "checked") (some []) none false
+          (some []) (some RoutineContract.profileName) assumptions (extraFields := stage)
+      if let some d := RoutineContract.InitialCatalog.refute? r reason then
+        return ← report level bad none (some d) (profileName := some RoutineContract.profileName)
+          (externalConditions := if reason == "routine_property" then conditions ++ InitialCatalog.settingsConditions
+                                 else conditions) (extraFields := [("refutation",toJson "initial-routine")])
+      if reply.exitCode == 3 && ["cast_type","function_signature","routine_signature"].contains reason then
+        if let some cert := InitialCatalog.ExtensionSQL.check? r then
+          let failure := InitialCatalog.QueryLookup.Error.noRoutine cert.first.name
+          return ← report level bad none (some ⟨"postgresql." ++ failure.code,failure.detail⟩)
+            (profileName := some RoutineContract.profileName)
+            (externalConditions := conditions ++ ["Definition-time SQL analysis with stock casts and overloads. No extension routines are present. Any newly defined overload has a different input arity."])
+            (extraFields := cert.report)
+      if reply.exitCode == 3 &&
+          ["pg_scalar_operands","routine_property","function_signature","routine_signature"].contains reason then
+        if let some cert := InitialCatalog.SQLBodies.check? r then
+          let profile := some RoutineContract.profileName
+          let fields := [("stage",toJson "sql-body"),("sqlDefinition",cert.info)]
+          let assumptions := conditions ++ [
+            "Definition-time SQL analysis under the bootstrap owner with stock validators. SQL standard bodies resolve before any other user declarations. Registration includes no call, effect or result cardinality guarantee.",
+            "For anonymous record the projected shape witnesses a compatible caller descriptor. The actual caller must independently supply a matching descriptor."]
+          if let some name := cert.failure? then
+            let missing := InitialCatalog.QueryLookup.Error.noRoutine name
+            return ← report level bad none (some ⟨"postgresql." ++ missing.code,missing.detail⟩)
+              (profileName := profile) (externalConditions := assumptions) (extraFields := fields)
+          return ← report level (if level == .declarative then "valid" else "checked")
+            (some []) none false (some []) profile assumptions (extraFields := fields)
+      if reply.exitCode == 3 && reason == "routine_signature" then
+        let fields := fun n =>
+          (InitialCatalog.SystemRelations.descriptors.find? (·.name == n)).map fun d => d.fields.map (·.name)
+        let names : RoutineContract.InformationSQL.Names := ⟨fields,InitialCatalog.routineNames⟩
+        if let some cert := RoutineContract.InformationSQL.refute? names r then
+          return ← report level bad none
+            (some ⟨"postgresql." ++ cert.issue.code,"Initial SQL body analysis failed"⟩)
+            (profileName := some RoutineContract.profileName)
+            (externalConditions := conditions ++ [
+              "Stock catalog row descriptors, type and function names, casts and operators. The SQL validator checks this definition before any caller executes."])
+            (extraFields := [("stage",toJson "sql-body"),("refutation",toJson "information-schema-input")])
+        if let some cert := RoutineContract.InformationSQL.check? r then
+          let sig := cert.signature
+          unless sig.concrete do return reply
+          let info := Lean.Json.mkObj [
+            ("inputs",toJson (sig.inputs.map (·.label))),("results",toJson (sig.results.map (·.label))),
+            ("fields",toJson sig.fields)]
+          let behavior := (RoutineContract.functionBehavior r).toOption.toList.flatMap fun b =>
+            [("functionVolatility",toJson b.volatility.keyword),("strictOnNullInput",toJson b.strict),
+             ("securityDefiner",toJson b.securityDefiner),("parallelSafety",toJson b.parallelSafety),
+             ("plannerCost",.num ⟨b.cost,b.costScale⟩),("plannerRows",.num ⟨b.rows,b.rowsScale⟩)]
+          let assumptions := conditions ++ [
+            "Stock SQL language, information_schema and pg_catalog definitions, with the bootstrap owner and check_function_bodies enabled. Calls, data-dependent errors, cardinality and volatility promises remain external."]
+          return ← report level (if level == .declarative then "valid" else "checked") (some []) none false
+            (some []) (some RoutineContract.profileName) assumptions
+            (extraFields := [("stage",toJson "sql-body"),("informationSQL",info)] ++ behavior)
+        if let some cert := RoutineContract.CompositeArguments.check? true [] r then
+          let assumes := conditions ++ RoutineContract.CompositeArguments.conditions
+          if !cert.accepted then
+            return ← report level bad none (some ⟨"postgresql.42P13","The projection cannot be assigned to the declared result type"⟩)
+              (profileName := some RoutineContract.profileName) (externalConditions := assumes) (extraFields := cert.report)
+          return ← report level (if level == .declarative then "valid" else "checked") (some []) none false
+            (some []) (some RoutineContract.profileName) assumes (extraFields := cert.report)
+    return reply
+  if let .guc cmd := statement then
+    if let some cert := InitialCatalog.EarlyUtility.registry? cmd then
+      let (tag,columns) := cert.val
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some (columns.map contractColumnJson)) none true
+        (some (columns.map (fun c => c.collation.map CollationId.label))) (some InitialCatalog.profileName)
+        (conditions ++ InitialCatalog.settingsConditions ++
+          ["SHOW ALL describes the result columns. The complete server-specific registry and its rows are external."])
+        (extraFields := [("commandTag",toJson tag)])
+    let assumptions := conditions ++ InitialCatalog.settingsConditions
+    if let some state := InitialCatalog.settings cmd then
+      let assumptions := if state.entries.any (·.name == "server_version") then
+          assumptions ++ ["The PostgreSQL build is the pinned Ubuntu 16.15-0ubuntu0.24.04.1 package."]
+        else assumptions
+      let checked ← reportSessionGuc level state cmd 1024 .bootstrap
+      if checked.exitCode != 3 then
+        return {checked with result := checked.result.setObjVal! "externalConditions" (toJson assumptions)}
+    if let some cert := InitialCatalog.registryColumn? cmd then
+      let col : SelectContract.OutputColumn := ⟨cert.val,⟨.text,false⟩,some .databaseDefault⟩
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some [contractColumnJson col]) none true (some [some CollationId.databaseDefault.label])
+        (some InitialCatalog.profileName)
+        (assumptions ++ ["SHOW describes the registered name and result type. The effective setting value remains external."])
+        (extraFields := [("commandTag",toJson "SHOW")])
+    let some state := InitialCatalog.settingsWithHooks cmd | return reply
+    let checked ← reportSessionGuc level state cmd 1024
+    if checked.exitCode == 3 then return reply
+    let assumptions := assumptions ++ ["The backend has an 8 MiB stack limit and the stock setting check hooks."]
+    return {checked with result := checked.result.setObjVal! "externalConditions" (toJson assumptions)}
+  if let some _ := InitialCatalog.CreateTable.protectedCatalog?
+      (InitialCatalog.tableNamespace false) InitialCatalog.Administration.heaps statement then
+    return ← report level bad none (some ⟨"postgresql.42501","System catalog modifications are disabled"⟩)
+      (profileName := some InitialCatalog.profileName)
+      (externalConditions := conditions ++ ["allow_system_table_mods is off."])
+      (extraFields := [("refutation",toJson "initial-system-catalog")])
+  if let .createTable c := statement then
+    if c.schema.any (fun ns => (ns.startsWith "pg_" && ns != "pg_temp") || ns == "information_schema") then return reply
+    let temp := c.options.persistence == .temporary || c.schema == some "pg_temp"
+    let env := InitialCatalog.CreateTable.declaredCollations c
+    let custom := env != CollationEnv.builtin
+    let source := if !custom then "{}" else
+      (Lean.Json.mkObj [("collations", Lean.Json.mkObj [("encoding",toJson env.encoding),
+        ("entries",toJson (env.entries.map fun e => Lean.Json.mkObj [
+          ("id",toJson e.id.label),("schema",toJson e.schema),("name",toJson e.name),
+          ("encoding",toJson e.encoding),("deterministic",toJson e.deterministic),
+          ("exposeUnqualified",toJson e.exposeUnqualified)]))])]).compress
+    let storage := {InitialCatalog.storage temp with lz4 := some true, builtinOpclasses := some true}
+    let registered ← reportRegisteredCreate level (SelectContract.Profile.basicV37.withCollations env) [] []
+      (InitialCatalog.tableNamespace temp) c source 1024 (some storage)
+    if registered.exitCode == 3 then
+      let some cert := InitialCatalog.CreateTable.refute? c | return reply
+      return ← report level bad none (some ⟨"postgresql." ++ cert.error.code, cert.error.detail⟩)
+        (profileName := some InitialCatalog.profileName) (externalConditions := conditions ++ cert.error.conditions)
+        (extraFields := [("refutation",toJson "initial-create-table")])
+    let extra := conditions ++ ["The PostgreSQL 16.15 build supports LZ4 compression."] ++
+      (if temp then ["pg_temp identifies the current session's temporary schema."] else []) ++
+      (if custom then InitialCatalog.CreateTable.collationConditions else [])
+    return withAssumptions registered extra
+  let conditions := if statement matches .indexMaintenance _ | .maintenance _ then
+      conditions ++ ["A standalone command by the bootstrap superuser connected to postgres, with only pg_default and pg_global tablespaces."]
+    else if statement matches .executeInto _ | .explainCommand _ (.executeInto _) then
+      conditions ++ ["An empty prepared statement registry, with public and temporary table creation permitted."]
+    else conditions
+  let conditions := if statement matches .routineRemoval _ | .commentOn _ then
+      conditions ++ ["Stock pg_catalog routine multiplicities, kinds and pin status. Only postgres, template0 and template1 databases, and pg_default and pg_global tablespaces exist."]
+    else conditions
+  let name := some InitialCatalog.profileName
+  match InitialCatalog.analyze statement with
+  | none =>
+    if let some decision := InitialCatalog.Definitions.decide? (InitialCatalog.Administration.evaluate statement) then
+      let profile := some InitialCatalog.Administration.profileName
+      let assumptions := conditions ++ InitialCatalog.Administration.conditionsFor statement
+      match decision with
+      | .reject code _ =>
+        return ← report level bad none (some ⟨"postgresql." ++ code,
+          "Administration command failed during initial catalog or option lookup"⟩)
+          (profileName := profile) (externalConditions := assumptions)
+      | .accept effect _ =>
+        return ← report level (if level == .declarative then "valid" else "checked") (some []) none
+          (InitialCatalog.Administration.unchangedDatabase statement effect ||
+            (effect matches .absentDatabase _ | .absentTablespace _ | .tablespaceSettings _ [] | .integerCasts [] |
+              .extension [] | .maintenance "move all (same tablespace)" _)) (some []) profile assumptions
+          (extraFields := [("initialAdministration",toJson effect)])
+    if let some decision := InitialCatalog.ObjectAlterations.decide? statement then
+      let profile := some InitialCatalog.ObjectAlterations.profileName
+      let assumptions := conditions ++ InitialCatalog.ObjectAlterations.conditions
+      match decision.val with
+      | .rejected issue =>
+        return ← report level bad none (some ⟨"postgresql." ++ issue.code,issue.detail⟩)
+          (profileName := profile) (externalConditions := assumptions)
+      | .updated change =>
+        let unchanged := change.before == change.after
+        return ← report level (if level == .declarative then "valid" else "checked") (some []) none
+          unchanged (some []) profile assumptions
+          (extraFields := [("initialRoutineProperty",toJson change)] ++
+            (if unchanged then [] else [("catalogUnchanged",toJson false)]))
+    let .query q := statement | return reply
+    -- A stock collation lookup with no FROM source already has a
+    -- specialized rejection. Check it before the wider relation rules.
+    if let some cert := InitialCatalog.CollatedSelect.decide? q then
+      if let .error n := cert.result then
+        return ← report level bad none (some ⟨"postgresql.42704",s!"No visible collation '{n}' for UTF8"⟩)
+          (profileName := some InitialCatalog.CollatedSelect.profileName)
+          (externalConditions := conditions ++ InitialCatalog.CollatedSelect.conditions)
+    if let some (code,detail) := InitialCatalog.SystemRelations.refute? q then
+      return ← report level bad none (some ⟨"postgresql." ++ code, detail⟩)
+        (profileName := some InitialCatalog.SystemRelations.profileName)
+        (externalConditions := conditions)
+    if PgCatalogContract.handles [] q then
+      let registry : PgCatalogContract.Registry := ⟨PgCatalogContract.relations⟩
+      let ordinary := PgCatalogContract.check .basicV37 registry [] [] q 1024
+      let output := (ordinary.toOption.map (·.output)) <|>
+        ((CTERowsContract.check .basicV37 registry.catalog [] none q 1024).toOption.map (·.output))
+      if let some cols := output then
+        return ← report level (if level == .declarative then "valid" else "checked")
+          (some (cols.map contractColumnJson)) none true
+          (some (cols.map (fun c => c.collation.map CollationId.label)))
+          (some PgCatalogContract.profileName)
+          (conditions ++ ["The stock pg_class, pg_namespace and pg_stat_activity are visible. Execution and row contents are external."])
+    if let some (cols,domains) := InitialCatalog.SystemRelations.information? q then
+      let types := (domains.zip cols).map fun pair =>
+        match pair.1 with
+        | some domain => "information_schema." ++ domain
+        | none => contractSqlTypeName pair.2.type.base
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some (cols.map contractColumnJson)) none true
+        (some (cols.map (fun c => c.collation.map CollationId.label)))
+        (some InitialCatalog.SystemRelations.profileName)
+        (conditions ++ ["The stock information_schema views, domains and columns are visible to the bootstrap superuser. Row visibility and contents are external."])
+        (extraFields := [("sqlOutputTypes",toJson types)])
+    if let some cols := InitialCatalog.SystemRelations.check? q then
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some (cols.map contractColumnJson)) none true
+        (some (cols.map (fun c => c.collation.map CollationId.label)))
+        (some InitialCatalog.SystemRelations.profileName)
+        (conditions ++ ["Bootstrap superuser access to the visible stock pg_catalog tables and views, with the verified PostgreSQL 16.15 column descriptors. Execution and row contents are external."])
+    let diagnostic := (reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+    if diagnostic == some "collation_environment" || level == .executable then
+      if let some cert := InitialCatalog.CollatedSelect.decide? q then
+        let assumes := conditions ++ InitialCatalog.CollatedSelect.conditions
+        let profile := some InitialCatalog.CollatedSelect.profileName
+        match cert.result with
+        | .error n =>
+          return ← report level bad none (some ⟨"postgresql.42704",s!"No visible collation '{n}' for UTF8"⟩)
+            (profileName := profile) (externalConditions := assumes)
+        | .ok output =>
+          return ← report level (if level == .declarative then "valid" else "checked")
+            (some (output.map contractColumnJson)) none true
+            (some (output.map (fun c => c.collation.map CollationId.label))) profile assumes
+    if let some decision := InitialCatalog.Definitions.decide? (InitialCatalog.ScalarOperators.evaluate q) then
+      let assumes := conditions ++ InitialCatalog.ScalarOperators.conditions
+      let profile := some InitialCatalog.ScalarOperators.profileName
+      match decision with
+      | .reject code _ =>
+        return ← report level bad none
+          (some ⟨"postgresql." ++ code, "Stock scalar input, cast or operator resolution failed"⟩)
+          (profileName := profile) (externalConditions := assumes)
+      | .accept output _ =>
+        return ← report level (if level == .declarative then "valid" else "checked")
+          (some (output.map contractColumnJson)) none true
+          (some (output.map (fun c => c.collation.map CollationId.label))) profile assumes
+    let some cert := InitialCatalog.CheckedCalls.check? q | do
+      if let some cert := InitialCatalog.Xml.decide? q then
+        let assumes := conditions ++ InitialCatalog.Xml.conditions
+        let profile := some InitialCatalog.Xml.profileName
+        match cert.result with
+        | .error code =>
+          return ← report level bad none (some ⟨"postgresql." ++ code,"Invalid XML content"⟩)
+            (profileName := profile) (externalConditions := assumes)
+        | .ok output =>
+          return ← report level (if level == .declarative then "valid" else "checked")
+            (some (output.map contractColumnJson)) none true
+            (some (output.map (fun c => c.collation.map CollationId.label))) profile assumes
+      let some cert := InitialCatalog.Functions.check? q | do
+        if let some prepared := InitialCatalog.PreparedQueries.check? statement then
+          return ← reportDescription level conditions prepared
+        let some proof := InitialCatalog.CallResolution.check? q | do
+          if callGap then
+            if let some cert := InitialCatalog.CallContexts.check? q then
+              let assumptions := conditions ++ InitialCatalog.CallContexts.conditions
+              let profile := some InitialCatalog.CallContexts.profileName
+              match cert.result with
+              | .error code =>
+                return ← report level bad none
+                  (some ⟨"postgresql." ++ code,"Stock function, operator or argument analysis failed"⟩)
+                  (profileName := profile) (externalConditions := assumptions)
+                  (extraFields := [("refutation",toJson "initial-call-context")])
+              | .ok output =>
+                return ← report level (if level == .declarative then "valid" else "checked")
+                  (some (output.map contractColumnJson)) none true
+                  (some (output.map (fun c => c.collation.map CollationId.label))) profile assumptions
+          -- The executable aggregate profile can defer WITH before
+          -- inspecting its sources. The same stock catalog derivation
+          -- is applicable when such a CTE references a stock relation.
+          let aggregateCTE := level == .executable && diagnostic == some "aggregate_query" &&
+            !q.ctes.isEmpty && (Advanced.queryTableReferences 1024 q).any (fun (ns,n) =>
+              ns.all (· == "pg_catalog") && InitialCatalog.relationNames.contains n)
+          unless diagnostic == some "system_catalog_snapshot" || aggregateCTE ||
+              ((callGap || lexical) && InitialCatalog.CatalogSelect.supplemental q) do return reply
+          let assumptions := conditions ++ InitialCatalog.CatalogSelect.conditions
+          let profile := some InitialCatalog.CatalogSelect.profileName
+          if let some row := InitialCatalog.CatalogSelect.composite? q then
+            let output := Lean.Json.mkObj [("name",toJson row.val.label),
+              ("type",toJson row.val.relation.name),("nullable",toJson false)]
+            return ← report level (if level == .declarative then "valid" else "checked")
+              (some [output]) none true (some [none]) profile assumptions
+          let some decision := InitialCatalog.CatalogSelect.check? q | return reply
+          match decision.result with
+          | .error code =>
+            return ← report level bad none
+              (some ⟨"postgresql." ++ code,InitialCatalog.CatalogSelect.failureDetail code⟩)
+              (profileName := profile) (externalConditions := assumptions)
+              (extraFields := [("refutation",toJson "initial-catalog-select")])
+          | .ok output =>
+            return ← report level (if level == .declarative then "valid" else "checked")
+              (some (output.map contractColumnJson)) none true
+              (some (output.map (fun c => c.collation.map CollationId.label))) profile assumptions
+        let assumptions := conditions ++ InitialCatalog.CallResolution.conditions
+        let profile := some InitialCatalog.CallResolution.profileName
+        match proof.result with
+        | .error issue =>
+          return ← report level bad none (some ⟨"postgresql." ++ issue.state,issue.phase.detail⟩)
+            (profileName := profile) (externalConditions := assumptions)
+            (extraFields := [("refutation",toJson "initial-call-resolution")])
+        | .ok output =>
+          return ← report level (if level == .declarative then "valid" else "checked")
+            (some (output.map contractColumnJson)) none true
+            (some (output.map (fun c => c.collation.map CollationId.label))) profile assumptions
+      let output := cert.result.columns
+      return ← report level (if level == .declarative then "valid" else "checked")
+        (some (output.map contractColumnJson)) none true
+        (some (output.map (fun c => c.collation.map CollationId.label)))
+        (some InitialCatalog.Functions.profileName)
+        (conditions ++ ["Static call resolution and result description only. Function effects and runtime input processing are external."])
+        (extraFields := [("procedureOid",toJson cert.result.oid),("returnsSet",toJson cert.result.returnsSet)])
+    match cert.result with
+    | .error issue =>
+      report level bad none (some ⟨"postgresql." ++ issue.code, issue.detail⟩)
+        (profileName := name) (externalConditions := conditions)
+        (extraFields := [("refutation",toJson "initial-catalog")])
+    | .ok output =>
+      report level (if level == .declarative then "valid" else "checked")
+        (some (output.map contractColumnJson)) none true
+        (some (output.map (fun c => c.collation.map CollationId.label))) name conditions
+  | some (.rejected code detail _) =>
+    report level bad none (some ⟨"postgresql." ++ code, detail⟩)
+      (profileName := name) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "initial-catalog")])
+  | some (.unchanged _) =>
+    let warning := match statement with
+      | .commentOn c => if c.kind == .database then [("warningSqlstate",toJson "3D000")] else []
+      | _ => []
+    report level (if level == .declarative then "valid" else "checked") (some []) none true (some [])
+      name conditions (some (ddlCatalogJson [] "{}")) (("skipped",toJson true) :: warning)
+
+private def queryScopeGap (q : Advanced.Query) (prior : AssuranceReply) : Bool :=
+  prior.exitCode == 3 && (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>=
+    Lean.Json.getStr?).toOption.any (fun code =>
+      ["aggregate","aggregate_item","aggregate_order_binding","aggregate_query","composite_field",
+       "distinct_composite","distinct_on","group_by","group_key","group_key_binding",
+       "group_key_comparison","having","lateral_source","record_comparison","row_sublink",
+       "scalar_subquery_collation","set_returning_select","subquery","subquery_correlation",
+       "system_view_snapshot","table_function_descriptor","table_function_outer_scope",
+       "ungrouped_column","unnest_signature","window.declarations","window_query"].contains code ||
+      (code == "function_signature" && !q.ctes.isEmpty))
+
+/-- Give the existing independent contracts first refusal. The coarse
+expanded checker may reject supported correlation, or approximate a result
+type. Replace its answer only if the original declarative judgment deferred
+the same query and the stock scope analysis produces complete evidence. -/
+private def statementReport (options : Options) (level : Assurance.Level) (source : String)
+    (statement : Advanced.Statement) (schemaInput : Option String := none)
+    (reduction : Option PostgresGrammar.ReductionErrors.Failure := PostgresScript.reductionError? source) : IO AssuranceReply := do
+  -- Read one schema snapshot for both the existing checker and the
+  -- table-independent literal and local-value refinements.
+  let closed := level != .syntax && reduction.isNone &&
+    (statement matches .routine _ | .doBlock _) && options.parameterTypes.isNone &&
+    options.transactionState.isNone && options.maxDepth.isNone && options.sequenceState.isNone &&
+    options.tablespaceState.isNone && options.commentState.isNone && options.gucState.isNone &&
+    options.preparedState.isNone
+  let supplied := level != .syntax && reduction.isNone &&
+    ((statement matches .query _) || SuppliedUtility.relevant statement ||
+      DefinitionPrerequisites.relevant statement ||
+      SuppliedCatalogChecks.relevant statement) &&
+    (schemaInput.isSome || options.schemaFile.isSome) && options.parameterTypes.isNone &&
+    options.transactionState.isNone && options.maxDepth.isNone && options.sequenceState.isNone &&
+    options.tablespaceState.isNone && options.commentState.isNone && options.gucState.isNone &&
+    options.preparedState.isNone
+  let schemaInput ← if (closed || supplied) && schemaInput.isNone then options.schemaFile.mapM IO.FS.readFile
+    else pure schemaInput
+  let reply ← initialStatementReport options level source statement schemaInput reduction
+  if supplied then
+    if SuppliedCatalogChecks.relevant statement then
+      if let some schema := schemaInput then
+        let prior := (reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+        let eligible := reply.exitCode == 3 && prior.any (fun code =>
+          ["database.inventory","conversion.catalog","foreign_table.catalog","truncate_namespace",
+           "language_routine.catalog"].contains code)
+        if eligible || (level == .executable && prior == some "expanded.rejected" && (statement matches .truncate _)) then
+          if let some cert := SuppliedCatalogChecks.check? schema statement then
+            if let some partialFact := cert.conditionalReport? then
+              if reply.exitCode != 3 then
+                return ← report level "unsupported" none
+                  (some ⟨"truncate_namespace","The current database is needed to check a qualified target"⟩)
+                  (profileName := some TruncateContract.profileName)
+                  (extraFields := [("staticContract",partialFact)])
+              return {reply with result := reply.result.setObjVal! "staticContract" partialFact}
+            let reason := cert.finding.error
+            return ← report level (if level == .declarative then "invalid" else "rejected") none
+              (some ⟨"postgresql." ++ reason.state,reason.message⟩)
+              (profileName := some SuppliedCatalogChecks.profileName)
+              (externalConditions := reason.conditions)
+              (extraFields := [("refutation",toJson "catalog-check")])
+    if SuppliedUtility.relevant statement then
+      if let some schema := schemaInput then
+        let prior := (reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+        let gap := reply.exitCode == 3 && prior.any (fun code =>
+          ["guc_all","guc_catalog","guc_name","index_maintenance.state","create_text_search.catalog","sequence.catalog",
+           "foreign_table.catalog","callable_definition.coverage","routine_utility_execution",
+           "language_routine.catalog"].contains code)
+        let expanded := level == .executable && prior == some "expanded.rejected" && (statement matches .guc _)
+        if gap || expanded then
+          if let some proof := SuppliedUtility.check? schema statement then
+            if proof.plan.site == .pendingRegistration then
+              return {reply with result := reply.result.setObjVal! "staticContract" proof.contract}
+            let profile := some SuppliedUtility.profileName
+            let conditions := SuppliedUtility.conditions proof.plan.site
+            let good := if level == .declarative then "valid" else "checked"
+            match proof.outcome with
+            | .show columns =>
+              if proof.plan.site == .body then
+                return ← report level good (some []) none false (some []) profile conditions
+                  (extraFields := proof.fields)
+              return ← report level good (some (columns.map contractColumnJson)) none true
+                (some (columns.map (fun c => c.collation.map CollationId.label))) profile conditions
+                (extraFields := [("commandTag",toJson "SHOW")])
+            | .reject problem =>
+              return ← report level (if level == .declarative then "invalid" else "rejected") none
+                (some ⟨"postgresql." ++ problem.state,problem.message⟩) (profileName := profile)
+                (externalConditions := conditions)
+                (extraFields := ("refutation",toJson "utility-options") :: proof.fields)
+    if reply.exitCode == 3 && DefinitionPrerequisites.relevant statement then
+      if let some schema := schemaInput then
+        let prior := (reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+        if prior.any (fun c => ["base_type.coverage","callable_definition.coverage"].contains c) then
+          if let some cert := DefinitionPrerequisites.check? schema statement then
+            let profile := some (if statement matches .baseType _ then BaseTypeContract.profileName
+              else CallableDefinitionContract.profileName)
+            let bad := if level == .declarative then "invalid" else "rejected"
+            let conditions := DefinitionPrerequisites.prerequisites
+            match cert.outcome with
+            | .reject reason =>
+              return ← report level bad none (some ⟨"postgresql." ++ reason.state,reason.message⟩)
+                (profileName := profile) (externalConditions := conditions)
+                (extraFields := [("refutation",toJson "definition-namespace")])
+            | .universal defect =>
+              return ← report level bad none (some ⟨defect.code,defect.message⟩)
+                (profileName := profile) (externalConditions := conditions)
+                (extraFields := [("refutation",toJson "all-definition-catalogs"),
+                  ("staticContract",DefinitionPrerequisites.report statement (some defect))])
+            | .shell target after =>
+              return ← report level (if level == .declarative then "valid" else "checked")
+                (some []) none false (some []) profile
+                (conditions ++ ["Shell registration projects the occupied type name and owner. Physical OID allocation and downstream dependencies remain external."])
+                (extraFields := [("outputTypeDefinitionState",toJson after),
+                  ("outputShellType",DefinitionPrerequisites.shellJson target after)])
+            | .deferred =>
+              return {reply with result := reply.result.setObjVal! "staticContract" (DefinitionPrerequisites.report statement none)}
+    if let .query q := statement then
+      if let some schema := schemaInput then
+        let profile := (reply.result.getObjVal? "profile" >>= Lean.Json.getStr?).toOption
+        let expanded := level == .executable && profile == some "sqlean-expanded-v0"
+        if reply.exitCode == 3 || expanded then
+          let refined := (SuppliedBoundary.check? schema q).map (fun proof =>
+            (proof.decision,SuppliedBoundary.profileName,SuppliedBoundary.conditions proof.registry,
+             SuppliedBoundary.message,["subscript_dimensions","geometric_input","unknown_string_context"])) <|>
+            (SuppliedCall.check? schema q).map (fun proof =>
+              (proof.decision,SuppliedCall.profileName,SuppliedCall.conditions proof.snapshot,
+               SuppliedCall.message,["function_signature","named_function_signature"]))
+          if let some (decision,name,conditions,describe,reasons) := refined then
+            let prior ← if expanded then statementReportCore options .declarative source statement schemaInput reduction
+              else pure reply
+            let code := (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+            if prior.exitCode == 3 && code.any reasons.contains then
+              let profile := some name
+              match decision with
+              | .project output =>
+                return ← report level (if level == .declarative then "valid" else "checked")
+                  (some (output.map contractColumnJson)) none true
+                  (some (output.map (fun c => c.collation.map CollationId.label))) profile conditions
+              | .reject state =>
+                return ← report level (if level == .declarative then "invalid" else "rejected") none
+                  (some ⟨"postgresql." ++ state,describe state⟩)
+                  (profileName := profile) (externalConditions := conditions)
+  if closed && reply.exitCode == 3 then
+    if let .doBlock p := statement then
+      let schema := schemaInput.getD "{\"tables\":[]}"
+      if let .ok catalog := Advanced.decodeCatalogJson schema then
+        if let some cert := PLpgSQL.ControlEntry.checkInline? catalog schema p then
+          let prior := reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?
+          if prior.toOption == some cert.val.reason then
+            if let some issue := cert.val.issue then
+              let answer ← report level (if level == .declarative then "invalid" else "rejected")
+                none (some issue) (profileName := some PLpgSQL.profileName)
+                (externalConditions := cert.val.conditions)
+                (extraFields := ("stage",toJson "plpgsql-body") :: cert.val.fields)
+              return {answer with initialInline := reply.initialInline}
+    unless PLpgSQL.LocalValue.tablesOnly (schemaInput.getD "{\"tables\":[]}") do return reply
+    let .ok reason := reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?
+      | return reply
+    let bad := if level == .declarative then "invalid" else "rejected"
+    if let .routine r := statement then
+      if reason == "routine_return" then
+        if let some proof := RoutineContract.FinalProjection.refute? r then
+          return ← report level bad none
+            (some ⟨"postgresql.42P13","The last SQL statement cannot supply the declared result columns"⟩)
+            (profileName := some RoutineContract.profileName)
+            (externalConditions := ["SQL body typing with stock assignment casts and validators enabled. The signature and namespace are available for creation."])
+            (extraFields := [("stage",toJson "sql-body"),("projectionFailure",toJson proof.issue.label),
+              ("requiredColumns",toJson proof.targets.length),("projectedColumns",toJson (proof.last.map List.length))])
+        if let some c := RoutineContract.LiteralResult.refute? r then
+          return ← report level bad none
+            (some ⟨"postgresql.42P13","The projected literal is incompatible with the SQL routine result"⟩)
+            (profileName := some RoutineContract.profileName)
+            (externalConditions := ["Stock PostgreSQL 16.15 SQL result coercion, validators enabled. The routine signature and namespace must be available for creation."])
+            (extraFields := [("stage",toJson "sql-body"),("assignmentTarget",toJson c.target.kind),
+              ("projectedType",toJson (contractSqlTypeName c.projected)),
+              ("destinationType",toJson (contractSqlTypeName c.target.base))])
+    if let .doBlock p := statement then
+      if let some witness := PLpgSQL.LocalValue.check? p then
+        let outcome := witness.val
+        if reason == outcome.reason then
+          let conditions := ["Closed PL/pgSQL block with stock integer and Boolean I/O, default assignment casts and no custom hooks. The first-use judgment is separate from inline compilation."]
+          let fields := [("stage",toJson "plpgsql-body"),("localValueRule",toJson outcome.rule)]
+          let answer ← match outcome.diagnostic with
+            | some d =>
+              report level bad none (some d) (profileName := some PLpgSQL.profileName)
+                (externalConditions := conditions) (extraFields := fields)
+            | none =>
+              report level (if level == .declarative then "valid" else "checked")
+                (some []) none true (some []) (some PLpgSQL.profileName) conditions (extraFields := fields)
+          return {answer with initialInline := reply.initialInline}
+  let .query q := statement | return reply
+  unless level != .syntax && schemaInput.isNone && options.schemaFile.isNone &&
+      options.parameterTypes.isNone && options.transactionState.isNone && options.maxDepth.isNone &&
+      options.sequenceState.isNone && options.tablespaceState.isNone && options.commentState.isNone &&
+      options.gucState.isNone && options.preparedState.isNone do return reply
+  if reduction.isNone then
+    if let some resolved := InitialCatalog.QueryLookup.databaseRange? q then
+      let assumptions := ["The current database is postgres, with stock PostgreSQL 16.15 catalogs and no additional relations or session objects."]
+      match resolved.val with
+      | .error issue =>
+        return ← report level (if level == .declarative then "invalid" else "rejected") none
+          (some ⟨"postgresql." ++ issue.code,issue.detail⟩)
+          (profileName := some InitialCatalog.profileName) (externalConditions := assumptions)
+      | .ok localQuery =>
+        let bound ← initialStatementReport options level source (.query localQuery) schemaInput reduction
+        return withAssumptions bound assumptions
+  let expanded := level == .executable &&
+    (reply.result.getObjVal? "profile" >>= Lean.Json.getStr?).toOption == some "sqlean-expanded-v0"
+  if reduction.isNone && (expanded || reply.exitCode == 3) then
+    if let some proof := InitialCatalog.QueryObligations.check? q then
+      let prior ← if expanded then
+          initialStatementReport options .declarative source statement schemaInput reduction
+        else pure reply
+      let code := (prior.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
+      if prior.exitCode == 3 && code == some proof.reason then
+        let profile := some InitialCatalog.QueryObligations.profileName
+        let conditions := InitialCatalog.QueryObligations.conditions
+        let fields := [("queryRule",toJson proof.rule)]
+        match proof.result with
+        | .error (state,detail) =>
+          return ← report level (if level == .declarative then "invalid" else "rejected") none
+            (some ⟨"postgresql." ++ state,detail⟩) (profileName := profile)
+            (externalConditions := conditions) (extraFields := fields)
+        | .ok output =>
+          let calls := match proof with
+            | .tableCall w => [("procedureOid",toJson w.proc.oid),("returnsSet",toJson w.proc.returnsSet),
+                ("argumentProcedureOid",toJson w.producer.result.oid)]
+            | _ => []
+          return ← report level (if level == .declarative then "valid" else "checked")
+            (some (output.map contractColumnJson)) none calls.isEmpty
+            (some (output.map (fun c => c.collation.map CollationId.label)))
+            profile conditions (extraFields := fields ++ calls)
+  unless expanded || queryScopeGap q reply do return reply
+  let some cert := InitialCatalog.QueryScopes.check? q | return reply
+  if expanded then
+    let prior ← initialStatementReport options .declarative source statement schemaInput reduction
+    unless queryScopeGap q prior do return reply
+  let profile := some InitialCatalog.QueryScopes.profileName
+  let conditions := ["A fresh PostgreSQL 16.15 database with the default search path, an empty public schema, stock catalogs, and no session objects or loaded extensions beyond plpgsql."] ++ InitialCatalog.QueryScopes.conditions
+  match cert.val with
+  | .error code =>
+    return ← report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql." ++ code,InitialCatalog.QueryScopes.failureDetail code⟩)
+      (profileName := profile) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "initial-query-scope")])
+  | .ok output =>
+    return ← report level (if level == .declarative then "valid" else "checked")
+      (some (output.map contractColumnJson)) none true
+      (some (output.map (fun c => c.collation.map CollationId.label))) profile conditions
+
 private def runAssurance (options : Options) (level : Assurance.Level) (source : String) : IO UInt32 := do
   let statement ← IO.ofExcept ((Advanced.parse source).mapError fun e => s!"parse error: {e}")
   let reply ← statementReport options level source statement
@@ -2919,6 +6224,51 @@ private def runAssurance (options : Options) (level : Assurance.Level) (source :
     (← IO.getStderr).putStrLn (← IO.ofExcept ((reply.result.getObjVal? "message").bind Lean.Json.getStr?))
   else IO.println reply.result.compress
   return reply.exitCode
+
+private def inlineCompilationReport {source : String} (item : PostgresScript.Item source)
+    (stored schema : String) (initial : Bool) : Lean.Json :=
+  let checked : Except SelectContract.Failure Unit := do
+    let state ← if initial then pure (InitialCatalog.initialRoutineState []) else
+      (LanguageRoutineContract.decode schema).mapError (SelectContract.unsupported "language_routine.catalog")
+    discard <| item.compileInline state stored
+  let result : String × Option SelectContract.Diagnostic := match checked with
+    | .ok () => ("valid",none)
+    | .error (.invalid d) => ("invalid",some d)
+    | .error (.unsupported d) => ("unsupported",some d)
+    | .error (.inconclusive d) => ("inconclusive",some d)
+  Lean.Json.mkObj ([("stage",toJson "plpgsql-inline-compilation"),("status",toJson result.1),
+    ("source",toJson stored)] ++ result.2.toList.map fun d => ("diagnostic",diagnosticJson d))
+
+/-- Retain the exact definition verdict and the invocation diagnostic.
+Only a checked symbolic obligation can explain a deferred invocation.
+Never reuse the stock assumptions for a caller-supplied snapshot. -/
+private def nestedContract? (source : String) (stmt : Advanced.Statement)
+    (outer : Lean.Json) : Option Lean.Json := do
+  let body ← (outer.getObjVal? "bodyAssurance").toOption
+  guard ((body.getObjVal? "status" >>= Lean.Json.getStr?).toOption == some "unsupported")
+  let diagnostic ← (body.getObjVal? "diagnostic").toOption
+  let reason ← (diagnostic.getObjVal? "code" >>= Lean.Json.getStr?).toOption
+  let contract ← match reason with
+    | "function_signature" => PLpgSQL.CollationInspection.report? stmt
+    | "plpgsql_dynamic_sql" => PLpgSQL.DynamicObligation.report? source stmt
+    | "routine_polymorphic_invocation" =>
+      (RoutineContract.PolymorphicObligation.report? source stmt).orElse fun _ => do
+        match parsed : Advanced.parse source with
+        | .ok (.routine r) =>
+          guard (stmt == .routine r && RoutineContract.polyResultDeducible r)
+          discard (PostgresScript.checkDeferredBody source r parsed)
+          RoutineContract.InformationSQL.obligation? r
+        | _ => none
+    | "routine_signature" =>
+      InitialCatalog.SignatureObligation.report? source stmt <|> PLpgSQL.InputBinding.report? source stmt
+    | "routine_plpgsql_arguments" =>
+      PLpgSQL.ValueEntry.report? source stmt <|> PLpgSQL.RowEntry.report? source stmt
+    | "plpgsql_local_type" | "routine_plpgsql_fallthrough" | "plpgsql_cursor_binding" =>
+      PLpgSQL.LocalEntry.report? stmt
+    | "plpgsql_field_assignment" | "plpgsql_install_inventory" | "plpgsql_type_reference"
+    | "plpgsql_row_type" => PLpgSQL.SiteEntry.report? stmt
+    | _ => none
+  return outer.setObjVal! "bodyAssurance" (body.setObjVal! "staticContract" contract)
 
 private def typedScriptReport (options : Options) (source : String) : IO (Lean.Json × UInt32) := do
   let parsed ← match PostgresScript.parse source (options.maxTransitions.getD 1000000) with
@@ -2938,8 +6288,15 @@ private def typedScriptReport (options : Options) (source : String) : IO (Lean.J
     | some state => state.checkFunctionBodies
     | none => true
   let result ← parsed.reportWith contexts.isSome (fun i item => do
-    let answer ← statementReport options .declarative item.text item.ast (inputAt i)
-    return answer.result) (fun i item => do
+    let answer ← statementReport options .declarative item.text item.ast (inputAt i) item.reduction
+    let annotated := if (inputAt i).isNone then
+      (nestedContract? item.text item.ast answer.result).getD answer.result
+    else answer.result
+    if item.ast matches .doBlock _ then
+      if let some stored := Advanced.inlinePLSource? item.text then
+        let compilation := inlineCompilationReport item stored ((inputAt i).getD "{\"tables\":[]}") answer.initialInline
+        return annotated.setObjVal! "inlineCompilation" compilation
+    return annotated) (fun i item => do
     unless item.ast matches .quotedRoutine .. do return none
     let schema := (inputAt i).getD "{\"tables\":[]}"
     let .ok catalog := Advanced.decodeCatalogJson schema | return none

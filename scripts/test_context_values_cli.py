@@ -59,12 +59,12 @@ class ContextValuesCliTests(unittest.TestCase):
         self.assertEqual(self.case("explicit-char-cast")["postgres_display_type"], "character(12)")
 
     def test_fixed_source_registries_cover_all_closed_context_statements(self):
-        registry, unsupported = checker.source_registry(), checker.unsupported_source_free()
-        self.assertEqual((len(registry), sum(map(len, registry.values())), len(unsupported)), (21, 32, 1))
-        self.assertFalse(registry.keys() & unsupported)
+        registry, initial = checker.source_registry(), checker.initial_registry().keys()
+        self.assertEqual((len(registry), sum(map(len, registry.values())), len(initial)), (21, 32, 1))
+        self.assertFalse(registry.keys() & initial)
         _, sources = checker.load_cases()
         self.assertEqual({r["id"] for r in sources if r["observed_syntax"]["source_free"]},
-                         registry.keys() | unsupported)
+                         registry.keys() | initial)
         self.assertEqual(len([r for r in sources if not r["observed_syntax"]["source_free"]]), 28)
         nullable = [column for columns in registry.values() for column in columns if column[2]]
         self.assertEqual(Counter((name, type_) for name, type_, _ in nullable),
@@ -306,7 +306,7 @@ class ContextValuesCliTests(unittest.TestCase):
         certified = next(key for key, columns in registry.items() if len(columns) == 2)
         sources = [
             {"id": certified, "sql": "SELECT CURRENT_USER, current_database() /* never_execute_source */;"},
-            {"id": next(iter(checker.unsupported_source_free())),
+            {"id": next(iter(checker.initial_registry().keys())),
              "sql": "SELECT current_user, version() /* never_execute_source */;"},
             {"id": "catalog-dependent", "sql": "SELECT current_user FROM never_execute_source;"},
         ]
@@ -339,7 +339,9 @@ class ContextValuesCliTests(unittest.TestCase):
         self.assertEqual((len(native), len(validity), len(certificates)), (7, 3, 2))
         self.assertEqual(certificates[0].args[1:3], ("valid", "contract"))
         self.assertEqual(len(certificates[0].args[3]), 2)
-        self.assertEqual(certificates[1].args[1:], ("unsupported", "contract"))
+        self.assertEqual(certificates[1].args[1:3], ("valid", "contract"))
+        self.assertEqual(len(certificates[1].args[3]), 9)
+        self.assertEqual(certificates[1].kwargs["profile"], "sqlean-pg16-initial-describe-v0.1")
         self.assertEqual(sum("never_execute_source" in c.args[1] for c in replays), 6)
         states.assert_called_once_with(["psql"])
         for index, call in enumerate(native[:6]):

@@ -171,13 +171,14 @@ class RowInSubqueriesCliTests(unittest.TestCase):
 
     def test_prepare_controls_distinguish_arity_signature_collation_and_scope(self):
         controls = checker.boundary_cases()
-        self.assertEqual(Counter(r['status'] for r in controls), {'invalid': 9, 'unsupported': 2})
+        self.assertEqual(Counter(r['status'] for r in controls), {'invalid': 9, 'valid': 2})
         by_id = {r['id']: r for r in controls}
         for id_ in ('zero-fields', 'too-few-columns', 'too-many-columns'):
             self.assertEqual((by_id[id_]['diagnostic'], by_id[id_]['prepare']), ('in_row_subquery_arity', '42601'))
         self.assertEqual(by_id['finalized-null']['prepare'], '42883')
         self.assertEqual(by_id['left-explicit-conflict']['prepare'], '42P21')
-        self.assertEqual(by_id['correlated-child']['diagnostic'], 'subquery_correlation')
+        self.assertIsNone(by_id['correlated-child']['diagnostic'])
+        self.assertEqual(by_id['correlated-child']['status'], 'valid')
         self.assertEqual(by_id['correlated-child']['prepare'], '00000')
         script, expected = checker.shared.prepare_only_script(controls, [r['sql'] for r in controls])
         self.assertEqual(len(expected), 22)
@@ -250,14 +251,16 @@ class RowInSubqueriesCliTests(unittest.TestCase):
         outputs = [native_transcript(values), '\n'.join(descriptors) + '\n', '\n'.join(map(json.dumps, guards)) + '\n',
                    '15.9\n' if fault == 'version' else '16.15\n']
         run_results = [subprocess.CompletedProcess([], 0, output, '') for output in outputs]
-        diagnostics = {r['sql']: r['diagnostic'] for r in checker.boundary_cases()}
+        reports = {r['sql']: {'diagnostic': {'code': r['diagnostic']}} if r['diagnostic'] else
+                   {'outputColumns': [{'name': '?column?', 'type': 'bool', 'nullable': True}]}
+                   for r in checker.boundary_cases()}
         with patch('sys.argv', ['check_row_in_subqueries_cli.py', '--dsn', 'mock']), \
              patch.object(checker, 'connection', return_value=nullcontext(['mock-psql'])), \
              patch.object(checker, 'run', side_effect=run_results) as native, \
              patch.object(checker.shared, 'validity') as valid, \
              patch.object(checker.shared, 'sqlite_observations', return_value=200), \
              patch.object(checker, 'replay', side_effect=lambda mode, sql: {'sql': sql.rstrip(';') + ' /* ' + mode + ' canonical */;'}) as render, \
-             patch.object(checker, 'assert_report', side_effect=lambda args, *_: {'diagnostic': {'code': diagnostics[args[-1]]}}), \
+             patch.object(checker, 'assert_report', side_effect=lambda args, *_, profile: reports[args[-1]]), \
              redirect_stdout(io.StringIO()) as output:
             checker.main()
         return native, valid, render, output.getvalue()

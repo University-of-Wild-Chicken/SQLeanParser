@@ -60,7 +60,7 @@ def names (s : State) : List Name → Result OpMemberRef
 
 def namespaceName (s : State) (r : OpMemberRef) : Result Name := do
   let some n := r.schema <|> s.creationSchema | throw (.sql "3F000")
-  covered (n != "pg_temp" && !n.startsWith "pg_temp_") "temporary namespace"
+  covered ((n != "pg_temp" || s.schemas.contains "pg_temp") && !n.startsWith "pg_temp_") "temporary namespace"
   need (s.schemas.contains n) "3F000"
   return n
 
@@ -86,7 +86,7 @@ def dataName (s : State) (t : RoutineTargetType) : Result OpMemberRef := do
 def ref (s : State) (v : DefinitionValue) : Result OpMemberRef := do
   match v with
   | .typed t => dataName s t
-  | .operator ns symbol => pure ⟨ns,symbol⟩
+  | .operator path => names s path
   | _ => names s (← BaseTypeContract.asNames v)
 
 def requireValue (o : DefinitionOption) : Result DefinitionValue := do
@@ -149,17 +149,29 @@ structure OperatorProperties where
   right : Nat
   deriving Repr, BEq, Inhabited
 
-def operandProperties (s : State) (opts : List DefinitionOption) : Result OperatorProperties := do
+/-- PostgreSQL accepts FUNCTION and its legacy spelling PROCEDURE. It
+validates every occurrence and uses the last qualified function name. -/
+def implementationOption (opts : List DefinitionOption) :=
+  opts.reverse.find? fun o => ["function","procedure"].contains o.name
+
+private def operands (s : State) (opts : List DefinitionOption) :
+    Result (Option DefinitionOption × Option DefinitionOption) := do
   let mut left : Option DefinitionOption := none
   let mut right : Option DefinitionOption := none
-  let mut fn := none
   for o in opts do
     if ["leftarg","rightarg"].contains o.name then
       let val ← requireValue o
       if let .typed (.named t) := val then need (!t.setOf) "42P13"
       if o.name == "leftarg" then left := some o else right := some o
-    if ["function","procedure"].contains o.name then fn := some (← refOption s o)
-  let some f := fn | throw (.sql "42P13")
+    if ["function","procedure"].contains o.name then
+      let _ ← refOption s o
+      pure ()
+  return (left,right)
+
+def operandProperties (s : State) (opts : List DefinitionOption) : Result OperatorProperties := do
+  let (left,right) ← operands s opts
+  let some opt := implementationOption opts | throw (.sql "42P13")
+  let f ← refOption s opt
   let l ← left.mapM (typeOption s)
   let some r ← right.mapM (typeOption s) | throw (.sql "42P13")
   need (l.all (·.usage) && r.usage) "42501"
@@ -207,14 +219,18 @@ def link (s : State) (option : Option DefinitionOption) (comm : Bool) (owner : O
   let (oid,next) ← allocate s
   return (oid,false,updateOp next (emptyOp oid space other.name args.1 args.2))
 
-def operator (s : State) (r : OpMemberRef) (opts : List DefinitionOption) : Result State := do
-  let ns ← creation s r
+private def flags (opts : List DefinitionOption) : Result (Bool × Bool) := do
   let mut merge := false
   let mut hash := false
   for o in opts do
     if o.name == "merges" then merge ← BaseTypeContract.asBoolean o
     if o.name == "hashes" then hash ← BaseTypeContract.asBoolean o
     if ["sort1","sort2","ltcmp","gtcmp"].contains o.name then merge := true
+  return (merge,hash)
+
+def operator (s : State) (r : OpMemberRef) (opts : List DefinitionOption) : Result State := do
+  let ns ← creation s r
+  let (merge,hash) ← flags opts
   let props ← operandProperties s opts
   let l := props.left
   let right := props.right
@@ -274,6 +290,7 @@ def signature (s : State) (decl : AggregateDeclaration) (opts : List DefinitionO
       match t.oid with
       | 2276 => pure 2276
       | 2277 => pure 2283
+      | 5078 => pure 5077
       | _ => do
         covered (t.kind != "p") "polymorphic variadic type family"
         let some el := s.objects.catalog.types.find? (·.arrayOid == some t.oid)
@@ -285,6 +302,11 @@ def signature (s : State) (decl : AggregateDeclaration) (opts : List DefinitionO
 
 def initValue (t : Ty) (v : String) : Result Unit := do
   if t.kind == "p" || (t.isArray && v == "{}") || [25,1043].contains t.oid then return
+  if t.isArray && t.oid == 1016 && v.startsWith "{" && v.endsWith "}" then
+    -- A flat bigint[] input may contain any nonempty list of in-range integers.
+    let items := ((v.drop 1).dropEnd 1).toString.splitOn ","
+    if items.all (fun x => x.toInt?.any fun i =>
+        x == toString i && -(2^63 : Int) ≤ i && i < 2^63) then return
   if [21,23,20].contains t.oid then
     if let some i := v.toInt? then
       let bits := if t.oid == 21 then 15 else if t.oid == 23 then 31 else 63
@@ -294,11 +316,14 @@ def initValue (t : Ty) (v : String) : Result Unit := do
   if t.oid == 1700 && v.toInt?.isSome then return
   throw (.outside "initial condition for the state type input function")
 
+def aggregateOptions (opts : List DefinitionOption) :=
+  opts.map fun o => {o with name := match o.name with
+    | "sfunc1" => "sfunc" | "stype1" => "stype" | "initcond1" => "initcond" | k => k}
+
 def aggregateArgs (s : State) (r : OpMemberRef) (decl : AggregateDeclaration) (opts : List DefinitionOption) :
     Result (Name × Signature × Ty × List DefinitionOption) := do
   let ns ← creation s r
-  let opts := opts.map fun o => {o with name := match o.name with
-    | "sfunc1" => "sfunc" | "stype1" => "stype" | "initcond1" => "initcond" | k => k}
+  let opts := aggregateOptions opts
   -- Keep unrecognized attributes as PostgreSQL warnings. Known advanced
   -- attributes require their own support-function and dependency rules.
   covered (!(opts.any fun o => ["msfunc","minvfunc","mfinalfunc","mfinalfunc_extra","mfinalfunc_modify",
@@ -315,8 +340,8 @@ def aggregateArgs (s : State) (r : OpMemberRef) (decl : AggregateDeclaration) (o
         kind := "h"
   let sig := {sig with kind}
   let ids := sig.types.map (·.oid)
-  covered (sig.types.all (·.kind != "p") || (ids == [2277] && sig.variadic == 2283) ||
-    (ids == [2276] && sig.variadic == 2276 && sig.directCount == 1)) "polymorphic aggregate argument family"
+  covered (sig.types.all fun t => t.kind != "p" || [2276,2277,2283,5077,5078].contains t.oid)
+    "polymorphic aggregate argument family"
   if kind == "h" then
     let grouped := ids.drop sig.directCount
     if !grouped.isEmpty then
@@ -324,7 +349,11 @@ def aggregateArgs (s : State) (r : OpMemberRef) (decl : AggregateDeclaration) (o
   let stateTy ← typeOption s st
   if stateTy.kind == "p" then
     if stateTy.oid == 2281 then need s.objects.catalog.superuser "42P13"
-    else covered (stateTy.oid == 2283 && ids == [2277]) "polymorphic transition state resolution"
+    else if [2277,2283].contains stateTy.oid then
+      need (ids.any fun id => id == 2277 || id == 2283) "42P13"
+    else if [5077,5078].contains stateTy.oid then
+      need (ids.any fun id => id == 5077 || id == 5078) "42P13"
+    else throw (.outside "polymorphic transition state resolution")
   return (ns,sig,stateTy,opts)
 
 def modifyFlag (k : String) : Result String := match k.toLower with
@@ -370,7 +399,8 @@ def aggregate (s : State) (replace : Bool) (r : OpMemberRef) (decl : AggregateDe
   let result := (fin.map (·.result)).getD st.oid
   let some ret := s.objects.catalog.types.find? (·.oid == result) | throw (.outside "aggregate result type")
   need (ret.oid != 2281 || args.contains 2281) "42P13"
-  covered (ret.kind != "p" || (ret.oid == 2283 && args == [2277])) "polymorphic aggregate result resolution"
+  covered (ret.kind != "p" || ret.oid == 2275 ||
+    ([2277,2283].contains ret.oid && args.any (fun id => id == 2277 || id == 2283))) "polymorphic aggregate result resolution"
   need (st.usage && ret.usage && sig.types.all (·.usage)) "42501"
   covered (s.objects.catalog.closedFunctions.contains r.name) "closed aggregate signature namespace"
   let old := OperatorObjectContract.procRow s.objects ⟨some ns,r.name⟩ args
@@ -401,7 +431,8 @@ def aggregate (s : State) (replace : Bool) (r : OpMemberRef) (decl : AggregateDe
   return {next with objects := updatedObjects, variadicFunctions := variadics, aggregateRows := (next.aggregateRows.filter (·.oid != oid)) ++ [item]}
 
 inductive Transition (s : State) : CallableDefinition → State → Prop where
-  | operator {obj : OpMemberRef} (resolution : operator s obj opts = .ok after) : Transition s (.operator obj opts) after
+  | operator {obj : OpMemberRef} (name : names s path = .ok obj) (resolution : operator s obj opts = .ok after) :
+      Transition s (.operator path opts) after
   | aggregate {obj : OpMemberRef} (name : names s path = .ok obj) (definition : aggregate s replace obj decl opts = .ok after) :
       Transition s (.aggregate replace path decl opts) after
 

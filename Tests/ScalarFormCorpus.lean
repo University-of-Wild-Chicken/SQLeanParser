@@ -53,7 +53,7 @@ private def signatureFixtureTests : IO Unit := do
   let expected := SelectContract.functionNames.flatMap fun name =>
     (SelectContract.functionCatalog name).map fun signature =>
       (name, signature.inputs.map label, label signature.output)
-  SQLean.Tests.assert (actual.length == 96 && actual == expected)
+  SQLean.Tests.assert (actual.length == 100 && actual == expected)
     "native signature fixture differs from the normative function inventory"
 
 private def scalarFormCategoryTests (category : String) : IO Nat := do
@@ -113,11 +113,11 @@ def scalarFormCorpusTests : IO Nat := do
 /-- Closed witnesses are kernel-checked independently of executable checking. -/
 example : SelectContract.ExprValid [] .empty
     (.coalesce [.null, .literal (.int 1)]) (some ⟨.int32, false⟩) [] :=
-  .coalesce (.cons .null (.cons (.int (by decide)) .nil)) (by decide)
+  .coalesce (.cons .null (.cons (.int (by decide)) .nil)) (by decide) rfl
 
 example : SelectContract.ExprValid [] .empty
     (.call ["lower"] [.literal (.text "A")]) (some ⟨.text, false⟩) [] :=
-  .call (.cons .text .nil) (by decide)
+  .call (.cons .text .nil) (by decide) rfl
 
 def scalarFormBoundaryTests : IO Nat := do
   let rejected := [

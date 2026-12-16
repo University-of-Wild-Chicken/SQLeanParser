@@ -19,6 +19,7 @@ A cast replaces a weak name but retains a column/function/constructor name. -/
 def outputLabel : Advanced.Expr → Nat × Name
   | .column _ name _ => (2, name)
   | .call name _ | .namedCall name _ => (2, name.getLastD "?column?")
+  | .pgScalar (.quantifiedCall .variadic name ..) _ => (2, name.getLastD "?column?")
   | .fieldSelect _ name => (2, name)
   | .rowNumber _ => (2, "row_number")
   | .contextValue value => (2, contextValueLabel value)
@@ -26,7 +27,7 @@ def outputLabel : Advanced.Expr → Nat × Name
   | .row _ => (2, "row")
   | .exists .. => (2, "exists")
   | .extract .. => (2, "extract")
-  | .pgScalar (.treat target) _ => (2, typeNameLabel target.base.name)
+  | .pgScalar (.treat target) _ | .pgScalar (.modifiedTreat target _) _ => (2, typeNameLabel target.base.name)
   | .pgScalar (.modifiedTypeLiteral target ..) _ => (1, typeNameLabel target)
   | .pgScalar (.groupingValue _) _ => (2, "grouping")
   | .pgScalar (.jsonArrayQuery ..) _ => (2, "json_array")
@@ -143,6 +144,10 @@ inductive ItemsInputValidCore (subqueries : SubqueryJudgment) (profile : Profile
 inductive PredicateValidCore (subqueries : SubqueryJudgment) (profile : Profile) (params : ParameterEnv) :
     CTEEnv → Scope → Option Advanced.Expr → List Parameter → Prop where
   | absent : PredicateValidCore subqueries profile params env scope none []
+  | booleanInput (typed : ExprValidCore subqueries params env scope expr type uses)
+      (collation : ExprCollationValidCore subqueries profile params env scope expr type derivation)
+      (literal : functionStringLiteral expr = some raw) (admitted : LiteralInput.boolean raw = true) :
+      PredicateValidCore subqueries profile params env scope (some expr) uses
   | present (typed : ExprValidCore subqueries params env scope expr type uses)
       (collation : ExprCollationValidCore subqueries profile params env scope expr type derivation) (boolean : acceptsBase .bool type = true) :
       PredicateValidCore subqueries profile params env scope (some expr) uses
@@ -600,12 +605,26 @@ instance (op : Advanced.SetOp) (all : Bool) (type : ScalarType) :
     Decidable (SetGroupingAllowed op all type) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
+/-- Set analysis replaces a raw UNKNOWN constant with a constant of the
+chosen common type. The pending sort key retains its decoded spelling.
+NULL, resolved outputs and COLLATE wrappers require no input function. -/
+def setLiteralInput (column : PendingColumn) (target : ScalarType) : LiteralInput.Outcome :=
+  match column.origin, column.input, column.sortKey with
+  | .unknownConstant, .unknown false, some (some text, []) =>
+    if target.isBitString then
+      if validBitLiteral (.text text) target.dataType then .accepted else .refused "22P02"
+    else LiteralInput.classify target.unmodified text
+  | .unknownConstant, .unknown false, _ => .outside
+  | _, _, _ => .accepted
+
 inductive SetColumnsValid (op : Advanced.SetOp) (all : Bool) :
     List PendingColumn → List PendingColumn → List OutputColumn → Prop where
   | nil : SetColumnsValid op all [] [] []
   | cons (common : conditionalBase [left.input, right.input] = some base)
       (leftCoercion : acceptsInput left.input base = true)
       (rightCoercion : acceptsInput right.input base = true)
+      (leftLiteral : setLiteralInput left base = .accepted)
+      (rightLiteral : setLiteralInput right base = .accepted)
       (grouping : SetGroupingAllowed op all base)
       (collation : CollationDerivation.merge
         (pendingCoercion left.origin left.input left.derivation base)
@@ -659,6 +678,10 @@ inductive PaginationValidCore (subqueries : SubqueryJudgment) (profile : Profile
     CTEEnv →
     Option Advanced.Expr → List Parameter → Prop where
   | absent : PaginationValidCore subqueries profile params env none []
+  | int8Input (typed : ExprValidCore subqueries params env .empty expr type uses)
+      (collation : ExprCollationValidCore subqueries profile params env .empty expr type derivation)
+      (literal : functionStringLiteral expr = some raw) (admitted : LiteralInput.classify .int64 raw = .accepted) :
+      PaginationValidCore subqueries profile params env (some expr) uses
   | present (typed : ExprValidCore subqueries params env .empty expr type uses)
       (collation : ExprCollationValidCore subqueries profile params env .empty expr type derivation)
       (coercion : RowCountCoercion type) :
@@ -756,7 +779,7 @@ abbrev PredicateValid (profile : Profile) (params : ParameterEnv) (scope : Scope
     (subqueries : SubqueryJudgment := NoSubqueries) (env : CTEEnv := []) : Prop :=
   PredicateValidCore subqueries profile params env scope expr uses
 namespace PredicateValid
-export PredicateValidCore (absent present)
+export PredicateValidCore (absent booleanInput present)
 end PredicateValid
 
 abbrev SortValid (profile : Profile) (params : ParameterEnv) (scope : Scope) (projection : List Advanced.SelectItem) (output : List OutputColumn) (distinct : Bool) (expr : Advanced.Expr) (uses : List Parameter)
@@ -798,7 +821,7 @@ abbrev PaginationValid (profile : Profile) (params : ParameterEnv) (expr : Optio
     (subqueries : SubqueryJudgment := NoSubqueries) (env : CTEEnv := []) : Prop :=
   PaginationValidCore subqueries profile params env expr uses
 namespace PaginationValid
-export PaginationValidCore (absent present)
+export PaginationValidCore (absent int8Input present)
 end PaginationValid
 
 /-- The nine stock set-returning signatures in the PostgreSQL 16 pg_proc catalog.
@@ -828,8 +851,57 @@ def seriesScope? (base : ScalarType) (alias : Option Name) (names : List Name) (
   guard (decide (ColumnAliasesValid names values))
   return Scope.ofFunction relation alias.isSome (renameOutput names values)
 
+/-- Non-scalar builtin calls carry their argument expressions through the
+source and target rules. This keeps an SRF out of scalar-only contexts and
+checks the input of every unknown constant, even when defaults are omitted. -/
+def jsonSetTarget (path : List Name) : Bool :=
+  (builtinName path).any fun name => (pathFunction? name).any (·.1) ||
+    ["json_populate_recordset","jsonb_populate_recordset"].contains name
+
+def pathSetName? (profile : Profile) (path : List Name) : Option Name := do
+  let name ← builtinName path
+  guard (jsonSetTarget path)
+  guard (!profile.tableFunctions.any (fun f => f.name == name &&
+    (if path.length == 1 then f.exposeUnqualified else f.schema == "pg_catalog")))
+  return name
+
+def pathSetColumn? (name : Name) (keys : List (Option Name))
+    (args : List ScalarInput) (literals : List (Option String)) : Option OutputColumn := do
+  let selected ← if keys.length == args.length && keys.all Option.isNone &&
+      ["json_populate_recordset","jsonb_populate_recordset"].contains name then
+      populateRecordSignature name args
+    else pathSignature name true keys args
+  guard ((args.zip literals).all fun (input,text) => input != .unknown false || text.isSome)
+  guard (positionalLiteralInputs selected.inputs literals == .accepted)
+  return ⟨name,⟨selected.output,true⟩,none⟩
+
+private def contextualTableCall : Name → Bool
+  | "json_to_record" | "json_to_recordset" | "jsonb_to_record" | "jsonb_to_recordset"
+  | "json_populate_record" | "json_populate_recordset" | "jsonb_populate_record" | "jsonb_populate_recordset"
+  | "unnest" | "ts_debug" | "to_tsquery" | "pg_logical_emit_message"
+  | "pg_control_checkpoint" | "pg_control_recovery" | "pg_get_keywords"
+  | "pg_logical_slot_get_changes" | "pg_logical_slot_peek_changes"
+  | "pg_logical_slot_get_binary_changes" | "pg_logical_slot_peek_binary_changes"
+  | "pg_partition_tree" | "pg_partition_ancestors" | "pg_last_committed_xact" => true
+  | _ => false
+
+private def contextualTableExpr : Advanced.Expr → Bool
+  | .call path _ => (builtinName path).any contextualTableCall
+  | _ => false
+
+def containsStockTableCall : Advanced.From → Bool
+  | .decorated base _ _ => containsStockTableCall base
+  | .functionTable _ calls => calls.any contextualTableExpr
+  | .rangeFunction call .. => contextualTableExpr call
+  | .join _ l r _ => containsStockTableCall l || containsStockTableCall r
+  | _ => false
+
+/-- Retain the contextual argument classes and uncast source strings as
+well as the ordinary expression types. A TEXT value and an unknown literal
+are distinguishable during function resolution, including through COLLATE. -/
 inductive TableCallInput where
   | positional (path : List Name) (types : List ExprType) (collations : List CollationDerivation)
+      (actual : List ScalarInput) (literals : List (Option String))
   | scalar (column : OutputColumn)
   deriving Repr, BEq, DecidableEq
 
@@ -842,11 +914,28 @@ before the returned tuple descriptor is installed in the FROM namespace. -/
 inductive TableCallsValid (profile : Profile) (params : ParameterEnv) (outerScope : Scope) :
     List Advanced.Expr → List TableCallInput → List Parameter → Prop where
   | nil : TableCallsValid profile params outerScope [] [] []
+  | pathQuery (callee : pathSetName? profile path = some fn)
+      (typed : ExprListValid params outerScope args types uses)
+      (collations : ExprCollationListValid profile params outerScope args types states)
+      (shape : pathSetColumn? fn (args.map fun _ => none) (scalarInputs args types)
+          (args.map pgStringLiteral) = some column)
+      (tail : TableCallsValid profile params outerScope es inputs rest) :
+      TableCallsValid profile params outerScope (.call path args :: es)
+        (.scalar column :: inputs) (uses ++ rest)
+  | pathNamed (callee : pathSetName? profile path = some fn)
+      (typed : ExprListValid params outerScope (args.map CallArgument.expression) types uses)
+      (collations : ExprCollationListValid profile params outerScope (args.map CallArgument.expression) types states)
+      (shape : pathSetColumn? fn (args.map CallArgument.name?)
+          (scalarInputs (args.map CallArgument.expression) types)
+          ((args.map CallArgument.expression).map pgStringLiteral) = some column)
+      (tail : TableCallsValid profile params outerScope es inputs rest) :
+      TableCallsValid profile params outerScope (.namedCall path args :: es)
+        (.scalar column :: inputs) (uses ++ rest)
   | cons (typed : ExprListValid params outerScope args types uses)
       (collations : ExprCollationListValid profile params outerScope args collationTypes states)
       (tail : TableCallsValid profile params outerScope es inputs rest) :
       TableCallsValid profile params outerScope (.call path args :: es)
-        (.positional path types states :: inputs) (uses ++ rest)
+        (.positional path types states (scalarInputs args types) (args.map functionStringLiteral) :: inputs) (uses ++ rest)
   | scalar (name : rangeScalarName? expr = some label)
       (typed : ExprValid params outerScope expr type uses)
       (collation : ExprCollationValid profile params outerScope expr type derivation)
@@ -856,20 +945,27 @@ inductive TableCallsValid (profile : Profile) (params : ParameterEnv) (outerScop
 
 inductive FunctionTableError where
   | unsupported | descriptor | setOf | duplicate | tooMany | aliasCount | collationType
+  | input (sqlstate : String)
   deriving Repr, BEq, DecidableEq
 
 def FunctionTableError.sqlstate : FunctionTableError → Option String
   | .unsupported => none | .descriptor => some "42601" | .setOf => some "42P16"
   | .duplicate => some "42701" | .tooMany => some "54011" | .aliasCount => some "42P10"
   | .collationType => some "42804"
+  | .input state => some state
 
 private def resultColumns (profile : Profile) (defs : List FunctionResultColumn) :
     Except FunctionTableError (List OutputColumn) := do
   if defs.length > 1600 then throw .tooMany
   let cols ← defs.mapM fun d => do
+    unless d.modifierCount == 0 do throw .unsupported
     if d.type.setOf then throw .setOf
-    unless decide (DataTypeWellFormed d.type.lookupType) do throw .unsupported
-    let some t := concreteType d.type.lookupType | throw .unsupported
+    -- pg_type 1007 names the same array type as integer[].
+    let target : Advanced.DataType := match d.type.lookupType with
+      | ⟨.named none "_int4",[]⟩ | ⟨.named (some "pg_catalog") "_int4",[]⟩ => ⟨.array .int,[]⟩
+      | t => t
+    unless decide (DataTypeWellFormed target) do throw .unsupported
+    let some t := transientType target | throw .unsupported
     let coll ← match d.collation with
       | none => pure t.defaultCollation
       | some path => do
@@ -880,9 +976,31 @@ private def resultColumns (profile : Profile) (defs : List FunctionResultColumn)
   unless (cols.map (·.name)).Nodup do throw .duplicate
   return cols
 
-/-- Resolve exact positional signatures. Additional visible overloads and
-unknown, variadic, defaulted or coercion-dependent arguments require catalog
-resolution outside this rule. Builtin JSON record signatures take json/jsonb. -/
+/-- Each known position must match its OID. For an unknown input, TEXT is
+the preferred string type. A call requiring any further conversion stays
+outside this rule. The effective catalog excludes variadics and defaults. -/
+def positionalTableInputs (types : List ExprType) (inputs : List ScalarType) : Bool :=
+  types.length == inputs.length && (types.zip inputs).all fun (actual, expected) =>
+    match actual with
+    | some arg => arg.base.unmodified == expected.unmodified
+    | none => expected == .text
+
+def stockTableFunction? (name : Name) (types : List ExprType) : Option ExactTableBuiltin :=
+  match (exactTableBuiltinCatalog name).filter (fun row => positionalTableInputs types row.inputs) with
+  | [f] => some f
+  | _ => none
+
+theorem stockTableFunction_sound {name : Name} {types : List ExprType} {f : ExactTableBuiltin}
+    (resolved : stockTableFunction? name types = some f) :
+    f ∈ exactTableBuiltinCatalog name ∧ positionalTableInputs types f.inputs = true := by
+  unfold stockTableFunction? at resolved
+  split at resolved
+  · rename_i row h
+    cases resolved
+    apply (List.mem_filter (p := fun r : ExactTableBuiltin => positionalTableInputs types r.inputs)).mp
+    simp [h]
+  · contradiction
+
 private def resolvePositionalTableCall (profile : Profile) (path : List Name) (types : List ExprType) :
     Except FunctionTableError (Name × TableFunctionResult × Option ScalarType) := do
   let (schema, name) ← match path with
@@ -890,38 +1008,226 @@ private def resolvePositionalTableCall (profile : Profile) (path : List Name) (t
     | _ => throw .unsupported
   let candidates := profile.tableFunctions.filter fun f => f.name == name &&
     (schema == some f.schema || (schema.isNone && f.exposeUnqualified))
-  let exact := candidates.filter fun f => f.inputs.length == types.length &&
-    (f.inputs.zip types).all fun (expected, actual) =>
-      (concreteType expected).any fun wanted => actual.any (fun t => t.base.unmodified == wanted.unmodified)
+  let exact := candidates.filter fun f =>
+    (f.inputs.mapM concreteType).any (positionalTableInputs types)
   if !candidates.isEmpty then
     let [f] := exact | throw .unsupported
     return (name, f.result, none)
   unless schema.isNone || schema == some "pg_catalog" do throw .unsupported
+  if let some fact := stockTableFunction? name types then return (name,fact.result,none)
+  if name == "generate_subscripts" then
+    match types with
+    | [some ⟨.array _,_⟩,some ⟨.int32,_⟩]
+    | [some ⟨.array _,_⟩,some ⟨.int32,_⟩,some ⟨.bool,_⟩] =>
+      return (name,.scalar ScalarType.int32.dataType none,some .int32)
+    | _ => throw .unsupported
   if name == "generate_series" then
     let some base := seriesElement? types | throw .unsupported
     return (name,.scalar base.dataType none,some base)
-  let kind : Option ScalarType := match name with
-    | "json_to_record" | "json_to_recordset" => some .json
-    | "jsonb_to_record" | "jsonb_to_recordset" => some .jsonb
-    | _ => none
-  let some base := kind | throw .unsupported
-  let [input] := types | throw .unsupported
-  unless input.any (·.base == base) do throw .unsupported
-  return (name,.record,none)
+  throw .unsupported
 
 private inductive TableCallBinding where
   | positional (resolved : Name × TableFunctionResult × Option ScalarType) (collations : List CollationDerivation)
   | scalar (column : OutputColumn)
+  | columns (fields : List OutputColumn)
+
+private def tableField (label : Name) (t : ScalarType) : OutputColumn :=
+  ⟨label,⟨t,true⟩,t.defaultCollation⟩
+
+/-- PostgreSQL expands unqualified multi-argument UNNEST into independent
+one-argument calls. Each has its own input collation, column descriptor and
+polymorphic instantiation. Function results lose input typmods. A single
+unnamed scalar takes a relation alias, while OUT names and expanded members
+retain their own labels. Padding may supply NULL to any member. -/
+private def unnestBinding (path : List Name) (args : List ScalarInput)
+    (collations : List CollationDerivation) : Except FunctionTableError TableCallBinding := do
+  unless !args.isEmpty && args.length == collations.length && args.length ≤ 100 do throw .unsupported
+  if args.length > 1 && path.length > 1 then throw (.input "42883")
+  if args matches [.known ⟨.array (.catalogAtom .anonymousRecord),_⟩] then
+    return .positional ("unnest",.record,none) collations
+  let parts ← (args.zip collations).mapM fun (arg, coll) => do
+    -- UNKNOWN cannot select among anyarray, anymultirange and tsvector.
+    let some base := arg.base.map ScalarType.unmodified | throw (.input "42725")
+    match base with
+    | .array elem =>
+      if elem == .catalogAtom .anonymousRecord then throw .unsupported
+      pure [(⟨"unnest",⟨elem,true⟩,(elem.collationResult coll).identity⟩ : OutputColumn)]
+    | .catalogAtom .int2vector => pure [tableField "unnest" .smallInt]
+    | .catalogAtom .oidvector => pure [tableField "unnest" (.catalogAtom .oid)]
+    | .catalogAtom .tsvector =>
+      pure [tableField "lexeme" .text,tableField "positions" (.array .smallInt),
+        tableField "weights" (.array .text)]
+    | _ =>
+      if base.isString || base.numericRank.isSome || base == .bool then throw (.input "42883")
+      let some range := base.singleRange? | throw .unsupported
+      if base == range then throw (.input "42883")
+      pure [tableField "unnest" range]
+  match parts.flatten with
+  | [one] => return .scalar one
+  | fields => return .columns fields
+
+/-- Bind an ordinary signature before checking input functions. JSON record
+field conversion happens at execution. The source document itself must pass
+json_in or jsonb_in when it is an unknown literal. -/
+private def tableInputs (catalog : List FunctionOverload) (actual : List ScalarInput)
+    (literals : List (Option String)) (collations : List CollationDerivation) :
+    Except FunctionTableError FunctionOverload := do
+  let some selected := resolveOverload catalog actual | throw .unsupported
+  unless (actual.zip literals).all (fun (a,s) => a != .unknown false || s.isSome) do throw .unsupported
+  match positionalLiteralInputs selected.inputs literals with
+  | .accepted =>
+    -- Resolve each range function independently. Even a noncollatable
+    -- result can have conflicting explicit collations on its text inputs.
+    let inputs := (selected.inputs.zip collations).filterMap fun (target, c) =>
+      if target.collatable then some c else none
+    unless (CollationDerivation.mergeList inputs).isSome do throw (.input "42P21")
+    return selected
+  | .refused state => throw (.input state)
+  | .outside => throw .unsupported
+
+private def contextualBinding (name : Name) (path : List Name) (args : List ScalarInput)
+    (collations : List CollationDerivation) (literals : List (Option String)) :
+    Except FunctionTableError TableCallBinding := do
+  unless args.length == collations.length && args.length == literals.length do throw .unsupported
+  let relation := ScalarType.catalogAtom .regclass
+  let config := ScalarType.catalogAtom .regconfig
+  match name with
+  | "unnest" => unnestBinding path args collations
+  | "json_populate_record" | "jsonb_populate_record" =>
+    if let some state := populateRecordError? name args literals then throw (.input state)
+    let some selected := populateRecordSignature name args | throw .unsupported
+    let _ ← tableInputs [selected] args literals collations
+    return .positional (name,.record,none) collations
+  | "json_to_record" | "json_to_recordset" | "jsonb_to_record" | "jsonb_to_recordset" =>
+    let target := if name.startsWith "jsonb_" then ScalarType.jsonb else .json
+    if let [a] := args then
+      if a.base == some .text then throw (.input "42883")
+    let _ ← tableInputs [⟨[target],.catalogAtom .anonymousRecord⟩] args literals collations
+    return .positional (name,.record,none) collations
+  | "ts_debug" | "to_tsquery" =>
+    let out := if name == "ts_debug" then ScalarType.catalogAtom .anonymousRecord else .catalogAtom .tsquery
+    let _ ← tableInputs [⟨[.text],out⟩,⟨[config,.text],out⟩] args literals collations
+    if name == "to_tsquery" then return .scalar (tableField name out)
+    let dict := ScalarType.catalogAtom .regdictionary
+    return .columns [tableField "alias" .text,tableField "description" .text,tableField "token" .text,
+      tableField "dictionaries" dict.asArray,tableField "dictionary" dict,tableField "lexemes" (.array .text)]
+  | "pg_logical_emit_message" =>
+    let lsn := ScalarType.catalogAtom .pgLsn
+    let _ ← tableInputs [⟨[.bool,.text,.text],lsn⟩,⟨[.bool,.text,.bytea],lsn⟩] args literals collations
+    return .scalar (tableField name lsn)
+  | "pg_control_checkpoint" =>
+    unless args.isEmpty do throw .unsupported
+    let lsn := ScalarType.catalogAtom .pgLsn
+    let xid := ScalarType.catalogAtom .xid
+    let oid := ScalarType.catalogAtom .oid
+    return .columns [tableField "checkpoint_lsn" lsn,tableField "redo_lsn" lsn,tableField "redo_wal_file" .text,
+      tableField "timeline_id" .int32,tableField "prev_timeline_id" .int32,tableField "full_page_writes" .bool,
+      tableField "next_xid" .text,tableField "next_oid" oid,tableField "next_multixact_id" xid,
+      tableField "next_multi_offset" xid,tableField "oldest_xid" xid,tableField "oldest_xid_dbid" oid,
+      tableField "oldest_active_xid" xid,tableField "oldest_multi_xid" xid,tableField "oldest_multi_dbid" oid,
+      tableField "oldest_commit_ts_xid" xid,tableField "newest_commit_ts_xid" xid,
+      tableField "checkpoint_time" (.timestampTZ [])]
+  | "pg_control_recovery" =>
+    unless args.isEmpty do throw .unsupported
+    let lsn := ScalarType.catalogAtom .pgLsn
+    return .columns [tableField "min_recovery_end_lsn" lsn,tableField "min_recovery_end_timeline" .int32,
+      tableField "backup_start_lsn" lsn,tableField "backup_end_lsn" lsn,tableField "end_of_backup_record_required" .bool]
+  | "pg_get_keywords" =>
+    unless args.isEmpty do throw .unsupported
+    return .columns [tableField "word" .text,tableField "catcode" (.catalogAtom .internalChar),
+      tableField "barelabel" .bool,tableField "catdesc" .text,tableField "baredesc" .text]
+  | "pg_logical_slot_get_changes" | "pg_logical_slot_peek_changes"
+  | "pg_logical_slot_get_binary_changes" | "pg_logical_slot_peek_binary_changes" =>
+    -- The variadic options array defaults to empty. Only direct positional
+    -- calls reach this branch. Slot state and option contents are runtime checks.
+    unless 3 ≤ args.length && args.length ≤ 100 do throw .unsupported
+    let lsn := ScalarType.catalogAtom .pgLsn
+    let inputs := [.name,lsn,.int32] ++ List.replicate (args.length - 3) .text
+    let _ ← tableInputs [⟨inputs,.catalogAtom .anonymousRecord⟩] args literals collations
+    let data := if name.endsWith "_binary_changes" then ScalarType.bytea else .text
+    return .columns [tableField "lsn" lsn,tableField "xid" (.catalogAtom .xid),tableField "data" data]
+  | "pg_last_committed_xact" =>
+    unless args.isEmpty do throw .unsupported
+    return .columns [tableField "xid" (.catalogAtom .xid),tableField "timestamp" (.timestampTZ []),
+      tableField "roident" (.catalogAtom .oid)]
+  | "pg_partition_tree" | "pg_partition_ancestors" =>
+    let [a] := args | throw .unsupported
+    -- Unknown relation names need an object lookup. Restrict this rule to
+    -- concrete regclass values and integers with pg_cast edges to regclass.
+    unless a.base.any (fun t => [.smallInt,.int32,.int64,.catalogAtom .oid,relation].contains t) do
+      throw .unsupported
+    let relid := tableField "relid" relation
+    if name == "pg_partition_ancestors" then return .columns [relid]
+    return .columns [relid,tableField "parentrelid" relation,tableField "isleaf" .bool,tableField "level" .int32]
+  | _ => throw .unsupported
+
+private def simpleTableInput (t : ScalarType) : Bool :=
+  t.numericRank.isSome || [.bool,.text,.varchar [],.char []].contains t.unmodified
+
+def visibleTableFunctions (profile : Profile) (path : List Name) : List EffectiveTableFunction :=
+  profile.tableFunctions.filter fun f => match path with
+    | [name] => f.name == name && f.exposeUnqualified
+    | [schema,name] => f.name == name && f.schema == schema
+    | _ => false
+
+/-- Only the argument types select a candidate. The result descriptor
+is recovered from the very same entry after contextual input checking. -/
+def closedTableCall (profile : Profile) (path : List Name) (actual : List ScalarInput)
+    (literals : List (Option String)) (collations : List CollationDerivation) :
+    Except FunctionTableError {f // f ∈ visibleTableFunctions profile path} := do
+  unless profile.closedTableFunctions.contains path && actual.length == literals.length &&
+      actual.length == collations.length && actual.length ≤ 100 do throw .unsupported
+  let options := (visibleTableFunctions profile path).filter (fun f => f.inputs.length == actual.length)
+  unless actual.all (fun a => a.base.all simpleTableInput) do throw .unsupported
+  let catalog ← options.mapM fun f => do
+    let some types := f.inputs.mapM concreteType | throw .unsupported
+    unless types.all simpleTableInput do throw .unsupported
+    return (⟨types.map ScalarType.unmodified, .catalogAtom .anonymousRecord⟩ : FunctionOverload)
+  unless (catalog.map (·.inputs)).Nodup do throw .unsupported
+  let compatible := catalog.filter fun c =>
+    (actual.zip c.inputs).all fun (a,t) => acceptsInput a t
+  if compatible.isEmpty then throw (.input "42883")
+  if compatible.length > 1 && (actual.filter (·.base.isNone)).length > 1 then throw .unsupported
+  if (resolveOverload compatible actual).isNone then
+    if actual.all (·.base.isSome) || actual.length == 1 then throw (.input "42725")
+    throw .unsupported
+  let chosen ← tableInputs compatible actual literals collations
+  let matchesInput := fun (f : EffectiveTableFunction) =>
+    (f.inputs.mapM concreteType).any fun ts => ts.map ScalarType.unmodified == chosen.inputs
+  match selected : options.filter matchesInput with
+  | [f] =>
+    have member : f ∈ options.filter matchesInput := by simp only [selected, List.mem_singleton]
+    have inOptions := (List.mem_filter.mp member).1
+    return ⟨f,(List.mem_filter.mp inOptions).1⟩
+  | _ => throw .unsupported
 
 private def resolveTableCall (profile : Profile) : TableCallInput → Except FunctionTableError TableCallBinding
-  | .positional path types collations => do return .positional (← resolvePositionalTableCall profile path types) collations
+  | .positional path types collations actual literals => do
+    if profile.closedTableFunctions.contains path then
+      if let some fn := builtinName path then
+        if contextualTableCall fn || !((exactTableBuiltinCatalog fn).isEmpty) ||
+            !(exactBuiltinCatalog fn).isEmpty || !(functionCatalog fn).isEmpty ||
+            ["generate_series","generate_subscripts"].contains fn then throw .unsupported
+      let f ← closedTableCall profile path actual literals collations
+      return .positional (f.val.name,f.val.result,none) collations
+    if let some name := builtinName path then
+      if contextualTableCall name && !profile.tableFunctions.any (fun f => f.name == name &&
+          (if path.length == 1 then f.exposeUnqualified else f.schema == "pg_catalog")) then
+        return ← contextualBinding name path actual collations literals
+    return .positional (← resolvePositionalTableCall profile path types) collations
   | .scalar column => .ok (.scalar column)
 
 private def tableMemberColumns (profile : Profile) (singleAlias : Option Name)
     (binding : TableCallBinding)
     (defs : List FunctionResultColumn) : Except FunctionTableError (List OutputColumn) := do
   match binding with
+  | .columns fields =>
+    unless defs.isEmpty do throw .descriptor
+    return fields
   | .scalar column =>
+    if column.type.base == .catalogAtom .anonymousRecord then
+      if defs.isEmpty then throw .descriptor
+      return ← resultColumns profile defs
     if defs.isEmpty then return [{column with name := singleAlias.getD column.name}]
     else throw .descriptor
   | .positional (name, result, series) collations =>
@@ -974,7 +1280,8 @@ private def xmlTableName (n : Name) := !n.isEmpty && !n.toList.contains '\x00' &
 
 private def xmlTextInput (v : ScalarInput) : Bool := match v.base with
   | none => true
-  | some t => t.isString || t.numericRank.isSome || t == ScalarType.bool || t == ScalarType.catalogAtom .xml
+  | some t => t.isString || t.numericRank.isSome || t == ScalarType.bool ||
+      t == ScalarType.catalogAtom .xml || t == .catalogAtom .anonymousRecord
 
 private def xmlDefaultInput (target : ScalarType) (v : ScalarInput) (raw : Option String) :
     Except XmlTableError Unit := do
@@ -1044,6 +1351,20 @@ structure XmlTableValid (profile : Profile) (params : ParameterEnv) (outerScope 
   derivation : ∃ types collationTypes states, ExprListValid params outerScope args types uses ∧
     ExprCollationListValid profile params outerScope args collationTypes states ∧
     xmlTableScope spec (scalarInputs args types) (args.map pgStringLiteral) alias names = .ok scope
+
+/-- A parenthesized CROSS JOIN can end in an XMLTABLE whose arguments
+refer to any preceding namespace. Collect the earlier factors in order,
+without crossing a qualified join, an alias boundary or a subquery. -/
+inductive XmlTail : Advanced.From → Advanced.From → Advanced.From → Advanced.From → Prop where
+  | last : XmlTail left (.xmlTable spec args a ns lat) left (.xmlTable spec args a ns lat)
+  | nested (next : XmlTail (.join .cross left middle .none) right earlier x) :
+      XmlTail left (.join .cross middle right .none) earlier x
+
+theorem XmlTail.smaller (bound : XmlTail l r earlier x) :
+    sizeOf (some earlier) < sizeOf (some (Advanced.From.join .cross l r .none)) := by
+  induction bound with
+  | last => simp <;> omega
+  | nested _ ih => simp at ih ⊢; omega
 
 /-- PostgreSQL adds a USING alias alongside both operand namespaces. Its star
 and qualified lookup expose only the merged keys. -/
@@ -1116,6 +1437,12 @@ mutual
             (naturalJoinKeys leftScope.output rightScope.output) merged) (leftUses ++ rightUses)
     | xmlTable (derived : XmlTableValid profile params .empty spec args alias names scope uses) :
         SourceValid profile catalog params env (some (.xmlTable spec args alias names lateral)) scope uses
+    | xmlTableNested (tail : XmlTail left right earlier (.xmlTable spec args alias names lateral))
+        (preceding : SourceValid profile catalog params env (some earlier) earlierScope earlierUses)
+        (derived : XmlTableValid profile params earlierScope spec args alias names xmlScope xmlUses)
+        (aliases : JoinAliasesDistinct earlierScope xmlScope) :
+        SourceValid profile catalog params env (some (.join .cross left right .none))
+          (earlierScope ++ xmlScope) (earlierUses ++ xmlUses)
     | xmlTableCross (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
         (derived : XmlTableValid profile params leftScope spec args alias names rightScope rightUses)
         (aliases : JoinAliasesDistinct leftScope rightScope) :

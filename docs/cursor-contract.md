@@ -43,6 +43,28 @@ Zero-count refetch can require a backward scan when currently on a row.
 The checker reports `unsupported` for position-dependent cases with
 insufficient evidence. A supplied position must reflect the same live portal.
 
+### Session requirements
+
+Without `cursorState`, a [Lean derivation](../SQLean/CursorContract/Requirements.lean)
+can produce a `cursor-transition` object under `staticContract`. For a
+well-formed, nonfailed session, `Exact.iff_transition` proves that its premises
+are necessary and sufficient for a transition. The forward direction also
+constructs the result descriptor. The caller still needs the session to
+derive an actual successor state. Conflicting scrolling or sensitivity options
+exclude a transition for every session and give `42P11`. A cursor declaration
+with SELECT INTO gives `42601` after the option conflict check.
+
+For example, FETCH FIRST needs a scrollable portal from a current row or
+the end, even if the portal was empty. It moves forward from the start.
+The same rule applies to MOVE FIRST and ABSOLUTE 1. An absolute position
+greater than one can require more information about the current row number.
+The [requirements checks](../scripts/check_cursor_requirements_cli.py)
+compare 94 grammar pairs against PostgreSQL 16.15 using absent, scrollable
+and forward-only portals. They include 724 observations of the original
+and canonical commands plus separate boundary cases.
+
+### Execution assumptions
+
 The SELECT contract determines child query coverage. Read-only transactions
 use simple query forms where row-lock effects are visible. Top-level
 locking clauses on a single resolved ordinary table require a read-write

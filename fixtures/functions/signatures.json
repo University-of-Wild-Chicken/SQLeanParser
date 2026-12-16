@@ -319,6 +319,13 @@
   },
   {
     "inputs": [
+      "bit"
+    ],
+    "name": "length",
+    "output": "integer"
+  },
+  {
+    "inputs": [
       "bytea",
       "name"
     ],
@@ -370,6 +377,13 @@
   {
     "inputs": [
       "bytea"
+    ],
+    "name": "octet_length",
+    "output": "integer"
+  },
+  {
+    "inputs": [
+      "bit"
     ],
     "name": "octet_length",
     "output": "integer"
@@ -519,6 +533,23 @@
     ],
     "name": "substring",
     "output": "bytea"
+  },
+  {
+    "inputs": [
+      "bit",
+      "integer"
+    ],
+    "name": "substring",
+    "output": "bit"
+  },
+  {
+    "inputs": [
+      "bit",
+      "integer",
+      "integer"
+    ],
+    "name": "substring",
+    "output": "bit"
   },
   {
     "inputs": [

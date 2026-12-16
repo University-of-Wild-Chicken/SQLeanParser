@@ -21,3 +21,17 @@ For operators the checker resolves target and companion namespaces, operand and 
 Moving and serialized aggregates, sort operators, non-exact support-function overload selection, other polymorphic combinations, type modifiers that require executing type input, and data-dependent initial conditions require additional rules. A checked declaration assumes complete registered catalogs, stock default routine privileges for fresh aggregates, and transaction-local OID allocation in the supplied order. Function bodies, invocation results, extension membership, locks and concurrent DDL remain runtime or environment facts. The differential gate also invokes selected definitions and compares their actual aggregate or operator results.
 
 [Declaration rules](../SQLean/CallableDefinitionContract/Spec.lean) · [Stock PostgreSQL differential tests](../scripts/check_callable_definitions_cli.py)
+
+## Built-in operator implementations in a fresh catalog
+
+The fresh PostgreSQL 16.15 profile includes all 46 binary Boolean procedures
+with two inputs drawn from `money`, `timestamp`, `timestamptz`, `tsvector`
+and `tsquery`. Operator creation resolves the implementation by its exact
+input type OIDs. Mixed timestamp and text-search operators depend on input
+order. A named commutator that does not exist can allocate a shell before
+the main operator. The two rows carry reciprocal links.
+
+The [native test](../scripts/check_initial_callable_cli.py) verifies all
+overloads of these implementation names, then compares both operator rows
+with the catalog after each declaration. Supplying an explicit catalog
+continues to require its own `callableDefinitionState`.

@@ -44,7 +44,7 @@ private def substringInventoryTests : IO Nat := do
   let json ← expectOk "SUBSTRING catalog JSON"
     (Lean.Json.parse (← IO.FS.readFile "fixtures/substring/function_signatures.json"))
   let records ← expectOk "SUBSTRING catalog records" json.getArr?
-  SQLean.Tests.assert (records.size == 6) "expected six admitted SUBSTRING declarations"
+  SQLean.Tests.assert (records.size == 8) "expected eight SUBSTRING declarations"
   let mut observed : List SelectContract.FunctionOverload := []
   for record in records do
     SQLean.Tests.assert ((← substringField "catalog" record "name") == "substring")
@@ -72,7 +72,7 @@ private def substringInventoryTests : IO Nat := do
   SQLean.Tests.assert (decide observed.Nodup && observed.all SelectContract.substringCatalog.contains &&
       SelectContract.substringCatalog.all observed.contains) "SUBSTRING catalog inventory differs"
   SQLean.Tests.assert ((SelectContract.functionCatalog "substr").length == 4 &&
-      (SelectContract.functionCatalog "substring").length == 6)
+      (SelectContract.functionCatalog "substring").length == 8)
     "SUBSTR positional declarations must remain separate from SUBSTRING regex overloads"
   pure (records.size + 1)
 
@@ -144,17 +144,21 @@ def substringContractTests : IO Nat := do
       ("SUBSTRING('abc' FOR CAST('2' AS JSONB))", .text, true),
       ("SUBSTRING('abc' FOR NULL)", .text, true),
       ("SUBSTRING('abc' FROM -1 FOR -2)", .text, false),
-      ("SUBSTRING('abc' FOR 'not an integer')", .text, false),
       ("SUBSTRING('abc' FOR CAST('null' AS JSONB))", .text, true),
       ("SUBSTRING('abc' FROM '[')", .text, true),
       ("SUBSTRING('abc' SIMILAR '%' ESCAPE '##')", .text, true),
       ("SUBSTRING('abc', 'does not match')", .text, true),
       ("SUBSTRING('abc', 'a', '#')", .text, true),
       ("SUBSTRING('abc'::BYTEA, 2, 1)", .bytea, false),
+      ("SUBSTRING('01010101'::bit(8) FROM 2 FOR 2147483646)", .bit [], false),
+      ("SUBSTRING('01010101'::varbit FROM -10 FOR -2147483646)", .bit [], false),
+      ("SUBSTRING('101'::varbit(3) FROM NULL::int)", .bit [], true),
+      ("pg_catalog.substring('101'::bit(3), 2)", .bit [], false),
       ("SUBSTR('abc', 2)", .text, false)] do
     SQLean.Tests.assert (sameOutputTypes (← substringOutput ("SELECT " ++ expression ++ " AS v")) [{name := "v", type := ⟨result, nullable⟩}]) s!"SUBSTRING overload, unknown, or runtime boundary: {expression}"
     count := count + 1
   for sql in [
+      "SELECT SUBSTRING('abc' FOR 'not an integer')",
       "SELECT SUBSTRING('abc' FROM 1::BIGINT)", "SELECT SUBSTRING('abc' FROM TRUE)",
       "SELECT SUBSTRING('abc'::BYTEA FROM 'a'::TEXT)", "SELECT SUBSTRING('abc' FOR DATE '2024-01-01')",
       "SELECT SUBSTRING()", "SELECT SUBSTRING('abc')", "SELECT SUBSTRING('a', 1, 2, 3)",

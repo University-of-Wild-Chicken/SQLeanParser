@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate SQLean's reviewed fixed-signature catalog from PostgreSQL 16.15."""
+"""Generate SQLean's fixed-signature catalog from PostgreSQL 16.15."""
 import argparse
 from collections import Counter
 from dataclasses import dataclass
@@ -17,10 +17,9 @@ SOURCES = {
     "src/include/catalog/pg_proc.h": "deb57a6965ed698dc4528de7252757d4fa11b646c3a7e84bea4222a3c5c5fbbe",
     "src/backend/catalog/system_functions.sql": "56b935b41d653a9dd7282b7d0871b37a4ecccd72bbfe03e79a89e05e0131347c",
 }
-# Scope is by function name. All signatures are selected from the catalog, including
-# overloads involving supported array types. Existing implicit-resolution families
-# have a separate inventory in ScalarSignatures.lean.
-REVIEWED = set(
+# Preserve all previously reviewed names when expanding to the full filtered
+# inventory. This set is a regression check, not an admission list.
+PREVIOUS = set(
     """
 acos acosd acosh asin asind asinh atan atand atan2 atan2d atanh cos cosd cosh cot cotd
 sin sind sinh tan tand tanh erf erfc factorial gcd lcm log10 min_scale scale trim_scale width_bucket
@@ -45,6 +44,16 @@ hashbpcharextended hash_numeric_extended time_hash_extended timetz_hash_extended
 )
 
 # Left side uses bootstrap type identifiers; right side uses unmodified ScalarType.
+CONTEXTUAL = set("""
+abs sign ceil ceiling floor sqrt exp ln cbrt degrees radians round trunc log power div mod lower upper
+length char_length character_length octet_length btrim ltrim rtrim replace substr substring to_date
+to_timestamp now transaction_timestamp statement_timestamp clock_timestamp pi random json_typeof
+jsonb_typeof json_array_length jsonb_array_length jsonb_set concat concat_ws num_nulls num_nonnulls
+current_schema current_database current_schemas current_user session_user system_user make_interval
+left right array_append array_length array_lower array_upper pg_backend_pid pg_terminate_backend
+to_regclass jsonb_build_object json_build_object
+""".split())
+
 LEAN_TYPE = dict(
     zip(
         "int2 int4 int8 text name bool float4 float8 numeric varchar bpchar date time timetz timestamp "
@@ -125,7 +134,7 @@ def lean_type(name):
     return "." + base if base else None
 
 
-def selected():
+def stock_catalog():
     source = source_files()
     defaults = dict(re.findall(r"\b(pro\w+)(?:\[1\])? BKI_DEFAULT\(([^)]+)\)", source["pg_proc.h"]))
     rows = [defaults | row for row in catalog_rows(source["pg_proc.dat"])]
@@ -149,11 +158,17 @@ def selected():
     arities = Counter(
         (r["proname"], len(r["proargtypes"].split())) for r in rows if r["pronamespace"] == "pg_catalog"
     )
+    return rows, excluded, installed_names, arities
+
+
+def selected():
+    rows, excluded, installed_names, arities = stock_catalog()
     facts = []
     for row in rows:
         name = row["proname"]
         if (
-            name not in REVIEWED
+            name in CONTEXTUAL
+            or name in LEAN_TYPE  # one-argument calls can be function-style type casts
             or name in excluded
             or row["pronamespace"] != "pg_catalog"
             or row["prokind"] != "f"
@@ -169,10 +184,87 @@ def selected():
             facts.append(Fact(name, int(row["oid"]), args, result, sole))
     if len({(f.name, f.inputs) for f in facts}) != len(facts) or len({f.oid for f in facts}) != len(facts):
         raise ValueError("Duplicate catalog identity")
-    missing = REVIEWED - {f.name for f in facts}
+    missing = PREVIOUS - {f.name for f in facts}
     if missing:
         raise ValueError(f"Reviewed names without a fixed signature: {sorted(missing)}")
     return sorted(facts, key=lambda f: (f.name, f.inputs))
+
+
+@dataclass(frozen=True)
+class TableFact:
+    name: str
+    oid: int
+    inputs: tuple[str, ...]
+    output: str
+    columns: tuple[tuple[str, str], ...]
+
+
+def table_facts():
+    rows, excluded, _, _ = stock_catalog()
+    facts = []
+    for row in rows:
+        name = row["proname"]
+        # generate_series has a separate argument-promotion rule. Anonymous
+        # record functions require a column descriptor at each call site.
+        if (name in excluded or name in LEAN_TYPE or name == "generate_series"
+                or row["pronamespace"] != "pg_catalog" or row["prokind"] != "f"):
+            continue
+        args = tuple(row["proargtypes"].split())
+        if not all(lean_type(t) for t in args):
+            continue
+        columns = ()
+        output = row["prorettype"]
+        if row["proargmodes"] != "_null_":
+            def elements(key):
+                raw = row[key]
+                if not raw.startswith("{") or not raw.endswith("}"):
+                    raise ValueError((name, key, raw))
+                return [t.strip() for t in raw[1:-1].split(",")]
+            modes = elements("proargmodes")
+            if set(modes) - {"i", "o"} or output != "record":
+                continue
+            layout = list(zip(modes, elements("proargnames"), elements("proallargtypes"), strict=True))
+            if args != tuple(t for m, _, t in layout if m == "i"):
+                raise ValueError((name, layout))
+            columns = tuple((n, t) for m, n, t in layout if m == "o")
+            if len(columns) < 2 or not all(lean_type(t) for _, t in columns):
+                continue
+            if not all(re.fullmatch(r"[a-z_][a-z0-9_]*", n) for n, _ in columns):
+                raise ValueError((name, columns))
+        elif row["proretset"] != "t" or not lean_type(output):
+            continue
+        facts.append(TableFact(name, int(row["oid"]), args, output, columns))
+    if len({(f.name, f.inputs) for f in facts}) != len(facts):
+        raise ValueError("Duplicate table function identity")
+    return sorted(facts, key=lambda f: (f.name, f.inputs))
+
+
+def table_lines():
+    lines = [
+        "structure ExactTableBuiltin where",
+        "  oid : Nat",
+        "  inputs : List ScalarType",
+        "  result : TableFunctionResult",
+        "  deriving Repr, BEq, DecidableEq",
+        "",
+        "private def stockField (n : Name) (t : ScalarType) : Advanced.FunctionResultColumn :=",
+        "  ⟨n,⟨t.dataType,false,false,[]⟩,none,0⟩",
+        "",
+        "def exactTableBuiltinCatalog : Name → List ExactTableBuiltin",
+    ]
+    for name, group in groupby(table_facts(), key=lambda f: f.name):
+        lines.append(f'  | "{name}" =>')
+        records = []
+        for fact in group:
+            inputs = ", ".join(lean_type(t) for t in fact.inputs)
+            if fact.columns:
+                cols = ", ".join(f'stockField "{n}" ({lean_type(t)})' for n, t in fact.columns)
+                result = ".composite [" + cols + "]"
+            else:
+                result = f".scalar (ScalarType.dataType ({lean_type(fact.output)})) none"
+            records.append(f"⟨{fact.oid}, [{inputs}], {result}⟩")
+        lines.append("    [" + ",\n     ".join(records) + "]")
+    return lines + ["  | _ => []"]
 
 
 def render(facts):
@@ -190,18 +282,26 @@ def render(facts):
         "  soleAtArity : Bool",
         "  deriving Repr, BEq, DecidableEq",
         "",
-        "def exactBuiltinCatalog : Name → List ExactBuiltin",
+        "def exactBuiltinCatalog (name : Name) : List ExactBuiltin :=",
+        "  match name.length with",
     ]
-    for name, group in groupby(facts, key=lambda f: f.name):
-        lines.append(f'  | "{name}" =>')
+    # Short branches keep lookup reducible in kernel-checked equality proofs.
+    length = None
+    for name, group in groupby(sorted(facts, key=lambda f: len(f.name)), key=lambda f: f.name):
+        if len(name) != length:
+            if length is not None:
+                lines.append("    | _ => []")
+            length = len(name)
+            lines.append(f"  | {length} => match name with")
+        lines.append(f'    | "{name}" =>')
         rows = []
         for fact in group:
             types = ", ".join(lean_type(t) for t in fact.inputs)
             rows.append(
                 f"⟨{fact.oid}, [{types}], {lean_type(fact.output)}, {str(fact.sole_at_arity).lower()}⟩"
             )
-        lines.append("    [" + ",\n     ".join(rows) + "]")
-    lines += ["  | _ => []", "", "end SQLean.SelectContract", ""]
+        lines.append("      [" + ",\n       ".join(rows) + "]")
+    lines += ["    | _ => []", "  | _ => []", "", *table_lines(), "", "end SQLean.SelectContract", ""]
     return "\n".join(lines)
 
 
@@ -216,7 +316,7 @@ def main():
             raise SystemExit(f"{GENERATED.name} differs from the pinned source")
     else:
         GENERATED.write_text(expected)
-    print(f"PASS: {len(facts)} exact scalar overloads across {len(REVIEWED)} pg_catalog names at {COMMIT}")
+    print(f"PASS: {len(facts)} exact scalar overloads across {len({f.name for f in facts})} pg_catalog names at {COMMIT}")
 
 
 if __name__ == "__main__":

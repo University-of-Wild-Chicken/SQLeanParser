@@ -5,6 +5,7 @@ import json
 
 from check_advanced_cli import question_parameters
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_call_context, check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_json_containment_cli import error_script
@@ -113,8 +114,8 @@ def analysis_boundaries():
             ("", "invalid", "42883"), ("'abc'", "invalid", "42883"),
             ("'abc', 1, 2", "invalid", "42883"),
             ("NULL, NULL", "valid", "00000"),
-            ("'abc', 'bad'", "valid", "22P02"),
-            ("'abc', '2147483648'", "valid", "22003"),
+            ("'abc', 'bad'", "invalid", "22P02"),
+            ("'abc', '2147483648'", "invalid", "22003"),
             ("'abc', '2'", "valid", "00000"),
             ("'abc', -2147483648", "valid", "00000"),
         )
@@ -161,23 +162,15 @@ def label_cases():
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "keyword_functions")
     for sql, status, _ in analysis_boundaries():
         assert_report(["--assurance", "contract", sql], status, "contract")
-    unsupported = [
-        'SELECT "LEFT"(\'abc\',1)',
-        "SELECT app.left('abc',1)",
-        'SELECT left(unknown_fn(),1)',
-        "SELECT left(string => 'abc', n => 1)",
-        'SELECT join(1)',
-        'SELECT ilike(1)',
-    ]
+    check_call_context(assert_report, "SELECT left(string => 'abc', n => 1)", "42883")
     promoted = [
         ("SELECT left('abc',(SELECT 1))", (('left', 'text', True),)),
     ]
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    for sql in unsupported:
-        assert_report(["--assurance", "contract", sql], "unsupported", "contract")
     malformed = [
         "SELECT left", "SELECT right.x", "SELECT left.right('abc',1)",
         "SELECT left('abc',)", "SELECT right(,1)", "SELECT left('abc',1",
@@ -187,7 +180,7 @@ def boundaries():
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), report
-    return len(analysis_boundaries()) + len(unsupported) + len(malformed) + len(promoted)
+    return open_count + len(analysis_boundaries()) + 1 + len(malformed) + len(promoted)
 
 
 def sqlite_expectation(case):

@@ -57,14 +57,14 @@ def boundary_cases():
         ('array-output-is-not-array-expression','SELECT 1 = ANY(SELECT ARRAY[1])','invalid','quantified_subquery_signature','42883'),
         ('parenthesized-query-is-still-query','SELECT 1 = ANY((SELECT ARRAY[1]))','invalid','quantified_subquery_signature','42883'),
         ('explicit-collation-conflict',"SELECT COALESCE('a' COLLATE \"C\",'a' COLLATE \"POSIX\") = ANY(SELECT 'a')",'invalid','collation_conflict','42P21'),
-        ('correlated-child','SELECT 1 = ANY(SELECT q.x) FROM(SELECT 1 AS x)q','unsupported','subquery_correlation','00000'),
+        ('correlated-child','SELECT 1 = ANY(SELECT q.x) FROM(SELECT 1 AS x)q','valid', None,'00000'),
         ('row-zero-fields','SELECT ROW() = ANY(SELECT 1)','invalid','quantified_row_subquery_arity','42601'),
         ('row-too-few-columns','SELECT (1,2) < ANY(SELECT 1)','invalid','quantified_row_subquery_arity','42601'),
         ('row-too-many-columns','SELECT ROW(1) = ALL(SELECT 1,2)','invalid','quantified_row_subquery_arity','42601'),
         ('row-finalized-text',"SELECT (1,2) < ALL(SELECT '1',2)",'invalid','quantified_row_subquery_signature','42883'),
         ('row-json-equality',"SELECT ('{}'::JSON,2) = ANY(SELECT '{}'::JSON,2)",'invalid','quantified_row_subquery_signature','42883'),
         ('row-json-ordering',"SELECT ('{}'::JSON,2) < ALL(SELECT '{}'::JSON,2)",'invalid','quantified_row_subquery_signature','42883'),
-        ('row-nested-record','SELECT (ROW(1,2),3) = ANY(SELECT ROW(1,2),3)','unsupported','record_value','00000'),
+        ('row-nested-record','SELECT (ROW(1,2),3) = ANY(SELECT ROW(1,2),3)','valid',None,'00000'),
     ]
     return [{'id':name,'source_kind':'synthetic','sql':sql,'status':status,'diagnostic':diagnostic,'prepare':prepare}
             for name,sql,status,diagnostic,prepare in cases]
@@ -74,8 +74,12 @@ def boundaries():
     rendered=[]
     for row in boundary_cases():
         for sql in (row['sql'],replay('postgres',row['sql'])['sql']):
-            report=assert_report(['--assurance','contract',sql],row['status'],'contract')
-            assert report['diagnostic']['code'] == row['diagnostic'], (row['id'],report)
+            profile = 'sqlean-pg16-query-scopes-v0.1' if row['id'] == 'correlated-child' else None
+            report=assert_report(['--assurance','contract',sql],row['status'],'contract',profile=profile)
+            if row['status'] == 'valid':
+                assert report['outputColumns'] == [{'name': '?column?', 'type': 'bool', 'nullable': True}], report
+            else:
+                assert report['diagnostic']['code'] == row['diagnostic'], (row['id'],report)
         rendered.append(replay('postgres',row['sql'])['sql'])
     return rendered
 

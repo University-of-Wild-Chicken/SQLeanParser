@@ -36,8 +36,9 @@ path, while `value::JSON IS DISTINCT FROM NULL::JSON` requires a missing JSON
 equality declaration and is Invalid. Compatible JSON-array equality remains
 Unsupported because native analysis accepts it while element comparison can
 fail at execution. The raw-NULL path supports that same array type without
-using equality. Unknown strings retain contextual coercion, so a statically
-admitted string-to-integer conversion can still fail on its value.
+using equality. For scalar operands the checker applies the chosen operator's
+input functions to unknown string constants. Thus `'bad' IS DISTINCT FROM 1`
+fails with `22P02` and `'1' IS DISTINCT FROM 1` produces a nonnullable Boolean.
 
 ## Row null tests are field sensitive
 

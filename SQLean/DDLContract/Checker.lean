@@ -14,18 +14,26 @@ private def requireName (name : Name) : Except Failure Unit := do
 
 private def missing (table : Name) := invalid "ddl_missing_table" s!"Table '{table}' is absent from the visible catalog"
 
+private def blocked {catalog stmt code} (_failure : IndexConflict catalog stmt code) : Failure :=
+  invalid ("postgresql." ++ code) (if code == "42809" then
+    "The requested relation is a key index"
+  else "A key index already occupies this relation name")
+
 private def run (catalog : Catalog) (stmt : Advanced.Statement) :
     Except Failure {result // Transition catalog stmt result} := do
   match form : stmt with
-  | .dropTable name ifExists false =>
+  | .dropTable name ifExists cascade =>
     requireName name
     match resolved : exposed catalog name with
     | [] =>
+      if occupied : knownIndex catalog name then
+        throw (blocked (.drop (ifExists := ifExists) (cascade := cascade) resolved occupied))
       if conditional : ifExists = true then
         if safe : exactName name && indexNameFree catalog name then
           have parts := Bool.and_eq_true_iff.mp safe
           return ⟨catalog, by rw [form, conditional]; exact .dropMissing parts.1 resolved parts.2⟩
         else throw unsupportedNamespace
+      else if cascade then throw unsupportedNamespace
       else throw (missing name)
     | [table] =>
       if stable : unshadowed catalog table && removedIndexesStable catalog table (table.namedKeys.map Prod.fst) then
@@ -41,6 +49,8 @@ private def run (catalog : Catalog) (stmt : Advanced.Statement) :
     | [table] =>
       if catalog.any (fun other => other.identity == ⟨table.schema, fresh⟩) then
         throw (invalid "ddl_duplicate_table" s!"A relation named '{fresh}' already exists")
+      if occupied : knownIndex catalog fresh then
+        throw (blocked (.rename resolved occupied))
       if stable : unshadowed catalog table && exactName fresh && namespaceAvailable catalog fresh then
         have parts := Bool.and_eq_true_iff.mp stable
         have names := Bool.and_eq_true_iff.mp parts.1
@@ -101,6 +111,12 @@ private def run (catalog : Catalog) (stmt : Advanced.Statement) :
       if plain : plainDefinition query then
         match resolved : exposed catalog query.name with
         | [] =>
+          if occupied : knownIndex catalog query.name then
+            if ordinary : indexDestination query then
+              if conditional : query.ifNotExists then
+                return ⟨catalog, form.symm ▸ .createExistingIndex ordinary conditional resolved occupied⟩
+              else throw (blocked (.create ordinary (Bool.eq_false_iff.mpr conditional) resolved occupied))
+            else throw unsupportedNamespace
           if free : namespaceAvailable catalog query.name then
             if shape : TableWellFormed (createdTable query) then
               return ⟨catalog ++ [createdTable query], form.symm ▸ .create single plain free shape⟩
@@ -116,7 +132,7 @@ private def run (catalog : Catalog) (stmt : Advanced.Statement) :
   | _ => throw opaqueDDL
 
 def check (profile : Profile) (catalog : Catalog) (params : SelectContract.ParameterEnv)
-    (statement : Advanced.Statement) (fuel : Nat := 1024) :
+    (statement : Advanced.Statement) (fuel : Nat := 1024) (closedTargets : Bool := true) :
     Except Failure (Certificate profile catalog params statement) := do
   if fuel == 0 then throw exhausted
   let ⟨grammar⟩ ← (show Except Failure (PLift (actionError statement = none)) from
@@ -125,6 +141,12 @@ def check (profile : Profile) (catalog : Catalog) (params : SelectContract.Param
     | some code => .error (invalid ("postgresql." ++ code) "Unrecognized partitioning strategy"))
   let ⟨before⟩ ← checkEnvironment profile catalog params
   if isolation : isolatedTables catalog then
+    -- The initial-catalog dispatcher starts with a placeholder empty catalog.
+    -- It must still consult pg_catalog and system-object protection.
+    if closedTargets then
+      if let some ⟨code,_⟩ := earlyFailure? catalog statement then
+        throw (invalid ("postgresql." ++ code) "PostgreSQL rejects this table action before column processing")
+    else if statement matches .dropTable _ _ true then throw opaqueDDL
     let result ← run catalog statement
     let ⟨after⟩ ← checkEnvironment profile result.val params
     return ⟨grammar, result.val, before.wellFormed, before.collations, before.supported, isolation,

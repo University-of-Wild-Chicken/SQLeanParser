@@ -56,8 +56,8 @@ private theorem bounds_valid :
     SubscriptsValid params scope bounds [.anonymous 1, .anonymous 2] :=
   .slice .absent
     (.present (.parameter (binding := ⟨1, ⟨.numeric, [6, 2]⟩, false⟩) (by simp [params]) rfl rfl))
-    rfl rfl
-    (.index (.parameter (binding := ⟨2, ⟨.int, []⟩, false⟩) (by simp [params]) rfl rfl) rfl .nil)
+    rfl rfl rfl rfl
+    (.index (.parameter (binding := ⟨2, ⟨.int, []⟩, false⟩) (by simp [params]) rfl rfl) rfl rfl .nil)
 
 /-- Any slice keeps the exact array element modifiers. Neither a non-NULL
 source nor numeric bounds prove that a value is in range. -/
@@ -75,7 +75,7 @@ example : SubscriptsValid params scope (bounds.map translateSubscript) [.numbere
 
 example : ExprValid params scope (.subscript base [.index .null])
     (some ⟨.varchar [5], true⟩) [] :=
-  .subscript base_valid (.index .null rfl .nil) (by decide) (by decide)
+  .subscript base_valid (.index .null rfl rfl .nil) (by decide) (by decide)
 
 end StaticTransport
 

@@ -26,8 +26,9 @@ metadata from the declaration `CHAR[]`, whose default modifier is one.
 An unknown literal next to a known array receives that array type and
 selects `array_cat`. Consequently, `ARRAY[1] || NULL` leaves the array
 unchanged, while `ARRAY[1] || NULL::INTEGER` appends a NULL element.
-`ARRAY[1] || '2'` selects array concatenation and can fail when PostgreSQL
-tries to parse the string as an array; it does not select scalar append.
+`ARRAY[1] || '2'` selects array concatenation. The array input judgment
+rejects the literal with `22P02` during analysis. `ARRAY[1] || '{2}'` uses
+the same operator with a valid array literal.
 Two unknown operands continue to use the existing TEXT concatenation rule.
 The PostgreSQL [array documentation](https://www.postgresql.org/docs/16/arrays.html#ARRAYS-MODIFYING)
 describes this unknown-literal distinction.
@@ -57,9 +58,9 @@ The certificate does not prove successful execution on every value.
 Array concatenation permits compatible equal-dimensional arrays or arrays
 whose dimensions differ by one. Extents and lower bounds must also meet
 the native operation's requirements. Append and prepend require an empty
-or one-dimensional array. Incompatible dimensions or bounds, malformed
-array literals, allocation failures and other value-dependent errors
-remain runtime or input-conversion obligations. Declared rank remains
+or one-dimensional array. Incompatible runtime dimensions or bounds,
+allocation failures and other value-dependent errors remain execution
+obligations. Declared rank remains
 syntax metadata rather than a distinct PostgreSQL array type.
 
 No syntax or precedence change is needed. Both checked PostgreSQL

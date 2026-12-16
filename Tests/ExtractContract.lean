@@ -143,11 +143,16 @@ def extractContractTests : IO Nat := do
       ("SELECT EXTRACT('foo' FROM DATE '2024-01-01')", true),
       ("SELECT EXTRACT(year FROM TIME '12:34:56')", false),
       ("SELECT EXTRACT('' FROM INTERVAL '1 day')", false),
-      ("SELECT EXTRACT(hour FROM NULL::TIME)", true),
-      ("SELECT EXTRACT(year FROM CAST('not a date' AS DATE))", true),
-      ("SELECT EXTRACT(hour FROM CAST('not a time' AS TIME))", false)] do
+      ("SELECT EXTRACT(hour FROM NULL::TIME)", true)] do
     SQLean.Tests.assert (sameOutputTypes (← extractOutput sql) [{name := "extract", type := ⟨.numeric [], nullable⟩}])
       s!"EXTRACT analysis/runtime and infinity boundary: {sql}"
+    count := count + 1
+  for sql in ["SELECT EXTRACT(year FROM CAST('not a date' AS DATE))",
+      "SELECT EXTRACT(hour FROM CAST('not a time' AS TIME))"] do
+    let q ← expectOk sql (Advanced.parseQuery sql)
+    let .error (.invalid d) := SelectContract.checkQuery .basicV37 [] [] q
+      | throw (IO.userError s!"invalid temporal literal accepted: {sql}")
+    SQLean.Tests.assert (d.code == "postgresql.22007") "EXTRACT rejects malformed temporal inputs during analysis"
     count := count + 1
   for sql in [
       "SELECT EXTRACT(second FROM TIME '12:34:56.789')",

@@ -37,7 +37,14 @@ def boolean : MaintenanceValue → Except OptionError Bool
   | .text s =>
     if ["true","on"].contains s.toLower then .ok true
     else if ["false","off"].contains s.toLower then .ok false else .error .syntax
-  | .numeric _ => .error .unregistered
+  | .numeric raw =>
+    -- defGetBoolean accepts the integer nodes 0 and 1. A decimal
+    -- forms a Float node, even when its mathematical value is 0 or 1.
+    match raw.splitOn "." with
+    | [a,b] =>
+      if !a.isEmpty && !b.isEmpty && a.toList.all Char.isDigit && b.toList.all Char.isDigit
+      then .error .syntax else .error .unregistered
+    | _ => .error .unregistered
   | _ => .error .syntax
 
 /-- The decimal kB, MB and GB subset of the PostgreSQL GUC size reader. -/

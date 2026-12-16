@@ -75,19 +75,22 @@ These are static type/coercion, namespace and parameter contracts. They do not
 prove row-value semantics, native query-planner equivalence, privileges,
 resource bounds or successful evaluation of literal values.
 
-Literal input functions are a separate obligation even when PostgreSQL invokes
-them during analysis. For example, `SELECT 'bad' UNION SELECT 1` has an admissible
-unknown-to-INTEGER coercion in the static contract, while PostgreSQL PREPARE
-rejects the value with `22P02`. The native harness records both facts separately.
-This is the same boundary already present for explicit casts and contextual
-CASE/COALESCE inputs; it is not a newly claimed analysis-success guarantee.
+The current profile checks both raw unknown strings against the selected
+common type after checking the operand widths. The pending sort key retains
+the literal spelling. This lets `SetColumnsValid` demand an accepted
+[input judgment](../SQLean/SelectContract/LiteralInput.lean) on each side.
+`SELECT 'bad' UNION SELECT 1` and `SELECT '3.4'::numeric UNION SELECT 'foo'`
+both fail with `22P02` during analysis. Two raw unknown strings resolve
+to TEXT, while a nested set result has already resolved its input types.
+NULL, known expressions and COLLATE wrappers bypass this raw-constant rule.
+Conversions of typed TEXT remain runtime operations.
 
 Recursive CTE rules, grouping/aggregation, expression subqueries and LATERAL
 correlation still require further independent contract increments. The typed
-parser also retains the separate restriction on additional modifiers around an
-already modified parenthesized query. Four PostgreSQL 16-valid wrapper cases
-are explicitly recorded as gaps. A PostgreSQL 17 parser oracle is not treated
-as authority for PostgreSQL 16 acceptance at those version boundaries.
+parser combines nonconflicting clauses on a parenthesized SELECT, including
+an outer OFFSET after a LIMIT and an outer LIMIT after an OFFSET. Native
+PostgreSQL 16 PREPARE checks both spellings of all four historical cases.
+PostgreSQL 17 rejects two of the original forms.
 
 ## Verification populations
 
@@ -108,6 +111,8 @@ source SQL is never executed.
 PostgreSQL native observations compare authored source/canonical queries,
 typed rows, exact descriptor labels and modifiers, and separate PREPARE and
 execution SQLSTATEs. Ordered cases compare sequence as well as bag multiplicity.
+Seventeen additional literal controls compare PREPARE on source and canonical
+forms, including recursive UNION, type modifiers and width-error precedence.
 SQLite observations use independent expectations: its compound precedence,
 affinity, duplicate comparison and native syntax differ. `INTERSECT ALL`,
 `EXCEPT ALL`, right-nested compounds, operand-local clauses and other excluded
@@ -138,7 +143,7 @@ The ordering-sequence guard passes 80 static classifications, including 60
 exact positive schemas and 20 ambiguities, plus 160 PostgreSQL PREPARE outcomes
 and 120 descriptor positions. The structural guard passes 126 PostgreSQL
 roundtrips/raw-AST comparisons, 32 SQLite observations, five SQLite exclusions,
-four PostgreSQL 16 wrapper-gap observations and four source/canonical native
+eight PostgreSQL 16 wrapper PREPARE checks and four source/canonical native
 precedence anchors. Its PostgreSQL 17 oracle observations are version-labelled
 separately.
 

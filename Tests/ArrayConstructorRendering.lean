@@ -56,7 +56,7 @@ private theorem parameter_valid :
 private theorem inferred_valid :
     ExprValid params Scope.empty (.array [anon 1, .null])
       (some ⟨.array .int32, false⟩) [.anonymous 1] :=
-  .array (.cons parameter_valid (.cons .null .nil)) (by decide)
+  .array (.cons parameter_valid (.cons .null .nil)) (by decide) rfl
 
 example : ExprValid params Scope.empty (translateExpr (.array [anon 1, .null]))
     (some ⟨.array .int32, false⟩) [.numbered 1] :=
@@ -71,13 +71,13 @@ private theorem contextual_valid :
     ExprValid params Scope.empty contextual (some ⟨.array .int32, false⟩) [.anonymous 1] :=
   .castArray
     (.targeted
-      (.nested (.targeted .nil (by decide))
+      (.nested (.targeted .nil (by decide) rfl)
         (.nested
           (.targeted
             (.ordinary (by decide) parameter_valid
-              (.ordinary (by decide) .null .nil)) (by decide))
+              (.ordinary (by decide) .null .nil)) (by decide) rfl)
           .nil))
-      (by decide))
+      (by decide) rfl)
     rfl (by decide)
 
 example : ExprValid params Scope.empty (translateExpr contextual)

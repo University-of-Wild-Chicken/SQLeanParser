@@ -4,6 +4,15 @@ import SQLean.SelectContract.Checker
 namespace SQLean.CallContract
 open Advanced SelectContract
 
+private def rankedCall (reg : Registry) (cmd : ProcedureCall) (inputs : List ScalarInput)
+    (fallback : Failure) : Except Failure { r // Binding reg cmd inputs r } := do
+  match h : rank reg cmd inputs with
+  | .selected r => return ⟨r,.ranked h⟩
+  | .absent => throw (invalid "postgresql.42883" "No procedure accepts the given argument types")
+  | .ambiguous => throw (invalid "postgresql.42725" "More than one procedure remains after overload ranking")
+  | .badInput code => throw (invalid ("postgresql." ++ code) "An unknown string failed its selected input conversion")
+  | .outside => throw fallback
+
 private def bindCall (reg : Registry) (cmd : ProcedureCall) (inputs : List ScalarInput) :
     Except Failure { r // Binding reg cmd inputs r } := do
   if hasNames : cmd.namedArguments ≠ [] then
@@ -17,9 +26,9 @@ private def bindCall (reg : Registry) (cmd : ProcedureCall) (inputs : List Scala
         | none => throw (invalid "postgresql.42883" "No routine matches the supplied parameter names and positions")
         | some slots =>
           if coerce : namedCoercions r slots inputs then return ⟨r,.named hasNames ordered visible plain positions coerce⟩
-          throw (unsupported "call_coercion" "Named arguments require additional input conversion rules")
-      else throw (unsupported "call_named_variadic" "Named variadic calls require array argument binding")
-    | _ => throw (unsupported "call_named_overload" "Multiple visible routines need named-argument overload ranking")
+          return ← rankedCall reg cmd inputs (unsupported "call_coercion" "Named arguments require additional input conversion rules")
+      else return ← rankedCall reg cmd inputs (unsupported "call_named_variadic" "Named variadic calls require array argument binding")
+    | _ => return ← rankedCall reg cmd inputs (unsupported "call_named_overload" "Multiple visible routines need named-argument overload ranking")
   if fixed : fixedCall reg cmd then
     match hit : (candidates reg cmd).filter (exact inputs) with
     | [r] => return ⟨r, .exactMatch fixed hit⟩
@@ -28,15 +37,15 @@ private def bindCall (reg : Registry) (cmd : ProcedureCall) (inputs : List Scala
       | [] => throw (invalid "call_missing" "No visible routine has the requested name and arity")
       | [r] =>
         if cast : accepts inputs r = true then return ⟨r, .sole fixed found cast⟩
-        else throw (unsupported "call_coercion" "This argument needs another implicit cast or literal input conversion")
-      | _ => throw (unsupported "call_overload" "Non-exact selection among multiple visible overloads needs further ranking rules")
+        else rankedCall reg cmd inputs (unsupported "call_coercion" "This argument needs another implicit cast or literal input conversion")
+      | _ => rankedCall reg cmd inputs (unsupported "call_overload" "Non-exact selection among multiple visible overloads needs further ranking rules")
   else
     match named : visibleNamed reg cmd with
     | [r] =>
       if binding : defaultCall r cmd inputs then return ⟨r, .defaulted named binding⟩
       if binding : variadicCall r cmd inputs then return ⟨r, .variadic named binding⟩
-      else throw (unsupported "call_variadic" "This call needs further variadic coercion or signature rules")
-    | _ => throw (unsupported "call_variadic_overload" "Variadic overload resolution requires an unambiguous visible name")
+      else rankedCall reg cmd inputs (unsupported "call_variadic" "This call needs further variadic coercion or signature rules")
+    | _ => rankedCall reg cmd inputs (unsupported "call_variadic_overload" "Variadic overload resolution requires an unambiguous visible name")
 
 
 def resolve (reg : Registry) (cmd : ProcedureCall) (inputs : List ScalarInput) :

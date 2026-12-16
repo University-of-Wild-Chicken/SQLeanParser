@@ -36,6 +36,8 @@ private def arguments (profile : Profile) (catalog : Catalog) (params : SelectCo
         fuel profile params .empty arg
       let tail ← arguments profile catalog params fuel rest
       return ⟨_, _, .cons allowed head.valid head.collationValid tail.valid⟩
+    else if arg matches .scalarQuery _ | .arrayQuery _ | .exists _ | .inQuery .. | .quantifiedQuery .. then
+      throw (invalid "postgresql.0A000" "A CALL argument cannot contain a subquery")
     else throw (unsupported "call_operand" "CALL argument derivations support literals, parameters, unary and binary operators and casts")
 
 private def checkIn (profile : Profile) (catalog : Catalog) (params : SelectContract.ParameterEnv)
@@ -62,6 +64,8 @@ def check (profile : Profile) (catalog : Catalog) (params : SelectContract.Param
     (environment : Option Registry) (cmd : ProcedureCall) (fuel : Nat := 1024) :
     Except Failure (Certificate profile catalog params environment cmd) := do
   if fuel == 0 then throw exhausted
+  if let some fault := ArgumentAnalysis.check? (fun _ => true) cmd.arguments then
+    throw (.invalid fault.val.diagnostic)
   if first : rejectsDefault cmd = false then
     match h : environment with
     | none => throw (unsupported "call_environment" "Supply routineRegistry with a search path and schema-qualified definitions")

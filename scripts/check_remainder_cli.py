@@ -57,11 +57,14 @@ def main():
             assert native(psql, f"SELECT r IS NULL FROM ({sql}) s") == "t"
         sql = check("$1::bigint % $2::integer", "valid", "bigint", True, "bigint?,int")
         describe(psql, sql, ["bigint", "integer"], [("r", "bigint")])
-        for expr, status, state in [("NULL % NULL", "invalid", "42725"),
-                                    ("'7' % 2", "unsupported", "00000"),
-                                    ("true % 2", "invalid", "42883")]:
-            sql = check(expr, status)
-            describe(psql, sql, [], [("r", "int32")] if state == "00000" else [], state)
+        for expr in ("'7' % 2", "7 % '2'"):
+            sql = check(expr, "valid", "int32")
+            for query in (sql, canonical(sql)):
+                describe(psql, query, [], [("r", "int32")])
+                assert native(psql, query) == "1"
+        for expr, state in [("NULL % NULL", "42725"), ("true % 2", "42883")]:
+            describe(psql, check(expr, "invalid"), [], [], state)
+        describe(psql, check("'bad' % 2", "invalid"), [], [], "22P02")
         sql = check("7 % 0", "valid", "int32")
         describe(psql, sql, [], [("r", "int32")])
         native(psql, sql, "22012")

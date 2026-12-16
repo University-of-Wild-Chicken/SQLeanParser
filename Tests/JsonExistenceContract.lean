@@ -10,7 +10,7 @@ namespace SQLean.Tests
 known TEXT expressions. The POINT overload makes only ?| ambiguous here. -/
 example : SelectContract.jsonExistenceSignature .key (.unknown false) (.unknown false) =
     some ⟨[.jsonb, .text], .bool⟩ := rfl
-example : SelectContract.jsonExistenceSignature .all (.unknown true) (.unknown false) =
+private theorem all_unknown_signature : SelectContract.jsonExistenceSignature .all (.unknown true) (.unknown false) =
     some ⟨[.jsonb, .array .text], .bool⟩ := rfl
 example : SelectContract.jsonExistenceSignature .any (.unknown false) (.unknown false) = none := rfl
 example : SelectContract.jsonExistenceSignature .key
@@ -21,12 +21,17 @@ example : SelectContract.ExprValid [⟨1, ⟨.jsonb, []⟩, false⟩] .empty
     (some ⟨.bool, false⟩) [.anonymous 1] :=
   .jsonExistence (selected := ⟨[.jsonb, .text], .bool⟩)
     (.parameter (binding := ⟨1, ⟨.jsonb, []⟩, false⟩) (base := .jsonb)
-      (by simp) rfl rfl) .text rfl
+      (by simp) rfl rfl) .text rfl rfl
 
-example : SelectContract.ExprValid [] .empty
-    (.jsonExistence .all .null (.literal (.text "{a}")))
+#guard SelectContract.LiteralInput.classify (.array .text) "{a}" == .accepted
+
+example (s : String) (input : SelectContract.LiteralInput.classify (.array .text) s = .accepted) : SelectContract.ExprValid [] .empty
+    (.jsonExistence .all .null (.literal (.text s)))
     (some ⟨.bool, true⟩) [] :=
-  .jsonExistence (selected := ⟨[.jsonb, .array .text], .bool⟩) .null .text rfl
+  .jsonExistence (selected := ⟨[.jsonb, .array .text], .bool⟩) .null .text all_unknown_signature (by
+        simp [SelectContract.comparisonLiteralInputs, SelectContract.commonLiteralInputs,
+          SelectContract.pgStringLiteral, SelectContract.ScalarType.asArray,
+          SelectContract.ScalarType.arrayElement, SelectContract.ScalarType.unmodified, input])
 
 private def existenceField (id : String) (record : Lean.Json) (name : String) : IO String :=
   expectOk s!"{id}: {name}" ((record.getObjVal? name) >>= Lean.Json.getStr?)
@@ -88,6 +93,12 @@ private def existenceInventoryTests : IO Nat := do
 
 def jsonExistenceContractTests : IO Nat := do
   let mut count ← existenceInventoryTests
+  for rejectedLiteral in ["SELECT '{}'::JSONB ?& 'invalid-array' AS v", "SELECT 'invalid-json' ? 'a' AS v"] do
+    let rejectedQuery ← expectOk rejectedLiteral (Advanced.parseQuery rejectedLiteral)
+    match SelectContract.checkQuery .basicV32 [] [] rejectedQuery with
+    | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.22P02") rejectedLiteral
+    | _ => throw (IO.userError s!"expected invalid input for {rejectedLiteral}")
+    count := count + 1
   /- This matrix is registered independently of the signature function: a closed
   list marks JSONB subjects, scalar string keys and string-array keys explicitly. -/
   let declarations : List (String × Bool × Bool × Bool) := [
@@ -149,8 +160,6 @@ def jsonExistenceContractTests : IO Nat := do
     ("SELECT '{\"a\":1}'::JSONB ?& ARRAY['a'::CHAR(3)] AS v", "v", .bool, false),
     ("SELECT '{\"a\":1}'::JSONB ?| ARRAY[['a',NULL],['b','a']] AS v", "v", .bool, false),
     ("SELECT '{}'::JSONB ?& '[0:1]={a,b}'::TEXT[] AS v", "v", .bool, false),
-    ("SELECT 'invalid-json' ? 'a' AS v", "v", .bool, false),
-    ("SELECT '{}'::JSONB ?& 'invalid-array' AS v", "v", .bool, false),
     ("SELECT '{}'::JSONB ? 'a'", "?column?", .bool, false),
     ("SELECT '{}'::JSONB ?| ARRAY['a']", "?column?", .bool, false),
     ("SELECT '{}'::JSONB ?& ARRAY['a']", "?column?", .bool, false),
@@ -184,7 +193,13 @@ def jsonExistenceContractTests : IO Nat := do
     SQLean.Tests.assert (sameOutputTypes (← existenceOutput sql)
       [{name := "?column?", type := ⟨.bool, true⟩}]) s!"nullable subquery existence operand: {sql}"
     count := count + 1
-  for sql in ["SELECT unknown_function() ?& ARRAY['a']", "SELECT ROW(1,2) ? 'a'"] do
+  let rowSql := "SELECT ROW(1,2) ? 'a'"
+  let rowQuery ← expectOk rowSql (Advanced.parseQuery rowSql)
+  match SelectContract.checkQuery .basicV37 [] [] rowQuery with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "json_existence_signature") rowSql
+  | _ => throw (IO.userError rowSql)
+  count := count + 1
+  for sql in ["SELECT unknown_function() ?& ARRAY['a']"] do
     let query ← expectOk sql (Advanced.parseQuery sql)
     match SelectContract.checkQuery .basicV32 [] [] query with
     | .error (.unsupported _) => pure ()

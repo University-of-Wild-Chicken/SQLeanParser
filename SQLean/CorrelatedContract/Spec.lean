@@ -89,6 +89,56 @@ where
     | .join .cross a b .none | .join .inner a b (.on _) => tableTree a && tableTree b
     | _ => false
 
+/-- In an EXISTS target, ordinary columns can refer to an enclosing
+level. An unqualified star still expands only the local input. Keep
+qualified stars local as well until they have an outer-row judgment. -/
+def projected (s : SelectContract.Scope) (outer : List SelectContract.Scope) :
+    List Advanced.SelectItem → Bool :=
+  fun items => items.all fun
+    | .all q ns => !(s.starColumns q ns).isEmpty
+    | .expression e _ => scopedScalar (s :: outer) e
+
+/-- LIMIT and OFFSET reject a Var of this query level. A column of an
+enclosing query is constant for this invocation of the subquery. Require
+a positive lexical binding before classifying a reference as outer. -/
+def localBound? (s : SelectContract.Scope) (outer : List SelectContract.Scope) :
+    Advanced.Expr → Option Bool
+  | .column q n ns => do
+    guard (agrees (s :: outer) q n ns)
+    let [_] := ((overlay (s :: outer)).columns q ns).filter (·.name == n) | none
+    return (s.columns q ns).any (·.name == n)
+  | .literal (.bool _) => some false
+  | _ => none
+
+def independentBound : Advanced.Expr → Bool
+  | .null | .literal (.int _) | .decimal _ | .parameter _ => true
+  | .unary _ e | .cast e _ => independentBound e
+  | _ => false
+
+inductive Bound (p : Profile) (params : SelectContract.ParameterEnv)
+    (s : SelectContract.Scope) (outer : List SelectContract.Scope) :
+    Option Advanced.Expr → List Parameter → Prop where
+  | closed {e : Option Advanced.Expr} (form : e.all independentBound = true)
+      (checked : PaginationValidCore NoSubqueries p params [] e uses) :
+      Bound p params s outer e uses
+  | enclosing (binding : localBound? s outer e = some false)
+      (typed : ExprValidCore NoSubqueries params [] (overlay (s :: outer)) e t uses)
+      (collation : ExprCollationValidCore NoSubqueries p params [] (overlay (s :: outer)) e t c)
+      (cast : RowCountCoercion t) : Bound p params s outer (some e) uses
+
+def noCountCast (t : ExactType) : Bool :=
+  t.base.isString || (t.base matches .bool | .date | .uuid | .time _ | .timeTZ _ |
+    .timestamp _ | .timestampTZ _ | .interval _ | .intervalRange ..)
+
+inductive BoundRefuted (params : SelectContract.ParameterEnv)
+    (s : SelectContract.Scope) (outer : List SelectContract.Scope) (e : Advanced.Expr) : String → Prop where
+  | datatype (binding : localBound? s outer e = some level)
+      (typed : ExprValidCore NoSubqueries params [] (overlay (s :: outer)) e (some t) uses)
+      (absent : noCountCast t = true) : BoundRefuted params s outer e "42804"
+  | variable (binding : localBound? s outer e = some true)
+      (typed : ExprValidCore NoSubqueries params [] (overlay (s :: outer)) e t uses)
+      (cast : RowCountCoercion t) : BoundRefuted params s outer e "42P10"
+
 mutual
   inductive Condition (p : Profile) (tables : Catalog) (params : SelectContract.ParameterEnv) :
       List SelectContract.Scope → Option Advanced.Expr → List Parameter → Prop where
@@ -115,6 +165,14 @@ mutual
         ExistsBody p tables params outer
           ⟨.select ⟨items,src,whereClause,[],none,false,[]⟩,[],false,[],none,none,[],offsetFirst⟩
           (itemUses ++ fromUses ++ whereUses)
+    | correlated (localSource : localFrom src = true) (source : SourceValid p tables params [] src s fromUses)
+        (nonempty : items ≠ []) (targetScope : projected s outer items = true)
+        (targets : ItemsValidCore (QueryValid p tables params) p params [] (overlay (s :: outer)) items out itemUses)
+        (predicate : Condition p tables params (s :: outer) whereClause whereUses)
+        (off : Bound p params s outer offset offsetUses) (lim : Bound p params s outer limit limitUses) :
+        ExistsBody p tables params outer
+          ⟨.select ⟨items,src,whereClause,[],none,false,[]⟩,[],false,[],limit,offset,[],first⟩
+          (itemUses ++ fromUses ++ whereUses ++ if first then offsetUses ++ limitUses else limitUses ++ offsetUses)
 end
 
 /-- EXISTS and its direct negation always produce a non-null, noncollatable Boolean. -/
@@ -155,7 +213,11 @@ def handles (q : Advanced.Query) : Bool :=
   | .select s =>
     let testedItem := s.items.any fun item => match item with
       | .expression (.exists q) _ | .expression (.unary .not (.exists q)) _ =>
-          match q.body with | .select body => body.whereClause.isSome | _ => false
+          match q.body with
+          | .select body => body.whereClause.isSome || (s.source.isSome && body.items.any (fun
+              | .expression (.column ..) _ => true
+              | _ => false))
+          | _ => false
       | _ => false
     (testedItem || s.whereClause.any containsExists) && s.groupBy.isEmpty && s.having.isNone &&
       !s.distinct && s.distinctOn.isEmpty && q.orderBy.isEmpty && q.limit.isNone && q.offset.isNone &&

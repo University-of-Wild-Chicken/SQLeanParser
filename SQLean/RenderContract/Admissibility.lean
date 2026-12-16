@@ -343,8 +343,8 @@ mutual
     | .functionTable s calls =>
       checkOptionalName s.alias
       checkNames s.aliases
-      if calls.isEmpty || calls.length != s.descriptors.length ||
-          (!s.rowsFrom && (calls.length != 1 || !s.descriptors.all List.isEmpty || s.outerDescriptor.isEmpty)) ||
+      if s.descriptors.isEmpty || (s.operands calls).isNone ||
+          (!s.rowsFrom && (s.descriptors.length != 1 || !s.descriptors.all List.isEmpty || s.outerDescriptor.isEmpty)) ||
           (!s.aliases.isEmpty && (s.alias.isNone || !s.outerDescriptor.isEmpty)) then
         invalid "representation.function_table" "Inconsistent table-function call, alias or column-definition slots"
       for c in s.outerDescriptor ++ s.descriptors.flatten do

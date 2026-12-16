@@ -27,7 +27,7 @@ CASES = [
     ("DECLARE x int; BEGIN SELECT INTO STRICT x 4; ASSERT x=4; END", "valid", "00000"),
     ("DECLARE x int := 4; BEGIN SELECT 1 INTO x WHERE false; ASSERT x IS NULL AND NOT found; END", "valid", "00000"),
     ("DECLARE x int NOT NULL := 2; BEGIN SELECT 4 INTO STRICT x WHERE false; END", "valid", "P0002"),
-    ("DECLARE x int NOT NULL := 2; BEGIN SELECT 4 INTO x WHERE false; END", "unsupported", "22004"),
+    ("DECLARE x int NOT NULL := 2; BEGIN SELECT 4 INTO x WHERE false; END", "invalid", "22004"),
     ("DECLARE x int; BEGIN SELECT 3,4 INTO x; ASSERT x=3; END", "valid", "00000"),
     ("DECLARE x int; y int; BEGIN SELECT 3 INTO x,y; ASSERT y IS NULL; END", "valid", "00000"),
     ("DECLARE x int; BEGIN SELECT 3,4 INTO x,x; ASSERT x=4; END", "valid", "00000"),
@@ -42,7 +42,7 @@ CASES = [
     ("BEGIN FOR i IN 1..2 LOOP EXIT WHEN i=1; END LOOP; PERFORM i; END", "invalid", "42703"),
     ("BEGIN FOR i IN 1..NULL LOOP NULL; END LOOP; END", "valid", "22004"),
     ("BEGIN FOR i IN 1..2 BY 0 LOOP NULL; END LOOP; END", "valid", "22023"),
-    ("BEGIN FOR i IN 1..2 BY false LOOP NULL; END LOOP; END", "unsupported", "22P02"),
+    ("BEGIN FOR i IN 1..2 BY false LOOP NULL; END LOOP; END", "invalid", "22P02"),
     ("DECLARE x INT; x INT; BEGIN NULL; END", "invalid", "42601"),
     ("DECLARE x INT := x; BEGIN NULL; END", "invalid", "42703"),
     ("DECLARE x INT := y; y INT := 1; BEGIN NULL; END", "invalid", "42703"),
@@ -52,8 +52,8 @@ CASES = [
     ("DECLARE x CONSTANT INT := 1; BEGIN x := 2; END", "invalid", "22005"),
     ("BEGIN x := 2; END", "invalid", "42601"),
     ("BEGIN DECLARE x INT; BEGIN x := 2; END; PERFORM x; END", "invalid", "42703"),
-    ("DECLARE x INT; BEGIN x := FALSE; END", "unsupported", "22P02"),
-    ("DECLARE x INT DEFAULT 1; y INT NOT NULL := x; BEGIN ASSERT y = 1; END", "unsupported", "00000"),
+    ("DECLARE x INT; BEGIN x := FALSE; END", "invalid", "22P02"),
+    ("DECLARE x INT DEFAULT 1; y INT NOT NULL := x; BEGIN ASSERT y = 1; END", "valid", "00000"),
 ]
 
 
@@ -82,6 +82,10 @@ def main():
             if (proc.returncode, report["profile"], report["status"]) != (
                     EXIT_CODES[status], "sqlean-pg16-plpgsql-block-v0.1", status):
                 raise AssertionError((body, report))
+            if "localValueRule" in report:
+                assert report["stage"] == "plpgsql-body" and report["externalConditions"], report
+                if status == "invalid":
+                    assert report["diagnostic"]["code"] == "postgresql." + sqlstate, report
             canonical = invoke(["--postgres"], stdin=sql)
             if canonical.returncode:
                 raise AssertionError((body, canonical.stderr))
@@ -100,16 +104,31 @@ def main():
                 sql=originals[i]
                 for src in (sql,invoke(["--postgres"],stdin=sql).stdout):
                     r=invoke(["--schema",str(path),"--assurance","contract"],stdin=src)
-                    status="unsupported" if enabled else "valid"
+                    status="invalid" if enabled else "valid"
                     assert (r.returncode,json.loads(r.stdout)["status"])==(EXIT_CODES[status],status),r.stdout
                     if enabled:
-                        assert json.loads(r.stdout)["diagnostic"]["code"]=="plpgsql_into_width"
+                        assert json.loads(r.stdout)["diagnostic"]["code"]=="postgresql.42804"
                     result=subprocess.run([*psql,"-XqAt","-v","VERBOSITY=verbose","-v","ON_ERROR_STOP=1",
                         "-c",f"SET plpgsql.{setting}='strict_multi_assignment';"+src],text=True,capture_output=True)
                     if enabled:
                         assert result.returncode and "ERROR:  42804:" in result.stderr,result.stderr
                     else:
                         assert result.returncode==0 and result.stderr.count("WARNING:  42804:")==2,result.stderr
+            # A row must actually be moved before strict arity applies.
+            # An empty source can assign NULL or raise NO_DATA_FOUND first.
+            for cmd,status,reason,state in [
+                ("SELECT 1,2 INTO x;", "invalid","postgresql.42804","42804"),
+                ("SELECT 1 INTO x; SELECT 2,3 INTO x;", "invalid","postgresql.42804","42804"),
+                ("SELECT 1,2 INTO x WHERE false;", "unsupported","plpgsql_into_width",None),
+                ("SELECT 1,2 INTO STRICT x WHERE false;", "unsupported","plpgsql_into_width","P0002"),
+                ("IF false THEN SELECT 1,2 INTO x; END IF;", "unsupported","plpgsql_into_width",None),
+            ]:
+                sql="DO $$DECLARE x int; BEGIN "+cmd+" END$$"
+                for src in (sql,invoke(["--postgres"],stdin=sql).stdout):
+                    r=invoke(["--schema",str(path),"--assurance","contract"],stdin=src)
+                    doc=json.loads(r.stdout)
+                    assert (r.returncode,doc["status"],doc["diagnostic"]["code"])==(EXIT_CODES[status],status,reason),doc
+                    native(psql,"BEGIN; SET LOCAL plpgsql.extra_errors='strict_multi_assignment';"+src.rstrip().rstrip(";")+";ROLLBACK",state)
             # Successful exact-width assignments retain their proof under strict checking.
             equal="DO $$DECLARE x int; y int; BEGIN SELECT 2,4 INTO x,y; ASSERT x=2 AND y=4; END$$"
             assert json.loads(invoke(["--schema",str(path),"--assurance","contract"],stdin=equal).stdout)["status"]=="valid"

@@ -221,7 +221,26 @@ class RecursiveBoundaryTests(unittest.TestCase):
 
     def test_main_checks_all_static_and_renderer_certificates_before_prepare(self):
         output, static, replay, run = self.exercise_main()
-        self.assertEqual([c.args[0] for c in static.call_args_list], self.rows)
+        expected = []
+        for row in self.rows:
+            current = checker.initial_case(row)
+            expected.append(current)
+            if row["id"] in ("recursive-boundary-forward", "recursive-wrapper-7", "recursive-boundary-mutual",
+                             "recursive-boundary-step-group", "recursive-boundary-step-aggregate"):
+                expected.append(dict(current, sql=row["sql"] + " /* canonical */"))
+                if row["id"] == "recursive-boundary-step-aggregate":
+                    self.assertEqual((current["expected_status"], current["diagnostic"]), ("invalid", "postgresql.42P19"))
+                elif row["id"] == "recursive-boundary-mutual":
+                    self.assertEqual((current["expected_status"], current["diagnostic"]), ("invalid", "postgresql.0A000"))
+                else:
+                    self.assertEqual(current["expected_status"], "valid")
+                    self.assertEqual(current["output_columns"], [
+                        {"name": "x", "type": "int32", "nullable": row["id"] != "recursive-boundary-forward", "collation": None}])
+                    if row["id"] == "recursive-boundary-step-group":
+                        self.assertEqual(current["profile"], "sqlean-pg16-query-scopes-v0.1")
+            else:
+                self.assertEqual(current, row)
+        self.assertEqual([c.args[0] for c in static.call_args_list], expected)
         self.assertEqual([c.args for c in replay.call_args_list],
                          [(mode, r["sql"]) for r in self.rows for mode in ("identity", "postgres")])
         self.assertEqual(len(run.call_args_list), 2)

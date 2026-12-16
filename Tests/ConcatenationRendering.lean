@@ -54,7 +54,7 @@ private theorem text_other_valid :
   .concat (selected := ⟨.textOther, [.text, .int32], .text⟩)
     (.parameter (binding := ⟨1, ⟨.text, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨2, ⟨.int, []⟩, true⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.concat (numbered 1) (numbered 2))
     (some ⟨.text, true⟩) [.numbered 1, .numbered 2] := by
@@ -67,7 +67,7 @@ private theorem jsonb_valid :
   .concat (selected := ⟨.jsonb, [.jsonb, .jsonb], .jsonb⟩)
     (.parameter (binding := ⟨3, ⟨.jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨4, ⟨.jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.concat (numbered 3) (numbered 4))
     (some ⟨.jsonb, false⟩) [.numbered 3, .numbered 4] := by
@@ -80,7 +80,7 @@ private theorem bytea_valid :
   .concat (selected := ⟨.bytea, [.bytea, .bytea], .bytea⟩)
     (.parameter (binding := ⟨5, ⟨.bytea, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨6, ⟨.bytea, []⟩, true⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.concat (numbered 5) (numbered 6))
     (some ⟨.bytea, true⟩) [.numbered 5, .numbered 6] := by

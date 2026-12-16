@@ -9,6 +9,55 @@ open Advanced SelectContract
 
 def profileName := "sqlean-pg16-table-ddl-v0.1"
 
+namespace TableStorage
+
+/-- PostgreSQL 16 heap reloptions from src/backend/access/common/reloptions.c.
+Other heap access methods require separate option inventories. -/
+def heapOptions : List Name := ["oids", "autovacuum_enabled", "user_catalog_table", "vacuum_truncate", "fillfactor",
+  "autovacuum_vacuum_threshold", "autovacuum_vacuum_insert_threshold", "autovacuum_analyze_threshold",
+  "autovacuum_vacuum_cost_limit", "autovacuum_freeze_min_age", "autovacuum_freeze_max_age", "autovacuum_freeze_table_age",
+  "autovacuum_multixact_freeze_min_age", "autovacuum_multixact_freeze_max_age", "autovacuum_multixact_freeze_table_age",
+  "log_autovacuum_min_duration", "toast_tuple_target", "parallel_workers", "autovacuum_vacuum_cost_delay",
+  "autovacuum_vacuum_scale_factor", "autovacuum_vacuum_insert_scale_factor", "autovacuum_analyze_scale_factor",
+  "vacuum_index_cleanup"]
+
+end TableStorage
+
+/-- Initial expression transformation shared by ALTER TYPE USING and domain
+definitions. A sublink must be admitted before its test expression, while
+ANY(array) transforms the left operand first. Cast targets are resolved
+before their arguments. AT TIME ZONE lowers to timezone(zone, timestamp).
+An ordinary input leaves all subsequent typing obligations to the caller. -/
+inductive FirstInput where
+  | ordinary
+  | defaultMarker
+  | sublink
+  | column (qualifier : Option Name) (name : Name) (schema : Option Name)
+
+def firstInput {ε : Type} (castTarget : DataType → Except ε Unit) (exhausted : ε) :
+    Nat → Advanced.Expr → Except ε FirstInput
+  | 0,_ => .error exhausted
+  | _+1,.setToDefault => pure .defaultMarker
+  | _+1,.column q n ns => pure (.column q n ns)
+  | _+1,.pgScalar (.quantifiedOperator _ _ true) _
+  | _+1,.quantifiedQuery .. | _+1,.inQuery .. | _+1,.exists ..
+  | _+1,.scalarQuery .. | _+1,.arrayQuery .. => pure .sublink
+  | n+1,.cast a t => do
+    castTarget t
+    firstInput castTarget exhausted n a
+  | n+1,.binary _ a _ | n+1,.regex a _ _ _ | n+1,.unary _ a | n+1,.collate a _
+  | n+1,.pattern a _ _ | n+1,.isNull a _ | n+1,.distinctFrom a _ _
+  | n+1,.between a _ _ _ | n+1,.inList a _ | n+1,.concat a _
+  | n+1,.array (a :: _) | n+1,.quantifiedComparison _ _ a _
+  | n+1,.call _ (a :: _) | n+1,.coalesce (a :: _) | n+1,.nullIf a _
+  | n+1,.pgScalar (.booleanTest ..) [a] | n+1,.pgScalar (.document _) [a]
+  | n+1,.pgScalar (.normalized ..) [a] | n+1,.pgScalar (.jsonTest ..) [a]
+  | n+1,.pgScalar (.escapedLike ..) [a,_,_] | n+1,.pgScalar (.similar ..) (a :: _)
+  | n+1,.pgScalar (.symmetricBetween _) [a,_,_] | n+1,.pgScalar .complement [a]
+  | n+1,.pgScalar .exponent [a,_] | n+1,.pgScalar (.quantifiedOperator _ _ false) [a,_]
+  | n+1,.pgScalar .atTimeZone [_,a] => firstInput castTarget exhausted n a
+  | _+1,_ => pure .ordinary
+
 /-- gram.y parsePartitionStrategy compares identifier bytes case-insensitively. -/
 def badPartitionStrategy (c : CreateTable) : Bool :=
   c.options.partitionBy.any (fun (name,_) => !(name.toList.all (·.toNat < 128) && ["hash","list","range"].contains name.toLower))
@@ -70,6 +119,27 @@ def indexNameFree (catalog : Catalog) (name : Name) : Bool :=
 def namespaceAvailable (catalog : Catalog) (name : Name) : Bool :=
   !catalog.any (fun table => table.name == name) && indexNameFree catalog name
 
+/-- A bare key name denotes an index in the *same* namespace as
+the owning table. Without a search path, restrict positive lookups to
+the closed single-namespace profile and verify all relation names jointly.
+Lack of proof that a name is free is insufficient evidence of occupancy. -/
+def knownIndex (catalog : Catalog) (name : Name) : Bool :=
+  let names := catalog.flatMap fun t => t.name :: t.namedKeys.map Prod.fst
+  exactName name && names.all exactName && decide names.Nodup &&
+  catalog.all (fun t => t.schema.isNone && t.exposeUnqualified && indexesKnown t &&
+    t.namedKeys.all (fun k => k.2 == t.primaryKey || t.uniqueKeys.contains k.2 ||
+      t.columns.any (fun col => (col.primaryKey || col.unique) && k.2 == [col.name]))) &&
+  catalog.any (fun t => (t.namedKeys.map Prod.fst).contains name)
+
+theorem knownIndex_not_free (known : knownIndex catalog name = true) :
+    indexNameFree catalog name ≠ true := by
+  intro free
+  have hit := (Bool.and_eq_true_iff.mp known).2
+  obtain ⟨table,member,present⟩ := List.any_eq_true.mp hit
+  have absent := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp free table member)).2
+  rw [present] at absent
+  contradiction
+
 /-- Removing a constraint index could expose a table with that same name.
 An incomplete index inventory suffices only when every table is visible. -/
 def removedIndexesStable (catalog : Catalog) (table : CatalogTable) (names : List Name) : Bool :=
@@ -106,6 +176,13 @@ def plainDefinition (query : CreateTable) : Bool :=
     query.constraints.isEmpty && query.columns.all (fun col =>
       userColumn col.name && col.defaultValue.isNone && !col.primaryKey && !col.unique)
 
+/-- Occupancy alone cannot establish absence of an earlier parser or
+type lookup error. Consider only plain, distinct built-in columns. -/
+def indexDestination (query : CreateTable) : Bool :=
+  plainDefinition query && decide (query.columns.map Column.name).Nodup &&
+  query.columns.all (fun c => c.type.modifiers.isEmpty && [TypeName.int,.smallInt,.bigInt,
+    .bool,.real,.doublePrecision,.text,.date].contains c.type.name)
+
 def createdTable (query : CreateTable) : CatalogTable :=
   {name := query.name, columns := query.columns}
 
@@ -114,10 +191,10 @@ all metadata of unrelated tables. New tables use the legacy single namespace. -/
 inductive Transition (catalog : Catalog) : Advanced.Statement → Catalog → Prop where
   | drop (resolved : exposed catalog name = [table]) (stable : unshadowed catalog table = true)
       (indexes : removedIndexesStable catalog table (table.namedKeys.map Prod.fst) = true) :
-      Transition catalog (.dropTable name ifExists false) (eraseTable catalog table)
+      Transition catalog (.dropTable name ifExists cascade) (eraseTable catalog table)
   | dropMissing (nameValid : exactName name = true) (missing : exposed catalog name = [])
       (noIndex : indexNameFree catalog name = true) :
-      Transition catalog (.dropTable name true false) catalog
+      Transition catalog (.dropTable name true cascade) catalog
   | renameTable (resolved : exposed catalog name = [table]) (stable : unshadowed catalog table = true)
       (newName : exactName fresh = true) (free : namespaceAvailable catalog fresh = true) :
       Transition catalog (.alterTable name [.renameTable fresh])
@@ -151,6 +228,89 @@ inductive Transition (catalog : Catalog) : Advanced.Statement → Catalog → Pr
       (plain : plainDefinition query = true) (conditional : query.ifNotExists = true)
       (resolved : exposed catalog query.name = [table]) :
       Transition catalog (.createTable query) catalog
+  | createExistingIndex (plain : indexDestination query = true)
+      (conditional : query.ifNotExists = true) (missing : exposed catalog query.name = [])
+      (occupied : knownIndex catalog query.name = true) :
+      Transition catalog (.createTable query) catalog
+
+/-- DROP checks the requested object kind even under IF EXISTS. RENAME
+and unconditional CREATE instead require the destination name to be free. -/
+inductive IndexConflict (catalog : Catalog) : Advanced.Statement → String → Prop where
+  | drop (missing : exposed catalog name = []) (occupied : knownIndex catalog name = true) :
+      IndexConflict catalog (.dropTable name ifExists cascade) "42809"
+  | rename (resolved : exposed catalog name = [table]) (occupied : knownIndex catalog fresh = true) :
+      IndexConflict catalog (.alterTable name [.renameTable fresh]) "42P07"
+  | create (plain : indexDestination query = true) (required : query.ifNotExists = false)
+      (missing : exposed catalog query.name = []) (occupied : knownIndex catalog query.name = true) :
+      IndexConflict catalog (.createTable query) "42P07"
+
+theorem IndexConflict.noTransition (failure : IndexConflict catalog stmt code) :
+    ¬ Transition catalog stmt result := by
+  intro ok
+  cases failure with
+  | drop missing occupied =>
+    cases ok with
+    | drop resolved _ _ => simp [missing] at resolved
+    | dropMissing _ _ free => exact knownIndex_not_free occupied free
+  | rename _ occupied =>
+    cases ok with
+    | renameTable _ _ _ free => exact knownIndex_not_free occupied (Bool.and_eq_true_iff.mp free).2
+  | create _ required _ occupied =>
+    cases ok with
+    | create _ _ free _ => exact knownIndex_not_free occupied (Bool.and_eq_true_iff.mp free).2
+    | createExisting _ _ h _ | createExistingIndex _ h _ _ => simp [required] at h
+
+/-- Evidence for early errors on the standalone, closed table profile.
+ALTER without IF EXISTS must bind its relation before these column actions.
+ON COMMIT on a permanent heap fails before ordinary name duplication, except
+when IF NOT EXISTS can skip the operation. No lookup of a requested OF type
+or LIKE relation can intervene on the empty declarations admitted here. -/
+inductive EarlyFailure (catalog : Catalog) : Advanced.Statement → String → Prop where
+  | missing (nameValid : exactName name = true) (missing : exposed catalog name = [])
+      (free : indexNameFree catalog name = true) :
+      EarlyFailure catalog (.alterTable name [action]) "42P01"
+  | drop (nameValid : exactName name = true) (missing : exposed catalog name = [])
+      (free : indexNameFree catalog name = true) :
+      EarlyFailure catalog (.dropTable name false true) "42P01"
+  | onCommit (plain : plainDefinition c = false)
+      (shape : c.schema.isNone && c.columns.isEmpty && c.constraints.isEmpty &&
+        c.options.onCommit.isSome && c.options == {onCommit := c.options.onCommit} && exactName c.name &&
+        (!c.ifNotExists || namespaceAvailable catalog c.name)) :
+      EarlyFailure catalog (.createTable c) "42P16"
+
+theorem EarlyFailure.noTransition (failure : EarlyFailure catalog stmt code) :
+    ¬ Transition catalog stmt result := by
+  intro ok
+  cases failure with
+  | missing _ absent _ | drop _ absent _ =>
+    cases ok <;> simp_all
+  | onCommit plain _ =>
+    cases ok <;> simp_all [indexDestination]
+
+def earlyFailure? (catalog : Catalog) (stmt : Advanced.Statement) :
+    Option {code // EarlyFailure catalog stmt code} :=
+  match stmt with
+  | .dropTable name false true => do
+    if h : exactName name && indexNameFree catalog name then
+      if m : exposed catalog name = [] then
+        let parts := Bool.and_eq_true_iff.mp h
+        return ⟨"42P01",.drop parts.1 m parts.2⟩
+    none
+  | .alterTable name [a] => do
+    guard (a matches .setType .. | .setNotNull _ | .dropNotNull _ | .setDefault .. |
+      .dropDefault _ | .dropColumn _ _ true)
+    if h : exactName name && indexNameFree catalog name then
+      if m : exposed catalog name = [] then
+        let parts := Bool.and_eq_true_iff.mp h
+        return ⟨"42P01",.missing parts.1 m parts.2⟩
+    none
+  | .createTable c => do
+    if h : c.schema.isNone && c.columns.isEmpty && c.constraints.isEmpty &&
+        c.options.onCommit.isSome && c.options == {onCommit := c.options.onCommit} && exactName c.name &&
+        (!c.ifNotExists || namespaceAvailable catalog c.name) then
+      if plain : plainDefinition c = false then return ⟨"42P16",.onCommit plain h⟩
+    none
+  | _ => none
 
 structure Certificate (profile : Profile) (catalog : Catalog) (params : SelectContract.ParameterEnv)
     (statement : Advanced.Statement) where

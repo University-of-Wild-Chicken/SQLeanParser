@@ -273,9 +273,9 @@ class CteContractCliTests(unittest.TestCase):
         unused = next(r for r in boundaries if "WITH unused AS (SELECT r.id" in r["sql"])
         used = next(r for r in boundaries if "WITH c AS (SELECT r.id" in r["sql"])
         self.assertEqual((unused["status"], unused["prepare_state"], unused["execute_state"]),
-                         ("unsupported", "00000", "00000"))
+                         ("valid", "00000", "00000"))
         self.assertEqual((used["status"], used["prepare_state"], used["execute_state"]),
-                         ("unsupported", "00000", "0A000"))
+                         ("valid", "00000", "0A000"))
         set_cte = next(r for r in boundaries if "SELECT 1 AS x UNION ALL SELECT 2" in r["sql"])
         self.assertEqual((set_cte["status"], set_cte["prepare_state"], set_cte["execute_state"]),
                          ("valid", "00000", "00000"))
@@ -284,8 +284,15 @@ class CteContractCliTests(unittest.TestCase):
                           recursive_keyword["execute_state"]), ("valid", "00000", "00000"))
         missing = next(r for r in boundaries if "unused AS (SELECT * FROM absent)" in r["sql"])
         self.assertEqual((missing["prepare_state"], missing["execute_state"]), ("42P01", "42P01"))
-        with patch.object(checker, "assert_report") as observed:
+        def descriptor(args, *_args, **_kwargs):
+            return {"lockingPlan": {"sqlstate": "0A000" if args[-1] == used["sql"] else "00000"}}
+
+        with patch.object(checker, "assert_report", side_effect=descriptor) as observed:
             self.assertEqual(checker.boundaries(), 30)
+        for row in (used, unused):
+            observed.assert_any_call(
+                ["--assurance", "contract", "--schema", str(checker.FIXTURES / "schema.json"), row["sql"]],
+                "valid", "contract", profile="sqlean-pg16-derived-query-v0.1")
         self.assertEqual(observed.call_count, 30)
         observed.assert_any_call(
             ["--assurance", "contract", "--schema", str(checker.FIXTURES / "schema.json"), set_cte["sql"]],

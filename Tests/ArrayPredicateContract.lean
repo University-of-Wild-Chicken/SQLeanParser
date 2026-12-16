@@ -17,12 +17,17 @@ example : SelectContract.arrayPredicateSignature
 example : SelectContract.arrayPredicateMissingEquality
     (.known ⟨.array .json, true⟩) (.unknown true) = true := rfl
 
-example : SelectContract.ExprValid [⟨1, ⟨.array .text, []⟩, false⟩] .empty
-    (.overlap (.parameter (.anonymous 1)) (.literal (.text "{a,NULL}")))
+#guard SelectContract.LiteralInput.classify (.array .text) "{a,NULL}" == .accepted
+
+example (s : String) (input : SelectContract.LiteralInput.classify (.array .text) s = .accepted) : SelectContract.ExprValid [⟨1, ⟨.array .text, []⟩, false⟩] .empty
+    (.overlap (.parameter (.anonymous 1)) (.literal (.text s)))
     (some ⟨.bool, false⟩) [.anonymous 1] :=
   .overlap (selected := ⟨[.array .text, .array .text], .bool⟩)
     (.parameter (binding := ⟨1, ⟨.array .text, []⟩, false⟩) (base := .array .text)
-      (by simp) rfl rfl) .text rfl
+      (by simp) rfl rfl) .text rfl (by
+        simp [SelectContract.comparisonLiteralInputs, SelectContract.commonLiteralInputs,
+          SelectContract.pgStringLiteral, SelectContract.ScalarType.asArray,
+          SelectContract.ScalarType.arrayElement, SelectContract.ScalarType.unmodified, input])
 
 private def arrayPredicateExpr (op : SelectContract.ArrayPredicateOperator)
     (left right : Advanced.Expr) : Advanced.Expr :=
@@ -165,12 +170,17 @@ def arrayPredicateContractTests : IO Nat := do
         ("ARRAY[1.23::NUMERIC(8,2)]", "ARRAY[1.230::NUMERIC(9,3)]"),
         ("ARRAY['a'::VARCHAR(5)]", "ARRAY['a'::VARCHAR(9)]"),
         ("ARRAY['a'::CHAR(5)]", "ARRAY['a'::CHAR(9)]"),
-        ("ARRAY[TIMESTAMP(3) '2020-01-01']", "ARRAY[TIMESTAMP(6) '2020-01-01']"),
-        ("ARRAY[1]", "'malformed array'")] do
+        ("ARRAY[TIMESTAMP(3) '2020-01-01']", "ARRAY[TIMESTAMP(6) '2020-01-01']")] do
       let sql := s!"SELECT {left} {op.toSql} {right} AS v"
       SQLean.Tests.assert (sameOutputTypes (← arrayPredicateOutput sql) [{name := "v", type := ⟨.bool, false⟩}])
         s!"array shape/modifier/null-element typing: {sql}"
       count := count + 1
+    let rejectedLiteral := s!"SELECT ARRAY[1] {op.toSql} 'malformed array' AS v"
+    let rejectedQuery ← expectOk rejectedLiteral (Advanced.parseQuery rejectedLiteral)
+    match SelectContract.checkQuery .basicV32 [] [] rejectedQuery with
+    | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.22P02") rejectedLiteral
+    | _ => throw (IO.userError s!"expected invalid input for {rejectedLiteral}")
+    count := count + 1
     for left in ["NULL", "'{}'"] do
       for right in ["NULL", "'{}'"] do
         let sql := s!"SELECT {left} {op.toSql} {right}"
@@ -179,7 +189,7 @@ def arrayPredicateContractTests : IO Nat := do
         | .error (.invalid _) => pure ()
         | _ => throw (IO.userError s!"ambiguous array predicate must be Invalid: {sql}")
         count := count + 1
-    for (left, right) in [("ARRAY[1]", "1"), ("1", "ARRAY[1]"),
+    for (left, right) in [("ARRAY[1]", "1"), ("1", "ARRAY[1]"), ("ROW(1,2)", "ARRAY[1]"),
         ("ARRAY['a']", "'a'::TEXT"), ("'a'::TEXT", "ARRAY['a']"),
         ("ARRAY['1'::JSON]", "ARRAY['1'::JSONB]")] do
       let sql := s!"SELECT {left} {op.toSql} {right}"
@@ -202,8 +212,7 @@ def arrayPredicateContractTests : IO Nat := do
       (← arrayPredicateOutput s!"SELECT ARRAY[1] {op.toSql} (SELECT ARRAY[1])")
       [{name := "?column?", type := ⟨.bool, true⟩}]) "nullable scalar-subquery array operand"
     count := count + 1
-    for sql in [s!"SELECT unknown_function() {op.toSql} ARRAY[1]",
-        s!"SELECT ROW(1,2) {op.toSql} ARRAY[1]"] do
+    for sql in [s!"SELECT unknown_function() {op.toSql} ARRAY[1]"] do
       let query ← expectOk sql (Advanced.parseQuery sql)
       match SelectContract.checkQuery .basicV32 [] [] query with
       | .error (.unsupported _) => pure ()

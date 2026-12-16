@@ -3,10 +3,11 @@ import SQLean.PostgresGrammar.Report
 open SQLean.PostgresGrammar
 
 private def usage : String :=
-  "Usage: sqlean_pg_grammar [--mode NAME] [--prove-rejection] [--max-transitions N] [--jsonl | --file PATH | SQL]\n\
+  "Usage: sqlean_pg_grammar [--mode NAME] [--prove-rejection] [--preorder] [--max-transitions N] [--jsonl | --file PATH | SQL]\n\
    Modes: default, type-name, plpgsql-expr, plpgsql-assign1, plpgsql-assign2, plpgsql-assign3.\n\
    With no SQL, read stdin. --jsonl reads {id,sql} per line using the selected mode.\n\
    Each successful report certifies a grammar derivation and exact source preservation.\n\
+   --preorder includes all production occurrences in tree order, including duplicates.\n\
    --prove-rejection searches for an independent exclusion proof on at most 16 parser tokens.\n\
    SQL static validity and PostgreSQL C semantic actions are unchecked."
 
@@ -21,6 +22,7 @@ private structure Options where
   input : Option Input := none
   help : Bool := false
   proveRejection : Bool := false
+  preorder : Bool := false
 
 private def Options.withInput (options : Options) (input : Input) : Except String Options :=
   if options.input.isSome then .error "supply exactly one SQL argument, --file PATH, or --jsonl"
@@ -33,6 +35,9 @@ private def parseArgs : List String → Options → Except String Options
       if options.fuel.isSome then throw "--max-transitions may only be specified once"
       let some fuel := value.toNat? | throw "--max-transitions requires a nonnegative integer"
       parseArgs rest { options with fuel := some fuel }
+  | "--preorder" :: rest, options => do
+      if options.preorder then throw "--preorder may only be specified once"
+      parseArgs rest {options with preorder := true}
   | "--prove-rejection" :: rest, options => do
       if options.proveRejection then throw "--prove-rejection may only be specified once"
       parseArgs rest {options with proveRejection := true}
@@ -56,7 +61,7 @@ private def readStdin : IO String := do
     chunks := chunks.push line
   pure (String.join chunks.toList)
 
-private def batch (mode : RawParseMode) (fuel : Nat) (proveRejection : Bool) : IO UInt32 := do
+private def batch (mode : RawParseMode) (fuel : Nat) (proveRejection preorder : Bool) : IO UInt32 := do
   let input ← IO.getStdin
   let mut result : UInt32 := 0
   repeat
@@ -73,7 +78,7 @@ private def batch (mode : RawParseMode) (fuel : Nat) (proveRejection : Bool) : I
           ("status", Lean.toJson "invalid-request"), ("diagnostic", Lean.toJson error)]).compress
         result := 2
     | .ok (id, sql) =>
-        let (report, code) := reportMode mode sql fuel proveRejection
+        let (report, code) := reportMode mode sql fuel proveRejection preorder
         IO.println (Lean.Json.mkObj [
           ("id", Lean.toJson id), ("result", report)]).compress
         if result == 0 && code != 0 then result := code
@@ -94,7 +99,7 @@ def main (args : List String) : IO UInt32 := do
     | none => readStdin
     | some (.file path) => IO.FS.readFile path
     | some (.sql sql) => pure sql
-    | some .jsonl => return ← batch mode fuel options.proveRejection
-  let (report, code) := reportMode mode source fuel options.proveRejection
+    | some .jsonl => return ← batch mode fuel options.proveRejection options.preorder
+  let (report, code) := reportMode mode source fuel options.proveRejection options.preorder
   IO.println report.compress
   pure code

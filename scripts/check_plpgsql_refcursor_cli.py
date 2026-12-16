@@ -75,13 +75,22 @@ def main():
             (do("c refcursor;", "OPEN c FOR SELECT f1 FROM int4_tbl; CLOSE c; CLOSE c;"), "valid", None, "34000"),
             (do("c refcursor; v int;", "OPEN c FOR SELECT 1; c := 'missing'; FETCH c INTO v;"),
              "unsupported", "plpgsql_portal_rebinding", "34000"),
-            (do("c refcursor; v int;", "FETCH c INTO v;"), "unsupported", "plpgsql_portal_descriptor", "22004"),
+            (do("c refcursor; v int;", "FETCH c INTO v;"), "invalid", "postgresql.22004", "22004"),
             (do("c refcursor; s text:='SELECT 11'; v int;", "OPEN c FOR EXECUTE s; FETCH c INTO v; ASSERT v=11;"),
-             "unsupported", "plpgsql_dynamic_sql", None),
+             "valid", None, None),
         ]:
             for spelling in [sql, canonical(sql)]:
                 report(path, spelling, status, diagnostic)
                 native(pg, spelling, state)
+                if diagnostic == "plpgsql_portal_rebinding":
+                    snapshot = json.loads(path.read_text())
+                    path.write_text(json.dumps({**snapshot, "plpgsqlOpenPortals": []}))
+                    failed = report(path, spelling, "invalid", "postgresql.34000")
+                    assert failed["absentPortal"] == "missing"
+                    path.write_text(json.dumps({**snapshot, "plpgsqlOpenPortals": ["missing"]}))
+                    report(path, spelling, "unsupported", diagnostic)
+                    native(pg, "BEGIN;DECLARE missing CURSOR FOR SELECT 7;" + spelling + ";ROLLBACK")
+                    path.write_text(json.dumps(snapshot))
         print(f"Passed six exact upstream refcursor definitions, named and generated portals, dynamic USING, "
               f"external MOVE/CLOSE, and eight cursor controls in original and canonical SQL on PostgreSQL {version}.")
 

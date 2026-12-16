@@ -19,7 +19,7 @@ private def pred (p : Profile) (s : Snapshot) (params : SelectContract.Parameter
   | n+1,e => do
     match shape : e with
     | some (.inQuery l q) =>
-      if h : integerMembership scope env l q then return ⟨[], shape.symm ▸ WhereValid.membership h⟩ else throw gap
+      if h : membership scope env l q then return ⟨[], shape.symm ▸ WhereValid.membership h⟩ else throw gap
     | some (.binary op l r) =>
       if h : op = .and ∨ op = .or then
         let a ← pred p s params scope env n (some l)
@@ -29,6 +29,8 @@ private def pred (p : Profile) (s : Snapshot) (params : SelectContract.Parameter
       let a ← pred p s params scope env n (some arg)
       return ⟨_, shape.symm ▸ WhereValid.negate a.property⟩
     | _ => pure ()
+    if let .ok c := CatalogStatementContract.Writes.jointPred p s params
+        ⟨scope.scalar,namedColumn scope⟩ n e then return ⟨_,.registered c.property⟩
     let c ← CatalogStatementContract.Rows.checkPredicate p s params scope n e
     return ⟨_, .ordinary c.property⟩
 
@@ -93,10 +95,8 @@ private def analyzeBody (p : Profile) (s : Snapshot) (cat : Catalog) (params : S
         let scope := CatalogStatementContract.Writes.Scope.mk j.scalar (Joint.named t j)
         let join ← CatalogStatementContract.Writes.jointPred p s params scope fuel (some onExpr)
         let filter ← checkJoinFilter p s params t j env fuel cond
-        if simple : items.all (fun i => !(i matches .all none _)) then
-          let ⟨out,ho⟩ ← found (jointReturning t j items)
-          return ⟨out,join.val ++ filter.val,by rw [shape]; exact .joinCTE visible ht hj join.property filter.property simple ho⟩
-        else throw gap
+        let ⟨out,ho⟩ ← found (jointReturning t j items)
+        return ⟨out,join.val ++ filter.val,by rw [shape]; exact .joinCTE visible ht hj join.property filter.property ho⟩
       else throw gap
     | ⟨.select ⟨items,some (.table name alias [] none),cond,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ =>
       match hf : fieldsAt env name with
@@ -140,18 +140,18 @@ private def analyzeBody (p : Profile) (s : Snapshot) (cat : Catalog) (params : S
   | fuel+1,.delete d => do
     let ⟨scope,hs⟩ ← found (baseScope s cat d.table d.schema d.alias)
     if simple : d.usingSource = none then
-      let ⟨out,ho⟩ ← found (projections scope d.returning)
+      let ⟨out,ho⟩ ← found (baseReturning scope d.returning)
       match h : d.whereClause with
       | some (.inQuery l q) =>
-        if integerMembership scope env l q then pure () else
+        if membership scope env l q then pure () else
           let a ← analyzeBody p s cat params env fuel (.query q)
-          if types : integerResult scope l a.output then return ⟨out,_,.deleteIn hs simple h a.valid types ho⟩
+          if types : membershipResult scope l a.output then return ⟨out,_,.deleteIn hs simple h a.valid types ho⟩
           else throw gap
       | _ => pure ()
       let w ← pred p s params scope env fuel d.whereClause
       return ⟨out, _, .delete simple hs ho w.property⟩
     else
-      let ⟨source,hi⟩ ← found (mixedJoint scope env d.usingSource)
+      let ⟨source,hi⟩ ← found (writeJoint scope env d.usingSource d.whereClause [])
       let w ← CatalogStatementContract.Writes.jointPred p s params ⟨source.scalar, Joint.named scope source⟩ fuel d.whereClause
       let ⟨out,ho⟩ ← found (jointReturning scope source d.returning)
       return ⟨out,_,.deleteUsing hs hi w.property ho⟩
@@ -162,13 +162,21 @@ private def analyzeBody (p : Profile) (s : Snapshot) (cat : Catalog) (params : S
       | .values (first::rest) =>
         let ⟨cols,hc⟩ ← found (CatalogStatementContract.Writes.targets scope.fields i.columns first.length)
         let vs ← CatalogStatementContract.Writes.checkTuples p s params .empty cols fuel (first::rest)
-        let ⟨out,ho⟩ ← found (projections scope i.returning)
+        let ⟨out,ho⟩ ← found (baseReturning scope i.returning)
         return ⟨out,_,.insertValues simple hs h hc vs.property ho⟩
       | .query _ =>
+        if unmodified : i.overriding = none ∧ textShadow s = none then
+          match hv : literalProjection i.source with
+          | none => pure ()
+          | some values =>
+            let ⟨cols,hc⟩ ← found (CatalogStatementContract.Writes.targets scope.fields i.columns values.length)
+            let vs ← CatalogStatementContract.Writes.checkValues p s params .empty fuel cols values
+            let ⟨out,ho⟩ ← found (baseReturning scope i.returning)
+            return ⟨out,_,.literals ⟨simple,unmodified⟩ hs hv hc vs.property ho⟩
         let ⟨src,hi⟩ ← found (cteInsertProjection env i.source)
         let ⟨cols,hc⟩ ← found (CatalogStatementContract.Writes.targets scope.fields i.columns src.values.length)
         let vs ← CatalogStatementContract.Writes.checkValues p s params ⟨src.source.scalar, namedColumn src.source⟩ fuel cols src.values
-        let ⟨out,ho⟩ ← found (projections scope i.returning)
+        let ⟨out,ho⟩ ← found (baseReturning scope i.returning)
         return ⟨out,_,.insertSelect simple hs hi hc vs.property ho⟩
       | _ => throw gap
     else throw gap
@@ -188,7 +196,7 @@ private def analyzeBody (p : Profile) (s : Snapshot) (cat : Catalog) (params : S
         return ⟨out,_,.updateDerived hs hi name inner.valid hj hc vals.property w.property ho⟩
       else throw gap
     | _ => pure ()
-    let ⟨source,hi⟩ ← found (mixedJoint scope env u.fromSource)
+    let ⟨source,hi⟩ ← found (writeJoint scope env u.fromSource u.whereClause (u.assignments.map (·.value)))
     let ⟨cols,hc⟩ ← found (CatalogStatementContract.Writes.targets scope.fields
       (u.assignments.map (·.column)) u.assignments.length)
     let values ← CatalogStatementContract.Writes.checkValues p s params
@@ -237,6 +245,103 @@ def checkStandalone (p : Profile) (s : Snapshot) (cat : Catalog) (params : Selec
       return ⟨b.output,b.uses,env.1,env.2.1,env.2.2,⟨body,hb,b.valid⟩,order⟩
     else throw (invalid "parameter_notation" "Expected consistent parameter notation")
   else throw gap
+
+namespace Refusal
+
+private def failure? (p : Profile) (s : Snapshot) (cat : Catalog) (env : Env)
+    (fuel : Nat) (body : WithBody) :
+    Option {issue // Failed InitialCatalog.routineNames p s cat env body issue} := do
+  match shape : body with
+  | .query ⟨.set op all l r,[],false,[],none,none,[],false⟩ =>
+    if present : l.locking ≠ [] ∨ r.locking ≠ [] then
+      let a ← (analyzeBody p s cat [] env fuel (.query l)).toOption
+      let b ← (analyzeBody p s cat [] env fuel (.query r)).toOption
+      if types : sameSetFields (op == .union && all) a.output b.output then
+        return ⟨.setLock,by rw [shape]; exact .locked a.valid b.valid present types⟩
+      else none
+    else none
+  | _ =>
+    match result : transform InitialCatalog.routineNames s cat env body with
+    | .error issue => return ⟨issue,.step result⟩
+    | .ok _ => none
+
+private def first? (p : Profile) (s : Snapshot) (cat : Catalog) (body : WithBody) :
+    Nat → (env : Env) → (bs : List WithBinding) →
+      Option {issue // First InitialCatalog.routineNames p s cat env bs body issue}
+  | 0,_,_ => none
+  | n+1,env,[] => do
+    let x ← failure? p s cat env n body
+    return ⟨x.val, .final x.property⟩
+  | n+1,env,h::t => do
+    match analyzeBody p s cat [] env n h.body with
+    | .error (.inconclusive _) => none
+    | .error _ =>
+      let x ← failure? p s cat env n h.body
+      return ⟨x.val,.head x.property⟩
+    | .ok b =>
+      match shape : aliases h.columns b.output with
+      | none => none
+      | some cols =>
+        if read : readable h.body = (!cols.isEmpty) then
+          let x ← first? p s cat body n ((h.name,cols)::env) t
+          return ⟨x.val,.next b.valid shape read x.property⟩
+        else none
+
+private def invalid? (p : Profile) (s : Snapshot) (cat : Catalog) (stmt : Advanced.Statement)
+    (fuel : Nat) : Option {issue // Invalid InitialCatalog.routineNames p s cat stmt issue} := do
+  match shape : stmt with
+  | .withStatement cmd =>
+    if names : cmd.recursive = false ∧ cmd.bindings ≠ [] ∧ (cmd.bindings.map (·.name)).Nodup ∧
+        cmd.bindings.all (fun b => NominalContract.nameOK b.name) = true then
+      let x ← first? p s cat cmd.body fuel [] cmd.bindings
+      return ⟨x.val,by rw [shape]; exact .ctes names x.property⟩
+    else none
+  | _ =>
+    guard (handlesStandalone cat stmt)
+    match h : standalone? stmt with
+    | none => none
+    | some body =>
+      let x ← failure? p s cat [] fuel body
+      return ⟨x.val,.simple h x.property⟩
+
+/-- This fallback requires all registered identities, a complete set of stock function
+names for guarding functional projection, and an empty parameter environment. -/
+def check? (p : Profile) (s : Snapshot) (cat : Catalog) (stmt : Advanced.Statement) (fuel : Nat) :
+    Option {state // Rejected InitialCatalog.routineNames p s cat stmt state} := do
+  guard (fuel > 0 && CatalogStatementContract.applies cat [])
+  if env : WellFormedEnvironment cat [] ∧ CatalogStatementContract.Declared s cat [] ∧ CollationEnvironment p cat then
+    let x ← invalid? p s cat stmt fuel
+    match state : x.val.state with
+    | none => none
+    | some code => return ⟨code,env.1,env.2.1,env.2.2,x.val,x.property,state⟩
+  else none
+
+def diagnostic (state : String) : Diagnostic :=
+  ⟨"postgresql." ++ state, match state with
+    | "22P02" => "The literal is absent from the selected enum's labels"
+    | "42804" => "The expression type cannot be assigned to the target column"
+    | "42883" => "The operand types have no matching comparison operator"
+    | "42803" => "An aggregate is not allowed in RETURNING"
+    | "42702" => "More than one visible field matches the column reference"
+    | "42712" => "The same relation name is visible twice"
+    | "42703" => "The column is absent from the visible row descriptors"
+    | "42P01" => "The relation name is absent from the visible namespace"
+    | _ => "A writable CTE without RETURNING or a locked set operand cannot supply this query"⟩
+
+end Refusal
+
+def checkReadOnly? (p : Profile) (s : Snapshot) (cat : Catalog) (q : Advanced.Query) (fuel : Nat) :
+    Option (ReadOnlyDecision InitialCatalog.routineNames p s cat q) := do
+  guard ((textShadow s).isNone)
+  match shape : readOnly? cat q with
+  | none => none
+  | some cmd =>
+    match check p s cat [] cmd fuel with
+    | .ok cert => return .accepted shape cert
+    | .error (.inconclusive _) => none
+    | .error _ =>
+      let refusal ← Refusal.check? p s cat (.withStatement cmd) fuel
+      return .refused shape refusal.val refusal.property
 
 end SQLean.WithContract.Nominal
 

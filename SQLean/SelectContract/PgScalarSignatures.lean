@@ -1,4 +1,5 @@
 import SQLean.SelectContract.StockOperators
+import SQLean.SelectContract.LiteralInput
 
 namespace SQLean.SelectContract
 open Advanced
@@ -11,6 +12,7 @@ private def extremum : ScalarType → Option ScalarType
   | .date => some .date | .time _ => some (.time []) | .timeTZ _ => some (.timeTZ [])
   | .timestamp _ => some (.timestamp []) | .timestampTZ _ => some (.timestampTZ [])
   | .interval _ | .intervalRange .. => some (.interval [])
+  | .catalogAtom .money => some (.catalogAtom .money)
   | _ => none
 
 def aggregateSignature (fn : AggregateFn) (arg : ScalarType) : Option ScalarType :=
@@ -18,6 +20,7 @@ def aggregateSignature (fn : AggregateFn) (arg : ScalarType) : Option ScalarType
   | .count => some .int64
   | .min | .max => extremum arg
   | .sum => match arg with
+    | .catalogAtom .money => some arg
     | .smallInt | .int32 => some .int64 | .int64 | .numeric _ | .negativeScaleNumeric .. => some (.numeric [])
     | .real => some .real | .doublePrecision => some .doublePrecision
     | .interval _ | .intervalRange .. => some (.interval []) | _ => none
@@ -33,16 +36,34 @@ structure PgFormSelection where
   deriving Repr, BEq, DecidableEq
 
 inductive PgFormError where
-  | undefined | wrongType | wrongObject | syntax | badEncoding | encodingUnsupported | cannotCast | nonBoolean | booleanInput | unsupported
+  | undefined | wrongType | wrongObject | syntax | badEncoding | encodingUnsupported | cannotCast | nonBoolean
+  | booleanInput | invalidText | unsupported
   deriving Repr, BEq, DecidableEq
 
 def PgFormError.sqlstate : PgFormError → Option String
   | .badEncoding => some "22023" | .encodingUnsupported => some "0A000"
   | .syntax => some "42601" | .cannotCast => some "42846"
-  | .wrongObject => some "42809" | .undefined => some "42883" | .wrongType | .nonBoolean => some "42804" | .booleanInput => some "22P02" | .unsupported => none
+  | .wrongObject => some "42809" | .undefined => some "42883" | .wrongType | .nonBoolean => some "42804"
+  | .booleanInput | .invalidText => some "22P02" | .unsupported => none
+
+/-- These forms need the exact scalar descriptors when reached from the
+executable tier. Keep their full checker result through a scalar wrapper. -/
+def requiresExactScalarInput : Advanced.Expr → Bool
+  | .pgScalar (.quantifiedCall .variadic ..) _ | .pgScalar (.quantifiedOperator ..) _
+  | .pgScalar (.bitLiteral ..) _ | .pgScalar .collationFor _ | .pgScalar (.xml _) _ => true
+  | .pgScalar (.operatorCall op _) _ => ["@@", "@@@", "!!", "<->", "&&"].contains op.symbol
+  | .cast e _ | .collate e _ | .isNull e _ | .unary _ e => requiresExactScalarInput e
+  | .binary _ a b | .concat a b => requiresExactScalarInput a || requiresExactScalarInput b
+  | _ => false
 
 def pgStringLiteral : Advanced.Expr → Option String
   | .literal (.text s) => some s | _ => none
+
+/-- Preserve the source text when the function resolver treats a COLLATE
+wrapper as an unknown argument. An explicit cast has its own input rule. -/
+def functionStringLiteral : Advanced.Expr → Option String
+  | .collate child _ => functionStringLiteral child
+  | e => pgStringLiteral e
 
 def pgColumnName : Advanced.Expr → Option Name
   | .column _ name _ => some name | _ => none
@@ -50,44 +71,147 @@ def pgColumnName : Advanced.Expr → Option Name
 private def xmlLetter (c : Char) : Bool :=
   ('A' ≤ c && c ≤ 'Z') || ('a' ≤ c && c ≤ 'z')
 
-/-- Sufficient XML grammar for unknown literals. A single root, balanced ASCII
-    element names, printable text, and empty elements validate under either
-    PostgreSQL xmloption setting. Other attributes, entities and declarations require
-    a more general XML derivation. -/
-private def scanXmlDocument : Nat → List Char → List String → Bool → Bool
+private def xmlSpace (c : Char) := [' ', '\t', '\n', '\r'].contains c
+private def xmlChar (c : Char) := xmlSpace c || (32 ≤ c.toNat && c.toNat ≤ 126)
+
+private def xmlEntity (input : List Char) : Option (List Char) := do
+  let part ← ["amp;", "lt;", "gt;", "quot;", "apos;"].find? (fun s => s.toList.isPrefixOf input)
+  return input.drop part.length
+
+private def xmlValue : Nat → List Char → Bool
+  | 0,_ => false
+  | _+1,[] => true
+  | n+1,'&' :: rest => (xmlEntity rest).any (xmlValue n)
+  | n+1,c :: rest => xmlChar c && c != '<' && xmlValue n rest
+
+private def xmlNamespaceUri (uri : String) : Bool :=
+  let host := (uri.drop 7).toString.toList
+  (uri.startsWith "http://" && !host.isEmpty &&
+    host.all (fun c => xmlLetter c || c.isDigit || c == '.')) ||
+    (!uri.isEmpty && uri.toList.all xmlLetter)
+
+/-- Preserve the full qualified name in the stack. Nested rebinding and
+qualified attributes are outside the single root declaration profile. -/
+private def xmlQName (bound : Option String) (chars : List Char) : Option (String × List Char) := do
+  let (base,rest) := chars.span (fun c => xmlLetter c || c.isDigit)
+  guard (base.head?.any xmlLetter)
+  if let ':' :: more := rest then
+    guard (bound == some (String.ofList base))
+    let (part,tail) := more.span (fun c => xmlLetter c || c.isDigit)
+    guard (part.head?.any xmlLetter)
+    return (String.ofList (base ++ ':' :: part),tail)
+  return (String.ofList base,rest)
+
+/-- Unqualified attribute names must be distinct within the opening tag. -/
+private def xmlAttributes : Nat → List String → List Char → Option (List Char)
+  | 0,_,_ => none
+  | fuel+1,names,input => do
+    unless input.head?.any xmlSpace do return input
+    let tail := input.dropWhile xmlSpace
+    unless tail.head?.any xmlLetter do return tail
+    let (key,rest) := tail.span (fun c => xmlLetter c || c.isDigit)
+    let name := String.ofList key
+    guard (!names.contains name)
+    let '=' :: q :: value := rest | none
+    guard (q == '"' || q == '\'')
+    let (chars,after) := value.span (· != q)
+    let _ :: rest := after | none
+    guard (xmlValue (chars.length+1) chars)
+    if name == "xmlns" then
+      guard (xmlNamespaceUri (String.ofList chars))
+    xmlAttributes fuel (name :: names) rest
+
+private def xmlDelimited (stop : List Char) (comment : Bool) : List Char → Option (List Char)
+  | [] => none
+  | c :: tail => do
+    if stop.isPrefixOf (c :: tail) then return (c :: tail).drop stop.length
+    guard (xmlChar c && !(comment && c == '-' && tail.head? == some '-'))
+    xmlDelimited stop comment tail
+
+/-- Scan balanced XML without expanding general entities. A document has
+one root and only whitespace, comments or instructions outside it. The
+separate content judgment permits character data and sibling elements. -/
+private def scanXml (document : Bool) (bound : Option String) : Nat → List Char → List String → Bool → Bool
   | 0,_,_,_ => false
-  | _ + 1,[],stack,root => root && stack.isEmpty
-  | fuel + 1,'<' :: '/' :: input,tag :: rest,root =>
-    let (name,tail) := input.span (fun c => xmlLetter c || c.isDigit)
-    match tail with
-    | '>' :: tail => String.ofList name == tag && scanXmlDocument fuel tail rest root
+  | _+1,[],stack,root => (!document || root) && stack.isEmpty
+  | fuel+1,'<' :: '!' :: '-' :: '-' :: input,stack,root =>
+    (xmlDelimited "-->".toList true input).any fun tail => scanXml document bound fuel tail stack root
+  | fuel+1,'<' :: '?' :: input,stack,root =>
+    let (name,rest) := input.span (fun c => xmlLetter c || c.isDigit)
+    name.head?.any xmlLetter && (String.ofList name).toLower != "xml" &&
+      (rest.head?.any xmlSpace || "?>".toList.isPrefixOf rest) &&
+      (xmlDelimited "?>".toList false rest).any fun tail => scanXml document bound fuel tail stack root
+  | fuel+1,'<' :: '!' :: input,stack,root =>
+    (!document || !stack.isEmpty) && "[CDATA[".toList.isPrefixOf input &&
+      (xmlDelimited "]]>".toList false (input.drop 7)).any fun tail => scanXml document bound fuel tail stack root
+  | fuel+1,'<' :: '/' :: input,tag :: rest,root =>
+    match xmlQName bound input with
+    | some (name,'>' :: tail) => name == tag && scanXml document bound fuel tail rest root
     | _ => false
-  | fuel + 1,'<' :: first :: input,stack,root =>
-    if !xmlLetter first || (stack.isEmpty && root) then false else
-      let (name,tail) := input.span (fun c => xmlLetter c || c.isDigit)
-      let tail := if " xmlns=\"".toList.isPrefixOf tail then
-        let (uri,endTag) := (tail.drop 8).span (fun c => xmlLetter c || c.isDigit || ":/.-_".toList.contains c)
-        let u := String.ofList uri
-        let host := (u.drop 7).toString.toList
-        if u.startsWith "http://" && !host.isEmpty && host.all (fun c => xmlLetter c || c.isDigit || c == '.') then
-          match endTag with | '"' :: remaining => remaining | _ => tail
-        else tail
-        else tail
-      match tail with
-      | '/' :: '>' :: tail => scanXmlDocument fuel tail stack true
-      | '>' :: tail => scanXmlDocument fuel tail (String.ofList (first::name) :: stack) true
-      | _ => false
-  | fuel + 1,c :: input,stack,root =>
-    let space := [' ', '\t', '\n', '\r'].contains c
-    (space || (!stack.isEmpty && 32 ≤ c.toNat && c.toNat ≤ 126 && c != '&' && c != '<')) &&
-      scanXmlDocument fuel input stack root
+  | fuel+1,'<' :: input,stack,root =>
+    if (document && stack.isEmpty && root) || stack.length ≥ 128 then false else
+      match xmlQName bound input with
+      | none => false
+      | some (name,tail) =>
+        match xmlAttributes 64 [] tail with
+        | some ('/' :: '>' :: tail) => scanXml document bound fuel tail stack true
+        | some ('>' :: tail) => scanXml document bound fuel tail (name :: stack) true
+        | _ => false
+  | fuel+1,'&' :: input,stack,root =>
+    (!document || !stack.isEmpty) && (xmlEntity input).any fun tail => scanXml document bound fuel tail stack root
+  | _+1,']' :: ']' :: '>' :: _,_,_ => false
+  | fuel+1,c :: input,stack,root =>
+    (xmlSpace c || ((!document || !stack.isEmpty) && xmlChar c && c != '<')) &&
+      scanXml document bound fuel input stack root
+
+/-- Fixed declaration grammar, UTF8 input only. Neither external nor
+internal DTD subsets are resolved. -/
+private def xmlDocumentBody (s : String) : Option (List Char) := do
+  let mut body := s.toList
+  if s.startsWith "<?xml " then
+    let (parts,tail) := (body.drop 6).span (· != '?')
+    let '?' :: '>' :: tail := tail | none
+    let version :: options := (String.ofList parts).splitOn " " | none
+    guard (["version=\"1.0\"","version=\"1.1\""].contains version)
+    let options := if options.head? == some "encoding=\"UTF-8\"" then options.drop 1 else options
+    guard (options.isEmpty || options == ["standalone=\"yes\""] || options == ["standalone=\"no\""])
+    body := tail
+  if "<!DOCTYPE ".toList.isPrefixOf body then
+    let (name,rest) := (body.drop 10).span (fun c => xmlLetter c || c.isDigit)
+    let '>' :: rest := rest | none
+    guard (name.head?.any xmlLetter && ('<' :: name).isPrefixOf rest)
+    body := rest
+  return body
+
+/-- A single namespace binding in the first attribute of the document
+element is in scope for the element itself and all descendants. Validate
+the binding before passing the remaining attributes to the common scan. -/
+private def rootNamespace (body : List Char) : Option (String × List Char) := do
+  let '<' :: chars := body | none
+  let (tag,rest) := chars.span (fun c => xmlLetter c || c.isDigit || c == ':')
+  guard (" xmlns:".toList.isPrefixOf rest)
+  let (key,after) := (rest.drop 7).span (fun c => xmlLetter c || c.isDigit)
+  let ns := String.ofList key
+  guard (key.head?.any xmlLetter && !ns.toLower.startsWith "xml")
+  let (_,[]) ← xmlQName (some ns) tag | none
+  let '=' :: q :: raw := after | none
+  guard (q == '"' || q == '\'')
+  let (value,remaining) := raw.span (· != q)
+  guard (xmlNamespaceUri (String.ofList value))
+  let _ :: tail := remaining | none
+  guard (tail.head?.any (fun c => xmlSpace c || c == '>' || c == '/'))
+  return (ns,'<' :: (tag ++ tail))
 
 def simpleXmlDocument (s : String) : Bool :=
-  !s.contains "]]>" && scanXmlDocument (s.length + 1) s.toList [] false
+  s.utf8ByteSize ≤ 65536 && (xmlDocumentBody s).any fun body =>
+    match rootNamespace body with
+    | some (ns,rest) => scanXml true (some ns) (s.length+1) rest [] false
+    | none => scanXml true none (s.length+1) body [] false
 
-private def stockBoolean (raw : String) :=
-  let s := raw.trimAscii.toString.toLower
-  !s.isEmpty && (["true","false","yes","no"].any (·.startsWith s) || ["0","1","on","of","off"].contains s)
+/-- Session-dependent fragments are admitted separately by the initial
+catalog with xmloption=CONTENT. -/
+def simpleXmlContent (s : String) : Bool :=
+  simpleXmlDocument s || (s.utf8ByteSize ≤ 65536 && scanXml false none (s.length+1) s.toList [] false)
 
 private def unaryOverloads (types : List ScalarType) := types.map fun t => FunctionOverload.mk [t] t
 
@@ -108,12 +232,198 @@ private def resolveStock (candidates : List FunctionOverload) (args : List Scala
     if candidates.any (fun c => c.inputs.length == args.length && (args.zip c.inputs).all (fun (i,t) => acceptsInput i t))
       then .error .unsupported else .error .undefined
 
+/-- Input functions for unknown strings run during analysis, even in a branch
+which cannot be evaluated. Already typed expressions retain their run-time
+conversion boundary. Array input consumes the entire literal as one value. -/
+def commonLiteralInputs (target : ScalarType) : List (Option String) → LiteralInput.Outcome
+  | [] => .accepted
+  | none :: rest => commonLiteralInputs target rest
+  | some text :: rest =>
+    match LiteralInput.classify target.unmodified text with
+    | .accepted => commonLiteralInputs target rest
+    | other => other
+
+/-- In a quantified comparison the operator takes one element on the
+right, whereas the unknown input string denotes the whole array. -/
+def comparisonLiteralInputs (inputs : List ScalarType) (quantified : Bool)
+    (left right : Option String) : LiteralInput.Outcome :=
+  match inputs with
+  | [a,b] =>
+    match commonLiteralInputs a [left] with
+    | .accepted => commonLiteralInputs (if quantified then b.asArray else b) [right]
+    | other => other
+  | _ => .outside
+
+/-- A raw ARRAY constructor accepts vector targets. Preserve the vector
+OID on the container, while checking every member at its element OID. This
+does not introduce a cast from an expression of an ordinary array type. -/
+def vectorElement? : ScalarType → Option ScalarType
+  | .catalogAtom .int2vector => some .smallInt
+  | .catalogAtom .oidvector => some (.catalogAtom .oid)
+  | _ => none
+
+def constructorElement (target : ScalarType) : ScalarType :=
+  (vectorElement? target).getD target.arrayElement
+
+def arrayLiteralInputs (target : ScalarType) (inputs : List ScalarInput)
+    (texts : List (Option String)) : LiteralInput.Outcome :=
+  commonLiteralInputs (if inputs.any (fun i => i.base.any ScalarType.isArray) then target
+    else constructorElement target) texts
+
+/-- A simple CASE compares each WHEN expression to its operand. PostgreSQL
+resolves an unknown operand as text. A searched CASE coerces WHEN to bool. -/
+def caseLiteralInputs (operand : Option ScalarInput) (conditions : List (Option String))
+    (target : ScalarType) (otherwise : Option String) (results : List (Option String)) :
+    LiteralInput.Outcome :=
+  let conditionType := match operand with
+    | none => ScalarType.bool
+    | some value => value.base.getD .text
+  match commonLiteralInputs conditionType conditions with
+  | .accepted => commonLiteralInputs target (otherwise :: results)
+  | other => other
+
+/-- A selected input OID, rather than the final result type, determines
+each unknown argument's input function. -/
+def positionalLiteralInputs : List ScalarType → List (Option String) → LiteralInput.Outcome
+  | [], [] => .accepted
+  | t :: ts, s :: ss =>
+      match commonLiteralInputs t [s] with
+      | .accepted => positionalLiteralInputs ts ss
+      | other => other
+  | _, _ => .outside
+
+/-- libxml can report a namespace warning without an XML syntax error.
+For a single empty element, validate the QName lexically even if the prefix
+is unbound. A default namespace may contain an escaped less-than sign.
+The XPath program and its namespace lookup are execution inputs. -/
+private def xpathXmlDocument (text : String) : Bool := Id.run do
+  if simpleXmlDocument text then return true
+  unless text.utf8ByteSize ≤ 65536 && text.startsWith "<" && text.endsWith "/>" do return false
+  let tag := ((text.drop 1).dropEnd 2).toString
+  if let [name,valueText] := tag.splitOn " xmlns=" then
+    let delim :: value := valueText.toList | return false
+    unless delim == '\'' || delim == '"' do return false
+    let (raw,rest) := value.span (· != delim)
+    return rest == [delim] && !name.isEmpty && name.toList.all xmlLetter &&
+      raw.contains '&' && xmlValue (raw.length+1) raw
+  let [prefixName,localName] := tag.splitOn ":" | return false
+  return [prefixName,localName].all (fun n => !n.isEmpty && n.toList.all xmlLetter)
+
+/-- A type-name call with an unknown argument requires a direct Const.
+COLLATE retains the unknown type but turns the operand into a CollateExpr. -/
+def castOperand : Advanced.Expr → Bool
+  | .literal _ | .null => true
+  | _ => false
+
+def functionLiteralInputs (callee : List Name) (inputs : List ScalarInput)
+    (texts : List (Option String)) (direct : Bool) : LiteralInput.Outcome := Id.run do
+  if builtinName callee == some "tsquery" && !direct && (inputs matches [.unknown _]) then
+    return .refused "42883"
+  if texts.all Option.isNone then return .accepted
+  let some name := builtinName callee | return .outside
+  if ["format", "pg_typeof", "json_build_array", "jsonb_build_array",
+      "jsonb_build_object", "json_build_object", "concat", "concat_ws", "num_nulls",
+      "num_nonnulls"].contains name then return .accepted
+  let some selected := scalarCallOverload name inputs | return .outside
+  if name == "xpath" then
+    if let path :: some doc :: rest := texts then
+      unless xpathXmlDocument doc do return .outside
+      return positionalLiteralInputs selected.inputs (path :: none :: rest)
+  return positionalLiteralInputs selected.inputs texts
+
+/-- Argument binding separately checks uniqueness, positional order and
+names. Omitted defaults do not have a source spelling to convert. -/
+def intervalLiteralInputs (names : List (Option Name)) (texts : List (Option String)) :
+    LiteralInput.Outcome :=
+  let targets := names.zipIdx.map fun (name,i) =>
+    if name == some "secs" || (name.isNone && i == 6) then ScalarType.doublePrecision else .int32
+  positionalLiteralInputs targets texts
+
+def substringLiteralInputs (form : SubstringForm) (types : List ScalarType)
+    (texts : List (Option String)) : LiteralInput.Outcome :=
+  positionalLiteralInputs types (match form,texts with
+    | .forOnly, [subject,len] => [subject,none,len]
+    | .forFrom, [subject,len,start] => [subject,start,len]
+    | _, args => args)
+
+/-- In an ordinary binary comparison, PostgreSQL first tries the exact
+operator at the known operand's OID on both sides. Coercing the opposite
+string constant invokes the input function without the column typmod. -/
+def literalComparisonInput (op : BinOp) (left right : Option String)
+    (ta tb : ExprType) : LiteralInput.Outcome := Id.run do
+  unless [BinOp.eq,.ne,.lt,.le,.gt,.ge].contains op do return .outside
+  let some (s,base) := (match left,right,ta,tb with
+    | some s, none, _, some b => some (s,b.base.unmodified)
+    | none, some s, some a, _ => some (s,a.base.unmodified)
+    | _, _, _, _ => none) | return .outside
+  unless base.singleRange?.isSome || (base.isArray && base.orderable) ||
+      (match base with | .catalogAtom atom => atom.stockInput && atom != .regtype && base.orderable | _ => false) ||
+      equalityCatalog.any (fun f => f.inputs == [base,base]) do return .outside
+  return LiteralInput.classify base s
+
+/-- Both the range operators and homogeneous numeric operators take the
+unknown constant at the known partner's OID, without typmods. Input conversion
+is an analysis step. Division by zero and overflow during execution are not. -/
+def arithmeticInput (op : BinOp) (left right : Option String)
+    (ta tb : ExprType) : Option (ScalarType × LiteralInput.Outcome) := do
+  let (s,base) ← match left,right,ta,tb with
+    | some s, none, _, some b => some (s,b.base)
+    | none, some s, some a, _ => some (s,a.base)
+    | _, _, _, _ => none
+  let target := base.unmodified
+  if target.singleRange?.isSome then
+    guard ([BinOp.add, .sub, .mul].contains op)
+  else
+    guard (target.numericRank.isSome && [BinOp.add, .sub, .mul, .div, .mod].contains op)
+    if op == .mod then guard (target != .real && target != .doublePrecision)
+  return (target, LiteralInput.classify target s)
+
+def literalArithmeticSignature (op : BinOp) (left right : Option String)
+    (ta tb : ExprType) : Option ScalarType := do
+  let (target,.accepted) ← arithmeticInput op left right ta tb | none
+  return target
+
 private def checkedUnknowns (args : List ScalarInput) (texts : List (Option String)) (targets : List ScalarType) : Bool :=
   (args.zip (texts.zip targets)).all fun (a,text,t) =>
     match a with
     | .known _ | .unknown true => true
     | .unknown false =>
-      t.isString || (text.any fun s => t.numericRank.isSome && s.toInt?.any (fun n => n.natAbs ≤ 32767))
+      t.isString || text.any (fun s => LiteralInput.classify t.unmodified s == .accepted)
+
+/-- With SQL VARIADIC the parser disables argument expansion. The final
+parameter of these pg_proc entries is "any", so its argument must itself
+have an array type. A bare unknown has no array OID. Vector types also
+have a native element type. They retain their own OID in the signature. -/
+private def variadicArray (arg : ScalarInput) : Except PgFormError ScalarType := do
+  let some typ := arg.base | throw .wrongType
+  match typ with
+  | .array _ | .catalogAtom .oidvector | .catalogAtom .int2vector => return typ
+  | .catalogAtom .anyarray => throw .unsupported
+  | _ => throw .wrongType
+
+/-- Resolve the stored signatures before checking the array argument.
+JSON object key count and format-string substitutions are execution checks.
+FORMAT treats a null array like an empty list, unlike CONCAT and the JSON
+constructors. Its single TEXT overload does not take a variadic argument. -/
+private def variadicForm (path : List Name) (args : List ScalarInput) :
+    Except PgFormError PgFormSelection := do
+  let some name := builtinName path | throw .unsupported
+  if args.isEmpty || args.length > 100 then throw .unsupported
+  if name == "format" || name == "concat_ws" then
+    let first :: rest := args | throw .unsupported
+    unless acceptsInput first .text do throw .undefined
+    if name == "format" && rest.isEmpty then return ⟨[.text],⟨.text,first.nullable⟩⟩
+    let [last] := rest | throw .undefined
+    let t ← variadicArray last
+    return ⟨[.text,t],⟨.text,first.nullable || (name == "concat_ws" && last.nullable)⟩⟩
+  let result ← match name with
+    | "num_nulls" | "num_nonnulls" => pure ScalarType.int32
+    | "concat" => pure .text
+    | "json_build_array" | "json_build_object" => pure .json
+    | "jsonb_build_array" | "jsonb_build_object" => pure .jsonb
+    | _ => throw .unsupported
+  let [last] := args | throw .undefined
+  return ⟨[← variadicArray last],⟨result,last.nullable⟩⟩
 
 private def escapedPattern (insensitive : Bool) (subject p e : ScalarInput) : Except PgFormError FunctionOverload := do
   let escape ← resolveStock [⟨[.text,.text],.text⟩,⟨[.bytea,.bytea],.bytea⟩] [p,e]
@@ -242,6 +552,17 @@ private def exactOperator (op : ExpressionOperator) (args : List ScalarInput)
     | _ => match args.mapM (fun a => a.base.map ScalarType.unmodified) with
       | none => throw .unsupported | some known => pure known
   if op.qualifiers == ["pg_catalog"] && !stockOperatorNames.contains symbol then throw .undefined
+  if let [left,right] := args then
+    if (symbol == "@?" || symbol == "@@") &&
+        (symbol == "@?" || left.base.isSome || right.base.isSome) &&
+        acceptsInput left .jsonb && acceptsInput right (.catalogAtom .jsonpath) then
+      let targets := [ScalarType.jsonb,.catalogAtom .jsonpath]
+      unless checkedUnknowns args texts targets do throw .unsupported
+      return ⟨targets, ⟨.bool,true⟩⟩
+  if let [a,b] := types then
+    if ["<<",">>","&<","&>","-|-"].contains symbol && a.sameRangeFamily b &&
+        checkedUnknowns args texts types then
+      return ⟨types, ⟨.bool, args.any ScalarInput.nullable⟩⟩
   let some selected := (exactOperatorCatalog symbol).find? (·.inputs == types) | throw .unsupported
   -- Several geometric intersections and JSON field accessors may produce NULL
   -- from non-NULL input. Restrict the stronger bound to total integer results.
@@ -261,13 +582,17 @@ def pgFormSelection (form : PgScalarForm) (args : List ScalarInput) (texts : Lis
   if args.length != form.arity || args.length != texts.length then throw .unsupported
   if let .orderedCall .. := form then throw .unsupported
   if let .recordStar _ := form then throw .unsupported
+  if let .quantifiedCall .variadic path labels [] := form then
+    unless labels.all Option.isNone do throw .unsupported
+    return ← variadicForm path args
   if let .bitLiteral hex digits := form then
     let allowed := if hex then "0123456789abcdefABCDEF" else "01"
-    unless digits.toList.all allowed.toList.contains do throw .unsupported
+    unless digits.toList.all allowed.toList.contains do throw .invalidText
     return ⟨[],⟨.bit [],false⟩⟩
   if form == .collationFor then
     let [arg] := args | throw .unsupported
-    let some t := arg.base | throw .unsupported
+    -- pg_collation_for(any) permits a bare unknown and returns NULL.
+    let some t := arg.base | return ⟨[.text],⟨.text,true⟩⟩
     unless t.collatable do throw .unsupported
     return ⟨[t],⟨.text,true⟩⟩
   if let .jsonArrayQuery format result := form then
@@ -294,6 +619,18 @@ def pgFormSelection (form : PgScalarForm) (args : List ScalarInput) (texts : Lis
     return ⟨[first,lo,hi],⟨.bool,args.any ScalarInput.nullable⟩⟩
   if let .quantifiedOperator op _ subquery := form then
     let [left, right] := args | throw .unsupported
+    if !subquery && right.base.isNone then
+      -- The exact match uses the known left OID for the right element.
+      -- make_scalar_array_op checks the operator result before converting
+      -- the unknown literal to an array, even for malformed array text.
+      let some t := left.base | throw .unsupported
+      let signature ← exactOperator op [left,.known ⟨t,true⟩] [none,none]
+      unless signature.result.base == .bool do throw .wrongObject
+      let [l,r] := signature.inputs | throw .unsupported
+      let [_,raw] := texts | throw .unsupported
+      unless right.nullable || raw.any (fun s => LiteralInput.classify r.asArray s == .accepted) do
+        throw .unsupported
+      return ⟨[l,r.asArray],⟨.bool,true⟩⟩
     let element ← if subquery then pure right else match right with
       | .known ⟨.array t,_⟩ => pure (.known ⟨t,true⟩)
       | .known _ => throw .wrongObject
@@ -309,7 +646,7 @@ def pgFormSelection (form : PgScalarForm) (args : List ScalarInput) (texts : Lis
     match args,texts with
     | [.known t],_ => unless t.base == .bool do throw .nonBoolean
     | [.unknown true],_ => pure ()
-    | [.unknown false],[some text] => unless stockBoolean text do throw .booleanInput
+    | [.unknown false],[some text] => unless LiteralInput.boolean text do throw .booleanInput
     | _,_ => throw .unsupported
     return ⟨[.bool],⟨.bool,false⟩⟩
   if let .document _ := form then

@@ -4,6 +4,7 @@ import argparse
 import json
 
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_extract_cli import error_script, null_script
@@ -15,6 +16,7 @@ FIXTURES = ROOT / "fixtures/substring"
 SIGNATURES = {
     (("text", "integer"), "text"), (("text", "integer", "integer"), "text"),
     (("bytea", "integer"), "bytea"), (("bytea", "integer", "integer"), "bytea"),
+    (("bit", "integer"), "bit"), (("bit", "integer", "integer"), "bit"),
     (("text", "text"), "text"), (("text", "text", "text"), "text"),
 }
 
@@ -46,7 +48,7 @@ def load_cases():
 
 def function_script():
     rows = json.loads((FIXTURES / "function_signatures.json").read_text())
-    assert len(rows) == 6
+    assert len(rows) == 8
     assert all(row["name"] == "substring" for row in rows)
     assert {(tuple(row["inputs"]), row["output"]) for row in rows} == SIGNATURES
     commands, expected = [], []
@@ -61,6 +63,24 @@ def function_script():
             "AND p.provolatile='i' AND p.prokind='f' AND p.proisstrict AND NOT p.proretset);")
         expected.append(f"{index}|t")
     return "\n".join(commands), expected
+
+
+def bit_cases():
+    # The FOR length is a runtime obligation even for a negative constant.
+    # psql quotes a typmod-free BIT descriptor, while regtype prints bit.
+    return [{
+        "sql": f"SELECT {expression} AS v;", "parameter_types": "", "parameter_values": [],
+        "output_columns": [{"name": "v", "type": "bit", "nullable": value is None}],
+        "postgres_type": "bit", "postgres_display_type": '"bit"',
+        **({"sqlstate": "22011"} if value == "error" else {"expected_value": value}),
+    } for subject in ("'01010101'::bit(8)", "'01010101'::varbit") for expression, value in (
+        (f"SUBSTRING({subject} FROM 2 FOR 2147483646)", "1010101"),
+        (f"SUBSTRING({subject} FROM -10 FOR 2147483646)", "01010101"),
+        (f"SUBSTRING({subject} FROM -10 FOR -2147483646)", "error"),
+        (f"SUBSTRING({subject} FROM 2::smallint)", "1010101"),
+        (f"pg_catalog.substring({subject}, 2, 3)", "101"),
+        (f"SUBSTRING({subject} FROM NULL::int FOR -1)", None),
+    )]
 
 
 def null_shortcuts():
@@ -123,6 +143,7 @@ def reject_sqlite(case):
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "substring")
     invalid = [
         "SELECT SUBSTRING()", "SELECT SUBSTRING('abc')",
         "SELECT SUBSTRING('abc' FROM 1::BIGINT)",
@@ -131,21 +152,18 @@ def boundaries():
         "SELECT SUBSTRING('abc' FROM 1 FOR '2'::TEXT)",
         "SELECT SUBSTRING('abc'::BYTEA FROM 'x'::TEXT)",
         "SELECT SUBSTRING(1 FROM 2)",
+        "SELECT SUBSTRING('101'::bit(3) FROM '1'::text)",
+        "SELECT SUBSTRING('101'::varbit FROM 1::bigint)",
         "SELECT SUBSTRING('abc' FOR DATE '2024-01-01')",
         "SELECT substr('abc','b'::TEXT)",
-    ]
-    unsupported = [
-        'SELECT SUBSTRING(unknown_function() FROM 2)',
-        "SELECT private.substring('abc',2)",
     ]
     promoted = [
         ("SELECT SUBSTRING((SELECT 'abc') FROM 2)", (('substring', 'text', True),)),
     ]
     for sql, columns in promoted:
         assert_report(["--assurance", "contract", sql], "valid", "contract", columns)
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported)):
-        for sql in queries:
-            assert_report(["--assurance", "contract", sql], status, "contract")
+    for sql in invalid:
+        assert_report(["--assurance", "contract", sql], "invalid", "contract")
     syntax = [
         "SELECT SUBSTRING('abc' FROM)", "SELECT SUBSTRING('abc' FOR)",
         "SELECT SUBSTRING('abc' SIMILAR 'b')",
@@ -162,7 +180,7 @@ def boundaries():
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), report
-    return len(invalid) + len(unsupported) + len(syntax) + len(promoted)
+    return open_count + len(invalid) + len(syntax) + len(promoted)
 
 
 def main():
@@ -191,6 +209,19 @@ def main():
         for case in population:
             validity(case)
             rendered.append(replay("postgres", case["sql"])["sql"])
+    bits = bit_cases()
+    for case in bits:
+        canonical = replay("postgres", case["sql"])["sql"]
+        for sql in (case["sql"], canonical):
+            validity({**case, "sql": sql})
+        if "sqlstate" in case:
+            errors.append(case)
+            error_rendered.append(canonical)
+            labels.append(case)
+            label_rendered.append(canonical)
+        else:
+            rows.append(case)
+            postgres.append(canonical)
     boundary_count = boundaries()
     values_sql, values = database_script(rows + shortcuts, postgres + shortcut_rendered)
     nulls_sql, nulls = null_script(rows + shortcuts, postgres + shortcut_rendered)
@@ -207,6 +238,7 @@ def main():
             assert result.stdout.splitlines() == expected, (result.stdout.splitlines(), expected)
         version = run([*psql, "-X", "-At", "-c", "SHOW server_version;"]).stdout.strip()
     print("PASS: 50 synthetic and 50 unchanged source SUBSTRING certificates/renderings")
+    print(f"PASS: {len(bits)} bit-string contracts on source and canonical SQL")
     print(f"PASS: {boundary_count} boundaries, 4 NULL short-circuits and 50 SQLite exclusions")
     print(f"PASS: PostgreSQL {version}: {len(values)} values/OIDs, {len(nulls)} SQL-NULL observations, "
           f"{len(metadata)} exact prepared descriptors")

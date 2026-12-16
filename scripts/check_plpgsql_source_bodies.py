@@ -12,8 +12,11 @@ from tempfile import TemporaryDirectory
 
 from check_assurance_cli import EXE, ROOT
 from check_create_schema_cli import native
-from check_postgresql_cli import connection
+from check_postgresql_cli import connection, sql_literal
+from check_language_routines_cli import PROC_ROW, SNAPSHOT_SQL
 from check_prepared_materialization_cli import canon
+import check_initial_pl_bodies_cli as first_use
+import check_initial_pl_inline_cli as inline
 from extract_extended_type_corpus import sql_code
 from extract_statement_corpus import statement_spans
 from check_vendored_postgresql_cli import select_definitions
@@ -79,9 +82,75 @@ def static_result(binary, schema, item):
     result = json.loads(p.stdout)
     status = result["status"]
     assert {"valid":0,"invalid":1,"unsupported":3,"inconclusive":4}[status] == p.returncode, (p.stdout,p.stderr)
-    return {"status":status, "profile":result.get("profile"),
-            "diagnostic":result.get("diagnostic"), "evidence":result.get("evidence")}
+    body = {key: result.get(key) for key in ("status", "profile", "diagnostic", "evidence")}
+    if "staticContract" in result:
+        contract = result["staticContract"]
+        assert status == "unsupported" and isinstance(contract.get("kind"), str) and contract["kind"], item[:3]
+        # This is a conditional judgment. Count it independently from a
+        # solved invocation, and keep the source and rule bound together.
+        body["staticContract"] = contract
+    if ROUTINE.match(sql_code(sql)):
+        assert result.get("stage") == "plpgsql-body", (item[:3], result)
+        # A body refusal at invocation must never become a CREATE refusal.
+        typed = checked_statement(binary, schema, sql)
+        static = typed["static"]
+        creation = result.pop("creationAssurance")
+        assert creation["stage"] == "plpgsql-creation" and creation["status"] == "unsupported", creation
+        assert static == {**creation, "bodyAssurance": result}, (item[:3], static, result)
+        body["stage"] = result["stage"]
+        body["creationAssurance"] = creation
+        body["name"] = typed["ast"]["routine"]["definition"]["name"]
+    return body
 
+
+def checked_statement(binary, schema, sql):
+    parsed = subprocess.run([binary, "--postgres-typed", "--schema", schema], input=sql, text=True,
+                            capture_output=True, check=True, timeout=60)
+    statement, = json.loads(parsed.stdout)["statements"]
+    return statement
+
+
+def compare_initial(args, rows, sources, canonical, pool):
+    """Measure initial invocations independently of the explicit schema policy.
+
+    Only the pinned additions may invoke a function or execute a DO block.
+    The two template bodies have a separate client environment.
+    """
+    def initial(sql):
+        result = first_use.command(args.binary, sql, ["--assurance", "contract"])
+        rejection = None
+        if result.get("stage") == inline.STAGE:
+            rejection = inline.rejection(args.binary, sql, result)
+            result = result["bodyAssurance"]
+        fields = ("status", "profile", "diagnostic", "evidence", "stage", "externalConditions", "independentBody", "stockRelation")
+        body = {key: result[key] for key in fields if key in result}
+        if creation := result.get("creationAssurance"):
+            body["creationAssurance"] = {"stage": creation["stage"], "status": creation["status"]}
+        return body, rejection
+    pairs = [(s, c + ";") for s, c in zip(sources, canonical, strict=True)]
+    forms = iter(pool.map(initial, [text for pair in pairs for text in pair]))
+    with connection(args) as pg:
+        assert native(pg, first_use.CLEAN) == "t", "unexpected native environment"
+        for row, (sql, rendered) in zip(rows, pairs, strict=True):
+            for form in ("source", "canonical"):
+                body, rejection = next(forms)
+                row.setdefault("initialBodyContract", {})[form] = body
+                if rejection:
+                    row.setdefault("initialInlineRejection", {})[form] = rejection
+            key = row["sqlSha256"]
+            assert first_use.sha(sql) == key
+            if key in first_use.ALL:
+                row["initialBodyReplay"] = first_use.compare_pair(pg, sql, rendered)
+    inline.check_replay(rows)
+    return first_use.check_replay(rows)
+
+
+def language_catalog(snapshot, names):
+    state = json.loads(snapshot)
+    assert state["temporarySchema"] in state["schemas"]
+    state.update(closedLanguages=["plpgsql"], closedRoutines=names, absentInternal=[], absentLibraries=[])
+    state["libraries"] = state["libraries"] or []
+    return {"languageRoutineState": state, "tables": []}
 
 
 CLIENT_LINES = {
@@ -128,17 +197,34 @@ def client_bodies(args, templates, schema):
                 "clientSha256":hashlib.sha256(client.encode()).hexdigest(), "sourceFileSha256":hashlib.sha256(source.encode()).hexdigest(),
                 "psqlVersion":version, "psqlInputs":inputs, "serverSql":sql, "serverSqlSha256":parsed["sqlSha256"],
                 "body":parsed["body"],"sourceExecutionSqlstate":"00000","canonicalExecutionSqlstate":"00000",
-                "canonicalSqlSha256":hashlib.sha256(canonical.encode()).hexdigest(), "emptyCatalogContract":static_result(args.binary,schema,item)})
+                "canonicalSql":canonical, "canonicalSqlSha256":hashlib.sha256(canonical.encode()).hexdigest(),
+                "emptyCatalogContract":static_result(args.binary,schema,item)})
     return evidence
 
-def native_outcomes(args, forms, directory):
+def native_outcomes(args, forms, directory, names):
     from check_plpgsql_reductions_cli import FIXTURE, SOURCE, compile_tracer, digest
 
     library, hashes = compile_tracer(args.local_bin.resolve(), directory)
     lib = str(library).replace("'", "''")
-    create_script = ["""SELECT current_setting('server_version_num'), current_setting('check_function_bodies');
+    # Obtain every overload of each candidate and the concrete temporary
+    # namespace in the same backend as the native CREATE transactions.
+    values = ",".join(map(sql_literal, names))
+    snapshot = SNAPSHOT_SQL.format(existing=f"p.proname IN ({values})")
+    create_script = [f"""SELECT current_setting('server_version_num'), current_setting('check_function_bodies');
         CREATE FUNCTION pg_temp.observe_create(q text) RETURNS text LANGUAGE plpgsql AS $fn$
-        BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $fn$;"""]
+        BEGIN
+          BEGIN
+            EXECUTE q;
+          EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE || '|';
+          END;
+          RETURN '00000|' || (SELECT encode(convert_to(details::text, 'UTF8'), 'hex') FROM (
+            {PROC_ROW} WHERE NOT EXISTS
+              (SELECT 1 FROM before_create old WHERE old.oid=p.oid AND old.version=p.xmin)
+          ) AS added(details));
+        END $fn$;
+        CREATE TEMP TABLE before_create AS SELECT oid, xmin AS version FROM pg_proc;
+        CREATE UNIQUE INDEX ON before_create(oid);
+        {snapshot};"""]
     compile_script = [f"""SELECT current_setting('server_version_num'), current_setting('check_function_bodies');
         CREATE FUNCTION pg_temp.do_source(text) RETURNS text AS '{lib}','sqlean_pl_do_source' LANGUAGE C STRICT;
         CREATE FUNCTION pg_temp.compile_inline(text) RETURNS void AS '{lib}','sqlean_pl_compile' LANGUAGE C STRICT;"""]
@@ -169,10 +255,13 @@ def native_outcomes(args, forms, directory):
         return lines
     output = [None] * len(forms)
     with connection(args) as pg:
-        for index, line in zip(create_ids, run(pg, create_script, "1"), strict=True):
-            key, state = line.split("|")
+        snapshot, *creations = run(pg, create_script, "1")
+        catalog = language_catalog(snapshot, names)
+        for index, line in zip(create_ids, creations, strict=True):
+            key, state, stored = line.split("|")
             assert int(key) == index and re.fullmatch(r"[A-Z0-9]{5}", state), line
-            output[index] = ("create", state, None)
+            assert bool(stored) == (state == "00000")
+            output[index] = ("create", state, json.loads(bytes.fromhex(stored)) if stored else None)
         lines = iter(run(pg, compile_script, "0"))
         for index in inline_ids:
             key, body_hash = next(lines).split("|")
@@ -182,9 +271,41 @@ def native_outcomes(args, forms, directory):
             output[index] = ("compileInline", state, body_hash)
         assert next(lines, None) is None
     assert all(output)
-    return output, {"serverVersion": "160015", "postgresSha256": digest(args.local_bin / "postgres"),
+    return output, catalog, {"serverVersion": "160015", "postgresSha256": digest(args.local_bin / "postgres"),
                     "driverSha256": digest(Path(__file__)), "compilerSources": hashes, "plGrammarSha256": digest(SOURCE),
                     "compilerBridgeSha256": digest(FIXTURE / "trace_functions.c")}
+
+
+REGISTRATION_BASELINE = ROOT / "fixtures/statement_families/plpgsql-creation-baseline.tsv"
+REGISTRATION_SHA256 = "fe36488dfdb1703e9032a1ff1555ab964a20f3802be27d2b25d6a859e3654cf2"
+
+
+def check_registration_preservation(rows):
+    """An aggregate gain cannot waive loss of an older decision on either spelling."""
+    raw = REGISTRATION_BASELINE.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == REGISTRATION_SHA256, "PL/pgSQL creation baseline changed"
+    previous = {}
+    for line in raw.decode().splitlines():
+        if line.startswith("#"):
+            continue
+        digest, status, count = line.split("\t")
+        assert digest not in previous and status in ("valid", "invalid", "unsupported"), line
+        previous[digest] = status, int(count)
+    registrations = [row for row in rows if "creationContracts" in row]
+    assert Counter(r["sqlSha256"] for r in registrations) == {k: v[1] for k, v in previous.items()}
+    preserved = gained = 0
+    for row in registrations:
+        status, _ = previous[row["sqlSha256"]]
+        now = row["creationContracts"]
+        if status == "unsupported":
+            gained += all(now[f]["status"] != status for f in ("source", "canonical"))
+        else:
+            assert all(now[f]["status"] == status for f in ("source", "canonical")), (
+                row["source"], row["line"], status, now)
+            preserved += 1
+    assert preserved == 211
+    return {"baselineSha256": REGISTRATION_SHA256, "inputs": len(registrations),
+            "distinctSql": len(previous), "preservedDecisions": preserved, "newDecisions": gained}
 
 
 def compare_definitions(args, items, rows, templates, pool, directory):
@@ -193,33 +314,84 @@ def compare_definitions(args, items, rows, templates, pool, directory):
     # This valid program would raise P0001 if an execution handler ran it.
     controls = ["DO $$BEGIN RAISE EXCEPTION 'compile-only sentinel'; END$$",
                 "DO $$BEGIN IF true THEN; END$$"]
-    results, metadata = native_outcomes(args, sqls + canonical + controls, directory)
+    names = sorted({row["emptyCatalogContract"]["name"] for row in rows if "name" in row["emptyCatalogContract"]})
+    results, catalog, metadata = native_outcomes(args, sqls + canonical + controls, directory, names)
+    schema = directory / "creation.json"
+    schema.write_text(json.dumps(catalog))
+    def registration(sql):
+        report = checked_statement(args.binary, schema, sql)["static"]
+        return report if ROUTINE.match(sql_code(sql)) else report["inlineCompilation"]
+    observed = list(pool.map(registration, sqls + canonical))
+    counts, body_vs_create = Counter(), Counter()
+    metadata.update(registrationCatalog=catalog, registrationCounts=counts, bodyVsRegistration=body_vs_create)
     assert [state for _, state, _ in results[-2:]] == ["00000", "42601"], results[-2:]
+    inline_counts = Counter()
+    metadata["inlineCompilationCounts"] = inline_counts
     summary = {"create": Counter(), "compileInline": Counter()}
     canonical_summary = {"create": Counter(), "compileInline": Counter()}
     static_counts = {"create": Counter(), "compileInline": Counter()}
     differences = []
-    for row, spelling, before, after in zip(rows + templates, canonical, results[:len(sqls)],
-                                             results[len(sqls):-2], strict=True):
+    for row, spelling, before, after, cert, rendered in zip(
+            rows + templates, canonical, results[:len(sqls)], results[len(sqls):-2],
+            observed[:len(sqls)], observed[len(sqls):], strict=True):
         kind, state, body_hash = before
         assert kind == after[0]
         row["nativeDefinition"] = {"stage": kind, "sourceSqlstate": state, "canonicalSqlstate": after[1],
                                    "canonicalSha256": hashlib.sha256(spelling.encode()).hexdigest()}
         if kind == "compileInline":
             row["nativeDefinition"].update(sourceBodySha256=body_hash, canonicalBodySha256=after[2])
+            for form, report, outcome in [("source", cert, before), ("canonical", rendered, after)]:
+                assert report["stage"] == "plpgsql-inline-compilation", report
+                assert hashlib.sha256(report["source"].encode()).hexdigest() == outcome[2], (row, report)
+                status = report["status"]
+                if status == "valid":
+                    assert outcome[1] == "00000", (row, report)
+                elif status == "invalid":
+                    assert outcome[1] != "00000" and report["diagnostic"]["code"] == "postgresql." + outcome[1], (row, report)
+                else:
+                    assert status == "unsupported", report
+                row.setdefault("inlineCompilation", {})[form] = {"status": status, "diagnostic": report.get("diagnostic")}
+                inline_counts[form + "/" + status] += 1
+        else:
+            assert cert["status"] == rendered["status"], (row["source"], row["line"], cert, rendered)
+            body_vs_create[row["emptyCatalogContract"]["status"] + "/" + cert["status"]] += 1
+            for form, result, outcome in [("source", cert, before), ("canonical", rendered, after)]:
+                assert result["stage"] == "plpgsql-creation" and result["bodyAssurance"]["stage"] == "plpgsql-body", result
+                status = result["status"]
+                report = {"status": status, "diagnostic": result.get("diagnostic")}
+                if status == "valid":
+                    assert outcome[1] == "00000" and result["outputRoutine"] == outcome[2], (row, result, outcome)
+                    report["matchedProcRow"] = outcome[2]
+                elif status == "invalid":
+                    assert outcome[1] != "00000" and result["diagnostic"]["code"] == "postgresql." + outcome[1], (row, result, outcome)
+                else:
+                    assert status == "unsupported", result
+                row.setdefault("creationContracts", {})[form] = report
+                counts[form + "/" + status] += 1
         if state != after[1]:
             differences.append({"source": row["source"], "line": row["line"], **row["nativeDefinition"]})
         summary[kind][state] += 1
         canonical_summary[kind][after[1]] += 1
         static_counts[kind][row["emptyCatalogContract"]["status"] + "/" + state] += 1
     assert {kind: sum(counts.values()) for kind, counts in summary.items()} == {"create": 505, "compileInline": 82}
+    # A classifier that returns only unsupported would agree vacuously. Protect
+    # the registration coverage reached on this exact pinned source population.
+    metadata["registrationComparison"] = check_registration_preservation(rows + templates)
+    assert counts == {f"{form}/{status}": count for form in ("source", "canonical")
+                      for status, count in (("valid", 437), ("invalid", 68))}, counts
+    assert body_vs_create["invalid/valid"] > 0, body_vs_create
+    assert inline_counts == {f"{form}/{status}": count for form in ("source", "canonical")
+                             for status, count in (("valid", 74), ("invalid", 8))}, inline_counts
+    print("DO compilation decisions compared with the native inline compiler", dict(inline_counts))
+    initial = compare_initial(args, rows, sqls[:len(rows)], canonical[:len(rows)], pool)
     return {**metadata, "sourceSqlstates": summary, "canonicalSqlstates": canonical_summary,
-            "staticAndNative": static_counts, "differences": differences,
+            "emptyBodyAndNativeCreation": static_counts["create"],
+            "emptyInlineAndNativeCompilation": static_counts["compileInline"], "differences": differences,
             "compileOnlyControls": [{"sql": sql, "sqlstate": result[1]}
                                     for sql, result in zip(controls, results[-2:], strict=True)],
             "environment": "Stock catalog with check_function_bodies=on. Each CREATE or inline compilation is "
                            "rolled back. The pinned PL compiler consumes the body from the server's raw DoStmt. "
-                           "The two psql template execution controls are recorded separately."}
+                           "The two psql template execution controls are recorded separately."}, initial
 
 
 def main():
@@ -241,7 +413,7 @@ def main():
         static = list(pool.map(lambda item: static_result(binary,schema,item),items))
         for row, observation in zip(rows,static,strict=True):
             row["emptyCatalogContract"] = observation
-        native_replay = compare_definitions(args, items, rows, templates, pool, Path(temp))
+        native_replay, initial = compare_definitions(args, items, rows, templates, pool, Path(temp))
     assert hashlib.sha256(binary.read_bytes()).hexdigest() == digest
     for row, (_, begin, end, legacy) in zip(rows, selected, strict=True):
         row.update(startChar=begin,endChar=end,originalStatement=legacy)
@@ -257,13 +429,20 @@ def main():
             assert (outcome["status"],outcome["diagnostic"]["code"]) == ("invalid","postgresql.42601"), r
             assert r["nativeDefinition"]["sourceSqlstate"] == r["nativeDefinition"]["canonicalSqlstate"] == "42601", r
     assert all(k in original for k in INVALID_SQL)
+    conditional = Counter(r["emptyCatalogContract"]["staticContract"]["kind"]
+                          for r in rows if "staticContract" in r["emptyCatalogContract"])
+    print("Direct PL/pgSQL conditional judgments on the explicit empty schema", dict(conditional))
     if args.report_json:
         args.report_json.parent.mkdir(parents=True, exist_ok=True)
         args.report_json.write_text(json.dumps({"postgresCommit":commit,"sourceFiles":len(files),
-            "binarySha256":digest,"nativeDefinitionReplay":native_replay,"originalPopulation":len(original),"psqlTemplateBodies":templates,"staticInput":{"tables":[]},"definitions":rows},indent=2)+"\n")
+            "binarySha256":digest,"nativeDefinitionReplay":native_replay,"initialBodyCounts":initial,
+            "emptySchemaConditions":conditional,
+            "originalPopulation":len(original),"psqlTemplateBodies":templates,"staticInput":{"tables":[]},"definitions":rows},indent=2)+"\n")
     assert not native_replay["differences"], native_replay["differences"]
     print("PostgreSQL 16.15 outcomes on original and canonical PL definitions:", native_replay["sourceSqlstates"])
-    print(f"Static contracts on the explicit empty catalog: {dict(Counter(o['status'] for o in static))}.")
+    print("Registration contracts against the native creation catalog:", dict(native_replay["registrationCounts"]))
+    print(f"Body and DO contracts on the explicit empty catalog: {dict(Counter(o['status'] for o in static))}.")
+    print("Initial PL/pgSQL invocation and DO body outcomes", dict(initial))
     print(f"{len(rows)} direct PL/pgSQL definitions and DO blocks in {len({r['source'] for r in rows})} of "
           f"{len(files)} pinned files. The original 560 contribute 558 ordinary typed bodies and two typed compiler rejections. "
           f"All 25 additional direct bodies have typed ASTs. Both additional psql templates expand to native-validated typed DO blocks. Direct outcomes {dict(Counter(r['body'] for r in rows))}.")

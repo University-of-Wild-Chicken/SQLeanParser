@@ -39,7 +39,7 @@ def checkCommand (i : Inputs) (options : List ExplainOption) (child : ExplainChi
     return h ▸ ⟨_,ok,.selectInto localArgs cert⟩
   | .executeInto c =>
     let ⟨localArgs⟩ ← requireProof (i.params = []) parameterGap
-    let cert ← PreparedMaterialization.check i.profile i.materialization i.physical i.prepared c (explainFlag options .analyze) fuel
+    let cert ← PreparedMaterialization.check i.profile i.materialization i.physical i.prepared c (explainFlag options .analyze) fuel true
     return h ▸ ⟨_,ok,.executeInto localArgs cert⟩
   | .execute n args =>
     let ⟨localArgs⟩ ← requireProof (i.params = []) parameterGap

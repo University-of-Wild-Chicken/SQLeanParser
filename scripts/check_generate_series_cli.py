@@ -13,6 +13,52 @@ from check_postgresql_cli import connection
 from check_procedure_call_cli import canonical, native
 
 
+TIES = [
+    "SELECT * FROM generate_series(1::smallint,2::smallint)",
+    "SELECT * FROM generate_series(NULL::smallint,2::smallint,1::smallint)",
+    "SELECT * FROM pg_catalog.generate_series(2::smallint,3::smallint) AS g(x)",
+]
+CANDIDATES = """
+SELECT p.pronargs,p.proargtypes::text,p.prorettype,t.typispreferred
+FROM pg_proc p JOIN pg_type t ON t.oid=p.prorettype
+JOIN pg_cast c ON c.castsource='smallint'::regtype AND c.casttarget=t.oid AND c.castcontext='i'
+WHERE p.pronamespace='pg_catalog'::regnamespace AND p.proname='generate_series'
+ORDER BY p.pronargs,p.prorettype
+"""
+
+
+def tied_series(pg, folder):
+    # The two- and three-argument numeric overloads tie under the complete registry.
+    candidates = native(pg, CANDIDATES).splitlines()
+    assert candidates == [f"{n}|{' '.join([oid] * n)}|{oid}|f"
+                          for n in (2,3) for oid in ("20","23","1700")], candidates
+    def write(path, definitions):
+        path.write_text(json.dumps({"tables":[], "routineRegistry":{
+            "searchPath":["public"], "definitions":definitions}}))
+        return path
+    clear = write(folder/"stock.json", [])
+    competing = write(folder/"competing.json", [
+        "CREATE FUNCTION public.generate_series(smallint,smallint) RETURNS integer LANGUAGE SQL AS 'SELECT 1'"
+    ])
+    for query in TIES:
+        for sql in (query, canonical(query)):
+            native(pg, sql, "42725")
+            answer = report(clear, sql, "invalid", "postgresql.42725")
+            assert answer["profile"] == "sqlean-pg16-supplied-series-v0.1" and answer["externalConditions"]
+            assert answer["refutation"] == "supplied-series-overload"
+            checked = invoke(["--assurance","checked","--schema",str(clear)], stdin=sql)
+            data = json.loads(checked.stdout)
+            assert checked.returncode == EXIT_CODES["rejected"] and data["status"] == "rejected", data
+            assert data["diagnostic"] == answer["diagnostic"] and data["profile"] == answer["profile"], data
+            if query == TIES[0]:
+                report(competing, sql, "unsupported", "generate_series_overload")
+    for sql in ("SELECT * FROM generate_series(1::smallint,3)",
+                "SELECT * FROM generate_series(2::smallint,3::bigint,1::smallint)"):
+        for form in (sql, canonical(sql)):
+            answer = report(clear, form)
+            assert answer["outputColumns"][0]["type"] == ("bigint" if "bigint" in sql else "int32"), answer
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--local-bin", required=True)
@@ -22,7 +68,8 @@ def main():
         schema = Path(tmp) / "schema.json"
         schema.write_text('{"tables":[]}')
         version = int(native(pg, "SHOW server_version_num"))
-        assert version // 10000 == 16
+        assert version == 160015
+        tied_series(pg, Path(tmp))
         signatures = native(pg, "SELECT oid,pronargs,prorettype::regtype,proisstrict FROM pg_proc WHERE "
                                 "oid BETWEEN 1066 AND 1069 AND proname='generate_series' ORDER BY oid")
         assert signatures.splitlines() == ["1066|3|integer|t", "1067|2|integer|t", "1068|3|bigint|t", "1069|2|bigint|t"]
@@ -72,13 +119,19 @@ def main():
             # A final SELECT of non-void values is discarded for a SETOF void function.
             assert native(pg,"BEGIN;"+form+";SELECT count(*) FROM f(3);ROLLBACK") == "0"
 
+        unnest = "SELECT * FROM unnest(ARRAY[2,3]) AS g(x)"
+        for form in (unnest,canonical(unnest)):
+            answer = report(schema,form)
+            assert [(c["name"],c["type"],c["nullable"]) for c in answer["outputColumns"]] == [
+                ("x","int32",True)], answer
+            assert native(pg,form) == "2\n3"
+
         for sql,status,reason,state in [
             ("SELECT * FROM generate_series(1,2) g(a,b)", "invalid", "postgresql.42P10", "42P10"),
             ("SELECT * FROM generate_series(1,2) g FOR SHARE OF g", "invalid", "postgresql.0A000", "0A000"),
             ("SELECT * FROM generate_series(1::smallint,2::smallint)", "unsupported", "generate_series_overload", "42725"),
 
             ("SELECT * FROM generate_series(1,1,0)", "valid", None, "22023"),
-            ("SELECT * FROM unnest(ARRAY[2,3]) AS g(x)", "unsupported", "table_function_descriptor", None),
         ]:
             for spelling in (sql,canonical(sql)):
                 report(schema,spelling,status,reason)
@@ -127,7 +180,7 @@ def main():
             report(schema,spelling,"unsupported","plpgsql_bound_portal_alias")
             assert native(pg,"BEGIN;"+spelling+";DECLARE external CURSOR FOR SELECT 40;SELECT f();ROLLBACK") == "40"
         print(f"Passed {len(rows)} range-function descriptors and row results, mixed parameters, "
-              f"seven diagnostic controls, seven upstream PL definitions, bound names, and lexical cursor/ambiguity pairs on PostgreSQL {version}.")
+              f"three ambiguity pairs with explicit registries, seven diagnostic controls, seven upstream PL definitions, bound names, and lexical cursor/ambiguity pairs on PostgreSQL {version}.")
 
 
 if __name__ == "__main__":

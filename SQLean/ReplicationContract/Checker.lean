@@ -16,7 +16,14 @@ deriving instance FromJson, ToJson for Relation
 deriving instance FromJson, ToJson for Member
 deriving instance FromJson, ToJson for Publication
 deriving instance FromJson, ToJson for WalPositions
-deriving instance FromJson, ToJson for Subscription
+deriving instance FromJson, ToJson for LocalOptions
+deriving instance FromJson for Subscription
+instance : ToJson Subscription where
+  toJson s := Json.mkObj ([("name",toJson s.name),("owner",toJson s.owner),
+    ("connection",toJson s.connection),("publications",toJson s.publications),
+    ("slotName",toJson s.slotName),("enabled",toJson s.enabled),("binary",toJson s.binary),
+    ("syncing",toJson s.syncing),("passwordRequired",toJson s.passwordRequired),("wal",toJson s.wal)] ++
+    s.localOptions.toList.map (fun o => ("localOptions",toJson o)))
 deriving instance FromJson, ToJson for State
 
 def decode (source : String) : Except String (Option State) := do

@@ -25,7 +25,7 @@ example : SelectContract.ExprValid
     (.parameter (binding := ⟨1, ⟨.array .int, []⟩, true⟩) (base := .array .int32)
       (by simp) rfl rfl)
     (.parameter (binding := ⟨2, ⟨.int, []⟩, true⟩) (base := .int32)
-      (by simp) rfl rfl) rfl
+      (by simp) rfl rfl) rfl rfl
 
 private def arrayConcatCertificate (query : Advanced.Query)
     (params : SelectContract.ParameterEnv := []) :
@@ -153,6 +153,12 @@ def arrayConcatenationContractTests : IO Nat := do
         let nullable := operator == .cat && leftNullable && rightNullable
         SQLean.Tests.assert (sameOutputTypes (← arrayConcatOutput "SELECT $1 || $2 AS v" parameters) [{name := "v", type := ⟨.array .int32, nullable⟩}]) "array family-specific NULL propagation"
         count := count + 1
+  for sql in ["SELECT ARRAY[1] || '2' AS v", "SELECT ARRAY['a'] || 'b' AS v"] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    let .error (.invalid d) := SelectContract.checkQuery .basicV32 [] [] query
+      | throw (IO.userError s!"expected invalid array input for {sql}")
+    SQLean.Tests.assert (d.code == "postgresql.22P02") "array_cat requires an array input"
+    count := count + 1
   let examples : List (String × SelectContract.ScalarType × Bool) := [
     ("SELECT NULL::INTEGER[] || ARRAY[1,NULL,3] AS v", .int32, false),
     ("SELECT ARRAY[1,NULL,3] || NULL::INTEGER[] AS v", .int32, false),
@@ -164,8 +170,8 @@ def arrayConcatenationContractTests : IO Nat := do
     ("SELECT NULL::INTEGER || NULL::INTEGER[] AS v", .int32, false),
     ("SELECT ARRAY[1] || NULL::INTEGER AS v", .int32, false),
     ("SELECT NULL::INTEGER || ARRAY[1] AS v", .int32, false),
-    ("SELECT ARRAY[1] || '2' AS v", .int32, false),
-    ("SELECT ARRAY['a'] || 'b' AS v", .text, false),
+    ("SELECT ARRAY[1] || '{2}' AS v", .int32, false),
+    ("SELECT ARRAY['a'] || '{b}' AS v", .text, false),
     ("SELECT ARRAY['1'::JSON] || ARRAY['null'::JSON] AS v", .json, false),
     ("SELECT ARRAY['1'::JSON] || 'null'::JSON AS v", .json, false),
     ("SELECT 'null'::JSON || ARRAY['1'::JSON] AS v", .json, false),
@@ -205,7 +211,13 @@ def arrayConcatenationContractTests : IO Nat := do
       [{name := "?column?", type := ⟨.array .int32, false⟩}])
       "non-strict array concatenation with a nonnullable array absorbs scalar subquery NULL"
     count := count + 1
-  for sql in ["SELECT ARRAY[1] || unknown_function()", "SELECT ROW(1,2) || ARRAY[1]"] do
+  let rowSql := "SELECT ROW(1,2) || ARRAY[1]"
+  let rowQuery ← expectOk rowSql (Advanced.parseQuery rowSql)
+  match SelectContract.checkQuery .basicV37 [] [] rowQuery with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "concatenation_signature") rowSql
+  | _ => throw (IO.userError rowSql)
+  count := count + 1
+  for sql in ["SELECT ARRAY[1] || unknown_function()"] do
     let query ← expectOk sql (Advanced.parseQuery sql)
     match SelectContract.checkQuery .basicV32 [] [] query with
     | .error (.unsupported _) => pure ()

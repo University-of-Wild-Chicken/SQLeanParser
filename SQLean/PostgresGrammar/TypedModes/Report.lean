@@ -1,3 +1,5 @@
+import SQLean.PostgresGrammar.TypedModes.EmptyExpression
+import SQLean.PostgresGrammar.TypedModes.SuppliedTypes
 import SQLean.NominalContract.Checker
 import Lean
 import SQLean.PostgresGrammar.TypedModes.AstJson
@@ -57,7 +59,72 @@ def decodeContext (source : Option String) (ps : SelectContract.ParameterEnv) : 
   let types ← NominalContract.decode? raw
   if let some t := types then
     unless NominalContract.WellFormed t do throw "inconsistent raw type catalog"
-  return ⟨some catalog,variables,ps,types⟩
+  let fresh ← ((← j.getObj?).get? "rawModeInitialTypes").mapM Json.getBool?
+  let initial := fresh.getD false
+  if initial && (!catalog.isEmpty || types.isSome) then
+    throw "rawModeInitialTypes needs empty tables and no supplied type catalog"
+  let schemas ← ((← j.getObj?).get? "rawModeTypeNamespaces").mapM (fromJson? (α := List String))
+  if let some names := schemas then
+    let some t := types | throw "rawModeTypeNamespaces requires a typeCatalog"
+    unless SuppliedTypes.consistent t (some names) do throw "inconsistent raw type namespaces"
+  return ⟨some catalog,variables,ps,types,initial,schemas⟩
+
+private def initialType? (ctx : Context) : {m : RawParseMode} → Fragment m → Option Json
+  | _,.typeName t => do
+    guard (ctx.initialTypes && ctx.typeCatalog.isNone && ctx.catalog.any List.isEmpty)
+    let cert ← Initial.decide? t
+    let profile := ("profile",toJson "sqlean-pg16-initial-typename-v0.1")
+    match cert.val with
+    | .rejected state =>
+      return Json.mkObj [profile,("status","invalid"),("code",toJson ("postgresql." ++ state)),
+        ("evidence","type-lookup-refutation"),("reason","Type lookup or modifier input failed")]
+    | .found oid many =>
+      return Json.mkObj [profile,("status","valid"),("evidence","declarative-derivation"),
+        ("result",Json.mkObj [("typeOid",toJson oid),("typeModifier",toJson (-1 : Int)),("setOf",toJson many)])]
+  | _,_ => none
+
+private def suppliedType? (ctx : Context) : {m : RawParseMode} → Fragment m → Option Json
+  | _,.typeName t => do
+    let cert ← SuppliedTypes.decide? ctx t
+    let header : List (String × Json) := [("profile",toJson "sqlean-pg16-supplied-typename-v0.1")]
+    let facts := if SuppliedTypes.formation t then header else
+      header ++ [("externalConditions",toJson [
+        "The effective type search path, database and supplied closed namespaces are complete. The stock pg_catalog includes the PostgreSQL 16.15 type inventory. Other types include generated array names and unmodeled row types when relevant.",
+        "Any supplied rawModeTypeNamespaces lists every visible namespace. This lookup assumes USAGE and no temporary shadowing."])]
+    let found := fun fields => Json.mkObj (facts ++ [("status",toJson "valid"),("evidence",toJson "declarative-derivation"),
+      ("result",Json.mkObj fields)])
+    match cert.val with
+    | .rejected state =>
+      return Json.mkObj (facts ++ [("status",toJson "invalid"),("code",toJson ("postgresql." ++ state)),
+        ("evidence",toJson "type-lookup-refutation"),("reason",toJson "Invalid type reference or modifier")])
+    | .stock oid many =>
+      return found [("typeOid",toJson oid),("typeModifier",toJson (-1 : Int)),("setOf",toJson many)]
+    | .enumType id array many =>
+      return found [("enumSchema",toJson id.schema),("enumName",toJson id.name),
+        ("array",toJson array),("typeModifier",toJson (-1 : Int)),("setOf",toJson many)]
+  | _,_ => none
+
+private def emptyExpression? (ctx : Context) (earlier : Option String) : {m : RawParseMode} → Fragment m → Option Json
+  | _,.expression q => do
+    let cert ← EmptyExpression.decide? ctx q
+    let profile := ("profile",toJson EmptyExpression.profile)
+    let assumptions := ("externalConditions",toJson [
+      "PostgreSQL 16.15 with stock types, functions, operators and search path, no user objects, SQL inputs or PL variables.",
+      "Parse analysis only. A successful description does not ensure evaluation succeeds."])
+    match cert.outcome with
+    | .rejected i =>
+      -- The general Boolean operand checker can report the same mismatch
+      -- first. Preserve the separate empty-namespace predicate refutation.
+      guard (if earlier == some "postgresql.42804" then i == .predicate
+             else earlier != some ("postgresql." ++ i.info.1))
+      guard (earlier != some "column_binding" || i != .noColumn)
+      return Json.mkObj [profile,assumptions,("status","invalid"),("code",toJson ("postgresql." ++ i.info.1)),
+        ("evidence","analysis-refutation"),("reason",toJson i.info.2)]
+    | .projected out =>
+      guard earlier.isNone
+      return Json.mkObj [profile,assumptions,("status","valid"),("evidence","declarative-derivation"),
+        ("result",toJson (Denotation.expression out))]
+  | _,_ => none
 
 private def staticResult (ctx : Context) (v : Fragment m) (fuel : Nat) : Json :=
   match check Profile.basicV37 ctx fuel v with
@@ -65,8 +132,14 @@ private def staticResult (ctx : Context) (v : Fragment m) (fuel : Nat) : Json :=
   | .error f =>
     let (status,d) := match f with
       | .invalid d => ("invalid",d) | .unsupported d => ("unsupported",d) | .inconclusive d => ("inconclusive",d)
-    Json.mkObj ([("status",toJson status),("code",toJson d.code),("reason",toJson d.message)] ++
+    let answer := Json.mkObj ([("status",toJson status),("code",toJson d.code),("reason",toJson d.message)] ++
       (if (constantRefutation? Profile.basicV37 ctx v).isSome then [("evidence",toJson "no-valid-output")] else []))
+    if status == "unsupported" then ((initialType? ctx v) <|> (suppliedType? ctx v) <|> (emptyExpression? ctx none v)).getD answer
+    else if status == "invalid" && ctx.typeCatalog.isSome && (v matches .typeName _) then
+      (suppliedType? ctx v).getD answer
+    else if status == "invalid" && ["postgresql.42601","postgresql.42804","postgresql.42883","regex_signature","operator_signature","column_binding","duplicate_join_key"].contains d.code then
+      (emptyExpression? ctx (some d.code) v).getD answer
+    else answer
 
 def report (mode : RawParseMode) (source : String) (ctx : Context := {}) (fuel : Nat := 1000000) : Json × UInt32 :=
   let common : List (String × Json) := [("profile","postgresql-16.15-typed-modes-v0.1"),("mode",toJson mode.label)]

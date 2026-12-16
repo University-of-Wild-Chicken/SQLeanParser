@@ -54,11 +54,10 @@ alone would hide this distinction.
 The independent `ExprValid.jsonAccess` constructor requires both operand
 derivations and the selected signature. It returns the signature's exact
 result type with nullable=true. The checker constructs that evidence.
-Malformed input strings, invalid array literal contents, allocation
-failure and other value-dependent failures remain outside the certificate.
-In particular, a statically admissible unknown path string can fail during
-PostgreSQL analysis when its TEXT[] conversion is attempted. The rule does
-not prove successful execution or general JSON evaluation semantics.
+Bare string keys and paths must pass their selected input functions.
+For example, `'{}'::json #> 'x'` fails with `22P02` during analysis because
+the path requires TEXT[]. Evaluating a typed expression that supplies a
+path can still fail during execution.
 
 Extraction has PostgreSQL's general-operator precedence and associates
 left, like concatenation and regex operators. Nested extraction and

@@ -16,9 +16,13 @@ def name : AggregateFn → String
 
 abbrev signature := SelectContract.aggregateSignature
 
-def arithmetic (op : BinOp) := [BinOp.add,.sub,.mul,.div,.mod].contains op
+/-- Binary expressions in this fragment have numeric operands, including
+comparisons projected directly in the SELECT list. -/
+def numericOperation (op : BinOp) :=
+  [BinOp.add,.sub,.mul,.div,.mod,.lt,.le,.gt,.ge,.eq,.ne].contains op
 
 def scalarLeaf : Advanced.Expr → Bool
+  | .subscript (.parameter (.numbered _)) [.index (.literal (.int n))] => n ≤ 2147483647
   | .literal _ | .parameter _ | .decimal _ => true
   | _ => false
 
@@ -54,6 +58,42 @@ def groupingShape (gs : List Advanced.Expr) : Option GroupShape := do
   guard (shape.count ≤ 4096)
   return shape
 
+private def groupLabel : Advanced.SelectItem → Option Name
+  | .expression _ (some a) => some a
+  | .expression (.column _ c _) none => some c
+  | .expression .countAll none => some "count"
+  | .expression (.aggregate fn ..) none => some (name fn)
+  | _ => none
+
+/-- An unqualified input column takes priority over a target label, even
+when the input name is ambiguous. Ordinals refer to projection positions.
+Only simple column projections can supply a replacement key. -/
+def resolvedKey (scope : Scope) (items : List Advanced.SelectItem)
+    (key : Advanced.Expr) : Advanced.Expr := Id.run do
+  let target : Option Advanced.SelectItem := match key with
+    | .column none n none =>
+      if (scope.columns none).any (·.name == n) || !(scope.matchingRelations n).isEmpty ||
+          ["ctid","tableoid","cmin","cmax","xmin","xmax"].contains n then none
+      else if !(items.all (fun i => (groupLabel i).isSome)) then none
+      else match items.filter (fun i => groupLabel i == some n) with
+      | [item] => some item
+      | _ => none
+    | .literal (.int (pos+1)) =>
+      if items.all (fun i => i matches .expression ..) then items[pos]? else none
+    | _ => none
+  match target with
+  | some (.expression e@(.column ..) _) => return e
+  | _ => return key
+
+theorem input_priority {scope : Scope} (found : (scope.columns none).any (·.name == n) = true) :
+    resolvedKey scope items (.column none n none) = .column none n none := by
+  simp [resolvedKey,found]
+
+def resolvedShape (scope : Scope) (items : List Advanced.SelectItem) (shape : GroupShape) : GroupShape :=
+  {shape with
+    keys := shape.keys.map (resolvedKey scope items)
+    mandatory := shape.mandatory.map (resolvedKey scope items)}
+
 def groupedOutputs (shape : GroupShape) (items : List Advanced.SelectItem) (out : List OutputColumn) :=
   (items.zip out).map fun (item,col) => match item with
     | .expression (.column q n ns) _ =>
@@ -74,9 +114,28 @@ structure Invocation where
   distinct : Bool := false
   json : Option JsonConstructor := none
 
+def Invocation.hypothetical (call : Invocation) : Bool :=
+  call.withinGroup && ["rank","dense_rank","percent_rank","cume_dist"].contains call.name
+
+/-- Each hypothetical value is compared with the corresponding WITHIN GROUP
+key. An explicit collation can settle an implicit choice. Different keys may
+use different collations, but every pair needs a determinate merge. -/
+def hypotheticalCollations (call : Invocation) (args sorts : List CollationDerivation) : Bool :=
+  !call.hypothetical || (args.length == sorts.length && (args.zip sorts).all fun (arg, key) =>
+    (arg.merge key).any CollationDerivation.determinate)
+
+private def statistical (n : Name) : Bool :=
+  ["var_pop","var_samp","variance","stddev_pop","stddev_samp","stddev"].contains n
+
+private def extraAggregate (n : Name) : Bool :=
+  ["any_value","covar_pop","covar_samp","corr","range_agg","range_intersect_agg",
+    "json_object_agg","jsonb_object_agg","json_object_agg_unique","jsonb_object_agg_unique",
+    "json_object_agg_strict","jsonb_object_agg_strict","json_object_agg_unique_strict",
+    "jsonb_object_agg_unique_strict"].contains n
+
 def ordinaryCall (ns : List Name) (args : List Advanced.Expr) : Option Invocation := do
   let n ← builtinName ns
-  guard (["count","sum","avg","min","max","array_agg","string_agg","mode","rank","dense_rank","percent_rank",
+  guard (statistical n || extraAggregate n || ["count","sum","avg","min","max","array_agg","json_agg","jsonb_agg","string_agg","mode","rank","dense_rank","percent_rank",
     "cume_dist","percentile_disc","percentile_cont"].contains n)
   return {name := n,args}
 
@@ -102,7 +161,7 @@ def invocation : Advanced.Expr → Option Invocation
     some {name := "json_objectagg",args := [key,v],json := some (.object [(sep,fmt)] n keys ret)}
   | .call ns args => do
     let base ← ordinaryCall ns args
-    guard (["array_agg","string_agg","count"].contains base.name)
+    guard (statistical base.name || extraAggregate base.name || ["array_agg","json_agg","jsonb_agg","string_agg","count"].contains base.name)
     return base
   | _ => none
 
@@ -143,9 +202,23 @@ def decoratedResult (call : Invocation) (types : List ExprType) (ds : List Colla
         else pure key.unmodified
       let ty := if vector then result.asArray else result
       return mk ty true (ty.collationResult sortColl).identity
-    unless ["rank","dense_rank","percent_rank","cume_dist"].contains call.name &&
+    unless call.hypothetical &&
       n == sortTypes.length && !sortTypes.isEmpty do throw .unsupported
-    unless (args.zip sortTypes).all (fun (a,t) => a.base.any (fun v => v.unmodified == t.unmodified)) do throw .unsupported
+    -- Hypothetical arguments are paired with ordering expressions.
+    -- An unknown direct literal acquires the type of its corresponding key.
+    for ((a,t),(expr,key)) in (args.zip sortTypes).zip (call.args.zip call.sort) do
+      match a.base with
+      | some v =>
+        if v.unmodified == t.unmodified || (v.isString && t.isString) then continue
+        if n == 1 && v.numericRank.isSome && t == .text && (key matches .column ..) then throw .wrongType
+        throw .unsupported
+      | none =>
+        if expr == .null then continue
+        let .literal (.text s) := expr | throw .unsupported
+        match LiteralInput.classify t.unmodified s with
+        | .accepted => pure ()
+        | .refused "22P02" => if n == 1 then throw .invalidText else throw .unsupported
+        | _ => throw .unsupported
     let result := if ["rank","dense_rank"].contains call.name then ScalarType.int64 else .doublePrecision
     return mk result false none
   if call.name == "count" then
@@ -155,6 +228,15 @@ def decoratedResult (call : Invocation) (types : List ExprType) (ds : List Colla
     unless call.sort.all call.args.contains && (args.zip ds).all (fun (a,c) =>
       let t := a.base.getD .text
       comparable true t t (t.collationResult c)) do throw .unsupported
+  if ["covar_pop","covar_samp","corr"].contains call.name then
+    unless n == 2 && args.all (fun a => a.base.any (implicitCast · .doublePrecision)) do throw .unsupported
+    return mk .doublePrecision true none
+  if extraAggregate call.name && call.name.startsWith "json" then
+    unless n == 2 && args.all (fun a => a.base.isSome) do throw .unsupported
+    let some targets := args.mapM ScalarInput.base | throw .unsupported
+    let result := if call.name.startsWith "jsonb_" then ScalarType.jsonb else .json
+    let some coll := calcColl targets result | throw .unsupported
+    return mk result true coll
   if call.name == "string_agg" then
     unless n == 2 do throw .unsupported
     let ty ← if args.all (acceptsInput · .text) then pure ScalarType.text
@@ -164,18 +246,54 @@ def decoratedResult (call : Invocation) (types : List ExprType) (ds : List Colla
   let [a] := args | throw .unsupported
   let some ty := a.base | throw .unsupported
   let some c := ds.head? | throw .unsupported
+  if call.name == "any_value" then
+    if [.catalogAtom .anyarray, .catalogAtom .voidResult].contains ty then throw .unsupported
+    return mk ty.unmodified true (ty.collationResult c).identity
+  if call.name == "range_agg" || call.name == "range_intersect_agg" then
+    let some r := ty.singleRange? | throw .unsupported
+    let some (_,multi) := stockRanges.find? (fun pair => r == .catalogAtom pair.1) | throw .unsupported
+    return mk (if call.name == "range_agg" then .catalogAtom multi else ty) true none
+  -- All six dispersion aggregates have the same six pg_proc argument
+  -- OIDs. Even a non-null input can give a NULL sample statistic.
+  if statistical call.name then
+    match ty with
+    | .smallInt | .int32 | .int64 | .numeric _ | .negativeScaleNumeric .. =>
+      return mk (.numeric []) true none
+    | .real | .doublePrecision => return mk .doublePrecision true none
+    | _ => throw .unsupported
+  if call.name == "json_agg" || call.name == "jsonb_agg" then
+    return mk (if call.name == "json_agg" then .json else .jsonb) true none
   if call.name == "array_agg" then
-    let out := ty.unmodified.asArray
+    -- The vector types already match array_agg(anyarray). pg_node_tree
+    -- has no array companion and cannot instantiate either overload.
+    if ty == .catalogAtom .nodeTree then throw .unsupported
+    let out := match ty with
+      | .catalogAtom .int2vector | .catalogAtom .oidvector => ty
+      | _ => ty.unmodified.asArray
     return mk out true (out.collationResult c).identity
   let some fn := ([AggregateFn.count,.avg,.sum,.min,.max] : List AggregateFn).find? (fun fn => name fn == call.name) | throw .unsupported
   let some result := signature fn ty | throw .unsupported
   unless comparable call.distinct ty result c do throw .unsupported
   return mk result (fn != .count) (result.collationResult c).identity
 
+/-- A scalar consumer of a complete aggregate result keeps the aggregate
+scope at its input. A literal pretty-print flag cannot introduce references. -/
+def arrayJsonInput : Advanced.Expr → Option Advanced.Expr
+  | .call path [arg] | .call path [arg,.literal (.bool _)] =>
+    if builtinName path == some "array_to_json" then some arg else none
+  | _ => none
+
+def decoratedExpr (e : Advanced.Expr) : Bool :=
+  (invocation e).isSome || ((arrayJsonInput e).bind invocation).isSome ||
+    match e with
+    | .concat l r => (invocation l).isSome || (invocation r).isSome
+    | _ => false
+
 def directExpr : Advanced.Expr → Bool
   | .countAll | .aggregate .. | .filteredAggregate .. => true
-  | .binary op l r => arithmetic op && (directExpr l || directExpr r)
-  | e => (invocation e).isSome
+  | .binary op l r => numericOperation op && (directExpr l || directExpr r)
+  | .least [l,r] | .greatest [l,r] => directExpr l || directExpr r
+  | e => decoratedExpr e
 
 def direct : Advanced.SelectItem → Bool
   | .expression e _ => directExpr e
@@ -184,7 +302,7 @@ def direct : Advanced.SelectItem → Bool
 def decoratedQuery (q : Advanced.Query) : Bool :=
   let decorated : Advanced.Expr → Bool := fun e => match e with
     | .filteredAggregate a _ => (invocation a).isSome
-    | _ => (invocation e).isSome
+    | _ => decoratedExpr e
   match q.body with
   | .select s => s.groupBy.any (fun e => e matches .pgScalar (.grouping ..) _) ||
       s.items.any (fun i => match i with | .expression e _ => decorated e | _ => false)
@@ -205,6 +323,24 @@ def resultType (fn : AggregateFn) (base : ScalarType) (c : CollationDerivation) 
   ⟨name fn, ⟨base, fn != .count⟩, if base.collatable then c.identity else none⟩
 
 def countColumn : OutputColumn := ⟨"count", ⟨.int64, false⟩, none⟩
+
+/-- Bound scalar operands of LEAST and GREATEST paired with a grouped
+value. Duration and time declarations can carry typmods. MIN and MAX
+report the unmodified output type, and MIN(varchar) selects MIN(text). -/
+def extremumParameter : ScalarType → Bool
+  | .text | .varchar _ | .date | .time _ | .timeTZ _ | .timestamp _
+  | .timestampTZ _ | .interval _ | .intervalRange .. => true
+  | _ => false
+
+/-- The common-type judgment below selects the result in written order.
+Admit the same underlying type and the implicit binary text/varchar pair
+only. Reject mixed or nondefault collations. -/
+def sameExtremum (a b : OutputColumn) : Bool :=
+  let x := a.type.base.unmodified
+  let y := b.type.base.unmodified
+  extremumParameter x && extremumParameter y &&
+  (x == y || (x.isString && y.isString && implicitCast x y && implicitCast y x)) &&
+  a.collation == x.defaultCollation && b.collation == a.collation
 
 /-- Direct arguments of an ordered-set aggregate may depend on grouping columns.
 The expression checker still resolves each variable in the complete source scope. -/
@@ -229,7 +365,8 @@ inductive BareValid (profile : Profile) (catalog : Catalog) (params : SelectCont
         (argumentScope scope keys call) call.args types ds)
       (sorting : ExprListValidCore (QueryValid profile catalog params) params [] scope call.sort st vs)
       (sortCollations : ExprCollationListValidCore (QueryValid profile catalog params) profile params [] scope call.sort st cs)
-      (resolution : decoratedResult call (types ++ st) (ds ++ cs) = .ok col) :
+      (resolution : decoratedResult call (types ++ st) (ds ++ cs) = .ok col)
+      (pairs : hypotheticalCollations call ds cs = true) :
       BareValid profile catalog params scope keys e col (us ++ vs)
   | star : BareValid profile catalog params scope keys .countAll countColumn []
   | arg (typed : ExprValidCore (QueryValid profile catalog params) params [] scope arg t uses)
@@ -245,20 +382,56 @@ inductive ValueValid (profile : Profile) (catalog : Catalog) (params : SelectCon
       (filter : PredicateValidCore (QueryValid profile catalog params) profile params [] scope (some f) filterUses) :
       ValueValid profile catalog params scope keys (.filteredAggregate e f) c (uses ++ filterUses)
 
+  | arrayJson (wrapper : arrayJsonInput e = some expr)
+      (input : BareValid profile catalog params scope keys expr a uses)
+      (array : a.type.base.isArray = true) :
+      ValueValid profile catalog params scope keys e ⟨"array_to_json",⟨.json,true⟩,none⟩ uses
+  | constantRow (typing : ExprValidCore NoSubqueries params [] .empty (.row fields) (some t) uses)
+      (collation : ExprCollationValidCore NoSubqueries profile params [] .empty (.row fields) (some t) d) :
+      ValueValid profile catalog params scope keys (.row fields) ⟨"row",t,none⟩ uses
+  | arrayConcat (left : ValueValid profile catalog params scope keys l a us)
+      (right : ValueValid profile catalog params scope keys r b vs)
+      (signature : arrayConcatSignature (.known a.type) (.known b.type) = some selected)
+      (ordinary : selected.output.collatable = false) :
+      ValueValid profile catalog params scope keys (.concat l r)
+        ⟨"?column?",⟨selected.output,selected.operator.nullable a.type.nullable b.type.nullable⟩,none⟩ (us ++ vs)
   | constant (leaf : scalarLeaf e = true)
       (typing : ExprValidCore NoSubqueries params [] .empty e (some t) uses)
       (numeric : t.base.numericRank.isSome = true) :
       ValueValid profile catalog params scope keys e ⟨(outputLabel e).2,t,none⟩ uses
-  | arithmeticExpr (operation : arithmetic op = true)
+  | boundParameter (typing : ExprValidCore NoSubqueries params [] .empty (.parameter p) (some t) uses)
+      (collation : ExprCollationValidCore NoSubqueries profile params [] .empty (.parameter p) (some t) d)
+      (supported : extremumParameter t.base = true) :
+      ValueValid profile catalog params scope keys (.parameter p)
+        ⟨(outputLabel (.parameter p)).2,t,projectedCollation (.parameter p) (some t) d⟩ uses
+  | sameLeast (left : ValueValid profile catalog params scope keys l a us)
+      (right : ValueValid profile catalog params scope keys r b vs)
+      (same : sameExtremum a b = true)
+      (signature : extremumSignature [.known a.type,.known b.type] = some t) :
+      ValueValid profile catalog params scope keys (.least [l,r]) ⟨"least",t,a.collation⟩ (us ++ vs)
+  | sameGreatest (left : ValueValid profile catalog params scope keys l a us)
+      (right : ValueValid profile catalog params scope keys r b vs)
+      (same : sameExtremum a b = true)
+      (signature : extremumSignature [.known a.type,.known b.type] = some t) :
+      ValueValid profile catalog params scope keys (.greatest [l,r]) ⟨"greatest",t,a.collation⟩ (us ++ vs)
+  | leastExpr (left : ValueValid profile catalog params scope keys l a us)
+      (right : ValueValid profile catalog params scope keys r b vs)
+      (numeric : a.type.base.numericRank.isSome && b.type.base.numericRank.isSome)
+      (signature : extremumSignature [.known a.type,.known b.type] = some t) :
+      ValueValid profile catalog params scope keys (.least [l,r]) ⟨"least",t,none⟩ (us ++ vs)
+  | greatestExpr (left : ValueValid profile catalog params scope keys l a us)
+      (right : ValueValid profile catalog params scope keys r b vs)
+      (numeric : a.type.base.numericRank.isSome && b.type.base.numericRank.isSome)
+      (signature : extremumSignature [.known a.type,.known b.type] = some t) :
+      ValueValid profile catalog params scope keys (.greatest [l,r]) ⟨"greatest",t,none⟩ (us ++ vs)
+  | numericExpr (operation : numericOperation op = true)
       (left : ValueValid profile catalog params scope keys l a us)
       (right : ValueValid profile catalog params scope keys r b vs)
       (numeric : a.type.base.numericRank.isSome && b.type.base.numericRank.isSome)
       (result : binarySignature op (some a.type) (some b.type) = some (some t)) :
       ValueValid profile catalog params scope keys (.binary op l r) ⟨"?column?",t,none⟩ (us ++ vs)
 
-/-- An input column wins over a conflicting SELECT label in GROUP BY. Exact
-column spellings suffice for this rule; aliases and positional keys require
-separate analysis when input name lookup fails. -/
+/-- The resolved input columns carry their exact types and collations. -/
 inductive GroupKeys (profile : Profile) (catalog : Catalog) (params : SelectContract.ParameterEnv)
     (scope : SelectContract.Scope) : List Advanced.Expr → List WindowColumn → Prop where
   | nil : GroupKeys profile catalog params scope [] []
@@ -334,6 +507,10 @@ def numericComparison (op : BinOp) : Bool := [.eq,.ne,.lt,.le,.gt,.ge].contains 
 inductive Having (profile : Profile) (catalog : Catalog) (params : SelectContract.ParameterEnv)
     (scope : SelectContract.Scope) (keys : List WindowColumn) : Option Advanced.Expr → List Parameter → Prop where
   | absent : Having profile catalog params scope keys none []
+  | boolean : Having profile catalog params scope keys (some (.literal (.bool b))) []
+  | booleanInput (admitted : LiteralInput.boolean raw = true) :
+      Having profile catalog params scope keys (some (.literal (.text raw))) []
+  | nullTest : Having profile catalog params scope keys (some .null) []
   | comparison (opSupported : numericComparison op)
       (l : NumericOperand profile catalog params scope keys left us)
       (r : NumericOperand profile catalog params scope keys right vs) :
@@ -349,7 +526,8 @@ mutual
     | plain (wellFormed : WellFormedEnvironment catalog params) (collations : CollationEnvironment profile catalog)
         (supported : SupportedEnvironment catalog params) (hasGrouping : items.any direct = true ∨ groups ≠ [])
         (source : Input profile catalog params src scope sourceUses)
-        (expanded : groupingShape groups = some shape)
+        (expanded : groupingShape groups = some written)
+        (resolved : resolvedShape scope items written = shape)
         (grouping : GroupKeys profile catalog params scope shape.keys keys)
         (columns : ItemsValid profile catalog params scope keys items out itemUses)
         (predicate : CorrelatedContract.Condition profile catalog params [scope] whereClause condUses)

@@ -13,7 +13,7 @@ describes the SELECT, mutation, table DDL, transaction, utility and embedded
 language rules, their native checks, and the remaining typed coverage. The typed parser accepts all 276 statements in the [pinned application syntax cohort](docs/corpus/typed-coverage-v0.37/README.md).
 The public CLI selects a statement-specific profile with `--assurance contract`. PostgreSQL 16.15 described 270 of those inputs. SQLean certified 268 matching output descriptors and identified both Q15 view errors. The frozen replay also records one positive certificate for every executable statement family.
 
-The full-source replay also produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The replay records canonical raw-tree comparisons and per-statement static outcomes. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
+The [production-pair replay](docs/postgresql-16-typed-coverage.md#production-pairs) checks 18,429 generated inputs across the six PostgreSQL parser modes. The public parser handles all 16,453 native successes. With the stated fresh catalog, stock types and empty PL/pgSQL environment, all 16,450 nonempty inputs receive static decisions. Three scripts are empty. A [separate replay](docs/corpus/typed-coverage-v0.37/2026-12-16-witnesses/fresh-static-replay.json) gives static decisions for every nonempty success among 12,413 distinct raw-action inputs and 2,512 production witnesses in those contexts. The full-source replay produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The initial catalog decides all 37,385 of those statements, with 9,568 positive judgments and 27,817 rejections. The [body replay](docs/corpus/typed-coverage-v0.37/2026-12-16-witnesses/README.md) separates registration, first use and conditional judgments for 90 SQL and 56 PL/pgSQL bodies. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
 
 The full PostgreSQL target is pinned to **16.15**, commit
 `f0595c3d839debdb140903621c1b44a4f4d86256`. A separate
@@ -30,7 +30,9 @@ and assignments have their own fragment derivations. The report explicitly keeps
 PostgreSQL's C semantic actions and static SQL validity unchecked. Full grammar
 data does not expand the typed AST or certify every PostgreSQL statement.
 
-Use `sqlean --postgres-typed` to inspect a typed script. Each top-level statement has its UTF-8 byte span, structured AST, canonical SQL and the same static report as `--assurance contract`. Pass a schema with `--schema`. For a script whose catalog changes, supply a `statementContexts` array with one schema snapshot per statement. The report identifies whether it used per-statement snapshots or a shared snapshot. The five fragment modes expose typed type names, expressions and assignment paths. [Script and fragment API](docs/postgresql-16-typed-coverage.md#typed-scripts-and-fragments)
+The [PostgreSQL 16.15 definition replay](docs/postgresql-16-typed-coverage.md#sql-and-plpgsql-definitions) compares all 434 SQL declarations, 505 PL/pgSQL declarations and 82 anonymous PL/pgSQL blocks in the pinned sources. It checks creation or inline compilation separately from invocation. The full language and arbitrary catalog states remain open.
+
+Use `sqlean --postgres-typed` to inspect a typed script. Each top-level statement has its UTF-8 byte span, structured AST, canonical SQL and a static result. For a named PL/pgSQL routine without a creation catalog, the script reports creation as unsupported and includes the body check separately. The direct `--assurance contract` command checks the body in that case. [Creation and invocation](docs/routine-body-contract.md) describes the required snapshots. Pass a schema with `--schema`. For a script whose catalog changes, supply a `statementContexts` array with one schema snapshot per statement. The report identifies whether it used per-statement snapshots or a shared snapshot. The five fragment modes expose typed type names, expressions and assignment paths. [Script and fragment API](docs/postgresql-16-typed-coverage.md#typed-scripts-and-fragments)
 
 At the preceding checkpoint, the [v0.36 VALUES increment](docs/values-query-contract-v0.36.md) adds
 VALUES query bodies and PostgreSQL 16 anonymous derived sources to independent
@@ -188,9 +190,11 @@ accepted 246 of 276 statements, including TPC-H Q22.
 The [v0.21 interval qualifier increment](docs/interval-fields-contract-v0.21.md)
 adds all 13 field/range forms, including `YEAR TO MONTH` and
 `DAY TO SECOND(p)`, to literals, casts, array types and catalog declarations.
-Fifty synthetic queries and 50 unchanged source queries receive full static
-and rendering certificates. Exact field masks and precision survive output
-metadata; PostgreSQL parameter declarations erase them until an explicit cast.
+Fifty synthetic and 42 unchanged source queries receive full static and
+rendering certificates. Eight further unchanged sources roundtrip and fail
+interval input conversion with `22007` during PostgreSQL analysis.
+Exact field masks and precision survive in output metadata. PostgreSQL
+parameter declarations erase them until an explicit cast.
 Rendering preserves the different interpretations of unknown strings, typed
 TEXT and interval arrays. Precision above six remains an explicit coverage
 gap because PostgreSQL warns and clamps it.
@@ -201,8 +205,8 @@ The [v0.20 EXTRACT increment](docs/extract-contract-v0.20.md)
 adds temporal field extraction with all six PostgreSQL declarations and exact
 NUMERIC results. Fifty synthetic queries and 50 unchanged PostgreSQL source
 queries receive full static and rendering certificates. Nullable results
-account for infinite dates/timestamps; unsupported field units and literal
-conversion remain runtime obligations. Decoded field strings retain their
+account for infinite dates/timestamps. Explicit temporal literal casts are
+checked at analysis. Field units still require evaluation. Decoded field strings retain their
 contents through canonical rendering.
 Native checks cover 112 value/type observations, 112 SQL NULL observations,
 130 exact result descriptors and 18 expected errors. The updated
@@ -227,7 +231,7 @@ and separate NULL rules for their three native declarations. All 50 synthetic
 queries and 50 unchanged source queries receive full static and rendering
 certificates. Native checks cover 100 value/type observations, 100 SQL NULL
 observations, 112 prepared result descriptors and 14 expected runtime errors.
-Array dimensions and input conversion remain runtime obligations.
+Concatenation of incompatible array dimensions can still fail at runtime.
 
 The [v0.17 JSONB containment increment](docs/json-containment-contract-v0.17.md)
 adds `@>` and `<@` with exact JSONB signatures, unknown-input disambiguation
@@ -640,9 +644,17 @@ The current independent profile has the following explicit boundary:
   because array types do not track member nullability or cardinality.
 - Explicit PostgreSQL scalar tables govern arithmetic, casts, comparisons,
   LIKE, IN and BETWEEN. JSON lacks comparison operators while JSONB admits
-  them. Successful conversion and evaluation of actual values remain runtime
-  obligations. The closed function inventory and CASE/COALESCE/NULLIF/
+  them. The closed function inventory and CASE/COALESCE/NULLIF/
   GREATEST/LEAST rules are documented in the v0.4 increment.
+- An [ordinary cast of an unknown string](SQLean/SelectContract/LiteralInput.lean)
+  must satisfy the [modeled input rules](docs/extended-types-contract-v0.3.md#current-profile-and-unknown-string-input)
+  during analysis. For example, `'x'::int`
+  fails with `postgresql.22P02`, including inside a discarded EXISTS projection.
+  The explicit TEXT value in `'x'::text::int` defers conversion to evaluation.
+  Unrepresented spellings return `unsupported` with code `literal_input`.
+  [Set operations](docs/set-operations-contract-v0.30.md) apply the same
+  check after choosing each column's common type. Other implicit coercions
+  and runtime values still have separate obligations.
 - A bare NULL has unknown type until context supplies one. A matching concrete
   operand can supply that context; NULL cannot reconcile two incompatible types.
   All-NULL comparisons use TEXT, and a projected unconstrained NULL becomes

@@ -1,0 +1,508 @@
+{
+  "createTable": {
+    "catalogInputs": 2638,
+    "dispositions": {
+      "certifiedNativeValid": 840,
+      "matchingNativeRejection": 1509,
+      "unsupportedNativeInvalid": 104,
+      "unsupportedNativeValid": 185
+    },
+    "generatedIntegerExpressions": {
+      "checkedRefusals": 16,
+      "comparedCatalogs": 36
+    },
+    "preservedDecisions": 2294,
+    "scenario": "fresh ddl schema, ddl/pg_catalog search path, no fixture setup, rollback after each input"
+  },
+  "grammarSha256": "e110a618f5d88e0b0bf871d0181143f675a9ec63af6d6ed31e2d6ba9b4d01324",
+  "incidence": {
+    "augmented": {
+      "adjacentPositiveControls": 6,
+      "nativeAcceptedTypedProductions": 3273,
+      "nativeRejectedProductions": {
+        "1206": {
+          "actionLine": 8845,
+          "example": "negative-1206",
+          "reason": "first statement raises ERROR",
+          "sqlstate": "42601"
+        },
+        "157": {
+          "actionLine": 1194,
+          "example": "negative-157",
+          "reason": "first statement raises ERROR",
+          "sqlstate": "0A000"
+        },
+        "1738": {
+          "actionLine": 12963,
+          "example": "negative-1738",
+          "reason": "first statement raises ERROR",
+          "sqlstate": "42601"
+        },
+        "2015": {
+          "actionLine": 14798,
+          "example": "negative-2015",
+          "reason": "first statement raises ERROR",
+          "sqlstate": "0A000"
+        },
+        "213": {
+          "actionLine": 1690,
+          "example": "negative-213",
+          "reason": "first statement raises ERROR",
+          "sqlstate": "0A000"
+        },
+        "2186": {
+          "actionLine": 15993,
+          "example": "negative-2186",
+          "onlyParentProduction": 1998,
+          "parentActionLine": 14624,
+          "reason": "NIL row has zero cells; OVERLAPS checks both arities",
+          "sqlstate": "42601"
+        },
+        "53": {
+          "example": "negative-819",
+          "reason": "the only child alternative raises ERROR",
+          "requiresProduction": 819,
+          "sqlstate": "0A000"
+        },
+        "540": {
+          "actionLine": 4220,
+          "example": "negative-540",
+          "reason": "first statement raises ERROR",
+          "sqlstate": "0A000"
+        },
+        "665": {
+          "actionLine": 5031,
+          "example": "negative-665",
+          "reason": "first statement raises ERROR",
+          "sqlstate": "0A000"
+        },
+        "819": {
+          "actionLine": 6100,
+          "example": "negative-819",
+          "reason": "first statement raises ERROR",
+          "sqlstate": "0A000"
+        }
+      },
+      "vendoredAdditionalProductions": 67
+    },
+    "productionCounts": {
+      "grammar": 3283,
+      "nativeAcceptedTyped": 3200,
+      "nativeRejectedByAction": 156,
+      "nativeRejectedTyped": 144
+    },
+    "sourceProductions": 3284,
+    "sourceReachableProductions": 3283,
+    "tokenOnlyProduction": {
+      "follow": [
+        "$end",
+        "'('",
+        "'+'",
+        "'-'",
+        "';'",
+        "ADMIN",
+        "BINARY",
+        "CASCADE",
+        "CONNECTION",
+        "CSV",
+        "DELIMITER",
+        "ENCODING",
+        "ENCRYPTED",
+        "ESCAPE",
+        "FCONST",
+        "FORCE",
+        "FREEZE",
+        "FROM",
+        "HEADER_P",
+        "ICONST",
+        "IDENT",
+        "INHERIT",
+        "IN_P",
+        "LOCATION",
+        "NULL_P",
+        "OWNER",
+        "PASSWORD",
+        "QUOTE",
+        "ROLE",
+        "SCHEMA",
+        "SYSID",
+        "TABLESPACE",
+        "TEMPLATE",
+        "UNENCRYPTED",
+        "USER",
+        "VALID",
+        "VERSION_P",
+        "WHERE"
+      ],
+      "id": 148,
+      "lhs": "opt_with",
+      "required_source_lookahead": [
+        "ORDINALITY",
+        "TIME"
+      ],
+      "rhs": [
+        "WITH_LA"
+      ]
+    },
+    "witnessCount": 2581
+  },
+  "parserSha256": "830e91e022fb1fcf80fb4d763eecfba3a529ddd51788e4f809569aae0f146a26",
+  "plpgsql": {
+    "bodyVsRegistration": {
+      "invalid/invalid": 5,
+      "invalid/unsupported": 68,
+      "invalid/valid": 39,
+      "unsupported/invalid": 4,
+      "unsupported/unsupported": 164,
+      "unsupported/valid": 74,
+      "valid/invalid": 1,
+      "valid/unsupported": 62,
+      "valid/valid": 88
+    },
+    "canonicalSqlstates": {
+      "compileInline": {
+        "00000": 74,
+        "42704": 7,
+        "42804": 1
+      },
+      "create": {
+        "00000": 437,
+        "3F000": 5,
+        "42601": 11,
+        "42704": 43,
+        "42804": 2,
+        "42P01": 4,
+        "42P13": 3
+      }
+    },
+    "differences": [],
+    "emptyInlineAndNativeCompilation": {
+      "invalid/00000": 23,
+      "invalid/42804": 1,
+      "unsupported/00000": 33,
+      "unsupported/42704": 7,
+      "valid/00000": 18
+    },
+    "registrationCounts": {
+      "canonical/invalid": 10,
+      "canonical/unsupported": 294,
+      "canonical/valid": 201,
+      "source/invalid": 10,
+      "source/unsupported": 294,
+      "source/valid": 201
+    },
+    "sourceSqlstates": {
+      "compileInline": {
+        "00000": 74,
+        "42704": 7,
+        "42804": 1
+      },
+      "create": {
+        "00000": 437,
+        "3F000": 5,
+        "42601": 11,
+        "42704": 43,
+        "42804": 2,
+        "42P01": 4,
+        "42P13": 3
+      }
+    },
+    "unsupportedCreationReasons": {
+      "Additional evidence is required for argument modes": 16,
+      "Additional evidence is required for array type": 1,
+      "Additional evidence is required for built-in routine body": 191,
+      "Additional evidence is required for column-referenced signature": 2,
+      "Additional evidence is required for float4 planner estimate": 3,
+      "Additional evidence is required for routine configuration or support": 4,
+      "Additional evidence is required for table result": 9,
+      "Additional evidence is required for type lookup": 68
+    }
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "productionPairs": {
+    "contextualInputs": 228,
+    "inputs": 18429,
+    "nativeAcceptedCanonical": 16453,
+    "nativeAcceptedEdges": 19531,
+    "observedEdges": 20892,
+    "observedInTargetContext": 20889,
+    "targetEdges": 24266
+  },
+  "rawActions": {
+    "distinct_inputs": 12844,
+    "outcomes": {
+      "native-accepted/typed-ast": 12547,
+      "native-rejected/typed-ast": 186,
+      "native-rejected/typed-rejected": 245
+    },
+    "positive_contract_disagreements": [],
+    "source_canonical_sqlstate_differences": {},
+    "statement_inputs": 12978,
+    "unmatched_contract_rejections": [],
+    "unrepresented_native_rejection_stages": {
+      "context-free": 1,
+      "lexer": 2,
+      "raw-action": 242
+    }
+  },
+  "reportsSha256": {
+    "create-table-vendored-contracts.json": "68e5960f1468c5806483d8039545d9a4ba4814112344d1a5ec0a50d91d45839f",
+    "native-raw-actions.json": "2b2da3acb5ab244f77033d68f50daa154d22107e52c8637a861edb6d7dc92cde",
+    "plpgsql-source-bodies.json": "275d71ea4b88ea222c46507496305c0beb6c7409905383a88663764705ffdf34",
+    "postgresql-vendored-statements.json": "52c93328d1e3f5446f3304c838f6ca4312c94406465de6a40cef39681af8672d",
+    "production-pairs.json": "b1b4d3cb84de81ba0035e6811694a4257c41cf1084c9b8be284ae6d9ce17d681",
+    "select-literal-inputs.json": "7857dc9b7e3b9097dc01d04f19b17a464787b777ecf63b57812574beb46d9eef",
+    "sql-source-bodies.json": "fba3c0ee51c79378a4b70ed3d04e52abafc90ea80aed43a1159016c36a8b9499",
+    "typed-production-incidence.json": "87ca9ff1409b717951ed93a1137207f0b0e51bace331645b41172c5c1f6d28ae",
+    "typed-script.json": "2736d95ab1198dab54ea654d6d5a873d6c749de79c326b8c2d32a749f012628a"
+  },
+  "selectLiteralInputs": {
+    "outcomes": {
+      "prepared/unsupported": 31,
+      "prepared/valid": 719,
+      "rejected/invalid": 91,
+      "rejected/unsupported": 130
+    },
+    "registrySha256": "65cbb693c75351c754fa358da8e4ca9e0404df42e6d45a2e15594b0e637e8e81"
+  },
+  "serverVersion": 160015,
+  "sql": {
+    "bodies": {
+      "declaration-only": 3,
+      "typed": 431
+    },
+    "canonicalSqlstates": {
+      "00000": 255,
+      "0A000": 2,
+      "22023": 4,
+      "3F000": 12,
+      "42601": 2,
+      "42704": 67,
+      "42883": 14,
+      "42P01": 39,
+      "42P02": 1,
+      "42P13": 38
+    },
+    "contractAndNativeCreate": {
+      "invalid/00000": 4,
+      "invalid/0A000": 1,
+      "invalid/42601": 2,
+      "invalid/42883": 1,
+      "invalid/42P01": 33,
+      "invalid/42P02": 1,
+      "invalid/42P13": 31,
+      "unsupported/00000": 116,
+      "unsupported/0A000": 1,
+      "unsupported/22023": 4,
+      "unsupported/3F000": 4,
+      "unsupported/42704": 67,
+      "unsupported/42883": 13,
+      "unsupported/42P01": 6,
+      "unsupported/42P13": 7,
+      "valid/00000": 135,
+      "valid/3F000": 8
+    },
+    "differences": [],
+    "emptyCatalogContracts": {
+      "invalid": 73,
+      "unsupported": 218,
+      "valid": 143
+    },
+    "sourceSqlstates": {
+      "00000": 255,
+      "0A000": 2,
+      "22023": 4,
+      "3F000": 12,
+      "42601": 2,
+      "42704": 67,
+      "42883": 14,
+      "42P01": 39,
+      "42P02": 1,
+      "42P13": 38
+    },
+    "staticComparison": "Each SQLean result uses its reported contract profile with the CLI's empty table catalog. Native CREATE also resolves the destination schema and uses the cluster's built-in system relations."
+  },
+  "typedScripts": {
+    "canonicalChanges": [],
+    "columnKeywordControls": 370,
+    "controls": 7,
+    "inventorySha256": "a3257255d318e89ed86a573f682f01cd87fa8512015e2993d7b87cb6c76a9e5a",
+    "lostTypedRefutations": [],
+    "native_accepted_typed_gaps": [],
+    "outcomes": {
+      "accepted/typed": 1252,
+      "rejected/grammar-rejected": 15,
+      "rejected/typed": 38
+    },
+    "rawReductionGaps": [],
+    "reductionAcceptanceControls": 17,
+    "reductionControls": 42,
+    "server_version_num": "160015",
+    "sha256": {
+      "driver": "2165ff8005b1622768a858c6e98f0ca33da12fd4bf0df6475cbea819a65ecb5a",
+      "postgres": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+      "production_witnesses": "ef37852443f6f4bf023e1950f1c37647a1253f8bf729e389ac278573ad8dd61f",
+      "sqlean": "830e91e022fb1fcf80fb4d763eecfba3a529ddd51788e4f809569aae0f146a26"
+    },
+    "source_canonical_static_checks": 152,
+    "staticRefutationGaps": [],
+    "witnesses": 1305
+  },
+  "wholeSource": {
+    "canonicalDifferences": 0,
+    "checkedRawRejectionContracts": 29,
+    "comparedCanonicalRawTrees": 37385,
+    "distinctSql": 37807,
+    "equalCanonicalRawTrees": 34147,
+    "fileCount": 286,
+    "nativeAcceptedEmptyCatalogContracts": {
+      "invalid": 12828,
+      "unsupported": 21138,
+      "valid": 3419
+    },
+    "outcomes": {
+      "accepted/typed": 37385,
+      "rejected/grammar-rejected": 393,
+      "rejected/typed": 29
+    },
+    "sqlOccurrences": 48845,
+    "treeEditCategories": {
+      "comma list and CROSS JOIN representation": 615,
+      "declaration option order": 652,
+      "declaration option presence": 70,
+      "embedded routine body text": 945,
+      "explicit ROW constructor": 12,
+      "explicit ascending order": 1700,
+      "expression or statement constructor": 13,
+      "field value": 80,
+      "list length": 14,
+      "negated predicate representation": 49,
+      "routine parameter mode": 17
+    },
+    "unclassifiedRawRejections": 0,
+    "unmatchedRawRejectionContracts": 0,
+    "unsupportedDiagnostics": {
+      "acl.state": 318,
+      "aggregate": 25,
+      "aggregate_item": 2,
+      "aggregate_query": 13,
+      "aggregate_representation": 21,
+      "aggregate_signature": 5,
+      "alter_object.state": 33,
+      "alter_system.catalog": 33,
+      "base_type.coverage": 32,
+      "call_environment": 314,
+      "callable_definition.coverage": 189,
+      "cast_type": 1162,
+      "collation_environment": 39,
+      "collation_version.state": 2,
+      "comment.catalog": 53,
+      "composite_field": 10,
+      "conversion.catalog": 48,
+      "copy.catalog": 225,
+      "create_collation.catalog": 47,
+      "create_text_search.catalog": 42,
+      "cursor_environment": 283,
+      "cycle_mark": 2,
+      "database.inventory": 21,
+      "ddl_shape": 2918,
+      "default_privileges.catalog": 27,
+      "domain.catalog": 55,
+      "environment_type": 108,
+      "event_trigger.catalog": 32,
+      "execute_into.coverage": 13,
+      "explain.creation_namespace": 5,
+      "extended_privilege.catalog": 125,
+      "extension.catalog": 101,
+      "foreign.catalog": 268,
+      "foreign_table.catalog": 135,
+      "function_signature": 2820,
+      "generate_series_overload": 1,
+      "geometric_input": 5,
+      "group_by": 158,
+      "group_key_binding": 2,
+      "guc.catalog": 1,
+      "guc_catalog": 659,
+      "guc_name": 118,
+      "handler.catalog": 16,
+      "having": 1,
+      "index_definition.context": 212,
+      "index_environment": 489,
+      "index_maintenance.state": 128,
+      "language_routine.catalog": 88,
+      "lateral_source": 44,
+      "literal_input": 171,
+      "load.session": 6,
+      "maintenance.catalog": 325,
+      "maintenance.option_argument": 4,
+      "materialization.catalog": 194,
+      "mutation_target.coverage": 1,
+      "named_function_signature": 80,
+      "object_address.catalog": 105,
+      "object_drop.catalog": 853,
+      "object_owner.catalog": 82,
+      "operator_object.catalog": 56,
+      "operator_signature": 7,
+      "opfamily.catalog": 109,
+      "ownership.state": 34,
+      "pg_scalar_operands": 236,
+      "plpgsql.creation_catalog": 494,
+      "plpgsql_assignment_cast": 1,
+      "plpgsql_dynamic_sql": 12,
+      "plpgsql_expression": 1,
+      "plpgsql_local_type": 9,
+      "plpgsql_query_expression": 3,
+      "plpgsql_query_shape": 2,
+      "policy.catalog": 124,
+      "prepare_type": 4,
+      "query_materialization.coverage": 50,
+      "record_value": 70,
+      "recursive_body_with": 1,
+      "recursive_dependency": 2,
+      "relation_alter.catalog": 1151,
+      "relation_settings.catalog": 177,
+      "relation_source": 72,
+      "rename.catalog": 148,
+      "replication.catalog": 273,
+      "role.catalog": 740,
+      "routine.default_operand": 2,
+      "routine_drop.catalog": 83,
+      "routine_polymorphic_invocation": 86,
+      "routine_property": 10,
+      "routine_property.state": 25,
+      "routine_return": 2,
+      "routine_signature": 73,
+      "routine_utility_execution": 5,
+      "rule.catalog": 142,
+      "schema.environment": 158,
+      "schema_move.catalog": 34,
+      "security_label.catalog": 74,
+      "sequence.catalog": 97,
+      "set_returning_select": 13,
+      "statistics.catalog": 101,
+      "structured_type.coverage": 24,
+      "subquery": 4,
+      "subquery_correlation": 6,
+      "subscript_dimensions": 1,
+      "system_catalog_snapshot": 172,
+      "system_view_snapshot": 13,
+      "table_function_call": 40,
+      "table_function_descriptor": 1443,
+      "table_function_outer_scope": 2,
+      "tablespace.catalog": 19,
+      "textsearch.catalog": 31,
+      "transaction_control_environment": 47,
+      "trigger.catalog": 399,
+      "two_phase.inventory": 17,
+      "type_catalog_missing": 544,
+      "type_definition.catalog": 196,
+      "unknown_string_context": 25,
+      "whole_row_reference": 14,
+      "window.declarations": 150,
+      "window_query": 28,
+      "with_recursive_dependency": 5,
+      "xmltable_input": 8
+    }
+  }
+}

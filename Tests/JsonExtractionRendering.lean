@@ -52,7 +52,7 @@ private theorem json_index_valid :
   .jsonAccess (selected := ⟨[.json, .int32], .json⟩)
     (.parameter (binding := ⟨1, ⟨.json, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨2, ⟨.int, []⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.jsonAccess .field (numbered 1) (numbered 2))
     (some ⟨.json, true⟩) [.numbered 1, .numbered 2] := by
@@ -65,7 +65,7 @@ private theorem jsonb_text_valid :
   .jsonAccess (selected := ⟨[.jsonb, .text], .text⟩)
     (.parameter (binding := ⟨3, ⟨.jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨4, ⟨.varchar, [3]⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.jsonAccess .fieldText (numbered 3) (numbered 4))
     (some ⟨.text, true⟩) [.numbered 3, .numbered 4] := by
@@ -80,7 +80,7 @@ private theorem jsonb_path_valid :
   .jsonAccess (selected := ⟨[.jsonb, .array .text], .jsonb⟩)
     (.parameter (binding := ⟨3, ⟨.jsonb, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨5, ⟨.array .varchar, [3]⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.jsonAccess .path (numbered 3) (numbered 5))
     (some ⟨.jsonb, true⟩) [.numbered 3, .numbered 5] := by
@@ -93,7 +93,7 @@ private theorem json_path_text_valid :
   .jsonAccess (selected := ⟨[.json, .array .text], .text⟩)
     (.parameter (binding := ⟨1, ⟨.json, []⟩, false⟩) (by simp [params]) rfl rfl)
     (.parameter (binding := ⟨6, ⟨.array .text, []⟩, false⟩) (by simp [params]) rfl rfl)
-    (by decide)
+    (by decide) rfl
 
 example : ExprValid params Scope.empty (.jsonAccess .pathText (numbered 1) (numbered 6))
     (some ⟨.text, true⟩) [.numbered 1, .numbered 6] := by

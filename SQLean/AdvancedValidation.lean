@@ -27,7 +27,10 @@ private def checkPredicate (schema : Schema) (params : ParameterEnv) (scope : Sc
     (expr : Option Expr) : Except ValidationError Unit := do
   if let some expr := expr then
     let type ← inferExpr 1024 schema params [scope] false expr
-    requireCheck (type.isNone || (finalizeType type).base == .bool) "predicate must be boolean"
+    let accepted := match expr with
+      | .literal (.text raw) => SelectContract.LiteralInput.boolean raw
+      | _ => type.isNone || (finalizeType type).base == .bool
+    requireCheck accepted "predicate must be boolean"
 
 private def checkAssignments (schema : Schema) (params : ParameterEnv) (table : TableDef)
     (scope : Scope) (assignments : List Assignment) : Except ValidationError Unit := do
@@ -182,7 +185,8 @@ def checkStatementDetailed (catalog : Catalog) (params : ParameterEnv) (statemen
   | .mutationTree _ => invalid "Written mutations require a writable relation catalog"
   | .relationAlteration _ => invalid "Relation alterations require relation and dependency catalogs"
   | .writtenDomain _ | .typeDefinition _ => invalid "Type definitions require type and dependency catalogs"
-  | .routineDeclaration _ | .quotedRoutine .. | .doOptions _ => invalid "Routine declarations and anonymous execution require the procedural language catalog"
+  | .routineDeclaration _ | .quotedRoutine .. | .atomicRoutine .. | .doOptions _ => invalid "Routine declarations and anonymous execution require the procedural language catalog"
+  | .misplacedInto .. => invalid "INTO requires the leftmost SELECT of the outer query"
   | .selectInto .. | .materialization _ => invalid "Query-created relations require a materialization catalog"
   | .conversionDDL _ => invalid "Cast or transform DDL requires a catalog"
   | .extensionDDL _ => invalid "Extension DDL requires extension package and catalog metadata"

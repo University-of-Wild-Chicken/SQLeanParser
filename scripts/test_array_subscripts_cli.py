@@ -258,13 +258,20 @@ class ArraySubscriptCliTests(unittest.TestCase):
         with patch.object(checker, "assert_report") as reports, \
                 patch.object(checker, "replay", return_value={"sql": "SELECT CAST('{}' AS INTEGER[][1])"}) as replay, \
                 patch.object(checker, "invoke", return_value=result) as invoke:
-            self.assertEqual(checker.boundaries(), 18)
+            self.assertEqual(checker.boundaries(), 19)
             replay.assert_called_once_with("postgres", "SELECT '{1,2}'::INTEGER[][1]")
         self.assertEqual(len(invoke.call_args_list), 5)
         self.assertTrue(all(call.args[0][:2] == ["--render-assurance", "identity"]
                             for call in invoke.call_args_list))
-        self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 9)
-        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 2)
+        self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 10)
+        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 1)
+        limit, = [c for c in reports.call_args_list if c.kwargs.get("profile") ==
+                  "sqlean-pg16-supplied-expression-boundaries-v0.1"]
+        self.assertEqual(limit.args[0][-1], "SELECT (ARRAY[1])[1][1][1][1][1][1][1]")
+        self.assertEqual(limit.args[1:], ("invalid", "contract"))
+        fresh, = [c for c in reports.call_args_list if c.kwargs.get("profile") ==
+                  "sqlean-pg16-initial-scalar-boundaries-v0.1"]
+        self.assertEqual(fresh.args[1:], ("valid", "contract", (("jsonb", "jsonb", True),)))
         self.assertEqual(reports.call_args_list[-1].args[1:3], ("rejected", "checked"))
 
     def test_parse_boundary_cannot_pass_on_options_resources_or_success(self):

@@ -5,6 +5,7 @@ import json
 
 from check_advanced_cli import literal, question_parameters
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_pagination_cli import ROOT, replay, prepare_capture
@@ -152,6 +153,7 @@ def label_cases():
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "json_extraction")
     invalid = [
         "SELECT '{}' -> 'a'", "SELECT NULL -> 1", "SELECT NULL #> '{a}'",
         "SELECT NULL ->> NULL", "SELECT NULL #>> NULL",
@@ -160,9 +162,6 @@ def boundaries():
         "SELECT '{}'::JSONB -> 1::REAL", "SELECT '{}'::JSONB -> TRUE",
         "SELECT '{}'::JSON #> ARRAY[1]", "SELECT '{}'::JSONB #>> '{a}'::TEXT",
         "SELECT '{}'::JSON #> ARRAY['1'::JSON]", "SELECT '{}'::JSONB -> ARRAY['a']",
-    ]
-    unsupported = [
-        "SELECT unknown_function() #> '{a}'",
     ]
     promoted = [
         ("SELECT (SELECT '{}'::JSON) -> 'a'", (('?column?', 'json', True),)),
@@ -176,7 +175,7 @@ def boundaries():
         result = invoke(["--render-assurance", "identity", sql])
         assert result.returncode == 0 and json.loads(result.stdout)["status"] == "rendered", (sql, result.stdout)
     syntax = ["SELECT '{}'::JSON ->", "SELECT '{}'::JSON #>"]
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported), ("valid", valid)):
+    for status, queries in (("invalid", invalid), ("valid", valid)):
         for sql in queries:
             assert_report(["--assurance", "contract", sql], status, "contract")
     for sql in syntax:
@@ -185,7 +184,7 @@ def boundaries():
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), report
     assert_report(["--assurance", "checked", "SELECT '{}'::JSON -> 'a'"], "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(valid) + len(syntax) + len(operator_forms) + 1 + len(promoted)
+    return open_count + len(invalid) + len(valid) + len(syntax) + len(operator_forms) + 1 + len(promoted)
 
 
 def main():

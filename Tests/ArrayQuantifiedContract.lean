@@ -12,14 +12,18 @@ example : SelectContract.ExprValid [] .empty
     (.quantifiedComparison .eq .any (.literal (.int 1)) (.array [.literal (.int 2)]))
     (some ⟨.bool, true⟩) [] :=
   .quantifiedComparison (selected := ⟨[.int32, .int32], .bool⟩)
-    (.int (by decide)) (.array (.cons (.int (by decide)) .nil) rfl) rfl
+    (.int (by decide)) (.array (.cons (.int (by decide)) .nil) rfl rfl) rfl rfl
 
 /-- Unknown literal RHS input can acquire an array type from the operator. -/
-example : SelectContract.ExprValid [] .empty
-    (.quantifiedComparison .eq .some (.literal (.int 1)) (.literal (.text "{1,2}")))
+example (text : String) (input : SelectContract.LiteralInput.classify (.array .int32) text = .accepted) :
+    SelectContract.ExprValid [] .empty
+    (.quantifiedComparison .eq .some (.literal (.int 1)) (.literal (.text text)))
     (some ⟨.bool, true⟩) [] :=
   .quantifiedComparison (selected := ⟨[.int32, .int32], .bool⟩)
-    (.int (by decide)) .text rfl
+    (.int (by decide)) .text rfl (by
+      simp [SelectContract.comparisonLiteralInputs, SelectContract.commonLiteralInputs,
+        SelectContract.pgStringLiteral, SelectContract.ScalarType.asArray,
+        SelectContract.ScalarType.arrayElement, SelectContract.ScalarType.unmodified, input])
 
 /-- Concrete TEXT is not an unknown array literal. -/
 example : SelectContract.quantifiedComparisonSignature .eq

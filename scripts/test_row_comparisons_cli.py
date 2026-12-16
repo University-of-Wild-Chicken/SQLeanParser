@@ -336,22 +336,28 @@ class RowComparisonCliTests(unittest.TestCase):
     def test_parser_boundaries_require_structured_input_parse_errors(self):
         good = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
-        with patch.object(checker, "assert_report") as reports, \
+        diagnostic_report = {"diagnostic": {"code": "postgresql.22P02"}}
+        with patch.object(checker, "assert_report", return_value=diagnostic_report) as reports, \
                 patch.object(checker, "invoke", return_value=good) as invoke:
-            self.assertEqual(checker.boundaries(), 21)
+            self.assertEqual(checker.boundaries(), 22)
+        query = "SELECT (NULL::JSON[],1) = (NULL::JSON[],1)"
+        reports.assert_any_call(["--assurance", "contract", query], "valid", "contract",
+                                profile="sqlean-pg16-initial-call-contexts-v0.1")
+        self.assertTrue(any("--schema" in call.args[0] and query in call.args[0] and
+                            call.args[1] == "unsupported" for call in reports.call_args_list))
         self.assertEqual(len(invoke.call_args_list), 5)
         self.assertTrue(all(call.args[0][:2] == ["--render-assurance", "identity"]
                             for call in invoke.call_args_list))
-        self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 9)
-        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 5)
-        self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 1)
+        self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 10)
+        self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 1)
+        self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 6)
         for code, status, diagnostic in ((0, "rendered", "input.parse"),
                                          (1, "invalid", "resource.depth"),
                                          (3, "unsupported", "input.parse")):
             result = subprocess.CompletedProcess([], code, json.dumps({
                 "status": status, "diagnostic": {"code": diagnostic}}), "")
             with self.subTest(code=code, diagnostic=diagnostic), \
-                    patch.object(checker, "assert_report"), \
+                    patch.object(checker, "assert_report", return_value=diagnostic_report), \
                     patch.object(checker, "invoke", return_value=result), self.assertRaises(AssertionError):
                 checker.boundaries()
 

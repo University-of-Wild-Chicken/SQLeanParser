@@ -290,10 +290,11 @@ class QuantifiedSubqueriesCliTests(unittest.TestCase):
     def test_prepare_guards_do_not_claim_execution_or_planning_success(self):
         rows=checker.boundary_cases()
         self.assertEqual(len(rows),15)
-        self.assertEqual(Counter(row['status'] for row in rows),{'invalid':13,'unsupported':2})
+        self.assertEqual(Counter(row['status'] for row in rows),{'invalid':13,'valid': 2})
         self.assertEqual(Counter(row['prepare'] for row in rows),{'42601':4,'42883':8,'42P21':1,'00000':2})
         by_id={row['id']:row for row in rows}
-        self.assertEqual(by_id['correlated-child']['diagnostic'],'subquery_correlation')
+        self.assertIsNone(by_id['correlated-child']['diagnostic'])
+        self.assertEqual(by_id['correlated-child']['status'], 'valid')
         self.assertEqual(by_id['array-output-is-not-array-expression']['diagnostic'],'quantified_subquery_signature')
         for canonical,count in [(None,15),([row['sql'] for row in rows],30)]:
             script,expected=checker.shared.prepare_only_script(rows,canonical)
@@ -313,9 +314,12 @@ class QuantifiedSubqueriesCliTests(unittest.TestCase):
                 checker,'assert_report',return_value={'diagnostic':{'code':'wrong'}}):
             with self.assertRaises(AssertionError):checker.boundaries()
         expected={row['sql']:row for row in checker.boundary_cases()}
-        def report(args,status,tier):
+        def report(args,status,tier,*,profile):
             row=expected[args[-1]]
+            self.assertEqual(profile, "sqlean-pg16-query-scopes-v0.1" if row["id"] == "correlated-child" else None)
             self.assertEqual((status,tier),(row['status'],'contract'))
+            if status=='valid':
+                return {'outputColumns': [{'name':'?column?','type':'bool','nullable':True}]}
             return {'diagnostic':{'code':row['diagnostic']}}
         with patch.object(checker,'replay',side_effect=lambda mode,sql:{'sql':sql}),patch.object(
                 checker,'assert_report',side_effect=report) as valid:

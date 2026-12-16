@@ -95,4 +95,59 @@ def check (p : Profile) (t : Catalog) (ps : SelectContract.ParameterEnv) (q : Ad
   if order : ParameterOrder c.uses then return ⟨c.output,c.uses,env.wellFormed,env.supported,env.collations,c.valid,order⟩
   throw gap
 
+private def predicateMissing? (p : Profile) (outer inner : SelectContract.Scope)
+    (predicate : Option Advanced.Expr) (n : Nat) : Option (PLift (PredicateMissing outer inner predicate)) := do
+  match shape : predicate with
+  | some (.binary _ a b) =>
+    if missing : absentQualifier outer inner a then
+      return ⟨shape.symm ▸ PredicateMissing.left missing⟩
+    if bound : CorrelatedContract.scopedScalar [inner,outer] a then
+      let val ← (checkCompleteExpr n p [] (CorrelatedContract.overlay [inner,outer]) a).toOption
+      if missing : absentQualifier outer inner b then
+        return ⟨shape.symm ▸ PredicateMissing.right bound val.valid missing⟩
+    none
+  | _ => none
+
+private def comparisonError? (p : Profile) (t : Catalog) (f : Comparison)
+    (outer inner : SelectContract.Scope) (lhs : ExactType) (n : Nat) :
+    Option {code // ComparisonError p t f outer inner lhs code} := do
+  if failed : f.firstMissing outer inner then return ⟨_,.target failed⟩
+  match owner : f.enclosingAggregate? outer inner with
+  | some item =>
+    let ⟨_,_,checked⟩ ← (AggregateContract.checkItems p t [] outer [] n [item]).toOption
+    return ⟨_,.enclosing owner checked⟩
+  | none => pure ()
+  let ⟨_,_,projection⟩ ← (AggregateContract.checkItems p t [] inner [] n f.innerItems).toOption
+  if let some bad := predicateMissing? p outer inner f.innerWhere n then
+    return ⟨_,.condition projection bad.down⟩
+  let sub ← (derive p t [] n [outer] f.child).toOption
+  if wide : sub.output.length > 1 then return ⟨_,.width sub.valid wide⟩
+  match shape : sub.output with
+  | [rhs] =>
+    if typed : lhs.base.numericRank.isSome && rhs.type.base.numericRank.isSome then
+      if mixed : f.aggregates ≠ [] then return ⟨_,.grouping (shape ▸ sub.valid) typed mixed⟩
+    none
+  | _ => none
+
+def refute? (p : Profile) (t : Catalog) (q : Advanced.Query) (n : Nat) :
+    Option {code // Refuted p t q code} := do
+  guard (n > 0)
+  match shape : comparison? q with
+  | none => none
+  | some f =>
+    let .ok _ := RenderContract.inspectQuery q | none
+    let ⟨env⟩ ← (checkEnvironment p t []).toOption
+    let outer ← (checkSource n p t [] [] f.source).toOption
+    let fields ← (checkReturningIn n p t [] [] outer.scope f.columns).toOption
+    let ⟨_,_,aggs⟩ ← (AggregateContract.checkItems p t [] outer.scope [] n f.aggregates).toOption
+    let val ← (checkCompleteExpr n p [] outer.scope f.subject).toOption
+    match ty : val.type with
+    | none => none
+    | some lhs =>
+      let inner ← (checkSource n p t [] [] f.innerSource).toOption
+      let prior : BoundComparison p t f outer.scope inner.scope lhs :=
+        ⟨⟨_,outer.valid⟩,⟨_,_,fields.valid⟩,⟨_,_,aggs⟩,⟨_,ty ▸ val.valid⟩,⟨_,inner.valid⟩⟩
+      let err ← comparisonError? p t f outer.scope inner.scope lhs n
+      return ⟨err.val,⟨env.wellFormed,env.supported,env.collations,f,_,_,_,shape,prior,err.property⟩⟩
+
 end SQLean.NestedAggregateContract

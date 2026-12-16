@@ -103,10 +103,20 @@ def collationContractTests : IO Nat := do
     let profile := Profile.basicV32.withCollations collations
     let query ← expectOk id (Advanced.parseQuery sql)
     let status ← boundaryField record "expected_status"
+    let promoted := id == "collation-boundary-noncollatable-row"
+    if promoted then
+      SQLean.Tests.assert (status == "unsupported" && (← boundaryField record "diagnostic") == "record_value" &&
+        (← boundaryField record "postgres_prepare") == "42804") "changed original row collation boundary"
+    let boolean := id == "collation-boundary-unknown-boolean"
+    if boolean then
+      SQLean.Tests.assert (status == "unsupported" && (← boundaryField record "diagnostic") == "unknown_string_context" &&
+        (← boundaryField record "postgres_prepare") == "00000") "changed original Boolean collation boundary"
+    let status := if promoted then "invalid" else if boolean then "valid" else status
     match SelectContract.checkQuery profile catalog [] query with
     | .ok certificate =>
       SQLean.Tests.assert (status == "valid") s!"{id}: unexpected certificate"
-      let expected ← boundaryOutput record
+      let expected ← if boolean then pure [({name := "v", type := ⟨.bool, false⟩} : OutputColumn)]
+        else boundaryOutput record
       SQLean.Tests.assert (certificate.output == expected)
         s!"{id}: exact type, nullability and collation: {reprStr certificate.output}"
       have _preserved := RenderContract.translateParameters_valid certificate.valid
@@ -118,7 +128,8 @@ def collationContractTests : IO Nat := do
         SQLean.Tests.assert (checked.output == expected) s!"{id}: rendered metadata"
       accepted := accepted + 1
     | .error (.invalid diagnostic) =>
-      SQLean.Tests.assert (status == "invalid" && diagnostic.code == (← boundaryField record "diagnostic"))
+      let code ← if promoted then pure "collation_type" else boundaryField record "diagnostic"
+      SQLean.Tests.assert (status == "invalid" && diagnostic.code == code)
         s!"{id}: invalid diagnostic {reprStr diagnostic}"
     | .error (.unsupported diagnostic) =>
       SQLean.Tests.assert (status == "unsupported" && diagnostic.code == (← boundaryField record "diagnostic"))
@@ -126,8 +137,8 @@ def collationContractTests : IO Nat := do
     | .error (.inconclusive diagnostic) =>
       throw (IO.userError s!"{id}: unexpected resource boundary {reprStr diagnostic}")
     ids := id :: ids
-  SQLean.Tests.assert (decide ids.Nodup && accepted == 77)
-    "all 131 collation boundaries, including 77 exact certificates, must be replayed"
+  SQLean.Tests.assert (decide ids.Nodup && accepted == 78)
+    "all 131 collation boundaries, including 78 exact certificates, must be replayed"
   let expression ← expectOk "collation fuel" (Advanced.parseQuery "SELECT 'a' COLLATE \"C\"")
   match SelectContract.checkQuery .basicV32 [] [] expression 1 with
   | .error (.inconclusive _) => pure ()
@@ -159,7 +170,7 @@ def collationContractTests : IO Nat := do
   let diagnosticCases := [
     ("SELECT COUNT(*)", "aggregate"),
     ("SELECT SUM(1) FILTER (WHERE TRUE)", "aggregate"),
-    ("SELECT ROW(1)", "record_value")]
+    ("SELECT ROW(COUNT(*))", "aggregate")]
   for (sql, expectedCode) in diagnosticCases do
     let query ← expectOk sql (Advanced.parseQuery sql)
     let expr ← match query.body with

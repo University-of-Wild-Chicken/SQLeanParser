@@ -10,15 +10,15 @@ namespace SQLean.Tests
 example : SelectContract.ExprValid [] .empty
     (.subscript (.array [.literal (.int 7)]) [.index (.literal (.int 1))])
     (some ⟨.int32, true⟩) [] :=
-  .subscript (.array (.cons (.int (by decide)) .nil) rfl)
-    (.index (.int (by decide)) rfl .nil) (by decide) (by decide)
+  .subscript (.array (.cons (.int (by decide)) .nil) rfl rfl)
+    (.index (.int (by decide)) rfl rfl .nil) (by decide) (by decide)
 
 /-- Omitted slice endpoints need neither fabricated expressions nor uses. -/
 example : SelectContract.ExprValid [] .empty
     (.subscript (.array [.literal (.int 7)]) [.slice none none])
     (some ⟨.array .int32, true⟩) [] :=
-  .subscript (.array (.cons (.int (by decide)) .nil) rfl)
-    (.slice .absent .absent rfl rfl .nil) (by decide) (by decide)
+  .subscript (.array (.cons (.int (by decide)) .nil) rfl rfl)
+    (.slice .absent .absent rfl rfl rfl rfl .nil) (by decide) (by decide)
 
 example : SelectContract.subscriptBoundSignature (.known ⟨.numeric [6, 2], false⟩) = true := rfl
 example : SelectContract.subscriptBoundSignature (.known ⟨.text, false⟩) = false := rfl
@@ -117,11 +117,20 @@ def arraySubscriptContractTests : IO Nat := do
         s!"subscript preserved exact element modifiers: {sql}: {reprStr actual}"
       count := count + 1
   let bounds := ["NULL", "'2'", "1::SMALLINT", "1::INTEGER", "1::BIGINT", "1.5::NUMERIC(6,2)",
-    "1.5::REAL", "1.5::DOUBLE PRECISION", "-1", "0", "2147483648::BIGINT", "'bad'"]
+    "1.5::REAL", "1.5::DOUBLE PRECISION", "-1", "0", "2147483648::BIGINT", "'-2147483648'"]
   for bound in bounds do
     let sql := s!"SELECT (ARRAY[11,22,33])[{bound}] AS v"
     let actual ← subscriptOutput sql
     SQLean.Tests.assert (sameOutputTypes actual [{name := "v", type := ⟨.int32, true⟩}]) s!"subscript bound conversion: {sql}"
+    count := count + 1
+  for (bound, code) in [("'bad'", "22P02"), ("'bad':missing", "22P02"),
+      ("'1':'bad'", "22P02"), ("'2147483648':'bad'", "22003"), ("1]['bad'", "22P02")] do
+    let sql := s!"SELECT (ARRAY[11,22,33])[{bound}] AS v"
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    match SelectContract.checkQuery .basicV32 [] [] query with
+    | .error (.invalid d) =>
+      SQLean.Tests.assert (d.code == "postgresql." ++ code) s!"subscript input error: {sql}: {d.code}"
+    | _ => throw (IO.userError s!"expected invalid subscript input: {sql}")
     count := count + 1
   let shapes := [
     ("(ARRAY[1,2])[8]", false), ("(ARRAY[]::INTEGER[])[1]", false),

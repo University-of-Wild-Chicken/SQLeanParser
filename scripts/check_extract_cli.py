@@ -5,6 +5,7 @@ import json
 
 from check_advanced_cli import literal, question_parameters
 from check_array_types_cli import describe_script, validate_results, validity
+from initial_catalog_calls import check_open_calls
 from check_assurance_cli import assert_report, invoke
 from check_extended_types_cli import database_script
 from check_pagination_cli import ROOT, replay, prepare_capture
@@ -158,18 +159,18 @@ def reject_sqlite(case):
 
 
 def boundaries():
+    open_count = check_open_calls(assert_report, "extract")
     invalid = [
         f"SELECT EXTRACT(YEAR FROM {expression})" for expression in (
             "1", "1.0", "TRUE", "'2024-01-01'", "NULL", "'2024-01-01'::TEXT",
             "'{}'::JSONB", "ARRAY[1]", "ARRAY[]::DATE[]",
         )
     ]
-    unsupported = ["SELECT EXTRACT(YEAR FROM unknown_function())"]
     valid = ["SELECT EXTRACT(foo FROM DATE '2024-01-01')",
              "SELECT EXTRACT(HOUR FROM DATE '2024-01-01')",
              "SELECT EXTRACT('' FROM NULL::TIME)",
              "SELECT EXTRACT(YEAR FROM (SELECT DATE '2024-01-01'))"]
-    for status, queries in (("invalid", invalid), ("unsupported", unsupported), ("valid", valid)):
+    for status, queries in (("invalid", invalid), ("valid", valid)):
         for sql in queries:
             columns = (("extract", "numeric", True),) if sql == valid[-1] else None
             assert_report(["--assurance", "contract", sql], status, "contract", columns=columns)
@@ -187,7 +188,7 @@ def boundaries():
             1, "invalid", "input.parse"), report
     assert_report(["--assurance", "checked", "SELECT EXTRACT(YEAR FROM DATE '2024-01-01')"],
                   "rejected", "checked")
-    return len(invalid) + len(unsupported) + len(valid) + len(syntax) + 1
+    return open_count + len(invalid) + len(valid) + len(syntax) + 1
 
 
 def main():
@@ -235,7 +236,7 @@ def main():
     print(f"PASS: PostgreSQL {version}: {len(values)} values/OIDs, {len(nulls)} SQL-NULL observations, "
           f"{len(metadata)} exact prepared descriptors")
     print(f"PASS: {len(expected_errors)} expected errors and {len(functions)} native declarations")
-    print("Scope: finite authored executions; field units and input conversion remain runtime obligations.")
+    print("Scope: finite authored executions. Field units and typed TEXT conversions still require execution.")
 
 
 if __name__ == "__main__":

@@ -71,6 +71,36 @@ runtime conversions or result-value equivalence. A source-free but unsupported
 definition is still Unsupported; unused syntax is not silently skipped. Checker
 resource exhaustion remains Inconclusive.
 
+## Supplied descriptors and PostgreSQL 16 planning
+
+For a supplied table and collation environment, the CLI can also derive
+`sqlean-pg16-derived-query-v0.1` after the basic contract reports a gap.
+This profile addresses a nonrecursive first SELECT definition, including
+an aggregate or a nullable-side lock. The remaining definitions and query
+see its ordered, renamed columns. Unused definitions must pass analysis.
+A reference in a later unused CTE still counts as a reference to an earlier
+one. Schema-qualified tables and local shadowing follow the existing
+CTE reference analysis.
+
+`DerivedQuery.Valid` proves the row descriptor at Parse and Describe time.
+The existing direct-lock rule checks a stronger structural condition and
+retains its `locking_nullable` rejection. The additional profile separates
+the nullable-side planning test from that row descriptor. A report can say
+`valid` or `checked` while its `lockingPlan` says `blocked` with SQLSTATE
+`0A000`. The report also explains this in `externalConditions`. An
+unreferenced read-only CTE has status `unreferenced` and `00000` for that
+lock. A filter or additional join can enable outer join reduction, so the
+profile reports `conditional` with `possibleSqlstate` in those cases.
+These predictions concern row marks only. Other planning errors, privileges,
+runtime behavior and lock acquisition remain outside the certificate.
+
+`scripts/check_derived_bindings_cli.py` compares both spellings with
+PostgreSQL 16.15 Parse, Describe and EXPLAIN without ANALYZE. It checks
+earlier errors before planning, including a missing output field selected
+from a CTE with a nullable-side lock. It also checks SQL function creation
+for quoted and BEGIN ATOMIC bodies. Invocation and planning of their
+statements occur separately from the creation contract.
+
 ## Verification populations
 
 `Tests.CTEContract` contains direct kernel derivations for a definition, its

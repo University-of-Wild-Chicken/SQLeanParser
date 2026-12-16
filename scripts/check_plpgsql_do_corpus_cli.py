@@ -100,8 +100,27 @@ def main():
             malformed = rows[37]["sql"].replace("'(2, 0)'",f"'{value}'")
             report(path,malformed,"unsupported","tid_input")
             native(pg,malformed,"22P02")
-        path.write_text(json.dumps(dict(tables=tabs)))
-        report(path,rows[37]["sql"],"unsupported")
+        # A physical heap is extra metadata. The table descriptor alone
+        # determines neither the access method nor a valid relation OID.
+        for index, name in zip([38,41,42],names,strict=True):
+            source = rows[index-1]["sql"]
+            path.write_text(json.dumps(dict(tables=tabs)))
+            for form in (source, canonical(source)):
+                pending = report(path,form,"unsupported","system_column")["staticContract"]
+                assert pending["kind"] == "heap-returning" and pending["stage"] == "insert-returning"
+                assert (pending["schema"], pending["table"], pending["column"], pending["type"]) == (
+                    "public",name,"ctid","tid")
+                assert pending["conditions"] and pending["obligations"]
+                replay = invoke(["--assurance","checked","--schema",str(path)],stdin=form)
+                assert replay.returncode == 3 and json.loads(replay.stdout)["staticContract"] == pending
+            actual, = [heap for heap in heaps if heap["name"] == name]
+            path.write_text(json.dumps(dict(tables=tabs,plpgsqlHeaps=[actual])))
+            report(path,source)
+            for incorrect in [[{**actual,"oid":0}], [{**actual,"kind":"v"}], [{**actual,"name":"elsewhere"}],
+                              [{**actual,"accessMethod":"other"}], [actual,actual],
+                              [actual,{**actual,"name":"elsewhere"}]]:
+                path.write_text(json.dumps(dict(tables=tabs,plpgsqlHeaps=incorrect)))
+                report(path,source,"unsupported","system_column")
         if args.report_json:
             args.report_json.write_text(json.dumps(dict(executableSha256=binary_hash,postgresqlVersion=version,
                 fixtureSha256=hashlib.sha256((FIXTURES/"concrete.jsonl").read_bytes()).hexdigest(),statements=evidence),indent=2)+"\n")

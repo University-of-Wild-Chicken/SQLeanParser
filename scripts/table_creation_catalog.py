@@ -1,6 +1,13 @@
 """Namespace metadata for PostgreSQL CREATE TABLE, with ordered search-path visibility."""
-NAMESPACE_SQL = """WITH n AS (
-  SELECT oid,nspname FROM pg_namespace WHERE nspname=ANY(current_schemas(true))
+
+
+def namespace_sql(*, include_public=False):
+    """An explicitly writable public destination need not be on the search path."""
+    scope = "nspname=ANY(current_schemas(true))"
+    if include_public:
+        scope += " OR nspname='public'"
+    return f"""WITH n AS (
+  SELECT oid,nspname FROM pg_namespace WHERE {scope}
 ), inventory AS (
   SELECT (SELECT json_agg(nspname ORDER BY nspname) FROM n) AS namespaces,
          (SELECT coalesce(json_agg(nspname ORDER BY nspname) FILTER
@@ -13,3 +20,6 @@ SELECT json_build_object('creationSchema',current_schema(),'namespaces',namespac
   'types',(SELECT coalesce(json_agg(json_build_array(n.nspname,t.typname)
                  ORDER BY n.nspname,t.typname),'[]') FROM pg_type t JOIN n ON n.oid=t.typnamespace))
 FROM inventory"""
+
+
+NAMESPACE_SQL = namespace_sql()

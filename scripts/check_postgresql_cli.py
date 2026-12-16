@@ -63,7 +63,7 @@ def sql_literal(value) -> str:
 
 
 @contextmanager
-def connection(args, *, max_prepared_transactions=None):
+def connection(args, *, max_prepared_transactions=None, utc=False):
     if args.local_bin:
         binaries = Path(args.local_bin).resolve()
         for name in ('initdb', 'pg_ctl', 'psql'):
@@ -78,6 +78,8 @@ def connection(args, *, max_prepared_transactions=None):
             started = False
             try:
                 options = f"-k {sockets} -c listen_addresses='' -c fsync=off"
+                if utc:
+                    options += " -c timezone=UTC"
                 if max_prepared_transactions is not None:
                     options += f" -c max_prepared_transactions={int(max_prepared_transactions)}"
                 run([str(binaries / 'pg_ctl'), '-D', str(data), '-l', str(root / 'server.log'),

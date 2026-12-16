@@ -25,6 +25,7 @@ open Advanced SelectContract
   | pgScalar form args =>
       cases form with
       | normalized f n => cases n <;> simp only [translateExpr, outputLabel]
+      | quantifiedCall style _ _ _ => cases style <;> simp only [translateExpr, outputLabel]
       | _ => simp only [translateExpr, outputLabel]
   | _ => simp only [translateExpr, outputLabel]
 termination_by sizeOf expr

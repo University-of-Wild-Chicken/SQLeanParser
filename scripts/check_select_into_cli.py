@@ -85,8 +85,10 @@ def main():
                          ("CREATE RECURSIVE VIEW v(x) AS SELECT 1 INTO made","42601")]:
             check(pg,path,temp,src,state=code,profile="sqlean-pg16-view-definition-v0.1")
         for bad in ["SELECT (SELECT 1 INTO made)", "SELECT 1 UNION SELECT 2 INTO made"]:
-            assert invoke(["--postgres"],stdin=bad).returncode != 0
-            native(pg,bad,"42601")
+            for sql in (bad, canonical(bad)):
+                report = json.loads(invoke(["--assurance", "contract"], stdin=sql).stdout)
+                assert (report["status"], report["diagnostic"]["code"]) == ("invalid", "postgresql.42601"), report
+                native(pg, sql, "42601")
         misplaced = "WITH src AS (SELECT 1 INTO made) SELECT * FROM src"
         for sql in [misplaced, canonical(misplaced)]:
             report = json.loads(invoke(["--assurance", "contract"], stdin=sql).stdout)

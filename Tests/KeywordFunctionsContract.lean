@@ -9,12 +9,12 @@ namespace SQLean.Tests
 example : SelectContract.ExprValid [] .empty
     (.call ["left"] [.literal (.text "abc"), .literal (.int 2)])
     (some ⟨.text, false⟩) [] :=
-  .call (.cons .text (.cons (.int (by decide)) .nil)) rfl
+  .call (.cons .text (.cons (.int (by decide)) .nil)) rfl rfl
 
 example : SelectContract.ExprValid [] .empty
     (.call ["pg_catalog", "right"] [.literal (.text "abc"), .null])
     (some ⟨.text, true⟩) [] :=
-  .call (.cons .text (.cons .null .nil)) rfl
+  .call (.cons .text (.cons .null .nil)) rfl rfl
 
 example : SelectContract.callSignature ["left"]
     [.known ⟨.name, false⟩, .known ⟨.smallInt, false⟩] = some ⟨.text, false⟩ := rfl
@@ -104,15 +104,26 @@ def keywordFunctionsContractTests : IO Nat := do
   for name in ["left", "right"] do
     for (arguments, nullable) in [
         ("NULL,NULL", true), ("'abc',NULL", true), ("NULL,2", true), ("'abc','2'", false),
-        ("'abc','bad'", false), ("'abc','2147483648'", false), ("'abc',-2147483648", false),
+        ("'abc',-2147483648", false),
         ("'abc',2147483647", false), ("'abc',CAST(2.5 AS INTEGER)", false),
         ("CAST('a  ' AS CHAR(5)),2", false), ("CAST('a  ' AS VARCHAR(5)),2", false),
         ("CAST('é😀' AS NAME),2", false), ("'áb',1", false), ("'👨‍👩‍👧',-1", false),
-        ("NULL,CAST('bad' AS INTEGER)", true)] do
+        ("NULL,CAST('bad'::TEXT AS INTEGER)", true)] do
       let sql := s!"SELECT {name}({arguments})"
       SQLean.Tests.assert (sameOutputTypes (← keywordOutput sql) [{name := name, type := ⟨.text, nullable⟩}])
         s!"{name}: contextual input or deferred value obligation"
       count := count + 1
+    for (text, code) in [("bad", "22P02"), ("2147483648", "22003")] do
+      let query ← expectOk name (Advanced.parseQuery s!"SELECT {name}('abc','{text}')")
+      let .error (.invalid d) := SelectContract.checkQuery .basicV37 [] [] query
+        | throw (IO.userError s!"{name} skipped integer input")
+      SQLean.Tests.assert (d.code == "postgresql." ++ code) "unknown count conversion"
+      count := count + 1
+    let bad ← expectOk name (Advanced.parseQuery s!"SELECT {name}(NULL,CAST('bad' AS INTEGER))")
+    let .error (.invalid d) := SelectContract.checkQuery .basicV37 [] [] bad
+      | throw (IO.userError s!"{name}: strict function suppressed an invalid input during analysis")
+    SQLean.Tests.assert (d.code == "postgresql.22P02") "literal input is checked before NULL short-circuiting"
+    count := count + 1
     for (sql, params, nullable) in [
         (s!"SELECT {name}(?,?) AS v", "TEXT,INTEGER", false),
         (s!"SELECT {name}($2,$1) AS v", "SMALLINT?,NAME", true),

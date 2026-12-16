@@ -1,0 +1,6318 @@
+{
+  "calls": [
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "unnest",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 434,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ],
+        [
+          "5000000005"
+        ]
+      ],
+      "source": "contrib/dblink/sql/dblink.sql",
+      "sqlSha256": "c124e48813087b0cf5a2d5f000123c50e205bae9366a6cb2afa99a9e55724f5f",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "unnest",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 434,
+      "outputs": [],
+      "rows": [
+        [
+          "4.125"
+        ],
+        [
+          "5.75"
+        ]
+      ],
+      "source": "contrib/dblink/sql/dblink.sql",
+      "sqlSha256": "c124e48813087b0cf5a2d5f000123c50e205bae9366a6cb2afa99a9e55724f5f",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "least_accum",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 926,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "types": [
+        "bigint",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "least_accum",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 926,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "types": [
+        "numeric",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "unnest1",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 549,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ],
+        [
+          "5000000005"
+        ]
+      ],
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "3a3da02e11594e6f7b09115a29e8943a31bff5e7211be91826f2c5464df7f56e",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "unnest1",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 549,
+      "outputs": [],
+      "rows": [
+        [
+          "4.125"
+        ],
+        [
+          "5.75"
+        ]
+      ],
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "3a3da02e11594e6f7b09115a29e8943a31bff5e7211be91826f2c5464df7f56e",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "unnest2",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 554,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ],
+        [
+          "5000000005"
+        ],
+        [
+          "5000000004"
+        ],
+        [
+          "5000000005"
+        ]
+      ],
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "48517fb0face326d8cb4921caa7df41b10e5b1ac90ec9b1de445c257798a0c6d",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "unnest2",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 554,
+      "outputs": [],
+      "rows": [
+        [
+          "4.125"
+        ],
+        [
+          "5.75"
+        ],
+        [
+          "4.125"
+        ],
+        [
+          "5.75"
+        ]
+      ],
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "48517fb0face326d8cb4921caa7df41b10e5b1ac90ec9b1de445c257798a0c6d",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "dup",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 324,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "dup",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 324,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "dup",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 335,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/collate.linux.utf8.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "dup",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 335,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/collate.linux.utf8.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "dup",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 193,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/collate.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "dup",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 193,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/collate.sql",
+      "sqlSha256": "78fd5d997dff05b47ebab20dd9c8c13ba6e7891baffd24490ae395dd01bf756f",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "least_accum",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 85,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "017b6e192f6c22d06090c12a83ec4628b7e67b6d2d401dbf2bf30933783a5eb2",
+      "types": [
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "least_accum",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 85,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "017b6e192f6c22d06090c12a83ec4628b7e67b6d2d401dbf2bf30933783a5eb2",
+      "types": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "least_accum",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 85,
+      "outputs": [],
+      "rows": [
+        [
+          "-7"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "017b6e192f6c22d06090c12a83ec4628b7e67b6d2d401dbf2bf30933783a5eb2",
+      "types": [
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "least_accum",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 100,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "types": [
+        "bigint",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "least_accum",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 100,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a071ce93548968432b6688c3bda2a8320c80bca289d95ab528cd2a673d676bda",
+      "types": [
+        "numeric",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "cleast_accum",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 108,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "types": [
+        "bigint",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "cleast_accum",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 108,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "types": [
+        "numeric",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "cleast_accum",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 108,
+      "outputs": [],
+      "rows": [
+        [
+          "-7"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "51e26e9aeaae8f90615fdd6d5a448ad3a98f459685b4032d53ea1f5a74e3849a",
+      "types": [
+        "smallint",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "double_append",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 394,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005,5000000003,5000000004,5000000005,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_function_sql.sql",
+      "sqlSha256": "80afd1e0fd5e8f7220442b907b3f4aac865c0cc1e4f235f53fc50ffb3c74e391",
+      "types": [
+        "bigint[]",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "double_append",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 394,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75,3.25,4.125,5.75,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_function_sql.sql",
+      "sqlSha256": "80afd1e0fd5e8f7220442b907b3f4aac865c0cc1e4f235f53fc50ffb3c74e391",
+      "types": [
+        "numeric[]",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [],
+      "language": "sql",
+      "line": 126,
+      "outputs": [],
+      "rows": [],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "e49e8bb2e9449cb36ba6fcd0af296be7d5472985791e9bbc91157505203126c1",
+      "types": [
+        "integer",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [],
+      "language": "sql",
+      "line": 126,
+      "outputs": [],
+      "rows": [],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "e49e8bb2e9449cb36ba6fcd0af296be7d5472985791e9bbc91157505203126c1",
+      "types": [
+        "integer",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "a",
+          "bigint"
+        ],
+        [
+          "b",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 134,
+      "outputs": [
+        {
+          "name": "a",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "bigint"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "9d914aa1d15633e81ef5578b4d9a9ab1eed7c7f748afd4dcd5e4fb4e5ca88914",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "a",
+          "numeric"
+        ],
+        [
+          "b",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 134,
+      "outputs": [
+        {
+          "name": "a",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "numeric"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "9d914aa1d15633e81ef5578b4d9a9ab1eed7c7f748afd4dcd5e4fb4e5ca88914",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "b",
+          "bigint"
+        ],
+        [
+          "c",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 143,
+      "outputs": [
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "{5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "740dfeddb2e71baea70dee7ccc60a7be0db22e303d56ed34e99f201d4addc93d",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "b",
+          "numeric"
+        ],
+        [
+          "c",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 143,
+      "outputs": [
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "{3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "740dfeddb2e71baea70dee7ccc60a7be0db22e303d56ed34e99f201d4addc93d",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "a",
+          "bigint"
+        ],
+        [
+          "b",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 152,
+      "outputs": [
+        {
+          "name": "a",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "bigint"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "1"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "039ab33d81d538c9288b402deee8973a6e19196e5fbf35565450edf005b1875c",
+      "types": [
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "a",
+          "numeric"
+        ],
+        [
+          "b",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 152,
+      "outputs": [
+        {
+          "name": "a",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "b",
+          "nullable": true,
+          "type": "numeric"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "1"
+        ]
+      ],
+      "source": "src/test/regress/sql/create_procedure.sql",
+      "sqlSha256": "039ab33d81d538c9288b402deee8973a6e19196e5fbf35565450edf005b1875c",
+      "types": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "sql_is_distinct_from",
+          "boolean"
+        ]
+      ],
+      "language": "sql",
+      "line": 775,
+      "outputs": [],
+      "rows": [
+        [
+          "f"
+        ]
+      ],
+      "source": "src/test/regress/sql/domain.sql",
+      "sqlSha256": "6d4dfbeb5671ab7623c95b9a2ca492e9594e3c7061c6da889a6033e991e3a234",
+      "types": [
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "sql_is_distinct_from",
+          "boolean"
+        ]
+      ],
+      "language": "sql",
+      "line": 775,
+      "outputs": [],
+      "rows": [
+        [
+          "f"
+        ]
+      ],
+      "source": "src/test/regress/sql/domain.sql",
+      "sqlSha256": "6d4dfbeb5671ab7623c95b9a2ca492e9594e3c7061c6da889a6033e991e3a234",
+      "types": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyarray_anymultirange_func",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 723,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000006"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "39676044c50bf2d8ea258c6c4525db068d5fbe65405528453e72ba053b5ab2b0",
+      "types": [
+        "bigint[]",
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyarray_anymultirange_func",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 723,
+      "outputs": [],
+      "rows": [
+        [
+          "6.250"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "39676044c50bf2d8ea258c6c4525db068d5fbe65405528453e72ba053b5ab2b0",
+      "types": [
+        "numeric[]",
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "range_add_bounds",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 741,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000009"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "d2466823079d8ca9d4874758f55402c6b44ea80bfd1ef6e29b58b51aa1128ff1",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "range_add_bounds",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 741,
+      "outputs": [],
+      "rows": [
+        [
+          "9.875"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "d2466823079d8ca9d4874758f55402c6b44ea80bfd1ef6e29b58b51aa1128ff1",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "c",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 747,
+      "outputs": [
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "bigint"
+        }
+      ],
+      "rows": [
+        [
+          "10000000011"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "76cfbe938802cf1cf15c965c989e4b5f9f8fc0d361ed102fe7efefe90fb8d0a1",
+      "types": [
+        "int8multirange",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "c",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 747,
+      "outputs": [
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "numeric"
+        }
+      ],
+      "rows": [
+        [
+          "11.875"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "76cfbe938802cf1cf15c965c989e4b5f9f8fc0d361ed102fe7efefe90fb8d0a1",
+      "types": [
+        "nummultirange",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anycompatiblearray_anycompatiblemultirange_func",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 754,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000006"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "63282e1e50a8b1786c2e0960e614a402b3294c72e03317e2130a5515f28eaabe",
+      "types": [
+        "bigint[]",
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anycompatiblearray_anycompatiblemultirange_func",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 754,
+      "outputs": [],
+      "rows": [
+        [
+          "6.250"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "63282e1e50a8b1786c2e0960e614a402b3294c72e03317e2130a5515f28eaabe",
+      "types": [
+        "numeric[]",
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anycompatiblearray_anycompatiblemultirange_func",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 754,
+      "outputs": [],
+      "rows": [
+        [
+          "-1.875"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "63282e1e50a8b1786c2e0960e614a402b3294c72e03317e2130a5515f28eaabe",
+      "types": [
+        "smallint[]",
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anycompatiblerange_anycompatiblemultirange_func",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 766,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000004"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "74162d213dbd2267e599c4326040e7a5a8a67a54423889ee31dc3fe80e465a65",
+      "types": [
+        "int8range",
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anycompatiblerange_anycompatiblemultirange_func",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 766,
+      "outputs": [],
+      "rows": [
+        [
+          "4.250"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "74162d213dbd2267e599c4326040e7a5a8a67a54423889ee31dc3fe80e465a65",
+      "types": [
+        "numrange",
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "r",
+          "int8multirange"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 833,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int8multirange"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "{[5000000002,5000000004),[5000000005,5000000007)}",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "e86a74e38cd0a97a99b624021d397c200582764b75d7829635d40aae941866e1",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "r",
+          "nummultirange"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 833,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "nummultirange"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "{(2.125,4.25],[5.5,7.75)}",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "e86a74e38cd0a97a99b624021d397c200582764b75d7829635d40aae941866e1",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "r",
+          "bigint[]"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 839,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "bigint[]"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "{5000000007}",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "1df62c0ab1eeb28eb4a243b1b26b196bc10d8756013fd21fdbef13f24136614f",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "r",
+          "numeric[]"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 839,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "numeric[]"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "{7.75}",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "1df62c0ab1eeb28eb4a243b1b26b196bc10d8756013fd21fdbef13f24136614f",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "r",
+          "int8range"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 845,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int8range"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "[5000000002,5000000007)",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "b1659d30918c28c2d2c766bf4e575c4b59e2bf7b32ac1def62278c2f343c2685",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "r",
+          "numrange"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 845,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "numrange"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "(2.125,7.75)",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "b1659d30918c28c2d2c766bf4e575c4b59e2bf7b32ac1def62278c2f343c2685",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "r",
+          "int8multirange"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 850,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int8multirange"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "{[5000000002,5000000007)}",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "ea8fb0503890cee456a5161f8f51db35f182062b9ce2fcb54c9e291cb24ed451",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "r",
+          "nummultirange"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 850,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "nummultirange"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "{(2.125,7.75]}",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "ea8fb0503890cee456a5161f8f51db35f182062b9ce2fcb54c9e291cb24ed451",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "i",
+          "bigint"
+        ],
+        [
+          "r",
+          "int8multirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 856,
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int8multirange"
+        }
+      ],
+      "rows": [
+        [
+          "5000000007",
+          "{[5000000002,5000000004),[5000000005,5000000007)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "bbe25a4d399598637e5a313c94110e0335315b1a6c586c01ab6cc55d0714c32d",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "i",
+          "numeric"
+        ],
+        [
+          "r",
+          "nummultirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 856,
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "nummultirange"
+        }
+      ],
+      "rows": [
+        [
+          "7.75",
+          "{(2.125,4.25],[5.5,7.75)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "bbe25a4d399598637e5a313c94110e0335315b1a6c586c01ab6cc55d0714c32d",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "i",
+          "bigint"
+        ],
+        [
+          "r",
+          "int8multirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 862,
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int8multirange"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "{[5000000002,5000000004),[5000000005,5000000007)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "8d508918b53795b1b1b6da7233ce05eb7481f5f4fed606bfbdb1213470303ba4",
+      "types": [
+        "bigint",
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "i",
+          "numeric"
+        ],
+        [
+          "r",
+          "nummultirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 862,
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "nummultirange"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "{(2.125,4.25],[5.5,7.75)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "8d508918b53795b1b1b6da7233ce05eb7481f5f4fed606bfbdb1213470303ba4",
+      "types": [
+        "numeric",
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 6,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 6,
+      "outputs": [],
+      "rows": [
+        [
+          "4.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "922fed9c02a3592b508ad00595ac24545f726b1cc0f9a40c8da2a6c0660c23df",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 15,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 15,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.25,5.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4b2ad8c2043af5d07bc0026943758140b0a4ac25cdb8bc0c1f0d17caf9d68ea5",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 23,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "131c363cbe3d8b2148aefa44f2492af1c647a2167d7bc6d69e080ff276c5c6f5",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 23,
+      "outputs": [],
+      "rows": [
+        [
+          "4.125"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "131c363cbe3d8b2148aefa44f2492af1c647a2167d7bc6d69e080ff276c5c6f5",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 33,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "088589e1cbc98a64c518cc18951a89baffac05d73f0759af8f685e6d076676ce",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 33,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "088589e1cbc98a64c518cc18951a89baffac05d73f0759af8f685e6d076676ce",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 48,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000002,5000000007}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9fa48070d7f0a901cc8e17349ee6e2f7f1b8765df31423e38628245d06694e51",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 48,
+      "outputs": [],
+      "rows": [
+        [
+          "{2.125,7.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9fa48070d7f0a901cc8e17349ee6e2f7f1b8765df31423e38628245d06694e51",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 56,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "20b0bec334d8cc090479302c1ef37d016044a072ea9dbc8918d15cfe55d7ea0a",
+      "types": [
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 56,
+      "outputs": [],
+      "rows": [
+        [
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "20b0bec334d8cc090479302c1ef37d016044a072ea9dbc8918d15cfe55d7ea0a",
+      "types": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 56,
+      "outputs": [],
+      "rows": [
+        [
+          "{-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "20b0bec334d8cc090479302c1ef37d016044a072ea9dbc8918d15cfe55d7ea0a",
+      "types": [
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 64,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000002,5000000007,5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "8e726819cf83d7a63a10b58299ddc7fa1f6b8fbe9ee7b75c09d10ed95cd6494f",
+      "types": [
+        "int8range",
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 64,
+      "outputs": [],
+      "rows": [
+        [
+          "{2.125,7.75,3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "8e726819cf83d7a63a10b58299ddc7fa1f6b8fbe9ee7b75c09d10ed95cd6494f",
+      "types": [
+        "numrange",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 64,
+      "outputs": [],
+      "rows": [
+        [
+          "{2.125,7.75,-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "8e726819cf83d7a63a10b58299ddc7fa1f6b8fbe9ee7b75c09d10ed95cd6494f",
+      "types": [
+        "numrange",
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 74,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000002,5000000007,5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "409271c2d5dedfeb9def4ec9df63a4cab8ad515d8dcfd3f772157f31e7b7f0a8",
+      "types": [
+        "int8multirange",
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 74,
+      "outputs": [],
+      "rows": [
+        [
+          "{2.125,7.75,3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "409271c2d5dedfeb9def4ec9df63a4cab8ad515d8dcfd3f772157f31e7b7f0a8",
+      "types": [
+        "nummultirange",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "polyf",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 74,
+      "outputs": [],
+      "rows": [
+        [
+          "{2.125,7.75,-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "409271c2d5dedfeb9def4ec9df63a4cab8ad515d8dcfd3f772157f31e7b7f0a8",
+      "types": [
+        "nummultirange",
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "int8range"
+        ]
+      ],
+      "language": "sql",
+      "line": 89,
+      "outputs": [],
+      "rows": [
+        [
+          "[5000000002,5000000007)"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cc3672ece8a4342bf1cac86156d11f7054db6398f4834f86b9769dd4c9acae4b",
+      "types": [
+        "int8range",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numrange"
+        ]
+      ],
+      "language": "sql",
+      "line": 89,
+      "outputs": [],
+      "rows": [
+        [
+          "(2.125,7.75]"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cc3672ece8a4342bf1cac86156d11f7054db6398f4834f86b9769dd4c9acae4b",
+      "types": [
+        "numrange",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "polyf",
+          "numrange"
+        ]
+      ],
+      "language": "sql",
+      "line": 89,
+      "outputs": [],
+      "rows": [
+        [
+          "(2.125,7.75]"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cc3672ece8a4342bf1cac86156d11f7054db6398f4834f86b9769dd4c9acae4b",
+      "types": [
+        "numrange",
+        "smallint[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "int8multirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 102,
+      "outputs": [],
+      "rows": [
+        [
+          "{[5000000002,5000000004),[5000000005,5000000007)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "263303b3ab4bb4cc5a2b66fc25581409211258048feb32578e39fdcc4794da88",
+      "types": [
+        "int8multirange",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "nummultirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 102,
+      "outputs": [],
+      "rows": [
+        [
+          "{(2.125,4.25],[5.5,7.75)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "263303b3ab4bb4cc5a2b66fc25581409211258048feb32578e39fdcc4794da88",
+      "types": [
+        "nummultirange",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "polyf",
+          "nummultirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 102,
+      "outputs": [],
+      "rows": [
+        [
+          "{(2.125,4.25],[5.5,7.75)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "263303b3ab4bb4cc5a2b66fc25581409211258048feb32578e39fdcc4794da88",
+      "types": [
+        "nummultirange",
+        "smallint[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "x",
+          "bigint[]"
+        ],
+        [
+          "y",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 110,
+      "outputs": [
+        {
+          "name": "x",
+          "nullable": true,
+          "type": "bigint[]"
+        },
+        {
+          "name": "y",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "{5000000003,5000000004,5000000005}",
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cc2860ed8cc925f596ec391e81b5a72565126c856335aab660cb26ffc9cca564",
+      "types": [
+        "bigint",
+        "bigint[]",
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "x",
+          "numeric[]"
+        ],
+        [
+          "y",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 110,
+      "outputs": [
+        {
+          "name": "x",
+          "nullable": true,
+          "type": "numeric[]"
+        },
+        {
+          "name": "y",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "{3.25,4.125,5.75}",
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cc2860ed8cc925f596ec391e81b5a72565126c856335aab660cb26ffc9cca564",
+      "types": [
+        "numeric",
+        "numeric[]",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "x",
+          "bigint[]"
+        ],
+        [
+          "y",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 110,
+      "outputs": [
+        {
+          "name": "x",
+          "nullable": true,
+          "type": "bigint[]"
+        },
+        {
+          "name": "y",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "{5000000003,5000000004,5000000005}",
+          "{-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cc2860ed8cc925f596ec391e81b5a72565126c856335aab660cb26ffc9cca564",
+      "types": [
+        "bigint",
+        "bigint[]",
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "int8multirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 129,
+      "outputs": [],
+      "rows": [
+        [
+          "{[5000000002,5000000007)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a3cab7f149f0ab4e133f5388687a21f71979bc43752b423d0518824882f4823f",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "nummultirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 129,
+      "outputs": [],
+      "rows": [
+        [
+          "{(2.125,7.75]}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a3cab7f149f0ab4e133f5388687a21f71979bc43752b423d0518824882f4823f",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 137,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000002"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "f6decd4c1896ef9b918031dc560b67a170d47570bb6bffb9499852917f84def7",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 137,
+      "outputs": [],
+      "rows": [
+        [
+          "2.125"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "f6decd4c1896ef9b918031dc560b67a170d47570bb6bffb9499852917f84def7",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "int8multirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 145,
+      "outputs": [],
+      "rows": [
+        [
+          "{[5000000002,5000000007)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "09ffd78bbb2455d4eda8c22f96997e95a60ac5328a380a8d3bc9c2772f77005f",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "nummultirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 145,
+      "outputs": [],
+      "rows": [
+        [
+          "{(2.125,7.75]}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "09ffd78bbb2455d4eda8c22f96997e95a60ac5328a380a8d3bc9c2772f77005f",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "int8range"
+        ]
+      ],
+      "language": "sql",
+      "line": 153,
+      "outputs": [],
+      "rows": [
+        [
+          "[5000000002,5000000007)"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ff18ad412cfc31e3f5df881f87eab4560e0b44719e5a0eaf04c61f75c48ea109",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numrange"
+        ]
+      ],
+      "language": "sql",
+      "line": 153,
+      "outputs": [],
+      "rows": [
+        [
+          "(2.125,7.75)"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ff18ad412cfc31e3f5df881f87eab4560e0b44719e5a0eaf04c61f75c48ea109",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "int8range"
+        ]
+      ],
+      "language": "sql",
+      "line": 161,
+      "outputs": [],
+      "rows": [
+        [
+          "[5000000002,5000000007)"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "961a89e487ffdc051a9cc6a0be6210aaee1f2c88e0b83e6c304bd0a416fa27da",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numrange"
+        ]
+      ],
+      "language": "sql",
+      "line": 161,
+      "outputs": [],
+      "rows": [
+        [
+          "(2.125,7.75)"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "961a89e487ffdc051a9cc6a0be6210aaee1f2c88e0b83e6c304bd0a416fa27da",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "polyf",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 169,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000002"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5fc1fb8c0523cecd08e4aa4be55ef0001f79cf36951531a4badc6ff829ddfbb6",
+      "types": [
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "polyf",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 169,
+      "outputs": [],
+      "rows": [
+        [
+          "2.125"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5fc1fb8c0523cecd08e4aa4be55ef0001f79cf36951531a4badc6ff829ddfbb6",
+      "types": [
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "stfp",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 216,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "7c44b2542c040a22c65c01e920b16efae17e4d49268a048a9af13c8d34063da2",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "stfp",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 216,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "7c44b2542c040a22c65c01e920b16efae17e4d49268a048a9af13c8d34063da2",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "tfp",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 223,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "52fa0e7a629837c5cc885346627ce9105856081257166da284c9ee6f2cafc878",
+      "types": [
+        "bigint[]",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "tfp",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 223,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "52fa0e7a629837c5cc885346627ce9105856081257166da284c9ee6f2cafc878",
+      "types": [
+        "numeric[]",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "tf1p",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 230,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "22b31bd9c2920cf72f080f6ee46b765fb0662a92558a0e7303ca0a86121af553",
+      "types": [
+        "bigint[]",
+        "integer"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "tf1p",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 230,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "22b31bd9c2920cf72f080f6ee46b765fb0662a92558a0e7303ca0a86121af553",
+      "types": [
+        "numeric[]",
+        "integer"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "tf2p",
+          "integer[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 233,
+      "outputs": [],
+      "rows": [
+        [
+          "{4,5}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cf3b208dc3a6d4100009d6acab8eed5478f3798f3c4417afae3176646324ebba",
+      "types": [
+        "integer[]",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "tf2p",
+          "integer[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 233,
+      "outputs": [],
+      "rows": [
+        [
+          "{4,5}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cf3b208dc3a6d4100009d6acab8eed5478f3798f3c4417afae3176646324ebba",
+      "types": [
+        "integer[]",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "sum3",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 237,
+      "outputs": [],
+      "rows": [
+        [
+          "15000000009"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9b07cd08df327aab965f9707e73b0c0aac1c01eae2a5d2e2cd46d30cc4fd380a",
+      "types": [
+        "bigint",
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "sum3",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 237,
+      "outputs": [],
+      "rows": [
+        [
+          "9.75"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "9b07cd08df327aab965f9707e73b0c0aac1c01eae2a5d2e2cd46d30cc4fd380a",
+      "types": [
+        "numeric",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "ffp",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 241,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "dae7bdab08a85378b5915a98f2c127329e93545b864c9134abdb40f3e261ab2a",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "ffp",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 241,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "dae7bdab08a85378b5915a98f2c127329e93545b864c9134abdb40f3e261ab2a",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "sql_if",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 561,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "697c52394e0cc804a2d97793a0439fadf168d5901963b732315582fb72377846",
+      "types": [
+        "boolean",
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "sql_if",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 561,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "697c52394e0cc804a2d97793a0439fadf168d5901963b732315582fb72377846",
+      "types": [
+        "boolean",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "first_el_transfn",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 623,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a3036ca4bcf75cb1ec8a6f8bdaf9e9a6eea2e07d7588f6aee6465e8bae6ac96a",
+      "types": [
+        "bigint[]",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "first_el_transfn",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 623,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a3036ca4bcf75cb1ec8a6f8bdaf9e9a6eea2e07d7588f6aee6465e8bae6ac96a",
+      "types": [
+        "numeric[]",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "first_el",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 626,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a50ffa9e98d06ea08318a6a2c12f01d28a8d90a8193b4f77ca16ed96780cb268",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "first_el",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 626,
+      "outputs": [],
+      "rows": [
+        [
+          "4.125"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "a50ffa9e98d06ea08318a6a2c12f01d28a8d90a8193b4f77ca16ed96780cb268",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "myleast",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 661,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "d8783ca6e61873d6a29ab2749ad741309ad335cc748847351b7b7eda5d8ef38c",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "myleast",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 661,
+      "outputs": [],
+      "rows": [
+        [
+          "4.125"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "d8783ca6e61873d6a29ab2749ad741309ad335cc748847351b7b7eda5d8ef38c",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "concat",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 678,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004sep5000000005"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "2a7421f30abe7b37c7d2024c47f91ed3eb42e4a1fbaa476ac5474279e5281bac",
+      "types": [
+        "text",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "concat",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 678,
+      "outputs": [],
+      "rows": [
+        [
+          "4.125sep5.75"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "2a7421f30abe7b37c7d2024c47f91ed3eb42e4a1fbaa476ac5474279e5281bac",
+      "types": [
+        "text",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "formarray",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 690,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000003,5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5ae79dcf80b65328adca6c95cdfe6f3dfc57e9f3755f7bbe027bf437cc3a68fd",
+      "types": [
+        "bigint",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "formarray",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 690,
+      "outputs": [],
+      "rows": [
+        [
+          "{3.25,4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5ae79dcf80b65328adca6c95cdfe6f3dfc57e9f3755f7bbe027bf437cc3a68fd",
+      "types": [
+        "numeric",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "dfunc",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 791,
+      "outputs": [],
+      "rows": [
+        [
+          "Hello, 5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ad7950d1e3d5e93a7504f51156677d43c23c3734555c7fafc368fdc46009eaad",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "dfunc",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 791,
+      "outputs": [],
+      "rows": [
+        [
+          "Hello, 3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ad7950d1e3d5e93a7504f51156677d43c23c3734555c7fafc368fdc46009eaad",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "dfunc",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 934,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "39299894869bb42deb9392e28ec79d70030fa97122666ea751b14bb590e188eb",
+      "types": [
+        "bigint",
+        "bigint",
+        "boolean"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "dfunc",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 934,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "39299894869bb42deb9392e28ec79d70030fa97122666ea751b14bb590e188eb",
+      "types": [
+        "numeric",
+        "numeric",
+        "boolean"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 1005,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000003"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5aa0befd401599cc4191d63bf9dfe2149247cf2d8573e07860f928710f8d46b7",
+      "types": [
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 1005,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5aa0befd401599cc4191d63bf9dfe2149247cf2d8573e07860f928710f8d46b7",
+      "types": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anyctest",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 1005,
+      "outputs": [],
+      "rows": [
+        [
+          "3.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "5aa0befd401599cc4191d63bf9dfe2149247cf2d8573e07860f928710f8d46b7",
+      "types": [
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1017,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "20f5b24c249edd47ee2ead34efad4c202cac5684e6a0befabe998b6dc1e46466",
+      "types": [
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1017,
+      "outputs": [],
+      "rows": [
+        [
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "20f5b24c249edd47ee2ead34efad4c202cac5684e6a0befabe998b6dc1e46466",
+      "types": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1017,
+      "outputs": [],
+      "rows": [
+        [
+          "{-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "20f5b24c249edd47ee2ead34efad4c202cac5684e6a0befabe998b6dc1e46466",
+      "types": [
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1028,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000003,5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "b630022ba0002e7a819db99535a777e2b816ee0b8849dd57fe4f3ada91d16c99",
+      "types": [
+        "bigint",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1028,
+      "outputs": [],
+      "rows": [
+        [
+          "{3.25,4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "b630022ba0002e7a819db99535a777e2b816ee0b8849dd57fe4f3ada91d16c99",
+      "types": [
+        "numeric",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1028,
+      "outputs": [],
+      "rows": [
+        [
+          "{-7,4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "b630022ba0002e7a819db99535a777e2b816ee0b8849dd57fe4f3ada91d16c99",
+      "types": [
+        "smallint",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "int8range"
+        ]
+      ],
+      "language": "sql",
+      "line": 1042,
+      "outputs": [],
+      "rows": [
+        [
+          "[5000000002,5000000007)"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ad8c3de6370d5221a8363b24f31844da29bac555cd9cce367d9bb20d69d03f29",
+      "types": [
+        "bigint",
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numrange"
+        ]
+      ],
+      "language": "sql",
+      "line": 1042,
+      "outputs": [],
+      "rows": [
+        [
+          "(2.125,7.75]"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ad8c3de6370d5221a8363b24f31844da29bac555cd9cce367d9bb20d69d03f29",
+      "types": [
+        "numeric",
+        "numrange"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anyctest",
+          "numrange"
+        ]
+      ],
+      "language": "sql",
+      "line": 1042,
+      "outputs": [],
+      "rows": [
+        [
+          "(2.125,7.75]"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "ad8c3de6370d5221a8363b24f31844da29bac555cd9cce367d9bb20d69d03f29",
+      "types": [
+        "smallint",
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 1055,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000009"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "74ae2204f59c5169d7f4949d3f1698da74e61a1d1b1464a3a3eda1a6c155f491",
+      "types": [
+        "int8range",
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 1055,
+      "outputs": [],
+      "rows": [
+        [
+          "9.875"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "74ae2204f59c5169d7f4949d3f1698da74e61a1d1b1464a3a3eda1a6c155f491",
+      "types": [
+        "numrange",
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "int8multirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 1071,
+      "outputs": [],
+      "rows": [
+        [
+          "{[5000000002,5000000004),[5000000005,5000000007)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "dff3e020e98a5f7630d272a1a6fed6fc393666c15ce543e5adc65ca57caf433e",
+      "types": [
+        "bigint",
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "nummultirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 1071,
+      "outputs": [],
+      "rows": [
+        [
+          "{(2.125,4.25],[5.5,7.75)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "dff3e020e98a5f7630d272a1a6fed6fc393666c15ce543e5adc65ca57caf433e",
+      "types": [
+        "numeric",
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anyctest",
+          "nummultirange"
+        ]
+      ],
+      "language": "sql",
+      "line": 1071,
+      "outputs": [],
+      "rows": [
+        [
+          "{(2.125,4.25],[5.5,7.75)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "dff3e020e98a5f7630d272a1a6fed6fc393666c15ce543e5adc65ca57caf433e",
+      "types": [
+        "smallint",
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 1084,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000009"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "8cfdf25c1a19da6b9e26d933ff64eba5fe78df0dac9297b453bef28d4808af1a",
+      "types": [
+        "int8multirange",
+        "int8multirange"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 1084,
+      "outputs": [],
+      "rows": [
+        [
+          "9.875"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "8cfdf25c1a19da6b9e26d933ff64eba5fe78df0dac9297b453bef28d4808af1a",
+      "types": [
+        "nummultirange",
+        "nummultirange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1100,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4520cd0927f113d0ff00052b112558c9f38b94f84f16782334637a4fb4e49437",
+      "types": [
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1100,
+      "outputs": [],
+      "rows": [
+        [
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4520cd0927f113d0ff00052b112558c9f38b94f84f16782334637a4fb4e49437",
+      "types": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1100,
+      "outputs": [],
+      "rows": [
+        [
+          "{-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "4520cd0927f113d0ff00052b112558c9f38b94f84f16782334637a4fb4e49437",
+      "types": [
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1111,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "f2c491cea9775980d4f587f8ef64981f682c221ec5dd9dcde8a52b905cc9d177",
+      "types": [
+        "bigint",
+        "bigint[]",
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1111,
+      "outputs": [],
+      "rows": [
+        [
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "f2c491cea9775980d4f587f8ef64981f682c221ec5dd9dcde8a52b905cc9d177",
+      "types": [
+        "numeric",
+        "numeric[]",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1111,
+      "outputs": [],
+      "rows": [
+        [
+          "{-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "f2c491cea9775980d4f587f8ef64981f682c221ec5dd9dcde8a52b905cc9d177",
+      "types": [
+        "bigint",
+        "bigint[]",
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyctest",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1125,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "7a9975dfb2eea5441080f757c3dd46337ff876d40d2d4c9c78e6b0ab9ab9dec0",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyctest",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 1125,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "7a9975dfb2eea5441080f757c3dd46337ff876d40d2d4c9c78e6b0ab9ab9dec0",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f2",
+          "bigint"
+        ],
+        [
+          "f3",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 386,
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "fddec781d7c0e460706166cf7992bf6074def948d706fd97b2bd2147d2545bb7",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f2",
+          "numeric"
+        ],
+        [
+          "f3",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 386,
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "fddec781d7c0e460706166cf7992bf6074def948d706fd97b2bd2147d2545bb7",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f2",
+          "bigint"
+        ],
+        [
+          "f3",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 394,
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "f138981f338732c929b25f06fc465b50b3800d7e3918ea9ededee2c42fe6b875",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f2",
+          "numeric"
+        ],
+        [
+          "f3",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 394,
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "f138981f338732c929b25f06fc465b50b3800d7e3918ea9ededee2c42fe6b875",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f2",
+          "bigint"
+        ],
+        [
+          "f3",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 400,
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "f138981f338732c929b25f06fc465b50b3800d7e3918ea9ededee2c42fe6b875",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f2",
+          "numeric"
+        ],
+        [
+          "f3",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 400,
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "f138981f338732c929b25f06fc465b50b3800d7e3918ea9ededee2c42fe6b875",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f3",
+          "bigint"
+        ],
+        [
+          "f4",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 410,
+      "outputs": [
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "f4",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "44ae9fe32fe0006336da9b3403fdb38c34bf2a040355edcb93303fe022adeb16",
+      "types": [
+        "bigint",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f3",
+          "numeric"
+        ],
+        [
+          "f4",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 410,
+      "outputs": [
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "f4",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "{4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "44ae9fe32fe0006336da9b3403fdb38c34bf2a040355edcb93303fe022adeb16",
+      "types": [
+        "numeric",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "f3",
+          "numeric"
+        ],
+        [
+          "f4",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 410,
+      "outputs": [
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "f4",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "-7",
+          "{4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "44ae9fe32fe0006336da9b3403fdb38c34bf2a040355edcb93303fe022adeb16",
+      "types": [
+        "smallint",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f2",
+          "bigint"
+        ],
+        [
+          "f3",
+          "bigint[]"
+        ],
+        [
+          "f4",
+          "int8range"
+        ]
+      ],
+      "language": "sql",
+      "line": 419,
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "bigint[]"
+        },
+        {
+          "name": "f4",
+          "nullable": true,
+          "type": "int8range"
+        }
+      ],
+      "rows": [
+        [
+          "5000000002",
+          "{5000000002,5000000007}",
+          "[5000000002,5000000007)"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "132aacef87817a3f2bbe89346272039b0907231e44f3f3bbadc946d7dbf83e35",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f2",
+          "numeric"
+        ],
+        [
+          "f3",
+          "numeric[]"
+        ],
+        [
+          "f4",
+          "numrange"
+        ]
+      ],
+      "language": "sql",
+      "line": 419,
+      "outputs": [
+        {
+          "name": "f2",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "f3",
+          "nullable": true,
+          "type": "numeric[]"
+        },
+        {
+          "name": "f4",
+          "nullable": true,
+          "type": "numrange"
+        }
+      ],
+      "rows": [
+        [
+          "2.125",
+          "{2.125,7.75}",
+          "(2.125,7.75]"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "132aacef87817a3f2bbe89346272039b0907231e44f3f3bbadc946d7dbf83e35",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "index",
+          "integer"
+        ],
+        [
+          "value",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 532,
+      "outputs": [
+        {
+          "name": "index",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "value",
+          "nullable": true,
+          "type": "bigint"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "5000000004"
+        ],
+        [
+          "2",
+          "5000000005"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "8ac5fa4bcb9d4b0365d4ec19ad4b74b6d60d9460deff3c0bc060a0e294283eea",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "index",
+          "integer"
+        ],
+        [
+          "value",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 532,
+      "outputs": [
+        {
+          "name": "index",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "value",
+          "nullable": true,
+          "type": "numeric"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "4.125"
+        ],
+        [
+          "2",
+          "5.75"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "8ac5fa4bcb9d4b0365d4ec19ad4b74b6d60d9460deff3c0bc060a0e294283eea",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "index",
+          "integer"
+        ],
+        [
+          "value",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 550,
+      "outputs": [
+        {
+          "name": "index",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "value",
+          "nullable": true,
+          "type": "bigint"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "5000000004"
+        ],
+        [
+          "2",
+          "5000000005"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "8a193b76b0789a47c0ed6d658678c5e558bf81632a92cd1f90936d572284d3b1",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "index",
+          "integer"
+        ],
+        [
+          "value",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 550,
+      "outputs": [
+        {
+          "name": "index",
+          "nullable": true,
+          "type": "int32"
+        },
+        {
+          "name": "value",
+          "nullable": true,
+          "type": "numeric"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "4.125"
+        ],
+        [
+          "2",
+          "5.75"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "8a193b76b0789a47c0ed6d658678c5e558bf81632a92cd1f90936d572284d3b1",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anyarray_anyrange_func",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 501,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000006"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "1034daabd5d84f8eda70d4ca42dfc736130eb810a71ee0af3fe83101db2299f6",
+      "types": [
+        "bigint[]",
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anyarray_anyrange_func",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 501,
+      "outputs": [],
+      "rows": [
+        [
+          "6.250"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "1034daabd5d84f8eda70d4ca42dfc736130eb810a71ee0af3fe83101db2299f6",
+      "types": [
+        "numeric[]",
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "range_add_bounds",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 519,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000009"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "0c70ae9292702adb64434ace98602bbfd6ca0f0548503adeeb697f3084f01688",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "range_add_bounds",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 519,
+      "outputs": [],
+      "rows": [
+        [
+          "9.875"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "0c70ae9292702adb64434ace98602bbfd6ca0f0548503adeeb697f3084f01688",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "c",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 525,
+      "outputs": [
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "bigint"
+        }
+      ],
+      "rows": [
+        [
+          "10000000011"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b4002256f3bae65b72116c148e229cab1e12ed20ea0af9f948ddc521f2511c41",
+      "types": [
+        "int8range",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "c",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 525,
+      "outputs": [
+        {
+          "name": "c",
+          "nullable": true,
+          "type": "numeric"
+        }
+      ],
+      "rows": [
+        [
+          "11.875"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b4002256f3bae65b72116c148e229cab1e12ed20ea0af9f948ddc521f2511c41",
+      "types": [
+        "numrange",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "anycompatiblearray_anycompatiblerange_func",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 532,
+      "outputs": [],
+      "rows": [
+        [
+          "10000000006"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "a0443c4f389729a6e71d065c01a12660095e63e65a1b674c7d35d1bcc733b21e",
+      "types": [
+        "bigint[]",
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "anycompatiblearray_anycompatiblerange_func",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 532,
+      "outputs": [],
+      "rows": [
+        [
+          "6.250"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "a0443c4f389729a6e71d065c01a12660095e63e65a1b674c7d35d1bcc733b21e",
+      "types": [
+        "numeric[]",
+        "numrange"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "anycompatiblearray_anycompatiblerange_func",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 532,
+      "outputs": [],
+      "rows": [
+        [
+          "-1.875"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "a0443c4f389729a6e71d065c01a12660095e63e65a1b674c7d35d1bcc733b21e",
+      "types": [
+        "smallint[]",
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "r",
+          "int8range"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 605,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int8range"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "[5000000002,5000000007)",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b95c7529af5305af477daba51b95d9a92675335d587f569e5caa047184531537",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "r",
+          "numrange"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 605,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "numrange"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "(2.125,7.75]",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b95c7529af5305af477daba51b95d9a92675335d587f569e5caa047184531537",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "lu",
+          "bigint[]"
+        ],
+        [
+          "ul",
+          "bigint[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 610,
+      "outputs": [
+        {
+          "name": "lu",
+          "nullable": true,
+          "type": "bigint[]"
+        },
+        {
+          "name": "ul",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "{5000000002,5000000007}",
+          "{5000000007,5000000002}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b0dfd4a02b8dc025c37ba5f2e38c8d59194c5ed24c3f19e79ea15de7c5a9c9aa",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "lu",
+          "numeric[]"
+        ],
+        [
+          "ul",
+          "numeric[]"
+        ]
+      ],
+      "language": "sql",
+      "line": 610,
+      "outputs": [
+        {
+          "name": "lu",
+          "nullable": true,
+          "type": "numeric[]"
+        },
+        {
+          "name": "ul",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "{2.125,7.75}",
+          "{7.75,2.125}"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "b0dfd4a02b8dc025c37ba5f2e38c8d59194c5ed24c3f19e79ea15de7c5a9c9aa",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "r",
+          "bigint[]"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 617,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "bigint[]"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "{5000000007}",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "629b8c4fd2031cd7f8e2767b5a534ec0eea064114a4384d6bd159f861010511a",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "r",
+          "numeric[]"
+        ],
+        [
+          "t",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 617,
+      "outputs": [
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "numeric[]"
+        },
+        {
+          "name": "t",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "{7.75}",
+          "foo"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "629b8c4fd2031cd7f8e2767b5a534ec0eea064114a4384d6bd159f861010511a",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "i",
+          "bigint"
+        ],
+        [
+          "r",
+          "int8range"
+        ]
+      ],
+      "language": "sql",
+      "line": 623,
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "int8range"
+        }
+      ],
+      "rows": [
+        [
+          "5000000007",
+          "[5000000002,5000000007)"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "db8d50382d54259c3267d892e8ea6b6ae6f21e75c5f526a88379d67643284fe6",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "i",
+          "numeric"
+        ],
+        [
+          "r",
+          "numrange"
+        ]
+      ],
+      "language": "sql",
+      "line": 623,
+      "outputs": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "r",
+          "nullable": true,
+          "type": "numrange"
+        }
+      ],
+      "rows": [
+        [
+          "7.75",
+          "(2.125,7.75]"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "db8d50382d54259c3267d892e8ea6b6ae6f21e75c5f526a88379d67643284fe6",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "l",
+          "bigint"
+        ],
+        [
+          "u",
+          "bigint"
+        ]
+      ],
+      "language": "sql",
+      "line": 628,
+      "outputs": [
+        {
+          "name": "l",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "u",
+          "nullable": true,
+          "type": "bigint"
+        }
+      ],
+      "rows": [
+        [
+          "5000000002",
+          "5000000007"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "183aee92823dffe4b44f734a3dced003501e2660299364705b263cfb5bd5e27d",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "l",
+          "numeric"
+        ],
+        [
+          "u",
+          "numeric"
+        ]
+      ],
+      "language": "sql",
+      "line": 628,
+      "outputs": [
+        {
+          "name": "l",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "u",
+          "nullable": true,
+          "type": "numeric"
+        }
+      ],
+      "rows": [
+        [
+          "2.125",
+          "7.75"
+        ]
+      ],
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "183aee92823dffe4b44f734a3dced003501e2660299364705b263cfb5bd5e27d",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "logging_sfunc_nonstrict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1551,
+      "outputs": [],
+      "rows": [
+        [
+          "sep*'5000000003'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "32b65cf637f23f54dd31473214f2ffcc292c73276af360ac08d172bef3eb1199",
+      "types": [
+        "text",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "logging_sfunc_nonstrict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1551,
+      "outputs": [],
+      "rows": [
+        [
+          "sep*'3.25'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "32b65cf637f23f54dd31473214f2ffcc292c73276af360ac08d172bef3eb1199",
+      "types": [
+        "text",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "logging_msfunc_nonstrict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1555,
+      "outputs": [],
+      "rows": [
+        [
+          "sep+'5000000003'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "4b940e3a140d48ceabde67c09ffaa549b34755c291961488679ba66435d4573f",
+      "types": [
+        "text",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "logging_msfunc_nonstrict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1555,
+      "outputs": [],
+      "rows": [
+        [
+          "sep+'3.25'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "4b940e3a140d48ceabde67c09ffaa549b34755c291961488679ba66435d4573f",
+      "types": [
+        "text",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "logging_minvfunc_nonstrict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1559,
+      "outputs": [],
+      "rows": [
+        [
+          "sep-'5000000003'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "7bcc93e8bf7f6973fdde23d437581409379bb8e8174de5f9bbe7e0a4fbdfba64",
+      "types": [
+        "text",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "logging_minvfunc_nonstrict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1559,
+      "outputs": [],
+      "rows": [
+        [
+          "sep-'3.25'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "7bcc93e8bf7f6973fdde23d437581409379bb8e8174de5f9bbe7e0a4fbdfba64",
+      "types": [
+        "text",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "logging_sfunc_strict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1583,
+      "outputs": [],
+      "rows": [
+        [
+          "sep*'5000000003'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "4a315be75f006b8598b152d438f3ed66b1f2bd49332935f16e7b6a90bd1f2c18",
+      "types": [
+        "text",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "logging_sfunc_strict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1583,
+      "outputs": [],
+      "rows": [
+        [
+          "sep*'3.25'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "4a315be75f006b8598b152d438f3ed66b1f2bd49332935f16e7b6a90bd1f2c18",
+      "types": [
+        "text",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "logging_msfunc_strict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1587,
+      "outputs": [],
+      "rows": [
+        [
+          "sep+'5000000003'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "8cc17592a5d30009d28d6ed707d7aa2b66e36f162707be1bb2549322b8b07310",
+      "types": [
+        "text",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "logging_msfunc_strict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1587,
+      "outputs": [],
+      "rows": [
+        [
+          "sep+'3.25'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "8cc17592a5d30009d28d6ed707d7aa2b66e36f162707be1bb2549322b8b07310",
+      "types": [
+        "text",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "logging_minvfunc_strict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1591,
+      "outputs": [],
+      "rows": [
+        [
+          "sep-'5000000003'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "2c610bde677cda0d5611c8f2b8892dc1c3a80d5759f394dec5a8c61e8f100432",
+      "types": [
+        "text",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "logging_minvfunc_strict",
+          "text"
+        ]
+      ],
+      "language": "sql",
+      "line": 1591,
+      "outputs": [],
+      "rows": [
+        [
+          "sep-'3.25'"
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "2c610bde677cda0d5611c8f2b8892dc1c3a80d5759f394dec5a8c61e8f100432",
+      "types": [
+        "text",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "rwagg_sfunc",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1256,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000004,5000000004,5000000004}"
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "d79a119062c423f7daeb3475fa4c1ad4a69ae969bddcb8ea0ee5330b91affe33",
+      "types": [
+        "bigint[]",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "rwagg_sfunc",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1256,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,4.125,4.125,4.125}"
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "d79a119062c423f7daeb3475fa4c1ad4a69ae969bddcb8ea0ee5330b91affe33",
+      "types": [
+        "numeric[]",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "rwagg_finalfunc",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1263,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000004,5000000004,5000000004}"
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "49c4db4986c06f45c6faeb128fa669493c8f29de77a00f5b0a537dc286425ae8",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "rwagg_finalfunc",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1263,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,4.125,4.125,4.125}"
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "49c4db4986c06f45c6faeb128fa669493c8f29de77a00f5b0a537dc286425ae8",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "echo_me",
+          "text"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 229,
+      "outputs": [],
+      "rows": [
+        [
+          "purpleomg"
+        ]
+      ],
+      "source": "src/test/regress/sql/enum.sql",
+      "sqlSha256": "34007497a080a73071a79116271069d43aeb868e0c9620286225a79015a7d9c3",
+      "types": [
+        "public.wide_witness_enum"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "mr_polymorphic",
+          "int8multirange"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 868,
+      "outputs": [],
+      "rows": [
+        [
+          "{[5000000002,5000000007)}"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "e1900abd4bd1f551ee2d6c07599cbe15ba2aed49fdc289db5deeabbf68f6c8e7",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "mr_polymorphic",
+          "nummultirange"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 868,
+      "outputs": [],
+      "rows": [
+        [
+          "{(2.125,7.75]}"
+        ]
+      ],
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "e1900abd4bd1f551ee2d6c07599cbe15ba2aed49fdc289db5deeabbf68f6c8e7",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f1",
+          "bigint"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1565,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "eb2dbcdf80b29557be2d02c27a56c491156f8ade31a1e4302fbe62ed775aae83",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f1",
+          "numeric"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1565,
+      "outputs": [],
+      "rows": [
+        [
+          "4.25"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "eb2dbcdf80b29557be2d02c27a56c491156f8ade31a1e4302fbe62ed775aae83",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f1",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1575,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "cf26c720e98a9ac25f7827c5f76fda42a3a34c2d86b7ac82fc1c1e8b19e57a00",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f1",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1575,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.25,5.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "cf26c720e98a9ac25f7827c5f76fda42a3a34c2d86b7ac82fc1c1e8b19e57a00",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f1",
+          "bigint"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1584,
+      "outputs": [],
+      "rows": [
+        [
+          "5000000004"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "74f4fc7e5247c896a130ced57b972150e4bbb8937f4417a273b149c194506559",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f1",
+          "numeric"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1584,
+      "outputs": [],
+      "rows": [
+        [
+          "4.125"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "74f4fc7e5247c896a130ced57b972150e4bbb8937f4417a273b149c194506559",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f1",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1595,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "04539f22d805dff02a32dfa30ca1db7c2a1c42e45f23cce6bd92ce648a0e7ff6",
+      "types": [
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f1",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1595,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "04539f22d805dff02a32dfa30ca1db7c2a1c42e45f23cce6bd92ce648a0e7ff6",
+      "types": [
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f1",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1612,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000002,5000000007}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "33585276d5107aa4ab6020ee8da0e835d4c4e52e95949ad59759e9eec6cb9010",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f1",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1612,
+      "outputs": [],
+      "rows": [
+        [
+          "{2.125,7.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "33585276d5107aa4ab6020ee8da0e835d4c4e52e95949ad59759e9eec6cb9010",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f1",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1621,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "888c9975bfffc7475bcb2c3994915f5df557e37f61458ddbce740777cdd8feb5",
+      "types": [
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f1",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1621,
+      "outputs": [],
+      "rows": [
+        [
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "888c9975bfffc7475bcb2c3994915f5df557e37f61458ddbce740777cdd8feb5",
+      "types": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "f1",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1621,
+      "outputs": [],
+      "rows": [
+        [
+          "{-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "888c9975bfffc7475bcb2c3994915f5df557e37f61458ddbce740777cdd8feb5",
+      "types": [
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f1",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1630,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000002,5000000007,5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "ca859a83aba7a34cfc90345b279d01a9ebcc14c00edf2d4ff25654e675f79678",
+      "types": [
+        "int8range",
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f1",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1630,
+      "outputs": [],
+      "rows": [
+        [
+          "{2.125,7.75,3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "ca859a83aba7a34cfc90345b279d01a9ebcc14c00edf2d4ff25654e675f79678",
+      "types": [
+        "numrange",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "f1",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1630,
+      "outputs": [],
+      "rows": [
+        [
+          "{2.125,7.75,-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "ca859a83aba7a34cfc90345b279d01a9ebcc14c00edf2d4ff25654e675f79678",
+      "types": [
+        "numrange",
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "f1",
+          "int8range"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1647,
+      "outputs": [],
+      "rows": [
+        [
+          "[5000000002,5000000007)"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "0fa1faf59ca5c429fbd2dced9041b41cc69ae1fbe4384ccc3dfee9b245d0279b",
+      "types": [
+        "int8range",
+        "bigint[]"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "f1",
+          "numrange"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1647,
+      "outputs": [],
+      "rows": [
+        [
+          "(2.125,7.75]"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "0fa1faf59ca5c429fbd2dced9041b41cc69ae1fbe4384ccc3dfee9b245d0279b",
+      "types": [
+        "numrange",
+        "numeric[]"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "f1",
+          "numrange"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1647,
+      "outputs": [],
+      "rows": [
+        [
+          "(2.125,7.75]"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "0fa1faf59ca5c429fbd2dced9041b41cc69ae1fbe4384ccc3dfee9b245d0279b",
+      "types": [
+        "numrange",
+        "smallint[]"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "x",
+          "bigint[]"
+        ],
+        [
+          "y",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1656,
+      "outputs": [
+        {
+          "name": "x",
+          "nullable": true,
+          "type": "bigint[]"
+        },
+        {
+          "name": "y",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "{5000000003,5000000004,5000000005}",
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "dbcb978571e606486a5261262d5b5a6c7efbd7253fc268dc72486258fc60c793",
+      "types": [
+        "bigint",
+        "bigint[]",
+        "bigint",
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "x",
+          "numeric[]"
+        ],
+        [
+          "y",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1656,
+      "outputs": [
+        {
+          "name": "x",
+          "nullable": true,
+          "type": "numeric[]"
+        },
+        {
+          "name": "y",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "{3.25,4.125,5.75}",
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "dbcb978571e606486a5261262d5b5a6c7efbd7253fc268dc72486258fc60c793",
+      "types": [
+        "numeric",
+        "numeric[]",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "family": "mixed",
+      "fields": [
+        [
+          "x",
+          "bigint[]"
+        ],
+        [
+          "y",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1656,
+      "outputs": [
+        {
+          "name": "x",
+          "nullable": true,
+          "type": "bigint[]"
+        },
+        {
+          "name": "y",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "{5000000003,5000000004,5000000005}",
+          "{-7,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "dbcb978571e606486a5261262d5b5a6c7efbd7253fc268dc72486258fc60c793",
+      "types": [
+        "bigint",
+        "bigint[]",
+        "smallint",
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "j",
+          "bigint"
+        ],
+        [
+          "k",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1746,
+      "outputs": [
+        {
+          "name": "j",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "k",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "5000000003",
+          "{5000000003,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "40c39330def0203e182a2e990ffd994c962e043d3563c99e6bdd68baadbfe23e",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "j",
+          "numeric"
+        ],
+        [
+          "k",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1746,
+      "outputs": [
+        {
+          "name": "j",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "k",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "3.25",
+          "{3.25,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "40c39330def0203e182a2e990ffd994c962e043d3563c99e6bdd68baadbfe23e",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "j",
+          "bigint"
+        ],
+        [
+          "k",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1758,
+      "outputs": [
+        {
+          "name": "j",
+          "nullable": true,
+          "type": "bigint"
+        },
+        {
+          "name": "k",
+          "nullable": true,
+          "type": "bigint[]"
+        }
+      ],
+      "rows": [
+        [
+          "5000000002",
+          "{5000000002,5000000007}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "f2326974c49b492011ddfba9538529f298b493eb95fa29a5f9222fbde547e3f0",
+      "types": [
+        "int8range"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "j",
+          "numeric"
+        ],
+        [
+          "k",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1758,
+      "outputs": [
+        {
+          "name": "j",
+          "nullable": true,
+          "type": "numeric"
+        },
+        {
+          "name": "k",
+          "nullable": true,
+          "type": "numeric[]"
+        }
+      ],
+      "rows": [
+        [
+          "2.125",
+          "{2.125,7.75}"
+        ]
+      ],
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "f2326974c49b492011ddfba9538529f298b493eb95fa29a5f9222fbde547e3f0",
+      "types": [
+        "numrange"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "add_group",
+          "bigint[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 587,
+      "outputs": [],
+      "rows": [
+        [
+          "{5000000004,5000000005,5000000003}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "795bf086e1e821e32ea420dd47fce7fe04c23b274c442c418cfa98a2d9c70aca",
+      "types": [
+        "bigint[]",
+        "bigint",
+        "integer"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "add_group",
+          "numeric[]"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 587,
+      "outputs": [],
+      "rows": [
+        [
+          "{4.125,5.75,3.25}"
+        ]
+      ],
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "795bf086e1e821e32ea420dd47fce7fe04c23b274c442c418cfa98a2d9c70aca",
+      "types": [
+        "numeric[]",
+        "numeric",
+        "integer"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "snoop",
+          "boolean"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1192,
+      "outputs": [],
+      "rows": [
+        [
+          "t"
+        ]
+      ],
+      "source": "src/test/regress/sql/updatable_views.sql",
+      "sqlSha256": "03eb9c34131dffe7619a93deed76d683fbc0838021e66fcc2784526b2835c033",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "snoop",
+          "boolean"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1192,
+      "outputs": [],
+      "rows": [
+        [
+          "t"
+        ]
+      ],
+      "source": "src/test/regress/sql/updatable_views.sql",
+      "sqlSha256": "03eb9c34131dffe7619a93deed76d683fbc0838021e66fcc2784526b2835c033",
+      "types": [
+        "numeric"
+      ]
+    },
+    {
+      "family": "wide",
+      "fields": [
+        [
+          "leakproof",
+          "boolean"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1202,
+      "outputs": [],
+      "rows": [
+        [
+          "t"
+        ]
+      ],
+      "source": "src/test/regress/sql/updatable_views.sql",
+      "sqlSha256": "77d7dde133b1148ce1e62a5be4f3a0eb58409576b7619657e4a3e639098e2935",
+      "types": [
+        "bigint"
+      ]
+    },
+    {
+      "family": "decimal",
+      "fields": [
+        [
+          "leakproof",
+          "boolean"
+        ]
+      ],
+      "language": "plpgsql",
+      "line": 1202,
+      "outputs": [],
+      "rows": [
+        [
+          "t"
+        ]
+      ],
+      "source": "src/test/regress/sql/updatable_views.sql",
+      "sqlSha256": "77d7dde133b1148ce1e62a5be4f3a0eb58409576b7619657e4a3e639098e2935",
+      "types": [
+        "numeric"
+      ]
+    }
+  ],
+  "counts": {
+    "plpgsql/decimal": 17,
+    "plpgsql/mixed": 4,
+    "plpgsql/wide": 18,
+    "sql/decimal": 90,
+    "sql/mixed": 18,
+    "sql/wide": 90
+  },
+  "inputsSha256": {
+    "plpgsql-source-bodies.json": "5bef5eea6e013fe86a1d964526fbaf8e4b3bfd22d2fa94bad601027926f6ae5c",
+    "sql-source-bodies.json": "4c3d456ddf413b631b38a4f20bc2074b3ede19d5e2e9293aa11dbfcfd7e39925"
+  },
+  "parserSha256": "af0e7b7147209b85294d2ee2a48c5e6101e68a675f7d280f604ed0d2ad4516c3",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "receiptsSha256": "d37bc7d5a09c0a6ba695fd02f77101725cabb0a8cf2cbdc6ba9434e6e2f9172d",
+  "serverVersion": 160015
+}

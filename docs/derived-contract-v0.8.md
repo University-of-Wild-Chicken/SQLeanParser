@@ -71,3 +71,22 @@ cross-dialect metadata equivalence.
 Reference: PostgreSQL 16
 [derived tables and aliases](https://www.postgresql.org/docs/16/queries-table-expressions.html)
 and [SELECT locking clauses](https://www.postgresql.org/docs/16/sql-select.html#SQL-FOR-UPDATE-SHARE).
+
+
+## Additional supplied-catalog profile for PostgreSQL 16
+
+After a basic contract gap, `sqlean-pg16-derived-query-v0.1` can type a
+LATERAL projection on the right of CROSS, INNER or LEFT JOIN. The left
+table or CTE is visible to the child. A local table can participate when
+its alias is distinct and the references are qualified. The alias list
+renames a prefix of the derived result, ON sees both original inputs and
+LEFT JOIN makes the right output nullable. Missing qualified fields still
+need a function registry to rule out function-on-whole-row notation.
+
+Selected derived aliases propagate row marks down to physical inputs.
+An unspecified target skips CTE references. DISTINCT, grouping, aggregation
+and set-operation barriers reject propagated marks at analysis time. The
+[CTE planning rules](cte-contract-v0.29.md#supplied-descriptors-and-postgresql-16-planning)
+explain how the supplementary profile records a later nullable-side failure
+alongside a valid row descriptor. The corresponding SQL routine rule
+uses the same derivation for positional arguments at creation.

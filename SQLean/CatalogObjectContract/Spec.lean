@@ -78,9 +78,7 @@ private def superuser (s : State) := s.inventory.owners.roles.any (fun r => r.na
 
 private def ordinary (s : State) (o : Object) : Bound := ⟨address o, owns s o⟩
 
-private def typeObject (s : State) (t : ObjectTypeName) : Result Object := do
-  let oid ← known (ObjectOwnerContract.bindType s.inventory.owners t.lookupType)
-  known (RenameContract.object? s.inventory "pg_type" oid)
+private def typeObject (s : State) := RenameContract.typeObject s.inventory
 
 private def resolveNamed (s : State) (catalog : String) (ns : Bool) (ids : List Name)
     (failure : String := "42704") : Result Object := do
@@ -117,6 +115,17 @@ def resolve (s : State) : ObjectReference → Result Bound
   | .routine k ids args ordered => do
     inside (ids.getLast?.any (fun n => s.closedNames.contains ("pg_proc",n)))
     return ordinary s (← RenameContract.resolveRoutine s.inventory k ids args ordered)
+  | .writtenRoutine k ids ds os => do
+    inside (ids.getLast?.any (fun n => s.closedNames.contains ("pg_proc",n)))
+    return ordinary s (← RenameContract.resolveWrittenRoutine s.inventory k ids ds os)
+  | .writtenOperator id => do
+    let left ← id.left.mapM (typeObject s)
+    let right ← id.right.mapM (typeObject s)
+    let args := [(left.map (·.oid)).getD 0,(right.map (·.oid)).getD 0]
+    if let [db,_,_] := id.path then need (db == s.inventory.owners.database) "0A000"
+    need (id.path.length ≤ 3) "42601"
+    let o ← known (ObjectOwnerContract.lookup s.inventory.owners "pg_operator" true id.path (·.args == args))
+    return ordinary s o
   | .typeName dom t => do
     let o ← typeObject s t
     need (!dom || o.kind == "d") "42809"

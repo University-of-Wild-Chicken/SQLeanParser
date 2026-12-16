@@ -47,7 +47,7 @@ def main():
         (fn("a int","RETURNS TABLE (b int)","BEGIN RETURN NEXT 1; END"),"invalid","42804"),
         (fn("","RETURNS SETOF int","BEGIN RETURN NEXT; END"),"invalid","42601"),
         (fn("IN a int,OUT a int","","BEGIN RETURN; END"),"invalid","42P13"),
-        (proc("OUT n int","SELECT true","sql"),"unsupported","42P13"),
+        (proc("OUT n int","SELECT true","sql"),"invalid","42P13"),
         (fn("OUT a int,IN b int","","SELECT a","sql"),"invalid","42703"),
     ]
     context={"currentSchema":"public","namespaces":["public"],"writableSchemas":["public"],"mayReplaceAll":True}
@@ -84,7 +84,10 @@ def main():
         for sql,status,state in rejected:
             reset()
             for form in (sql,canonical(sql)):
-                report(path,form,status);native(pg,form,state)
+                doc=report(path,form,status)
+                if sql == proc("OUT n int","SELECT true","sql"):
+                    assert doc["diagnostic"]["code"]=="postgresql.42P13" and doc["assignmentTarget"]=="procedure-output",doc
+                native(pg,form,state)
         pairs=[
             (fn("OUT n int","","BEGIN n:=1; END"),fn("OUT v int","","BEGIN v:=2; END"),True),
             (fn("n int","RETURNS int","SELECT 1","sql"),fn("INOUT n int","","SELECT 2","sql"),True),

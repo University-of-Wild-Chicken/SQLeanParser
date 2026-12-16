@@ -11,374 +11,1853 @@ structure ExactBuiltin where
   soleAtArity : Bool
   deriving Repr, BEq, DecidableEq
 
-def exactBuiltinCatalog : Name → List ExactBuiltin
-  | "acos" =>
-    [⟨1601, [.doublePrecision], .doublePrecision, true⟩]
-  | "acosd" =>
-    [⟨2732, [.doublePrecision], .doublePrecision, true⟩]
-  | "acosh" =>
-    [⟨2466, [.doublePrecision], .doublePrecision, true⟩]
-  | "age" =>
-    [⟨2059, [.timestamp []], .interval [], false⟩,
-     ⟨2058, [.timestamp [], .timestamp []], .interval [], false⟩,
-     ⟨1386, [.timestampTZ []], .interval [], false⟩,
-     ⟨1199, [.timestampTZ [], .timestampTZ []], .interval [], false⟩]
-  | "ascii" =>
-    [⟨1620, [.text], .int32, true⟩]
-  | "asin" =>
-    [⟨1600, [.doublePrecision], .doublePrecision, true⟩]
-  | "asind" =>
-    [⟨2731, [.doublePrecision], .doublePrecision, true⟩]
-  | "asinh" =>
-    [⟨2465, [.doublePrecision], .doublePrecision, true⟩]
-  | "atan" =>
-    [⟨1602, [.doublePrecision], .doublePrecision, true⟩]
-  | "atan2" =>
-    [⟨1603, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
-  | "atan2d" =>
-    [⟨2734, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
-  | "atand" =>
-    [⟨2733, [.doublePrecision], .doublePrecision, true⟩]
-  | "atanh" =>
-    [⟨2467, [.doublePrecision], .doublePrecision, true⟩]
-  | "bit_count" =>
-    [⟨6162, [.bit []], .int64, false⟩,
-     ⟨6163, [.bytea], .int64, false⟩]
-  | "bit_length" =>
-    [⟨1812, [.bit []], .int32, false⟩,
-     ⟨1810, [.bytea], .int32, false⟩,
-     ⟨1811, [.text], .int32, false⟩]
-  | "chr" =>
-    [⟨1621, [.int32], .text, true⟩]
-  | "convert" =>
-    [⟨1813, [.bytea, .name, .name], .bytea, true⟩]
-  | "convert_from" =>
-    [⟨1714, [.bytea, .name], .text, true⟩]
-  | "convert_to" =>
-    [⟨1717, [.text, .name], .bytea, true⟩]
-  | "cos" =>
-    [⟨1605, [.doublePrecision], .doublePrecision, true⟩]
-  | "cosd" =>
-    [⟨2736, [.doublePrecision], .doublePrecision, true⟩]
-  | "cosh" =>
-    [⟨2463, [.doublePrecision], .doublePrecision, true⟩]
-  | "cot" =>
-    [⟨1607, [.doublePrecision], .doublePrecision, true⟩]
-  | "cotd" =>
-    [⟨2738, [.doublePrecision], .doublePrecision, true⟩]
-  | "current_setting" =>
-    [⟨2077, [.text], .text, true⟩,
-     ⟨3294, [.text, .bool], .text, true⟩]
-  | "date_bin" =>
-    [⟨6177, [.interval [], .timestamp [], .timestamp []], .timestamp [], false⟩,
-     ⟨6178, [.interval [], .timestampTZ [], .timestampTZ []], .timestampTZ [], false⟩]
-  | "date_part" =>
-    [⟨1384, [.text, .date], .doublePrecision, false⟩,
-     ⟨1172, [.text, .interval []], .doublePrecision, false⟩,
-     ⟨1385, [.text, .time []], .doublePrecision, false⟩,
-     ⟨2021, [.text, .timestamp []], .doublePrecision, false⟩,
-     ⟨1171, [.text, .timestampTZ []], .doublePrecision, false⟩,
-     ⟨1273, [.text, .timeTZ []], .doublePrecision, false⟩]
-  | "date_trunc" =>
-    [⟨1218, [.text, .interval []], .interval [], false⟩,
-     ⟨2020, [.text, .timestamp []], .timestamp [], false⟩,
-     ⟨1217, [.text, .timestampTZ []], .timestampTZ [], false⟩,
-     ⟨1284, [.text, .timestampTZ [], .text], .timestampTZ [], true⟩]
-  | "decode" =>
-    [⟨1947, [.text, .text], .bytea, true⟩]
-  | "encode" =>
-    [⟨1946, [.bytea, .text], .text, true⟩]
-  | "erf" =>
-    [⟨6219, [.doublePrecision], .doublePrecision, true⟩]
-  | "erfc" =>
-    [⟨6220, [.doublePrecision], .doublePrecision, true⟩]
-  | "factorial" =>
-    [⟨1376, [.int64], .numeric [], true⟩]
-  | "float4send" =>
-    [⟨2425, [.real], .bytea, true⟩]
-  | "float8send" =>
-    [⟨2427, [.doublePrecision], .bytea, true⟩]
-  | "gcd" =>
-    [⟨5044, [.int32, .int32], .int32, false⟩,
-     ⟨5045, [.int64, .int64], .int64, false⟩,
-     ⟨5048, [.numeric [], .numeric []], .numeric [], false⟩]
-  | "get_bit" =>
-    [⟨3032, [.bit [], .int32], .int32, false⟩,
-     ⟨723, [.bytea, .int64], .int32, false⟩]
-  | "get_byte" =>
-    [⟨721, [.bytea, .int32], .int32, true⟩]
-  | "getdatabaseencoding" =>
-    [⟨1039, [], .name, true⟩]
-  | "has_column_privilege" =>
-    [⟨3013, [.name, .text, .smallInt, .text], .bool, false⟩,
-     ⟨3012, [.name, .text, .text, .text], .bool, false⟩,
-     ⟨3021, [.text, .smallInt, .text], .bool, false⟩,
-     ⟨3020, [.text, .text, .text], .bool, false⟩]
-  | "has_foreign_data_wrapper_privilege" =>
-    [⟨3000, [.name, .text, .text], .bool, false⟩,
-     ⟨3004, [.text, .text], .bool, false⟩]
-  | "has_function_privilege" =>
-    [⟨2256, [.name, .text, .text], .bool, false⟩,
-     ⟨2260, [.text, .text], .bool, false⟩]
-  | "has_parameter_privilege" =>
-    [⟨6205, [.name, .text, .text], .bool, false⟩,
-     ⟨6207, [.text, .text], .bool, true⟩]
-  | "has_schema_privilege" =>
-    [⟨2268, [.name, .text, .text], .bool, false⟩,
-     ⟨2272, [.text, .text], .bool, false⟩]
-  | "has_sequence_privilege" =>
-    [⟨2181, [.name, .text, .text], .bool, false⟩,
-     ⟨2185, [.text, .text], .bool, false⟩]
-  | "has_server_privilege" =>
-    [⟨3006, [.name, .text, .text], .bool, false⟩,
-     ⟨3010, [.text, .text], .bool, false⟩]
-  | "has_table_privilege" =>
-    [⟨1922, [.name, .text, .text], .bool, false⟩,
-     ⟨1926, [.text, .text], .bool, false⟩]
-  | "hash_numeric" =>
-    [⟨432, [.numeric []], .int32, true⟩]
-  | "hash_numeric_extended" =>
-    [⟨780, [.numeric [], .int64], .int64, true⟩]
-  | "hashbpchar" =>
-    [⟨1080, [.char []], .int32, true⟩]
-  | "hashbpcharextended" =>
-    [⟨972, [.char [], .int64], .int64, true⟩]
-  | "hashfloat4" =>
-    [⟨451, [.real], .int32, true⟩]
-  | "hashfloat4extended" =>
-    [⟨443, [.real, .int64], .int64, true⟩]
-  | "hashfloat8" =>
-    [⟨452, [.doublePrecision], .int32, true⟩]
-  | "hashfloat8extended" =>
-    [⟨444, [.doublePrecision, .int64], .int64, true⟩]
-  | "hashint2" =>
-    [⟨449, [.smallInt], .int32, true⟩]
-  | "hashint2extended" =>
-    [⟨441, [.smallInt, .int64], .int64, true⟩]
-  | "hashint4" =>
-    [⟨450, [.int32], .int32, true⟩]
-  | "hashint4extended" =>
-    [⟨425, [.int32, .int64], .int64, true⟩]
-  | "hashint8" =>
-    [⟨949, [.int64], .int32, true⟩]
-  | "hashint8extended" =>
-    [⟨442, [.int64, .int64], .int64, true⟩]
-  | "hashtext" =>
-    [⟨400, [.text], .int32, true⟩]
-  | "hashtextextended" =>
-    [⟨448, [.text, .int64], .int64, true⟩]
-  | "initcap" =>
-    [⟨872, [.text], .text, true⟩]
-  | "int2send" =>
-    [⟨2405, [.smallInt], .bytea, true⟩]
-  | "int4send" =>
-    [⟨2407, [.int32], .bytea, true⟩]
-  | "int8send" =>
-    [⟨2409, [.int64], .bytea, true⟩]
-  | "isfinite" =>
-    [⟨1373, [.date], .bool, false⟩,
-     ⟨1390, [.interval []], .bool, false⟩,
-     ⟨2048, [.timestamp []], .bool, false⟩,
-     ⟨1389, [.timestampTZ []], .bool, false⟩]
-  | "json_array_element" =>
-    [⟨3949, [.json, .int32], .json, true⟩]
-  | "json_array_element_text" =>
-    [⟨3950, [.json, .int32], .text, true⟩]
-  | "json_object" =>
-    [⟨3202, [.array (.text)], .json, true⟩,
-     ⟨3203, [.array (.text), .array (.text)], .json, true⟩]
-  | "json_object_field" =>
-    [⟨3947, [.json, .text], .json, true⟩]
-  | "json_object_field_text" =>
-    [⟨3948, [.json, .text], .text, true⟩]
-  | "json_strip_nulls" =>
-    [⟨3261, [.json], .json, true⟩]
-  | "jsonb_array_element" =>
-    [⟨3215, [.jsonb, .int32], .jsonb, true⟩]
-  | "jsonb_array_element_text" =>
-    [⟨3216, [.jsonb, .int32], .text, true⟩]
-  | "jsonb_concat" =>
-    [⟨3301, [.jsonb, .jsonb], .jsonb, true⟩]
-  | "jsonb_delete_path" =>
-    [⟨3304, [.jsonb, .array (.text)], .jsonb, true⟩]
-  | "jsonb_object" =>
-    [⟨3263, [.array (.text)], .jsonb, true⟩,
-     ⟨3264, [.array (.text), .array (.text)], .jsonb, true⟩]
-  | "jsonb_object_field" =>
-    [⟨3478, [.jsonb, .text], .jsonb, true⟩]
-  | "jsonb_object_field_text" =>
-    [⟨3214, [.jsonb, .text], .text, true⟩]
-  | "jsonb_pretty" =>
-    [⟨3306, [.jsonb], .text, true⟩]
-  | "jsonb_strip_nulls" =>
-    [⟨3262, [.jsonb], .jsonb, true⟩]
-  | "justify_days" =>
-    [⟨1295, [.interval []], .interval [], true⟩]
-  | "justify_hours" =>
-    [⟨1175, [.interval []], .interval [], true⟩]
-  | "justify_interval" =>
-    [⟨2711, [.interval []], .interval [], true⟩]
-  | "lcm" =>
-    [⟨5046, [.int32, .int32], .int32, false⟩,
-     ⟨5047, [.int64, .int64], .int64, false⟩,
-     ⟨5049, [.numeric [], .numeric []], .numeric [], false⟩]
-  | "log10" =>
-    [⟨1194, [.doublePrecision], .doublePrecision, false⟩,
-     ⟨1481, [.numeric []], .numeric [], false⟩]
-  | "lpad" =>
-    [⟨879, [.text, .int32], .text, false⟩,
-     ⟨873, [.text, .int32, .text], .text, false⟩]
-  | "make_date" =>
-    [⟨3846, [.int32, .int32, .int32], .date, true⟩]
-  | "make_time" =>
-    [⟨3847, [.int32, .int32, .doublePrecision], .time [], true⟩]
-  | "make_timestamp" =>
-    [⟨3461, [.int32, .int32, .int32, .int32, .int32, .doublePrecision], .timestamp [], true⟩]
-  | "make_timestamptz" =>
-    [⟨3462, [.int32, .int32, .int32, .int32, .int32, .doublePrecision], .timestampTZ [], true⟩,
-     ⟨3463, [.int32, .int32, .int32, .int32, .int32, .doublePrecision, .text], .timestampTZ [], true⟩]
-  | "md5" =>
-    [⟨2321, [.bytea], .text, false⟩,
-     ⟨2311, [.text], .text, false⟩]
-  | "min_scale" =>
-    [⟨5042, [.numeric []], .int32, true⟩]
-  | "pg_get_viewdef" =>
-    [⟨1640, [.text], .text, false⟩,
-     ⟨2505, [.text, .bool], .text, false⟩]
-  | "pg_input_is_valid" =>
-    [⟨6210, [.text, .text], .bool, true⟩]
-  | "pg_stat_get_snapshot_timestamp" =>
-    [⟨3788, [], .timestampTZ [], true⟩]
-  | "pg_trigger_depth" =>
-    [⟨3163, [], .int32, true⟩]
-  | "quote_ident" =>
-    [⟨1282, [.text], .text, true⟩]
-  | "quote_literal" =>
-    [⟨1283, [.text], .text, false⟩]
-  | "quote_nullable" =>
-    [⟨1289, [.text], .text, false⟩]
-  | "regexp_count" =>
-    [⟨6254, [.text, .text], .int32, true⟩,
-     ⟨6255, [.text, .text, .int32], .int32, true⟩,
-     ⟨6256, [.text, .text, .int32, .text], .int32, true⟩]
-  | "regexp_instr" =>
-    [⟨6257, [.text, .text], .int32, true⟩,
-     ⟨6258, [.text, .text, .int32], .int32, true⟩,
-     ⟨6259, [.text, .text, .int32, .int32], .int32, true⟩,
-     ⟨6260, [.text, .text, .int32, .int32, .int32], .int32, true⟩,
-     ⟨6261, [.text, .text, .int32, .int32, .int32, .text], .int32, true⟩,
-     ⟨6262, [.text, .text, .int32, .int32, .int32, .text, .int32], .int32, true⟩]
-  | "regexp_like" =>
-    [⟨6263, [.text, .text], .bool, true⟩,
-     ⟨6264, [.text, .text, .text], .bool, true⟩]
-  | "regexp_replace" =>
-    [⟨2284, [.text, .text, .text], .text, true⟩,
-     ⟨6253, [.text, .text, .text, .int32], .text, false⟩,
-     ⟨6252, [.text, .text, .text, .int32, .int32], .text, true⟩,
-     ⟨6251, [.text, .text, .text, .int32, .int32, .text], .text, true⟩,
-     ⟨2285, [.text, .text, .text, .text], .text, false⟩]
-  | "regexp_split_to_array" =>
-    [⟨2767, [.text, .text], .array (.text), true⟩,
-     ⟨2768, [.text, .text, .text], .array (.text), true⟩]
-  | "regexp_substr" =>
-    [⟨6265, [.text, .text], .text, true⟩,
-     ⟨6266, [.text, .text, .int32], .text, true⟩,
-     ⟨6267, [.text, .text, .int32, .int32], .text, true⟩,
-     ⟨6268, [.text, .text, .int32, .int32, .text], .text, true⟩,
-     ⟨6269, [.text, .text, .int32, .int32, .text, .int32], .text, true⟩]
-  | "repeat" =>
-    [⟨1622, [.text, .int32], .text, true⟩]
-  | "reverse" =>
-    [⟨3062, [.text], .text, true⟩]
-  | "rpad" =>
-    [⟨880, [.text, .int32], .text, false⟩,
-     ⟨874, [.text, .int32, .text], .text, false⟩]
-  | "scale" =>
-    [⟨3281, [.numeric []], .int32, true⟩]
-  | "set_bit" =>
-    [⟨3033, [.bit [], .int32, .int32], .bit [], false⟩,
-     ⟨724, [.bytea, .int64, .int32], .bytea, false⟩]
-  | "set_byte" =>
-    [⟨722, [.bytea, .int32, .int32], .bytea, true⟩]
-  | "sha224" =>
-    [⟨3419, [.bytea], .bytea, true⟩]
-  | "sha256" =>
-    [⟨3420, [.bytea], .bytea, true⟩]
-  | "sha384" =>
-    [⟨3421, [.bytea], .bytea, true⟩]
-  | "sha512" =>
-    [⟨3422, [.bytea], .bytea, true⟩]
-  | "sin" =>
-    [⟨1604, [.doublePrecision], .doublePrecision, true⟩]
-  | "sind" =>
-    [⟨2735, [.doublePrecision], .doublePrecision, true⟩]
-  | "sinh" =>
-    [⟨2462, [.doublePrecision], .doublePrecision, true⟩]
-  | "split_part" =>
-    [⟨2088, [.text, .text, .int32], .text, true⟩]
-  | "starts_with" =>
-    [⟨3696, [.text, .text], .bool, true⟩]
-  | "string_to_array" =>
-    [⟨394, [.text, .text], .array (.text), true⟩,
-     ⟨376, [.text, .text, .text], .array (.text), true⟩]
-  | "strpos" =>
-    [⟨868, [.text, .text], .int32, true⟩]
-  | "tan" =>
-    [⟨1606, [.doublePrecision], .doublePrecision, true⟩]
-  | "tand" =>
-    [⟨2737, [.doublePrecision], .doublePrecision, true⟩]
-  | "tanh" =>
-    [⟨2464, [.doublePrecision], .doublePrecision, true⟩]
-  | "time_hash_extended" =>
-    [⟨3409, [.time [], .int64], .int64, true⟩]
-  | "timestamp_hash_extended" =>
-    [⟨3411, [.timestamp [], .int64], .int64, true⟩]
-  | "timetz_hash_extended" =>
-    [⟨3410, [.timeTZ [], .int64], .int64, true⟩]
-  | "timezone" =>
-    [⟨2070, [.interval [], .timestamp []], .timestampTZ [], false⟩,
-     ⟨1026, [.interval [], .timestampTZ []], .timestamp [], false⟩,
-     ⟨2038, [.interval [], .timeTZ []], .timeTZ [], false⟩,
-     ⟨2069, [.text, .timestamp []], .timestampTZ [], false⟩,
-     ⟨1159, [.text, .timestampTZ []], .timestamp [], false⟩,
-     ⟨2037, [.text, .timeTZ []], .timeTZ [], false⟩]
-  | "to_ascii" =>
-    [⟨1845, [.text], .text, true⟩,
-     ⟨1846, [.text, .int32], .text, false⟩,
-     ⟨1847, [.text, .name], .text, false⟩]
-  | "to_char" =>
-    [⟨1775, [.real, .text], .text, false⟩,
-     ⟨1776, [.doublePrecision, .text], .text, false⟩,
-     ⟨1773, [.int32, .text], .text, false⟩,
-     ⟨1774, [.int64, .text], .text, false⟩,
-     ⟨1768, [.interval [], .text], .text, false⟩,
-     ⟨1772, [.numeric [], .text], .text, false⟩,
-     ⟨2049, [.timestamp [], .text], .text, false⟩,
-     ⟨1770, [.timestampTZ [], .text], .text, false⟩]
-  | "to_hex" =>
-    [⟨2089, [.int32], .text, false⟩,
-     ⟨2090, [.int64], .text, false⟩]
-  | "to_number" =>
-    [⟨1777, [.text, .text], .numeric [], true⟩]
-  | "translate" =>
-    [⟨878, [.text, .text, .text], .text, true⟩]
-  | "trim_scale" =>
-    [⟨5043, [.numeric []], .numeric [], true⟩]
-  | "unistr" =>
-    [⟨6198, [.text], .text, true⟩]
-  | "uuid_send" =>
-    [⟨2962, [.uuid], .bytea, true⟩]
-  | "version" =>
-    [⟨89, [], .text, true⟩]
-  | "width_bucket" =>
-    [⟨320, [.doublePrecision, .doublePrecision, .doublePrecision, .int32], .int32, false⟩,
-     ⟨2170, [.numeric [], .numeric [], .numeric [], .int32], .int32, false⟩]
-  | "xml_is_well_formed" =>
-    [⟨3051, [.text], .bool, true⟩]
-  | "xml_is_well_formed_content" =>
-    [⟨3053, [.text], .bool, true⟩]
-  | "xml_is_well_formed_document" =>
-    [⟨3052, [.text], .bool, true⟩]
+def exactBuiltinCatalog (name : Name) : List ExactBuiltin :=
+  match name.length with
+  | 3 => match name with
+    | "age" =>
+      [⟨2059, [.timestamp []], .interval [], false⟩,
+       ⟨2058, [.timestamp [], .timestamp []], .interval [], false⟩,
+       ⟨1386, [.timestampTZ []], .interval [], false⟩,
+       ⟨1199, [.timestampTZ [], .timestampTZ []], .interval [], false⟩]
+    | "chr" =>
+      [⟨1621, [.int32], .text, true⟩]
+    | "cos" =>
+      [⟨1605, [.doublePrecision], .doublePrecision, true⟩]
+    | "cot" =>
+      [⟨1607, [.doublePrecision], .doublePrecision, true⟩]
+    | "erf" =>
+      [⟨6219, [.doublePrecision], .doublePrecision, true⟩]
+    | "gcd" =>
+      [⟨5044, [.int32, .int32], .int32, false⟩,
+       ⟨5045, [.int64, .int64], .int64, false⟩,
+       ⟨5048, [.numeric [], .numeric []], .numeric [], false⟩]
+    | "lcm" =>
+      [⟨5046, [.int32, .int32], .int32, false⟩,
+       ⟨5047, [.int64, .int64], .int64, false⟩,
+       ⟨5049, [.numeric [], .numeric []], .numeric [], false⟩]
+    | "md5" =>
+      [⟨2321, [.bytea], .text, false⟩,
+       ⟨2311, [.text], .text, false⟩]
+    | "pow" =>
+      [⟨1346, [.doublePrecision, .doublePrecision], .doublePrecision, false⟩,
+       ⟨1738, [.numeric [], .numeric []], .numeric [], false⟩]
+    | "sin" =>
+      [⟨1604, [.doublePrecision], .doublePrecision, true⟩]
+    | "tan" =>
+      [⟨1606, [.doublePrecision], .doublePrecision, true⟩]
+    | _ => []
+  | 4 => match name with
+    | "acos" =>
+      [⟨1601, [.doublePrecision], .doublePrecision, true⟩]
+    | "asin" =>
+      [⟨1600, [.doublePrecision], .doublePrecision, true⟩]
+    | "atan" =>
+      [⟨1602, [.doublePrecision], .doublePrecision, true⟩]
+    | "cosd" =>
+      [⟨2736, [.doublePrecision], .doublePrecision, true⟩]
+    | "cosh" =>
+      [⟨2463, [.doublePrecision], .doublePrecision, true⟩]
+    | "cotd" =>
+      [⟨2738, [.doublePrecision], .doublePrecision, true⟩]
+    | "dexp" =>
+      [⟨233, [.doublePrecision], .doublePrecision, true⟩]
+    | "dpow" =>
+      [⟨232, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "erfc" =>
+      [⟨6220, [.doublePrecision], .doublePrecision, true⟩]
+    | "like" =>
+      [⟨2007, [.bytea, .bytea], .bool, false⟩,
+       ⟨1571, [.name, .text], .bool, false⟩,
+       ⟨1569, [.text, .text], .bool, false⟩]
+    | "lpad" =>
+      [⟨879, [.text, .int32], .text, false⟩,
+       ⟨873, [.text, .int32, .text], .text, false⟩]
+    | "rpad" =>
+      [⟨880, [.text, .int32], .text, false⟩,
+       ⟨874, [.text, .int32, .text], .text, false⟩]
+    | "sind" =>
+      [⟨2735, [.doublePrecision], .doublePrecision, true⟩]
+    | "sinh" =>
+      [⟨2462, [.doublePrecision], .doublePrecision, true⟩]
+    | "tand" =>
+      [⟨2737, [.doublePrecision], .doublePrecision, true⟩]
+    | "tanh" =>
+      [⟨2464, [.doublePrecision], .doublePrecision, true⟩]
+    | _ => []
+  | 5 => match name with
+    | "acosd" =>
+      [⟨2732, [.doublePrecision], .doublePrecision, true⟩]
+    | "acosh" =>
+      [⟨2466, [.doublePrecision], .doublePrecision, true⟩]
+    | "ascii" =>
+      [⟨1620, [.text], .int32, true⟩]
+    | "asind" =>
+      [⟨2731, [.doublePrecision], .doublePrecision, true⟩]
+    | "asinh" =>
+      [⟨2465, [.doublePrecision], .doublePrecision, true⟩]
+    | "atan2" =>
+      [⟨1603, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "atand" =>
+      [⟨2733, [.doublePrecision], .doublePrecision, true⟩]
+    | "atanh" =>
+      [⟨2467, [.doublePrecision], .doublePrecision, true⟩]
+    | "biteq" =>
+      [⟨1581, [.bit [], .bit []], .bool, true⟩]
+    | "bitge" =>
+      [⟨1592, [.bit [], .bit []], .bool, true⟩]
+    | "bitgt" =>
+      [⟨1593, [.bit [], .bit []], .bool, true⟩]
+    | "bitle" =>
+      [⟨1594, [.bit [], .bit []], .bool, true⟩]
+    | "bitlt" =>
+      [⟨1595, [.bit [], .bit []], .bool, true⟩]
+    | "bitne" =>
+      [⟨1582, [.bit [], .bit []], .bool, true⟩]
+    | "bitor" =>
+      [⟨1674, [.bit [], .bit []], .bit [], true⟩]
+    | "dcbrt" =>
+      [⟨231, [.doublePrecision], .doublePrecision, true⟩]
+    | "dlog1" =>
+      [⟨234, [.doublePrecision], .doublePrecision, true⟩]
+    | "dsqrt" =>
+      [⟨230, [.doublePrecision], .doublePrecision, true⟩]
+    | "log10" =>
+      [⟨1194, [.doublePrecision], .doublePrecision, false⟩,
+       ⟨1481, [.numeric []], .numeric [], false⟩]
+    | "scale" =>
+      [⟨3281, [.numeric []], .int32, true⟩]
+    | _ => []
+  | 6 => match name with
+    | "atan2d" =>
+      [⟨2734, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "bitand" =>
+      [⟨1673, [.bit [], .bit []], .bit [], true⟩]
+    | "bitcat" =>
+      [⟨1679, [.varbit [], .varbit []], .varbit [], true⟩]
+    | "bitcmp" =>
+      [⟨1596, [.bit [], .bit []], .int32, true⟩]
+    | "bitnot" =>
+      [⟨1676, [.bit []], .bit [], true⟩]
+    | "bitxor" =>
+      [⟨1675, [.bit [], .bit []], .bit [], true⟩]
+    | "booleq" =>
+      [⟨60, [.bool, .bool], .bool, true⟩]
+    | "boolge" =>
+      [⟨1692, [.bool, .bool], .bool, true⟩]
+    | "boolgt" =>
+      [⟨57, [.bool, .bool], .bool, true⟩]
+    | "boolle" =>
+      [⟨1691, [.bool, .bool], .bool, true⟩]
+    | "boollt" =>
+      [⟨56, [.bool, .bool], .bool, true⟩]
+    | "boolne" =>
+      [⟨84, [.bool, .bool], .bool, true⟩]
+    | "decode" =>
+      [⟨1947, [.text, .text], .bytea, true⟩]
+    | "dlog10" =>
+      [⟨1339, [.doublePrecision], .doublePrecision, true⟩]
+    | "dround" =>
+      [⟨228, [.doublePrecision], .doublePrecision, true⟩]
+    | "dtrunc" =>
+      [⟨229, [.doublePrecision], .doublePrecision, true⟩]
+    | "encode" =>
+      [⟨1946, [.bytea, .text], .text, true⟩]
+    | "int2eq" =>
+      [⟨63, [.smallInt, .smallInt], .bool, true⟩]
+    | "int2ge" =>
+      [⟨151, [.smallInt, .smallInt], .bool, true⟩]
+    | "int2gt" =>
+      [⟨146, [.smallInt, .smallInt], .bool, true⟩]
+    | "int2le" =>
+      [⟨148, [.smallInt, .smallInt], .bool, true⟩]
+    | "int2lt" =>
+      [⟨64, [.smallInt, .smallInt], .bool, true⟩]
+    | "int2mi" =>
+      [⟨180, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int2ne" =>
+      [⟨145, [.smallInt, .smallInt], .bool, true⟩]
+    | "int2or" =>
+      [⟨1893, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int2pl" =>
+      [⟨176, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int2um" =>
+      [⟨213, [.smallInt], .smallInt, true⟩]
+    | "int2up" =>
+      [⟨1911, [.smallInt], .smallInt, true⟩]
+    | "int4eq" =>
+      [⟨65, [.int32, .int32], .bool, true⟩]
+    | "int4ge" =>
+      [⟨150, [.int32, .int32], .bool, true⟩]
+    | "int4gt" =>
+      [⟨147, [.int32, .int32], .bool, true⟩]
+    | "int4le" =>
+      [⟨149, [.int32, .int32], .bool, true⟩]
+    | "int4lt" =>
+      [⟨66, [.int32, .int32], .bool, true⟩]
+    | "int4mi" =>
+      [⟨181, [.int32, .int32], .int32, true⟩]
+    | "int4ne" =>
+      [⟨144, [.int32, .int32], .bool, true⟩]
+    | "int4or" =>
+      [⟨1899, [.int32, .int32], .int32, true⟩]
+    | "int4pl" =>
+      [⟨177, [.int32, .int32], .int32, true⟩]
+    | "int4um" =>
+      [⟨212, [.int32], .int32, true⟩]
+    | "int4up" =>
+      [⟨1912, [.int32], .int32, true⟩]
+    | "int8eq" =>
+      [⟨467, [.int64, .int64], .bool, true⟩]
+    | "int8ge" =>
+      [⟨472, [.int64, .int64], .bool, true⟩]
+    | "int8gt" =>
+      [⟨470, [.int64, .int64], .bool, true⟩]
+    | "int8le" =>
+      [⟨471, [.int64, .int64], .bool, true⟩]
+    | "int8lt" =>
+      [⟨469, [.int64, .int64], .bool, true⟩]
+    | "int8mi" =>
+      [⟨464, [.int64, .int64], .int64, true⟩]
+    | "int8ne" =>
+      [⟨468, [.int64, .int64], .bool, true⟩]
+    | "int8or" =>
+      [⟨1905, [.int64, .int64], .int64, true⟩]
+    | "int8pl" =>
+      [⟨463, [.int64, .int64], .int64, true⟩]
+    | "int8um" =>
+      [⟨462, [.int64], .int64, true⟩]
+    | "int8up" =>
+      [⟨1910, [.int64], .int64, true⟩]
+    | "nameeq" =>
+      [⟨62, [.name, .name], .bool, true⟩]
+    | "namege" =>
+      [⟨658, [.name, .name], .bool, true⟩]
+    | "namegt" =>
+      [⟨657, [.name, .name], .bool, true⟩]
+    | "namele" =>
+      [⟨656, [.name, .name], .bool, true⟩]
+    | "namelt" =>
+      [⟨655, [.name, .name], .bool, true⟩]
+    | "namene" =>
+      [⟨659, [.name, .name], .bool, true⟩]
+    | "repeat" =>
+      [⟨1622, [.text, .int32], .text, true⟩]
+    | "sha224" =>
+      [⟨3419, [.bytea], .bytea, true⟩]
+    | "sha256" =>
+      [⟨3420, [.bytea], .bytea, true⟩]
+    | "sha384" =>
+      [⟨3421, [.bytea], .bytea, true⟩]
+    | "sha512" =>
+      [⟨3422, [.bytea], .bytea, true⟩]
+    | "strpos" =>
+      [⟨868, [.text, .text], .int32, true⟩]
+    | "texteq" =>
+      [⟨67, [.text, .text], .bool, true⟩]
+    | "textne" =>
+      [⟨157, [.text, .text], .bool, true⟩]
+    | "to_hex" =>
+      [⟨2089, [.int32], .text, false⟩,
+       ⟨2090, [.int64], .text, false⟩]
+    | "unistr" =>
+      [⟨6198, [.text], .text, true⟩]
+    | _ => []
+  | 7 => match name with
+    | "byteaeq" =>
+      [⟨1948, [.bytea, .bytea], .bool, true⟩]
+    | "byteage" =>
+      [⟨1952, [.bytea, .bytea], .bool, true⟩]
+    | "byteagt" =>
+      [⟨1951, [.bytea, .bytea], .bool, true⟩]
+    | "byteale" =>
+      [⟨1950, [.bytea, .bytea], .bool, true⟩]
+    | "bytealt" =>
+      [⟨1949, [.bytea, .bytea], .bool, true⟩]
+    | "byteane" =>
+      [⟨1953, [.bytea, .bytea], .bool, true⟩]
+    | "convert" =>
+      [⟨1813, [.bytea, .name, .name], .bytea, true⟩]
+    | "date_eq" =>
+      [⟨1086, [.date, .date], .bool, true⟩]
+    | "date_ge" =>
+      [⟨1090, [.date, .date], .bool, true⟩]
+    | "date_gt" =>
+      [⟨1089, [.date, .date], .bool, true⟩]
+    | "date_le" =>
+      [⟨1088, [.date, .date], .bool, true⟩]
+    | "date_lt" =>
+      [⟨1087, [.date, .date], .bool, true⟩]
+    | "date_mi" =>
+      [⟨1140, [.date, .date], .int32, true⟩]
+    | "date_ne" =>
+      [⟨1091, [.date, .date], .bool, true⟩]
+    | "extract" =>
+      [⟨6199, [.text, .date], .numeric [], false⟩,
+       ⟨6204, [.text, .interval []], .numeric [], false⟩,
+       ⟨6200, [.text, .time []], .numeric [], false⟩,
+       ⟨6202, [.text, .timestamp []], .numeric [], false⟩,
+       ⟨6203, [.text, .timestampTZ []], .numeric [], false⟩,
+       ⟨6201, [.text, .timeTZ []], .numeric [], false⟩]
+    | "get_bit" =>
+      [⟨3032, [.bit [], .int32], .int32, false⟩,
+       ⟨723, [.bytea, .int64], .int32, false⟩]
+    | "initcap" =>
+      [⟨872, [.text], .text, true⟩]
+    | "int24eq" =>
+      [⟨158, [.smallInt, .int32], .bool, true⟩]
+    | "int24ge" =>
+      [⟨168, [.smallInt, .int32], .bool, true⟩]
+    | "int24gt" =>
+      [⟨162, [.smallInt, .int32], .bool, true⟩]
+    | "int24le" =>
+      [⟨166, [.smallInt, .int32], .bool, true⟩]
+    | "int24lt" =>
+      [⟨160, [.smallInt, .int32], .bool, true⟩]
+    | "int24mi" =>
+      [⟨182, [.smallInt, .int32], .int32, true⟩]
+    | "int24ne" =>
+      [⟨164, [.smallInt, .int32], .bool, true⟩]
+    | "int24pl" =>
+      [⟨178, [.smallInt, .int32], .int32, true⟩]
+    | "int28eq" =>
+      [⟨1850, [.smallInt, .int64], .bool, true⟩]
+    | "int28ge" =>
+      [⟨1855, [.smallInt, .int64], .bool, true⟩]
+    | "int28gt" =>
+      [⟨1853, [.smallInt, .int64], .bool, true⟩]
+    | "int28le" =>
+      [⟨1854, [.smallInt, .int64], .bool, true⟩]
+    | "int28lt" =>
+      [⟨1852, [.smallInt, .int64], .bool, true⟩]
+    | "int28mi" =>
+      [⟨942, [.smallInt, .int64], .int64, true⟩]
+    | "int28ne" =>
+      [⟨1851, [.smallInt, .int64], .bool, true⟩]
+    | "int28pl" =>
+      [⟨841, [.smallInt, .int64], .int64, true⟩]
+    | "int2abs" =>
+      [⟨1253, [.smallInt], .smallInt, true⟩]
+    | "int2and" =>
+      [⟨1892, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int2div" =>
+      [⟨153, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int2mod" =>
+      [⟨155, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int2mul" =>
+      [⟨152, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int2not" =>
+      [⟨1895, [.smallInt], .smallInt, true⟩]
+    | "int2shl" =>
+      [⟨1896, [.smallInt, .int32], .smallInt, true⟩]
+    | "int2shr" =>
+      [⟨1897, [.smallInt, .int32], .smallInt, true⟩]
+    | "int2xor" =>
+      [⟨1894, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int42eq" =>
+      [⟨159, [.int32, .smallInt], .bool, true⟩]
+    | "int42ge" =>
+      [⟨169, [.int32, .smallInt], .bool, true⟩]
+    | "int42gt" =>
+      [⟨163, [.int32, .smallInt], .bool, true⟩]
+    | "int42le" =>
+      [⟨167, [.int32, .smallInt], .bool, true⟩]
+    | "int42lt" =>
+      [⟨161, [.int32, .smallInt], .bool, true⟩]
+    | "int42mi" =>
+      [⟨183, [.int32, .smallInt], .int32, true⟩]
+    | "int42ne" =>
+      [⟨165, [.int32, .smallInt], .bool, true⟩]
+    | "int42pl" =>
+      [⟨179, [.int32, .smallInt], .int32, true⟩]
+    | "int48eq" =>
+      [⟨852, [.int32, .int64], .bool, true⟩]
+    | "int48ge" =>
+      [⟨857, [.int32, .int64], .bool, true⟩]
+    | "int48gt" =>
+      [⟨855, [.int32, .int64], .bool, true⟩]
+    | "int48le" =>
+      [⟨856, [.int32, .int64], .bool, true⟩]
+    | "int48lt" =>
+      [⟨854, [.int32, .int64], .bool, true⟩]
+    | "int48mi" =>
+      [⟨1279, [.int32, .int64], .int64, true⟩]
+    | "int48ne" =>
+      [⟨853, [.int32, .int64], .bool, true⟩]
+    | "int48pl" =>
+      [⟨1278, [.int32, .int64], .int64, true⟩]
+    | "int4abs" =>
+      [⟨1251, [.int32], .int32, true⟩]
+    | "int4and" =>
+      [⟨1898, [.int32, .int32], .int32, true⟩]
+    | "int4div" =>
+      [⟨154, [.int32, .int32], .int32, true⟩]
+    | "int4inc" =>
+      [⟨766, [.int32], .int32, true⟩]
+    | "int4mod" =>
+      [⟨156, [.int32, .int32], .int32, true⟩]
+    | "int4mul" =>
+      [⟨141, [.int32, .int32], .int32, true⟩]
+    | "int4not" =>
+      [⟨1901, [.int32], .int32, true⟩]
+    | "int4shl" =>
+      [⟨1902, [.int32, .int32], .int32, true⟩]
+    | "int4shr" =>
+      [⟨1903, [.int32, .int32], .int32, true⟩]
+    | "int4xor" =>
+      [⟨1900, [.int32, .int32], .int32, true⟩]
+    | "int82eq" =>
+      [⟨1856, [.int64, .smallInt], .bool, true⟩]
+    | "int82ge" =>
+      [⟨1861, [.int64, .smallInt], .bool, true⟩]
+    | "int82gt" =>
+      [⟨1859, [.int64, .smallInt], .bool, true⟩]
+    | "int82le" =>
+      [⟨1860, [.int64, .smallInt], .bool, true⟩]
+    | "int82lt" =>
+      [⟨1858, [.int64, .smallInt], .bool, true⟩]
+    | "int82mi" =>
+      [⟨838, [.int64, .smallInt], .int64, true⟩]
+    | "int82ne" =>
+      [⟨1857, [.int64, .smallInt], .bool, true⟩]
+    | "int82pl" =>
+      [⟨837, [.int64, .smallInt], .int64, true⟩]
+    | "int84eq" =>
+      [⟨474, [.int64, .int32], .bool, true⟩]
+    | "int84ge" =>
+      [⟨479, [.int64, .int32], .bool, true⟩]
+    | "int84gt" =>
+      [⟨477, [.int64, .int32], .bool, true⟩]
+    | "int84le" =>
+      [⟨478, [.int64, .int32], .bool, true⟩]
+    | "int84lt" =>
+      [⟨476, [.int64, .int32], .bool, true⟩]
+    | "int84mi" =>
+      [⟨1275, [.int64, .int32], .int64, true⟩]
+    | "int84ne" =>
+      [⟨475, [.int64, .int32], .bool, true⟩]
+    | "int84pl" =>
+      [⟨1274, [.int64, .int32], .int64, true⟩]
+    | "int8abs" =>
+      [⟨1230, [.int64], .int64, true⟩]
+    | "int8and" =>
+      [⟨1904, [.int64, .int64], .int64, true⟩]
+    | "int8dec" =>
+      [⟨3546, [.int64], .int64, true⟩]
+    | "int8div" =>
+      [⟨466, [.int64, .int64], .int64, true⟩]
+    | "int8inc" =>
+      [⟨1219, [.int64], .int64, true⟩]
+    | "int8mod" =>
+      [⟨945, [.int64, .int64], .int64, true⟩]
+    | "int8mul" =>
+      [⟨465, [.int64, .int64], .int64, true⟩]
+    | "int8not" =>
+      [⟨1907, [.int64], .int64, true⟩]
+    | "int8shl" =>
+      [⟨1908, [.int64, .int32], .int64, true⟩]
+    | "int8shr" =>
+      [⟨1909, [.int64, .int32], .int64, true⟩]
+    | "int8xor" =>
+      [⟨1906, [.int64, .int64], .int64, true⟩]
+    | "notlike" =>
+      [⟨2008, [.bytea, .bytea], .bool, false⟩,
+       ⟨1572, [.name, .text], .bool, false⟩,
+       ⟨1570, [.text, .text], .bool, false⟩]
+    | "overlay" =>
+      [⟨3031, [.bit [], .bit [], .int32], .bit [], false⟩,
+       ⟨3030, [.bit [], .bit [], .int32, .int32], .bit [], false⟩,
+       ⟨752, [.bytea, .bytea, .int32], .bytea, false⟩,
+       ⟨749, [.bytea, .bytea, .int32, .int32], .bytea, false⟩,
+       ⟨1405, [.text, .text, .int32], .text, false⟩,
+       ⟨1404, [.text, .text, .int32, .int32], .text, false⟩]
+    | "reverse" =>
+      [⟨3062, [.text], .text, true⟩]
+    | "set_bit" =>
+      [⟨3033, [.bit [], .int32, .int32], .bit [], false⟩,
+       ⟨724, [.bytea, .int64, .int32], .bytea, false⟩]
+    | "text_ge" =>
+      [⟨743, [.text, .text], .bool, true⟩]
+    | "text_gt" =>
+      [⟨742, [.text, .text], .bool, true⟩]
+    | "text_le" =>
+      [⟨741, [.text, .text], .bool, true⟩]
+    | "text_lt" =>
+      [⟨740, [.text, .text], .bool, true⟩]
+    | "textcat" =>
+      [⟨1258, [.text, .text], .text, true⟩]
+    | "textlen" =>
+      [⟨1257, [.text], .int32, true⟩]
+    | "time_eq" =>
+      [⟨1145, [.time [], .time []], .bool, true⟩]
+    | "time_ge" =>
+      [⟨1105, [.time [], .time []], .bool, true⟩]
+    | "time_gt" =>
+      [⟨1104, [.time [], .time []], .bool, true⟩]
+    | "time_le" =>
+      [⟨1103, [.time [], .time []], .bool, true⟩]
+    | "time_lt" =>
+      [⟨1102, [.time [], .time []], .bool, true⟩]
+    | "time_ne" =>
+      [⟨1106, [.time [], .time []], .bool, true⟩]
+    | "to_char" =>
+      [⟨1775, [.real, .text], .text, false⟩,
+       ⟨1776, [.doublePrecision, .text], .text, false⟩,
+       ⟨1773, [.int32, .text], .text, false⟩,
+       ⟨1774, [.int64, .text], .text, false⟩,
+       ⟨1768, [.interval [], .text], .text, false⟩,
+       ⟨1772, [.numeric [], .text], .text, false⟩,
+       ⟨2049, [.timestamp [], .text], .text, false⟩,
+       ⟨1770, [.timestampTZ [], .text], .text, false⟩]
+    | "uuid_eq" =>
+      [⟨2956, [.uuid, .uuid], .bool, true⟩]
+    | "uuid_ge" =>
+      [⟨2957, [.uuid, .uuid], .bool, true⟩]
+    | "uuid_gt" =>
+      [⟨2958, [.uuid, .uuid], .bool, true⟩]
+    | "uuid_le" =>
+      [⟨2955, [.uuid, .uuid], .bool, true⟩]
+    | "uuid_lt" =>
+      [⟨2954, [.uuid, .uuid], .bool, true⟩]
+    | "uuid_ne" =>
+      [⟨2959, [.uuid, .uuid], .bool, true⟩]
+    | "version" =>
+      [⟨89, [], .text, true⟩]
+    | _ => []
+  | 8 => match name with
+    | "bit_send" =>
+      [⟨2457, [.bit []], .bytea, true⟩]
+    | "boolsend" =>
+      [⟨2437, [.bool], .bytea, true⟩]
+    | "bpchareq" =>
+      [⟨1048, [.char [], .char []], .bool, true⟩]
+    | "bpcharge" =>
+      [⟨1052, [.char [], .char []], .bool, true⟩]
+    | "bpchargt" =>
+      [⟨1051, [.char [], .char []], .bool, true⟩]
+    | "bpcharle" =>
+      [⟨1050, [.char [], .char []], .bool, true⟩]
+    | "bpcharlt" =>
+      [⟨1049, [.char [], .char []], .bool, true⟩]
+    | "bpcharne" =>
+      [⟨1053, [.char [], .char []], .bool, true⟩]
+    | "byteacat" =>
+      [⟨2011, [.bytea, .bytea], .bytea, true⟩]
+    | "byteacmp" =>
+      [⟨1954, [.bytea, .bytea], .int32, true⟩]
+    | "date_add" =>
+      [⟨6221, [.timestampTZ [], .interval []], .timestampTZ [], true⟩,
+       ⟨6222, [.timestampTZ [], .interval [], .text], .timestampTZ [], true⟩]
+    | "date_bin" =>
+      [⟨6177, [.interval [], .timestamp [], .timestamp []], .timestamp [], false⟩,
+       ⟨6178, [.interval [], .timestampTZ [], .timestampTZ []], .timestampTZ [], false⟩]
+    | "date_cmp" =>
+      [⟨1092, [.date, .date], .int32, true⟩]
+    | "date_mii" =>
+      [⟨1142, [.date, .int32], .date, true⟩]
+    | "date_pli" =>
+      [⟨1141, [.date, .int32], .date, true⟩]
+    | "float4eq" =>
+      [⟨287, [.real, .real], .bool, true⟩]
+    | "float4ge" =>
+      [⟨292, [.real, .real], .bool, true⟩]
+    | "float4gt" =>
+      [⟨291, [.real, .real], .bool, true⟩]
+    | "float4le" =>
+      [⟨290, [.real, .real], .bool, true⟩]
+    | "float4lt" =>
+      [⟨289, [.real, .real], .bool, true⟩]
+    | "float4mi" =>
+      [⟨205, [.real, .real], .real, true⟩]
+    | "float4ne" =>
+      [⟨288, [.real, .real], .bool, true⟩]
+    | "float4pl" =>
+      [⟨204, [.real, .real], .real, true⟩]
+    | "float4um" =>
+      [⟨206, [.real], .real, true⟩]
+    | "float4up" =>
+      [⟨1913, [.real], .real, true⟩]
+    | "float8eq" =>
+      [⟨293, [.doublePrecision, .doublePrecision], .bool, true⟩]
+    | "float8ge" =>
+      [⟨298, [.doublePrecision, .doublePrecision], .bool, true⟩]
+    | "float8gt" =>
+      [⟨297, [.doublePrecision, .doublePrecision], .bool, true⟩]
+    | "float8le" =>
+      [⟨296, [.doublePrecision, .doublePrecision], .bool, true⟩]
+    | "float8lt" =>
+      [⟨295, [.doublePrecision, .doublePrecision], .bool, true⟩]
+    | "float8mi" =>
+      [⟨219, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "float8ne" =>
+      [⟨294, [.doublePrecision, .doublePrecision], .bool, true⟩]
+    | "float8pl" =>
+      [⟨218, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "float8um" =>
+      [⟨220, [.doublePrecision], .doublePrecision, true⟩]
+    | "float8up" =>
+      [⟨1914, [.doublePrecision], .doublePrecision, true⟩]
+    | "get_byte" =>
+      [⟨721, [.bytea, .int32], .int32, true⟩]
+    | "hashint2" =>
+      [⟨449, [.smallInt], .int32, true⟩]
+    | "hashint4" =>
+      [⟨450, [.int32], .int32, true⟩]
+    | "hashint8" =>
+      [⟨949, [.int64], .int32, true⟩]
+    | "hashname" =>
+      [⟨455, [.name], .int32, true⟩]
+    | "hashtext" =>
+      [⟨400, [.text], .int32, true⟩]
+    | "in_range" =>
+      [⟨4133, [.date, .date, .interval [], .bool, .bool], .bool, false⟩,
+       ⟨4140, [.real, .real, .doublePrecision, .bool, .bool], .bool, false⟩,
+       ⟨4139, [.doublePrecision, .doublePrecision, .doublePrecision, .bool, .bool], .bool, false⟩,
+       ⟨4132, [.smallInt, .smallInt, .smallInt, .bool, .bool], .bool, false⟩,
+       ⟨4131, [.smallInt, .smallInt, .int32, .bool, .bool], .bool, false⟩,
+       ⟨4130, [.smallInt, .smallInt, .int64, .bool, .bool], .bool, false⟩,
+       ⟨4129, [.int32, .int32, .smallInt, .bool, .bool], .bool, false⟩,
+       ⟨4128, [.int32, .int32, .int32, .bool, .bool], .bool, false⟩,
+       ⟨4127, [.int32, .int32, .int64, .bool, .bool], .bool, false⟩,
+       ⟨4126, [.int64, .int64, .int64, .bool, .bool], .bool, false⟩,
+       ⟨4136, [.interval [], .interval [], .interval [], .bool, .bool], .bool, false⟩,
+       ⟨4141, [.numeric [], .numeric [], .numeric [], .bool, .bool], .bool, false⟩,
+       ⟨4137, [.time [], .time [], .interval [], .bool, .bool], .bool, false⟩,
+       ⟨4134, [.timestamp [], .timestamp [], .interval [], .bool, .bool], .bool, false⟩,
+       ⟨4135, [.timestampTZ [], .timestampTZ [], .interval [], .bool, .bool], .bool, false⟩,
+       ⟨4138, [.timeTZ [], .timeTZ [], .interval [], .bool, .bool], .bool, false⟩]
+    | "int24div" =>
+      [⟨172, [.smallInt, .int32], .int32, true⟩]
+    | "int24mul" =>
+      [⟨170, [.smallInt, .int32], .int32, true⟩]
+    | "int28div" =>
+      [⟨948, [.smallInt, .int64], .int64, true⟩]
+    | "int28mul" =>
+      [⟨943, [.smallInt, .int64], .int64, true⟩]
+    | "int2_sum" =>
+      [⟨1840, [.int64, .smallInt], .int64, true⟩]
+    | "int2send" =>
+      [⟨2405, [.smallInt], .bytea, true⟩]
+    | "int42div" =>
+      [⟨173, [.int32, .smallInt], .int32, true⟩]
+    | "int42mul" =>
+      [⟨171, [.int32, .smallInt], .int32, true⟩]
+    | "int48div" =>
+      [⟨1281, [.int32, .int64], .int64, true⟩]
+    | "int48mul" =>
+      [⟨1280, [.int32, .int64], .int64, true⟩]
+    | "int4_sum" =>
+      [⟨1841, [.int64, .int32], .int64, true⟩]
+    | "int4send" =>
+      [⟨2407, [.int32], .bytea, true⟩]
+    | "int82div" =>
+      [⟨840, [.int64, .smallInt], .int64, true⟩]
+    | "int82mul" =>
+      [⟨839, [.int64, .smallInt], .int64, true⟩]
+    | "int84div" =>
+      [⟨1277, [.int64, .int32], .int64, true⟩]
+    | "int84mul" =>
+      [⟨1276, [.int64, .int32], .int64, true⟩]
+    | "int8_avg" =>
+      [⟨1964, [.array (.int64)], .numeric [], true⟩]
+    | "int8_sum" =>
+      [⟨1842, [.numeric [], .int64], .numeric [], true⟩]
+    | "int8send" =>
+      [⟨2409, [.int64], .bytea, true⟩]
+    | "isfinite" =>
+      [⟨1373, [.date], .bool, false⟩,
+       ⟨1390, [.interval []], .bool, false⟩,
+       ⟨2048, [.timestamp []], .bool, false⟩,
+       ⟨1389, [.timestampTZ []], .bool, false⟩]
+    | "jsonb_eq" =>
+      [⟨4043, [.jsonb, .jsonb], .bool, true⟩]
+    | "jsonb_ge" =>
+      [⟨4042, [.jsonb, .jsonb], .bool, true⟩]
+    | "jsonb_gt" =>
+      [⟨4040, [.jsonb, .jsonb], .bool, true⟩]
+    | "jsonb_le" =>
+      [⟨4041, [.jsonb, .jsonb], .bool, true⟩]
+    | "jsonb_lt" =>
+      [⟨4039, [.jsonb, .jsonb], .bool, true⟩]
+    | "jsonb_ne" =>
+      [⟨4038, [.jsonb, .jsonb], .bool, true⟩]
+    | "namelike" =>
+      [⟨858, [.name, .text], .bool, true⟩]
+    | "namesend" =>
+      [⟨2423, [.name], .bytea, true⟩]
+    | "overlaps" =>
+      [⟨1309, [.time [], .interval [], .time [], .interval []], .bool, false⟩,
+       ⟨1311, [.time [], .interval [], .time [], .time []], .bool, false⟩,
+       ⟨1310, [.time [], .time [], .time [], .interval []], .bool, false⟩,
+       ⟨1308, [.time [], .time [], .time [], .time []], .bool, false⟩,
+       ⟨2042, [.timestamp [], .interval [], .timestamp [], .interval []], .bool, false⟩,
+       ⟨2044, [.timestamp [], .interval [], .timestamp [], .timestamp []], .bool, false⟩,
+       ⟨2043, [.timestamp [], .timestamp [], .timestamp [], .interval []], .bool, false⟩,
+       ⟨2041, [.timestamp [], .timestamp [], .timestamp [], .timestamp []], .bool, false⟩,
+       ⟨1305, [.timestampTZ [], .interval [], .timestampTZ [], .interval []], .bool, false⟩,
+       ⟨1307, [.timestampTZ [], .interval [], .timestampTZ [], .timestampTZ []], .bool, false⟩,
+       ⟨1306, [.timestampTZ [], .timestampTZ [], .timestampTZ [], .interval []], .bool, false⟩,
+       ⟨1304, [.timestampTZ [], .timestampTZ [], .timestampTZ [], .timestampTZ []], .bool, false⟩,
+       ⟨1271, [.timeTZ [], .timeTZ [], .timeTZ [], .timeTZ []], .bool, false⟩]
+    | "position" =>
+      [⟨1698, [.bit [], .bit []], .int32, false⟩,
+       ⟨2014, [.bytea, .bytea], .int32, false⟩,
+       ⟨849, [.text, .text], .int32, false⟩]
+    | "set_byte" =>
+      [⟨722, [.bytea, .int32, .int32], .bytea, true⟩]
+    | "textlike" =>
+      [⟨850, [.text, .text], .bool, true⟩]
+    | "textsend" =>
+      [⟨2415, [.text], .bytea, true⟩]
+    | "time_cmp" =>
+      [⟨1107, [.time [], .time []], .int32, true⟩]
+    | "timezone" =>
+      [⟨2070, [.interval [], .timestamp []], .timestampTZ [], false⟩,
+       ⟨1026, [.interval [], .timestampTZ []], .timestamp [], false⟩,
+       ⟨2038, [.interval [], .timeTZ []], .timeTZ [], false⟩,
+       ⟨2069, [.text, .timestamp []], .timestampTZ [], false⟩,
+       ⟨1159, [.text, .timestampTZ []], .timestamp [], false⟩,
+       ⟨2037, [.text, .timeTZ []], .timeTZ [], false⟩]
+    | "to_ascii" =>
+      [⟨1845, [.text], .text, true⟩,
+       ⟨1846, [.text, .int32], .text, false⟩,
+       ⟨1847, [.text, .name], .text, false⟩]
+    | "uuid_cmp" =>
+      [⟨2960, [.uuid, .uuid], .int32, true⟩]
+    | "varbiteq" =>
+      [⟨1666, [.varbit [], .varbit []], .bool, true⟩]
+    | "varbitge" =>
+      [⟨1668, [.varbit [], .varbit []], .bool, true⟩]
+    | "varbitgt" =>
+      [⟨1669, [.varbit [], .varbit []], .bool, true⟩]
+    | "varbitle" =>
+      [⟨1670, [.varbit [], .varbit []], .bool, true⟩]
+    | "varbitlt" =>
+      [⟨1671, [.varbit [], .varbit []], .bool, true⟩]
+    | "varbitne" =>
+      [⟨1667, [.varbit [], .varbit []], .bool, true⟩]
+    | _ => []
+  | 9 => match name with
+    | "bit_count" =>
+      [⟨6162, [.bit []], .int64, false⟩,
+       ⟨6163, [.bytea], .int64, false⟩]
+    | "bpcharcmp" =>
+      [⟨1078, [.char [], .char []], .int32, true⟩]
+    | "btboolcmp" =>
+      [⟨1693, [.bool, .bool], .int32, true⟩]
+    | "btint2cmp" =>
+      [⟨350, [.smallInt, .smallInt], .int32, true⟩]
+    | "btint4cmp" =>
+      [⟨351, [.int32, .int32], .int32, true⟩]
+    | "btint8cmp" =>
+      [⟨842, [.int64, .int64], .int32, true⟩]
+    | "btnamecmp" =>
+      [⟨359, [.name, .name], .int32, true⟩]
+    | "bttextcmp" =>
+      [⟨360, [.text, .text], .int32, true⟩]
+    | "bytealike" =>
+      [⟨2005, [.bytea, .bytea], .bool, true⟩]
+    | "byteasend" =>
+      [⟨2413, [.bytea], .bytea, true⟩]
+    | "date_part" =>
+      [⟨1384, [.text, .date], .doublePrecision, false⟩,
+       ⟨1172, [.text, .interval []], .doublePrecision, false⟩,
+       ⟨1385, [.text, .time []], .doublePrecision, false⟩,
+       ⟨2021, [.text, .timestamp []], .doublePrecision, false⟩,
+       ⟨1171, [.text, .timestampTZ []], .doublePrecision, false⟩,
+       ⟨1273, [.text, .timeTZ []], .doublePrecision, false⟩]
+    | "date_send" =>
+      [⟨2469, [.date], .bytea, true⟩]
+    | "factorial" =>
+      [⟨1376, [.int64], .numeric [], true⟩]
+    | "float48eq" =>
+      [⟨299, [.real, .doublePrecision], .bool, true⟩]
+    | "float48ge" =>
+      [⟨304, [.real, .doublePrecision], .bool, true⟩]
+    | "float48gt" =>
+      [⟨303, [.real, .doublePrecision], .bool, true⟩]
+    | "float48le" =>
+      [⟨302, [.real, .doublePrecision], .bool, true⟩]
+    | "float48lt" =>
+      [⟨301, [.real, .doublePrecision], .bool, true⟩]
+    | "float48mi" =>
+      [⟨282, [.real, .doublePrecision], .doublePrecision, true⟩]
+    | "float48ne" =>
+      [⟨300, [.real, .doublePrecision], .bool, true⟩]
+    | "float48pl" =>
+      [⟨281, [.real, .doublePrecision], .doublePrecision, true⟩]
+    | "float4abs" =>
+      [⟨207, [.real], .real, true⟩]
+    | "float4div" =>
+      [⟨203, [.real, .real], .real, true⟩]
+    | "float4mul" =>
+      [⟨202, [.real, .real], .real, true⟩]
+    | "float84eq" =>
+      [⟨305, [.doublePrecision, .real], .bool, true⟩]
+    | "float84ge" =>
+      [⟨310, [.doublePrecision, .real], .bool, true⟩]
+    | "float84gt" =>
+      [⟨309, [.doublePrecision, .real], .bool, true⟩]
+    | "float84le" =>
+      [⟨308, [.doublePrecision, .real], .bool, true⟩]
+    | "float84lt" =>
+      [⟨307, [.doublePrecision, .real], .bool, true⟩]
+    | "float84mi" =>
+      [⟨286, [.doublePrecision, .real], .doublePrecision, true⟩]
+    | "float84ne" =>
+      [⟨306, [.doublePrecision, .real], .bool, true⟩]
+    | "float84pl" =>
+      [⟨285, [.doublePrecision, .real], .doublePrecision, true⟩]
+    | "float8abs" =>
+      [⟨221, [.doublePrecision], .doublePrecision, true⟩]
+    | "float8div" =>
+      [⟨217, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "float8mul" =>
+      [⟨216, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "json_send" =>
+      [⟨324, [.json], .bytea, true⟩]
+    | "jsonb_cmp" =>
+      [⟨4044, [.jsonb, .jsonb], .int32, true⟩]
+    | "make_date" =>
+      [⟨3846, [.int32, .int32, .int32], .date, true⟩]
+    | "make_time" =>
+      [⟨3847, [.int32, .int32, .doublePrecision], .time [], true⟩]
+    | "min_scale" =>
+      [⟨5042, [.numeric []], .int32, true⟩]
+    | "namenlike" =>
+      [⟨859, [.name, .text], .bool, true⟩]
+    | "textnlike" =>
+      [⟨851, [.text, .text], .bool, true⟩]
+    | "time_hash" =>
+      [⟨1688, [.time []], .int32, true⟩]
+    | "time_send" =>
+      [⟨2471, [.time []], .bytea, true⟩]
+    | "timetz_eq" =>
+      [⟨1352, [.timeTZ [], .timeTZ []], .bool, true⟩]
+    | "timetz_ge" =>
+      [⟨1356, [.timeTZ [], .timeTZ []], .bool, true⟩]
+    | "timetz_gt" =>
+      [⟨1357, [.timeTZ [], .timeTZ []], .bool, true⟩]
+    | "timetz_le" =>
+      [⟨1355, [.timeTZ [], .timeTZ []], .bool, true⟩]
+    | "timetz_lt" =>
+      [⟨1354, [.timeTZ [], .timeTZ []], .bool, true⟩]
+    | "timetz_ne" =>
+      [⟨1353, [.timeTZ [], .timeTZ []], .bool, true⟩]
+    | "to_number" =>
+      [⟨1777, [.text, .text], .numeric [], true⟩]
+    | "translate" =>
+      [⟨878, [.text, .text, .text], .text, true⟩]
+    | "uuid_hash" =>
+      [⟨2963, [.uuid], .int32, true⟩]
+    | "uuid_send" =>
+      [⟨2962, [.uuid], .bytea, true⟩]
+    | "varbitcmp" =>
+      [⟨1672, [.varbit [], .varbit []], .int32, true⟩]
+    | _ => []
+  | 10 => match name with
+    | "bit_length" =>
+      [⟨1812, [.bit []], .int32, false⟩,
+       ⟨1810, [.bytea], .int32, false⟩,
+       ⟨1811, [.text], .int32, false⟩]
+    | "bpcharlike" =>
+      [⟨1631, [.char [], .text], .bool, true⟩]
+    | "bpcharsend" =>
+      [⟨2431, [.char []], .bytea, true⟩]
+    | "btint24cmp" =>
+      [⟨2190, [.smallInt, .int32], .int32, true⟩]
+    | "btint28cmp" =>
+      [⟨2192, [.smallInt, .int64], .int32, true⟩]
+    | "btint42cmp" =>
+      [⟨2191, [.int32, .smallInt], .int32, true⟩]
+    | "btint48cmp" =>
+      [⟨2188, [.int32, .int64], .int32, true⟩]
+    | "btint82cmp" =>
+      [⟨2193, [.int64, .smallInt], .int32, true⟩]
+    | "btint84cmp" =>
+      [⟨2189, [.int64, .int32], .int32, true⟩]
+    | "byteanlike" =>
+      [⟨2006, [.bytea, .bytea], .bool, true⟩]
+    | "convert_to" =>
+      [⟨1717, [.text, .name], .bytea, true⟩]
+    | "date_trunc" =>
+      [⟨1218, [.text, .interval []], .interval [], false⟩,
+       ⟨2020, [.text, .timestamp []], .timestamp [], false⟩,
+       ⟨1217, [.text, .timestampTZ []], .timestampTZ [], false⟩,
+       ⟨1284, [.text, .timestampTZ [], .text], .timestampTZ [], true⟩]
+    | "float48div" =>
+      [⟨280, [.real, .doublePrecision], .doublePrecision, true⟩]
+    | "float48mul" =>
+      [⟨279, [.real, .doublePrecision], .doublePrecision, true⟩]
+    | "float4send" =>
+      [⟨2425, [.real], .bytea, true⟩]
+    | "float84div" =>
+      [⟨284, [.doublePrecision, .real], .doublePrecision, true⟩]
+    | "float84mul" =>
+      [⟨283, [.doublePrecision, .real], .doublePrecision, true⟩]
+    | "float8_avg" =>
+      [⟨1830, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8send" =>
+      [⟨2427, [.doublePrecision], .bytea, true⟩]
+    | "hashbpchar" =>
+      [⟨1080, [.char []], .int32, true⟩]
+    | "hashfloat4" =>
+      [⟨451, [.real], .int32, true⟩]
+    | "hashfloat8" =>
+      [⟨452, [.doublePrecision], .int32, true⟩]
+    | "int2larger" =>
+      [⟨770, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int4larger" =>
+      [⟨768, [.int32, .int32], .int32, true⟩]
+    | "int8larger" =>
+      [⟨1236, [.int64, .int64], .int64, true⟩]
+    | "jsonb_hash" =>
+      [⟨4045, [.jsonb], .int32, true⟩]
+    | "jsonb_send" =>
+      [⟨3803, [.jsonb], .bytea, true⟩]
+    | "nameeqtext" =>
+      [⟨240, [.name, .text], .bool, true⟩]
+    | "namegetext" =>
+      [⟨243, [.name, .text], .bool, true⟩]
+    | "namegttext" =>
+      [⟨244, [.name, .text], .bool, true⟩]
+    | "nameiclike" =>
+      [⟨1635, [.name, .text], .bool, true⟩]
+    | "nameletext" =>
+      [⟨242, [.name, .text], .bool, true⟩]
+    | "namelttext" =>
+      [⟨241, [.name, .text], .bool, true⟩]
+    | "namenetext" =>
+      [⟨245, [.name, .text], .bool, true⟩]
+    | "numeric_eq" =>
+      [⟨1718, [.numeric [], .numeric []], .bool, true⟩]
+    | "numeric_ge" =>
+      [⟨1721, [.numeric [], .numeric []], .bool, true⟩]
+    | "numeric_gt" =>
+      [⟨1720, [.numeric [], .numeric []], .bool, true⟩]
+    | "numeric_le" =>
+      [⟨1723, [.numeric [], .numeric []], .bool, true⟩]
+    | "numeric_ln" =>
+      [⟨1735, [.numeric []], .numeric [], true⟩]
+    | "numeric_lt" =>
+      [⟨1722, [.numeric [], .numeric []], .bool, true⟩]
+    | "numeric_ne" =>
+      [⟨1719, [.numeric [], .numeric []], .bool, true⟩]
+    | "split_part" =>
+      [⟨2088, [.text, .text, .int32], .text, true⟩]
+    | "texteqname" =>
+      [⟨247, [.text, .name], .bool, true⟩]
+    | "textgename" =>
+      [⟨250, [.text, .name], .bool, true⟩]
+    | "textgtname" =>
+      [⟨251, [.text, .name], .bool, true⟩]
+    | "texticlike" =>
+      [⟨1633, [.text, .text], .bool, true⟩]
+    | "textlename" =>
+      [⟨249, [.text, .name], .bool, true⟩]
+    | "textltname" =>
+      [⟨248, [.text, .name], .bool, true⟩]
+    | "textnename" =>
+      [⟨252, [.text, .name], .bool, true⟩]
+    | "timetz_cmp" =>
+      [⟨1358, [.timeTZ [], .timeTZ []], .int32, true⟩]
+    | "trim_scale" =>
+      [⟨5043, [.numeric []], .numeric [], true⟩]
+    | _ => []
+  | 11 => match name with
+    | "bpcharnlike" =>
+      [⟨1632, [.char [], .text], .bool, true⟩]
+    | "btfloat4cmp" =>
+      [⟨354, [.real, .real], .int32, true⟩]
+    | "btfloat8cmp" =>
+      [⟨355, [.doublePrecision, .doublePrecision], .int32, true⟩]
+    | "date_larger" =>
+      [⟨1138, [.date, .date], .date, true⟩]
+    | "datetime_pl" =>
+      [⟨1272, [.date, .time []], .timestamp [], true⟩]
+    | "float8_corr" =>
+      [⟨2817, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "int2smaller" =>
+      [⟨771, [.smallInt, .smallInt], .smallInt, true⟩]
+    | "int4smaller" =>
+      [⟨769, [.int32, .int32], .int32, true⟩]
+    | "int8smaller" =>
+      [⟨1237, [.int64, .int64], .int64, true⟩]
+    | "interval_eq" =>
+      [⟨1162, [.interval [], .interval []], .bool, true⟩]
+    | "interval_ge" =>
+      [⟨1166, [.interval [], .interval []], .bool, true⟩]
+    | "interval_gt" =>
+      [⟨1167, [.interval [], .interval []], .bool, true⟩]
+    | "interval_le" =>
+      [⟨1165, [.interval [], .interval []], .bool, true⟩]
+    | "interval_lt" =>
+      [⟨1164, [.interval [], .interval []], .bool, true⟩]
+    | "interval_mi" =>
+      [⟨1170, [.interval [], .interval []], .interval [], true⟩]
+    | "interval_ne" =>
+      [⟨1163, [.interval [], .interval []], .bool, true⟩]
+    | "interval_pl" =>
+      [⟨1169, [.interval [], .interval []], .interval [], true⟩]
+    | "interval_um" =>
+      [⟨1168, [.interval []], .interval [], true⟩]
+    | "json_object" =>
+      [⟨3202, [.array (.text)], .json, true⟩,
+       ⟨3203, [.array (.text), .array (.text)], .json, true⟩]
+    | "like_escape" =>
+      [⟨2009, [.bytea, .bytea], .bytea, false⟩,
+       ⟨1637, [.text, .text], .text, false⟩]
+    | "nameicnlike" =>
+      [⟨1636, [.name, .text], .bool, true⟩]
+    | "nameregexeq" =>
+      [⟨79, [.name, .text], .bool, true⟩]
+    | "nameregexne" =>
+      [⟨1252, [.name, .text], .bool, true⟩]
+    | "numeric_abs" =>
+      [⟨1704, [.numeric []], .numeric [], true⟩]
+    | "numeric_add" =>
+      [⟨1724, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "numeric_cmp" =>
+      [⟨1769, [.numeric [], .numeric []], .int32, true⟩]
+    | "numeric_div" =>
+      [⟨1727, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "numeric_exp" =>
+      [⟨1733, [.numeric []], .numeric [], true⟩]
+    | "numeric_inc" =>
+      [⟨1764, [.numeric []], .numeric [], true⟩]
+    | "numeric_log" =>
+      [⟨1737, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "numeric_mod" =>
+      [⟨1729, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "numeric_mul" =>
+      [⟨1726, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "numeric_sub" =>
+      [⟨1725, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "pg_has_role" =>
+      [⟨2705, [.name, .name, .text], .bool, false⟩,
+       ⟨2709, [.name, .text], .bool, false⟩]
+    | "quote_ident" =>
+      [⟨1282, [.text], .text, true⟩]
+    | "regexp_like" =>
+      [⟨6263, [.text, .text], .bool, true⟩,
+       ⟨6264, [.text, .text, .text], .bool, true⟩]
+    | "starts_with" =>
+      [⟨3696, [.text, .text], .bool, true⟩]
+    | "text_larger" =>
+      [⟨458, [.text, .text], .text, true⟩]
+    | "texticnlike" =>
+      [⟨1634, [.text, .text], .bool, true⟩]
+    | "textregexeq" =>
+      [⟨1254, [.text, .text], .bool, true⟩]
+    | "textregexne" =>
+      [⟨1256, [.text, .text], .bool, true⟩]
+    | "time_larger" =>
+      [⟨1377, [.time [], .time []], .time [], true⟩]
+    | "timedate_pl" =>
+      [⟨1296, [.time [], .date], .timestamp [], false⟩]
+    | "timetz_hash" =>
+      [⟨1696, [.timeTZ []], .int32, true⟩]
+    | "timetz_send" =>
+      [⟨2473, [.timeTZ []], .bytea, true⟩]
+    | "ts_match_tt" =>
+      [⟨3760, [.text, .text], .bool, true⟩]
+    | "varbit_send" =>
+      [⟨2459, [.varbit []], .bytea, true⟩]
+    | "varcharsend" =>
+      [⟨2433, [.varchar []], .bytea, true⟩]
+    | _ => []
+  | 12 => match name with
+    | "bitshiftleft" =>
+      [⟨1677, [.bit [], .int32], .bit [], true⟩]
+    | "bpchariclike" =>
+      [⟨1660, [.char [], .text], .bool, true⟩]
+    | "btfloat48cmp" =>
+      [⟨2194, [.real, .doublePrecision], .int32, true⟩]
+    | "btfloat84cmp" =>
+      [⟨2195, [.doublePrecision, .real], .int32, true⟩]
+    | "convert_from" =>
+      [⟨1714, [.bytea, .name], .text, true⟩]
+    | "date_smaller" =>
+      [⟨1139, [.date, .date], .date, true⟩]
+    | "float4_accum" =>
+      [⟨208, [.array (.doublePrecision), .real], .array (.doublePrecision), true⟩]
+    | "float4larger" =>
+      [⟨209, [.real, .real], .real, true⟩]
+    | "float8_accum" =>
+      [⟨222, [.array (.doublePrecision), .doublePrecision], .array (.doublePrecision), true⟩]
+    | "float8larger" =>
+      [⟨223, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "hash_numeric" =>
+      [⟨432, [.numeric []], .int32, true⟩]
+    | "int2int4_sum" =>
+      [⟨3572, [.array (.int64)], .int64, true⟩]
+    | "interval_avg" =>
+      [⟨1844, [.array (.interval [])], .interval [], true⟩]
+    | "interval_cmp" =>
+      [⟨1315, [.interval [], .interval []], .int32, true⟩]
+    | "interval_div" =>
+      [⟨1326, [.interval [], .doublePrecision], .interval [], true⟩]
+    | "interval_mul" =>
+      [⟨1618, [.interval [], .doublePrecision], .interval [], true⟩]
+    | "jsonb_concat" =>
+      [⟨3301, [.jsonb, .jsonb], .jsonb, true⟩]
+    | "jsonb_exists" =>
+      [⟨4047, [.jsonb, .text], .bool, true⟩]
+    | "jsonb_object" =>
+      [⟨3263, [.array (.text)], .jsonb, true⟩,
+       ⟨3264, [.array (.text), .array (.text)], .jsonb, true⟩]
+    | "jsonb_pretty" =>
+      [⟨3306, [.jsonb], .text, true⟩]
+    | "justify_days" =>
+      [⟨1295, [.interval []], .interval [], true⟩]
+    | "numeric_send" =>
+      [⟨2461, [.numeric []], .bytea, true⟩]
+    | "numeric_sqrt" =>
+      [⟨1731, [.numeric []], .numeric [], true⟩]
+    | "regexp_count" =>
+      [⟨6254, [.text, .text], .int32, true⟩,
+       ⟨6255, [.text, .text, .int32], .int32, true⟩,
+       ⟨6256, [.text, .text, .int32, .text], .int32, true⟩]
+    | "regexp_instr" =>
+      [⟨6257, [.text, .text], .int32, true⟩,
+       ⟨6258, [.text, .text, .int32], .int32, true⟩,
+       ⟨6259, [.text, .text, .int32, .int32], .int32, true⟩,
+       ⟨6260, [.text, .text, .int32, .int32, .int32], .int32, true⟩,
+       ⟨6261, [.text, .text, .int32, .int32, .int32, .text], .int32, true⟩,
+       ⟨6262, [.text, .text, .int32, .int32, .int32, .text, .int32], .int32, true⟩]
+    | "regexp_match" =>
+      [⟨3396, [.text, .text], .array (.text), true⟩,
+       ⟨3397, [.text, .text, .text], .array (.text), true⟩]
+    | "text_smaller" =>
+      [⟨459, [.text, .text], .text, true⟩]
+    | "time_mi_time" =>
+      [⟨1690, [.time [], .time []], .interval [], true⟩]
+    | "time_smaller" =>
+      [⟨1378, [.time [], .time []], .time [], true⟩]
+    | "timestamp_eq" =>
+      [⟨2052, [.timestamp [], .timestamp []], .bool, true⟩]
+    | "timestamp_ge" =>
+      [⟨2056, [.timestamp [], .timestamp []], .bool, true⟩]
+    | "timestamp_gt" =>
+      [⟨2057, [.timestamp [], .timestamp []], .bool, true⟩]
+    | "timestamp_le" =>
+      [⟨2055, [.timestamp [], .timestamp []], .bool, true⟩]
+    | "timestamp_lt" =>
+      [⟨2054, [.timestamp [], .timestamp []], .bool, true⟩]
+    | "timestamp_mi" =>
+      [⟨2031, [.timestamp [], .timestamp []], .interval [], true⟩]
+    | "timestamp_ne" =>
+      [⟨2053, [.timestamp [], .timestamp []], .bool, true⟩]
+    | "txid_current" =>
+      [⟨2943, [], .int64, true⟩]
+    | "width_bucket" =>
+      [⟨320, [.doublePrecision, .doublePrecision, .doublePrecision, .int32], .int32, false⟩,
+       ⟨2170, [.numeric [], .numeric [], .numeric [], .int32], .int32, false⟩]
+    | _ => []
+  | 13 => match name with
+    | "bitshiftright" =>
+      [⟨1678, [.bit [], .int32], .bit [], true⟩]
+    | "bpchar_larger" =>
+      [⟨1063, [.char [], .char []], .char [], true⟩]
+    | "bpcharicnlike" =>
+      [⟨1661, [.char [], .text], .bool, true⟩]
+    | "bpcharregexeq" =>
+      [⟨1658, [.char [], .text], .bool, true⟩]
+    | "bpcharregexne" =>
+      [⟨1659, [.char [], .text], .bool, true⟩]
+    | "btnametextcmp" =>
+      [⟨246, [.name, .text], .int32, true⟩]
+    | "bttextnamecmp" =>
+      [⟨253, [.text, .name], .int32, true⟩]
+    | "date_subtract" =>
+      [⟨6223, [.timestampTZ [], .interval []], .timestampTZ [], true⟩,
+       ⟨6273, [.timestampTZ [], .interval [], .text], .timestampTZ [], true⟩]
+    | "datetimetz_pl" =>
+      [⟨1297, [.date, .timeTZ []], .timestampTZ [], true⟩]
+    | "float4smaller" =>
+      [⟨211, [.real, .real], .real, true⟩]
+    | "float8smaller" =>
+      [⟨224, [.doublePrecision, .doublePrecision], .doublePrecision, true⟩]
+    | "getpgusername" =>
+      [⟨710, [], .name, true⟩]
+    | "interval_hash" =>
+      [⟨1697, [.interval []], .int32, true⟩]
+    | "interval_send" =>
+      [⟨2479, [.interval []], .bytea, true⟩]
+    | "justify_hours" =>
+      [⟨1175, [.interval []], .interval [], true⟩]
+    | "nameicregexeq" =>
+      [⟨1240, [.name, .text], .bool, true⟩]
+    | "nameicregexne" =>
+      [⟨1241, [.name, .text], .bool, true⟩]
+    | "numeric_power" =>
+      [⟨1739, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "numeric_uplus" =>
+      [⟨1915, [.numeric []], .numeric [], true⟩]
+    | "pg_size_bytes" =>
+      [⟨3334, [.text], .int64, true⟩]
+    | "quote_literal" =>
+      [⟨1283, [.text], .text, false⟩]
+    | "regexp_substr" =>
+      [⟨6265, [.text, .text], .text, true⟩,
+       ⟨6266, [.text, .text, .int32], .text, true⟩,
+       ⟨6267, [.text, .text, .int32, .int32], .text, true⟩,
+       ⟨6268, [.text, .text, .int32, .int32, .text], .text, true⟩,
+       ⟨6269, [.text, .text, .int32, .int32, .text, .int32], .text, true⟩]
+    | "texticregexeq" =>
+      [⟨1238, [.text, .text], .bool, true⟩]
+    | "texticregexne" =>
+      [⟨1239, [.text, .text], .bool, true⟩]
+    | "timestamp_cmp" =>
+      [⟨2045, [.timestamp [], .timestamp []], .int32, true⟩]
+    | "timetz_larger" =>
+      [⟨1379, [.timeTZ [], .timeTZ []], .timeTZ [], true⟩]
+    | "timetzdate_pl" =>
+      [⟨1298, [.timeTZ [], .date], .timestampTZ [], false⟩]
+    | _ => []
+  | 14 => match name with
+    | "bpchar_smaller" =>
+      [⟨1064, [.char [], .char []], .char [], true⟩]
+    | "float8_combine" =>
+      [⟨276, [.array (.doublePrecision), .array (.doublePrecision)], .array (.doublePrecision), true⟩]
+    | "float8_regr_r2" =>
+      [⟨2812, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8_var_pop" =>
+      [⟨2512, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "int2_avg_accum" =>
+      [⟨1962, [.array (.int64), .smallInt], .array (.int64), true⟩]
+    | "int4_avg_accum" =>
+      [⟨1963, [.array (.int64), .int32], .array (.int64), true⟩]
+    | "interval_accum" =>
+      [⟨1843, [.array (.interval []), .interval []], .array (.interval []), true⟩]
+    | "jsonb_contains" =>
+      [⟨4046, [.jsonb, .jsonb], .bool, true⟩]
+    | "make_timestamp" =>
+      [⟨3461, [.int32, .int32, .int32, .int32, .int32, .doublePrecision], .timestamp [], true⟩]
+    | "mul_d_interval" =>
+      [⟨1624, [.doublePrecision, .interval []], .interval [], true⟩]
+    | "numeric_larger" =>
+      [⟨1767, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "numeric_uminus" =>
+      [⟨1771, [.numeric []], .numeric [], true⟩]
+    | "pg_get_viewdef" =>
+      [⟨1640, [.text], .text, false⟩,
+       ⟨2505, [.text, .bool], .text, false⟩]
+    | "pg_size_pretty" =>
+      [⟨2288, [.int64], .text, false⟩,
+       ⟨3166, [.numeric []], .text, false⟩]
+    | "quote_nullable" =>
+      [⟨1289, [.text], .text, false⟩]
+    | "regexp_replace" =>
+      [⟨2284, [.text, .text, .text], .text, true⟩,
+       ⟨6253, [.text, .text, .text, .int32], .text, false⟩,
+       ⟨6252, [.text, .text, .text, .int32, .int32], .text, true⟩,
+       ⟨6251, [.text, .text, .text, .int32, .int32, .text], .text, true⟩,
+       ⟨2285, [.text, .text, .text, .text], .text, false⟩]
+    | "similar_escape" =>
+      [⟨1623, [.text, .text], .text, true⟩]
+    | "timestamp_hash" =>
+      [⟨2039, [.timestamp []], .int32, true⟩]
+    | "timestamp_send" =>
+      [⟨2475, [.timestamp []], .bytea, true⟩]
+    | "timestamptz_eq" =>
+      [⟨1152, [.timestampTZ [], .timestampTZ []], .bool, true⟩]
+    | "timestamptz_ge" =>
+      [⟨1156, [.timestampTZ [], .timestampTZ []], .bool, true⟩]
+    | "timestamptz_gt" =>
+      [⟨1157, [.timestampTZ [], .timestampTZ []], .bool, true⟩]
+    | "timestamptz_le" =>
+      [⟨1155, [.timestampTZ [], .timestampTZ []], .bool, true⟩]
+    | "timestamptz_lt" =>
+      [⟨1154, [.timestampTZ [], .timestampTZ []], .bool, true⟩]
+    | "timestamptz_mi" =>
+      [⟨1188, [.timestampTZ [], .timestampTZ []], .interval [], true⟩]
+    | "timestamptz_ne" =>
+      [⟨1153, [.timestampTZ [], .timestampTZ []], .bool, true⟩]
+    | "timetz_smaller" =>
+      [⟨1380, [.timeTZ [], .timeTZ []], .timeTZ [], true⟩]
+    | _ => []
+  | 15 => match name with
+    | "bpcharicregexeq" =>
+      [⟨1656, [.char [], .text], .bool, true⟩]
+    | "bpcharicregexne" =>
+      [⟨1657, [.char [], .text], .bool, true⟩]
+    | "current_setting" =>
+      [⟨2077, [.text], .text, true⟩,
+       ⟨3294, [.text, .bool], .text, true⟩]
+    | "float8_regr_sxx" =>
+      [⟨2807, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8_regr_sxy" =>
+      [⟨2809, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8_regr_syy" =>
+      [⟨2808, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8_var_samp" =>
+      [⟨1831, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "integer_pl_date" =>
+      [⟨2550, [.int32, .date], .date, false⟩]
+    | "interval_larger" =>
+      [⟨1198, [.interval [], .interval []], .interval [], true⟩]
+    | "jsonb_contained" =>
+      [⟨4050, [.jsonb, .jsonb], .bool, true⟩]
+    | "numeric_smaller" =>
+      [⟨1766, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "string_to_array" =>
+      [⟨394, [.text, .text], .array (.text), true⟩,
+       ⟨376, [.text, .text, .text], .array (.text), true⟩]
+    | "text_pattern_ge" =>
+      [⟨2163, [.text, .text], .bool, true⟩]
+    | "text_pattern_gt" =>
+      [⟨2164, [.text, .text], .bool, true⟩]
+    | "text_pattern_le" =>
+      [⟨2161, [.text, .text], .bool, true⟩]
+    | "text_pattern_lt" =>
+      [⟨2160, [.text, .text], .bool, true⟩]
+    | "timestamptz_cmp" =>
+      [⟨1314, [.timestampTZ [], .timestampTZ []], .int32, true⟩]
+    | "tsrange_subdiff" =>
+      [⟨3929, [.timestamp [], .timestamp []], .doublePrecision, true⟩]
+    | _ => []
+  | 16 => match name with
+    | "boolor_statefunc" =>
+      [⟨2516, [.bool, .bool], .bool, true⟩]
+    | "date_mi_interval" =>
+      [⟨2072, [.date, .interval []], .timestamp [], true⟩]
+    | "date_pl_interval" =>
+      [⟨2071, [.date, .interval []], .timestamp [], true⟩]
+    | "float8_covar_pop" =>
+      [⟨2815, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8_regr_avgx" =>
+      [⟨2810, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8_regr_avgy" =>
+      [⟨2811, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "gin_cmp_tslexeme" =>
+      [⟨3724, [.text, .text], .int32, true⟩]
+    | "hashint2extended" =>
+      [⟨441, [.smallInt, .int64], .int64, true⟩]
+    | "hashint4extended" =>
+      [⟨425, [.int32, .int64], .int64, true⟩]
+    | "hashint8extended" =>
+      [⟨442, [.int64, .int64], .int64, true⟩]
+    | "hashnameextended" =>
+      [⟨447, [.name, .int64], .int64, true⟩]
+    | "hashtextextended" =>
+      [⟨448, [.text, .int64], .int64, true⟩]
+    | "inet_client_port" =>
+      [⟨2197, [], .int32, true⟩]
+    | "inet_server_port" =>
+      [⟨2199, [], .int32, true⟩]
+    | "int4_avg_combine" =>
+      [⟨3324, [.array (.int64), .array (.int64)], .array (.int64), true⟩]
+    | "interval_combine" =>
+      [⟨3325, [.array (.interval []), .array (.interval [])], .array (.interval []), true⟩]
+    | "interval_pl_date" =>
+      [⟨2546, [.interval [], .date], .timestamp [], false⟩]
+    | "interval_pl_time" =>
+      [⟨1848, [.interval [], .time []], .time [], false⟩]
+    | "interval_smaller" =>
+      [⟨1197, [.interval [], .interval []], .interval [], true⟩]
+    | "json_strip_nulls" =>
+      [⟨3261, [.json], .json, true⟩]
+    | "jsonb_exists_all" =>
+      [⟨4049, [.jsonb, .array (.text)], .bool, true⟩]
+    | "jsonb_exists_any" =>
+      [⟨4048, [.jsonb, .array (.text)], .bool, true⟩]
+    | "justify_interval" =>
+      [⟨2711, [.interval []], .interval [], true⟩]
+    | "make_timestamptz" =>
+      [⟨3462, [.int32, .int32, .int32, .int32, .int32, .doublePrecision], .timestampTZ [], true⟩,
+       ⟨3463, [.int32, .int32, .int32, .int32, .int32, .doublePrecision, .text], .timestampTZ [], true⟩]
+    | "numrange_subdiff" =>
+      [⟨3924, [.numeric [], .numeric []], .doublePrecision, true⟩]
+    | "pg_trigger_depth" =>
+      [⟨3163, [], .int32, true⟩]
+    | "time_mi_interval" =>
+      [⟨1748, [.time [], .interval []], .time [], true⟩]
+    | "time_pl_interval" =>
+      [⟨1747, [.time [], .interval []], .time [], true⟩]
+    | "timestamp_larger" =>
+      [⟨2036, [.timestamp [], .timestamp []], .timestamp [], true⟩]
+    | "timestamptz_send" =>
+      [⟨2477, [.timestampTZ []], .bytea, true⟩]
+    | _ => []
+  | 17 => match name with
+    | "booland_statefunc" =>
+      [⟨2515, [.bool, .bool], .bool, true⟩]
+    | "bpchar_pattern_ge" =>
+      [⟨2177, [.char [], .char []], .bool, true⟩]
+    | "bpchar_pattern_gt" =>
+      [⟨2178, [.char [], .char []], .bool, true⟩]
+    | "bpchar_pattern_le" =>
+      [⟨2175, [.char [], .char []], .bool, true⟩]
+    | "bpchar_pattern_lt" =>
+      [⟨2174, [.char [], .char []], .bool, true⟩]
+    | "date_eq_timestamp" =>
+      [⟨2340, [.date, .timestamp []], .bool, true⟩]
+    | "date_ge_timestamp" =>
+      [⟨2342, [.date, .timestamp []], .bool, true⟩]
+    | "date_gt_timestamp" =>
+      [⟨2341, [.date, .timestamp []], .bool, true⟩]
+    | "date_le_timestamp" =>
+      [⟨2339, [.date, .timestamp []], .bool, true⟩]
+    | "date_lt_timestamp" =>
+      [⟨2338, [.date, .timestamp []], .bool, true⟩]
+    | "date_ne_timestamp" =>
+      [⟨2343, [.date, .timestamp []], .bool, true⟩]
+    | "daterange_subdiff" =>
+      [⟨3925, [.date, .date], .doublePrecision, true⟩]
+    | "float8_covar_samp" =>
+      [⟨2816, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8_regr_accum" =>
+      [⟨2806, [.array (.doublePrecision), .doublePrecision, .doublePrecision], .array (.doublePrecision), true⟩]
+    | "float8_regr_slope" =>
+      [⟨2813, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "float8_stddev_pop" =>
+      [⟨2513, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "gin_compare_jsonb" =>
+      [⟨3480, [.text, .text], .int32, true⟩]
+    | "int4range_subdiff" =>
+      [⟨3922, [.int32, .int32], .doublePrecision, true⟩]
+    | "int8range_subdiff" =>
+      [⟨3923, [.int64, .int64], .doublePrecision, true⟩]
+    | "json_object_field" =>
+      [⟨3947, [.json, .text], .json, true⟩]
+    | "jsonb_delete_path" =>
+      [⟨3304, [.jsonb, .array (.text)], .jsonb, true⟩]
+    | "jsonb_strip_nulls" =>
+      [⟨3262, [.jsonb], .jsonb, true⟩]
+    | "numeric_div_trunc" =>
+      [⟨1980, [.numeric [], .numeric []], .numeric [], true⟩]
+    | "pg_conf_load_time" =>
+      [⟨2034, [], .timestampTZ [], true⟩]
+    | "pg_input_is_valid" =>
+      [⟨6210, [.text, .text], .bool, true⟩]
+    | "similar_to_escape" =>
+      [⟨1987, [.text], .text, true⟩,
+       ⟨1986, [.text, .text], .text, true⟩]
+    | "timestamp_eq_date" =>
+      [⟨2366, [.timestamp [], .date], .bool, true⟩]
+    | "timestamp_ge_date" =>
+      [⟨2368, [.timestamp [], .date], .bool, true⟩]
+    | "timestamp_gt_date" =>
+      [⟨2367, [.timestamp [], .date], .bool, true⟩]
+    | "timestamp_le_date" =>
+      [⟨2365, [.timestamp [], .date], .bool, true⟩]
+    | "timestamp_lt_date" =>
+      [⟨2364, [.timestamp [], .date], .bool, true⟩]
+    | "timestamp_ne_date" =>
+      [⟨2369, [.timestamp [], .date], .bool, true⟩]
+    | "timestamp_smaller" =>
+      [⟨2035, [.timestamp [], .timestamp []], .timestamp [], true⟩]
+    | "tstzrange_subdiff" =>
+      [⟨3930, [.timestampTZ [], .timestampTZ []], .doublePrecision, true⟩]
+    | _ => []
+  | 18 => match name with
+    | "bttext_pattern_cmp" =>
+      [⟨2166, [.text, .text], .int32, true⟩]
+    | "date_cmp_timestamp" =>
+      [⟨2344, [.date, .timestamp []], .int32, true⟩]
+    | "float8_stddev_samp" =>
+      [⟨1832, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "has_type_privilege" =>
+      [⟨3138, [.name, .text, .text], .bool, false⟩,
+       ⟨3142, [.text, .text], .bool, false⟩]
+    | "hashbpcharextended" =>
+      [⟨972, [.char [], .int64], .int64, true⟩]
+    | "hashfloat4extended" =>
+      [⟨443, [.real, .int64], .int64, true⟩]
+    | "hashfloat8extended" =>
+      [⟨444, [.doublePrecision, .int64], .int64, true⟩]
+    | "int2_avg_accum_inv" =>
+      [⟨3570, [.array (.int64), .smallInt], .array (.int64), true⟩]
+    | "int4_avg_accum_inv" =>
+      [⟨3571, [.array (.int64), .int32], .array (.int64), true⟩]
+    | "interval_accum_inv" =>
+      [⟨3549, [.array (.interval []), .interval []], .array (.interval []), true⟩]
+    | "interval_pl_timetz" =>
+      [⟨2547, [.interval [], .timeTZ []], .timeTZ [], false⟩]
+    | "json_array_element" =>
+      [⟨3949, [.json, .int32], .json, true⟩]
+    | "jsonb_object_field" =>
+      [⟨3478, [.jsonb, .text], .jsonb, true⟩]
+    | "pg_client_encoding" =>
+      [⟨810, [], .name, true⟩]
+    | "time_hash_extended" =>
+      [⟨3409, [.time [], .int64], .int64, true⟩]
+    | "timestamp_cmp_date" =>
+      [⟨2370, [.timestamp [], .date], .int32, true⟩]
+    | "timestamptz_larger" =>
+      [⟨1196, [.timestampTZ [], .timestampTZ []], .timestampTZ [], true⟩]
+    | "timetz_mi_interval" =>
+      [⟨1750, [.timeTZ [], .interval []], .timeTZ [], true⟩]
+    | "timetz_pl_interval" =>
+      [⟨1749, [.timeTZ [], .interval []], .timeTZ [], true⟩]
+    | "uuid_hash_extended" =>
+      [⟨3412, [.uuid, .int64], .int64, true⟩]
+    | "xml_is_well_formed" =>
+      [⟨3051, [.text], .bool, true⟩]
+    | _ => []
+  | 19 => match name with
+    | "date_eq_timestamptz" =>
+      [⟨2353, [.date, .timestampTZ []], .bool, true⟩]
+    | "date_ge_timestamptz" =>
+      [⟨2355, [.date, .timestampTZ []], .bool, true⟩]
+    | "date_gt_timestamptz" =>
+      [⟨2354, [.date, .timestampTZ []], .bool, true⟩]
+    | "date_le_timestamptz" =>
+      [⟨2352, [.date, .timestampTZ []], .bool, true⟩]
+    | "date_lt_timestamptz" =>
+      [⟨2351, [.date, .timestampTZ []], .bool, true⟩]
+    | "date_ne_timestamptz" =>
+      [⟨2356, [.date, .timestampTZ []], .bool, true⟩]
+    | "float8_regr_combine" =>
+      [⟨3342, [.array (.doublePrecision), .array (.doublePrecision)], .array (.doublePrecision), true⟩]
+    | "getdatabaseencoding" =>
+      [⟨1039, [], .name, true⟩]
+    | "has_table_privilege" =>
+      [⟨1922, [.name, .text, .text], .bool, false⟩,
+       ⟨1926, [.text, .text], .bool, false⟩]
+    | "jsonb_array_element" =>
+      [⟨3215, [.jsonb, .int32], .jsonb, true⟩]
+    | "jsonb_hash_extended" =>
+      [⟨3416, [.jsonb, .int64], .int64, true⟩]
+    | "pg_char_to_encoding" =>
+      [⟨1264, [.name], .int32, true⟩]
+    | "pg_encoding_to_char" =>
+      [⟨1597, [.int32], .name, true⟩]
+    | "row_security_active" =>
+      [⟨3299, [.text], .bool, false⟩]
+    | "timestamptz_eq_date" =>
+      [⟨2379, [.timestampTZ [], .date], .bool, true⟩]
+    | "timestamptz_ge_date" =>
+      [⟨2381, [.timestampTZ [], .date], .bool, true⟩]
+    | "timestamptz_gt_date" =>
+      [⟨2380, [.timestampTZ [], .date], .bool, true⟩]
+    | "timestamptz_le_date" =>
+      [⟨2378, [.timestampTZ [], .date], .bool, true⟩]
+    | "timestamptz_lt_date" =>
+      [⟨2377, [.timestampTZ [], .date], .bool, true⟩]
+    | "timestamptz_ne_date" =>
+      [⟨2382, [.timestampTZ [], .date], .bool, true⟩]
+    | "timestamptz_smaller" =>
+      [⟨1195, [.timestampTZ [], .timestampTZ []], .timestampTZ [], true⟩]
+    | _ => []
+  | 20 => match name with
+    | "btbpchar_pattern_cmp" =>
+      [⟨2180, [.char [], .char []], .int32, true⟩]
+    | "date_cmp_timestamptz" =>
+      [⟨2357, [.date, .timestampTZ []], .int32, true⟩]
+    | "has_column_privilege" =>
+      [⟨3013, [.name, .text, .smallInt, .text], .bool, false⟩,
+       ⟨3012, [.name, .text, .text, .text], .bool, false⟩,
+       ⟨3021, [.text, .smallInt, .text], .bool, false⟩,
+       ⟨3020, [.text, .text, .text], .bool, false⟩]
+    | "has_schema_privilege" =>
+      [⟨2268, [.name, .text, .text], .bool, false⟩,
+       ⟨2272, [.text, .text], .bool, false⟩]
+    | "has_server_privilege" =>
+      [⟨3006, [.name, .text, .text], .bool, false⟩,
+       ⟨3010, [.text, .text], .bool, false⟩]
+    | "timestamptz_cmp_date" =>
+      [⟨2383, [.timestampTZ [], .date], .int32, true⟩]
+    | "timetz_hash_extended" =>
+      [⟨3410, [.timeTZ [], .int64], .int64, true⟩]
+    | _ => []
+  | 21 => match name with
+    | "float8_regr_intercept" =>
+      [⟨2814, [.array (.doublePrecision)], .doublePrecision, true⟩]
+    | "hash_numeric_extended" =>
+      [⟨780, [.numeric [], .int64], .int64, true⟩]
+    | "int8inc_float8_float8" =>
+      [⟨2805, [.int64, .doublePrecision, .doublePrecision], .int64, true⟩]
+    | "interval_pl_timestamp" =>
+      [⟨2548, [.interval [], .timestamp []], .timestamp [], false⟩]
+    | "pg_settings_get_flags" =>
+      [⟨6240, [.text], .array (.text), true⟩]
+    | "pg_stat_get_buf_alloc" =>
+      [⟨2859, [], .int64, true⟩]
+    | "regexp_split_to_array" =>
+      [⟨2767, [.text, .text], .array (.text), true⟩,
+       ⟨2768, [.text, .text, .text], .array (.text), true⟩]
+    | "timestamp_mi_interval" =>
+      [⟨2033, [.timestamp [], .interval []], .timestamp [], true⟩]
+    | "timestamp_pl_interval" =>
+      [⟨2032, [.timestamp [], .interval []], .timestamp [], true⟩]
+    | _ => []
+  | 22 => match name with
+    | "has_database_privilege" =>
+      [⟨2250, [.name, .text, .text], .bool, false⟩,
+       ⟨2254, [.text, .text], .bool, false⟩]
+    | "has_function_privilege" =>
+      [⟨2256, [.name, .text, .text], .bool, false⟩,
+       ⟨2260, [.text, .text], .bool, false⟩]
+    | "has_language_privilege" =>
+      [⟨2262, [.name, .text, .text], .bool, false⟩,
+       ⟨2266, [.text, .text], .bool, false⟩]
+    | "has_sequence_privilege" =>
+      [⟨2181, [.name, .text, .text], .bool, false⟩,
+       ⟨2185, [.text, .text], .bool, false⟩]
+    | "interval_hash_extended" =>
+      [⟨3418, [.interval [], .int64], .int64, true⟩]
+    | "json_object_field_text" =>
+      [⟨3948, [.json, .text], .text, true⟩]
+    | "pg_encoding_max_length" =>
+      [⟨2319, [.int32], .int32, true⟩]
+    | "pg_get_serial_sequence" =>
+      [⟨1665, [.text, .text], .text, true⟩]
+    | _ => []
+  | 23 => match name with
+    | "has_parameter_privilege" =>
+      [⟨6205, [.name, .text, .text], .bool, false⟩,
+       ⟨6207, [.text, .text], .bool, true⟩]
+    | "interval_pl_timestamptz" =>
+      [⟨2549, [.interval [], .timestampTZ []], .timestampTZ [], false⟩]
+    | "json_array_element_text" =>
+      [⟨3950, [.json, .int32], .text, true⟩]
+    | "jsonb_object_field_text" =>
+      [⟨3214, [.jsonb, .text], .text, true⟩]
+    | "pg_stat_get_backend_pid" =>
+      [⟨1937, [.int32], .int32, true⟩]
+    | "timestamp_hash_extended" =>
+      [⟨3411, [.timestamp [], .int64], .int64, true⟩]
+    | "timestamptz_mi_interval" =>
+      [⟨1190, [.timestampTZ [], .interval []], .timestampTZ [], true⟩]
+    | "timestamptz_pl_interval" =>
+      [⟨1189, [.timestampTZ [], .interval []], .timestampTZ [], true⟩]
+    | _ => []
+  | 24 => match name with
+    | "has_any_column_privilege" =>
+      [⟨3024, [.name, .text, .text], .bool, false⟩,
+       ⟨3028, [.text, .text], .bool, false⟩]
+    | "has_tablespace_privilege" =>
+      [⟨2390, [.name, .text, .text], .bool, false⟩,
+       ⟨2394, [.text, .text], .bool, false⟩]
+    | "jsonb_array_element_text" =>
+      [⟨3216, [.jsonb, .int32], .text, true⟩]
+    | "pg_postmaster_start_time" =>
+      [⟨2560, [], .timestampTZ [], true⟩]
+    | "timestamp_eq_timestamptz" =>
+      [⟨2522, [.timestamp [], .timestampTZ []], .bool, true⟩]
+    | "timestamp_ge_timestamptz" =>
+      [⟨2524, [.timestamp [], .timestampTZ []], .bool, true⟩]
+    | "timestamp_gt_timestamptz" =>
+      [⟨2523, [.timestamp [], .timestampTZ []], .bool, true⟩]
+    | "timestamp_le_timestamptz" =>
+      [⟨2521, [.timestamp [], .timestampTZ []], .bool, true⟩]
+    | "timestamp_lt_timestamptz" =>
+      [⟨2520, [.timestamp [], .timestampTZ []], .bool, true⟩]
+    | "timestamp_ne_timestamptz" =>
+      [⟨2525, [.timestamp [], .timestampTZ []], .bool, true⟩]
+    | "timestamptz_eq_timestamp" =>
+      [⟨2529, [.timestampTZ [], .timestamp []], .bool, true⟩]
+    | "timestamptz_ge_timestamp" =>
+      [⟨2531, [.timestampTZ [], .timestamp []], .bool, true⟩]
+    | "timestamptz_gt_timestamp" =>
+      [⟨2530, [.timestampTZ [], .timestamp []], .bool, true⟩]
+    | "timestamptz_le_timestamp" =>
+      [⟨2528, [.timestampTZ [], .timestamp []], .bool, true⟩]
+    | "timestamptz_lt_timestamp" =>
+      [⟨2527, [.timestampTZ [], .timestamp []], .bool, true⟩]
+    | "timestamptz_ne_timestamp" =>
+      [⟨2532, [.timestampTZ [], .timestamp []], .bool, true⟩]
+    | "txid_current_if_assigned" =>
+      [⟨3348, [], .int64, true⟩]
+    | _ => []
+  | 25 => match name with
+    | "pg_stat_get_backend_start" =>
+      [⟨1391, [.int32], .timestampTZ [], true⟩]
+    | "timestamp_cmp_timestamptz" =>
+      [⟨2526, [.timestamp [], .timestampTZ []], .int32, true⟩]
+    | "timestamptz_cmp_timestamp" =>
+      [⟨2533, [.timestampTZ [], .timestamp []], .int32, true⟩]
+    | _ => []
+  | 26 => match name with
+    | "xml_is_well_formed_content" =>
+      [⟨3053, [.text], .bool, true⟩]
+    | _ => []
+  | 27 => match name with
+    | "xml_is_well_formed_document" =>
+      [⟨3052, [.text], .bool, true⟩]
+    | _ => []
+  | 28 => match name with
+    | "pg_stat_get_backend_activity" =>
+      [⟨1940, [.int32], .text, true⟩]
+    | _ => []
+  | 29 => match name with
+    | "pg_stat_get_buf_fsync_backend" =>
+      [⟨3063, [], .int64, true⟩]
+    | _ => []
+  | 30 => match name with
+    | "pg_stat_get_backend_wait_event" =>
+      [⟨2853, [.int32], .text, true⟩]
+    | "pg_stat_get_backend_xact_start" =>
+      [⟨2857, [.int32], .timestampTZ [], true⟩]
+    | "pg_stat_get_snapshot_timestamp" =>
+      [⟨3788, [], .timestampTZ [], true⟩]
+    | _ => []
+  | 31 => match name with
+    | "pg_stat_get_backend_client_port" =>
+      [⟨1393, [.int32], .int32, true⟩]
+    | "pg_stat_get_buf_written_backend" =>
+      [⟨2775, [], .int64, true⟩]
+    | _ => []
+  | 32 => match name with
+    | "pg_stat_get_checkpoint_sync_time" =>
+      [⟨3161, [], .doublePrecision, true⟩]
+    | _ => []
+  | 33 => match name with
+    | "pg_stat_get_checkpoint_write_time" =>
+      [⟨3160, [], .doublePrecision, true⟩]
+    | _ => []
+  | 34 => match name with
+    | "has_foreign_data_wrapper_privilege" =>
+      [⟨3000, [.name, .text, .text], .bool, false⟩,
+       ⟨3004, [.text, .text], .bool, false⟩]
+    | "pg_stat_get_backend_activity_start" =>
+      [⟨2094, [.int32], .timestampTZ [], true⟩]
+    | _ => []
+  | 35 => match name with
+    | "pg_stat_get_backend_wait_event_type" =>
+      [⟨2788, [.int32], .text, true⟩]
+    | _ => []
+  | 36 => match name with
+    | "pg_stat_get_bgwriter_stat_reset_time" =>
+      [⟨3075, [], .timestampTZ [], true⟩]
+    | _ => []
+  | 37 => match name with
+    | "pg_event_trigger_table_rewrite_reason" =>
+      [⟨4567, [], .int32, true⟩]
+    | "pg_stat_get_bgwriter_maxwritten_clean" =>
+      [⟨2773, [], .int64, true⟩]
+    | _ => []
+  | 38 => match name with
+    | "pg_stat_get_bgwriter_buf_written_clean" =>
+      [⟨2772, [], .int64, true⟩]
+    | "pg_stat_get_bgwriter_timed_checkpoints" =>
+      [⟨2769, [], .int64, true⟩]
+    | _ => []
+  | 42 => match name with
+    | "pg_stat_get_bgwriter_requested_checkpoints" =>
+      [⟨2770, [], .int64, true⟩]
+    | _ => []
+  | 44 => match name with
+    | "pg_stat_get_bgwriter_buf_written_checkpoints" =>
+      [⟨2771, [], .int64, true⟩]
+    | _ => []
+  | _ => []
+
+structure ExactTableBuiltin where
+  oid : Nat
+  inputs : List ScalarType
+  result : TableFunctionResult
+  deriving Repr, BEq, DecidableEq
+
+private def stockField (n : Name) (t : ScalarType) : Advanced.FunctionResultColumn :=
+  ⟨n,⟨t.dataType,false,false,[]⟩,none,0⟩
+
+def exactTableBuiltinCatalog : Name → List ExactTableBuiltin
+  | "json_each" =>
+    [⟨3958, [.json], .composite [stockField "key" (.text), stockField "value" (.json)]⟩]
+  | "json_each_text" =>
+    [⟨3959, [.json], .composite [stockField "key" (.text), stockField "value" (.text)]⟩]
+  | "json_object_keys" =>
+    [⟨3957, [.json], .scalar (ScalarType.dataType (.text)) none⟩]
+  | "jsonb_each" =>
+    [⟨3208, [.jsonb], .composite [stockField "key" (.text), stockField "value" (.jsonb)]⟩]
+  | "jsonb_each_text" =>
+    [⟨3932, [.jsonb], .composite [stockField "key" (.text), stockField "value" (.text)]⟩]
+  | "jsonb_object_keys" =>
+    [⟨3931, [.jsonb], .scalar (ScalarType.dataType (.text)) none⟩]
+  | "pg_available_extension_versions" =>
+    [⟨3083, [], .composite [stockField "name" (.name), stockField "version" (.text), stockField "superuser" (.bool), stockField "trusted" (.bool), stockField "relocatable" (.bool), stockField "schema" (.name), stockField "requires" (.array (.name)), stockField "comment" (.text)]⟩]
+  | "pg_available_extensions" =>
+    [⟨3082, [], .composite [stockField "name" (.name), stockField "default_version" (.text), stockField "comment" (.text)]⟩]
+  | "pg_config" =>
+    [⟨3400, [], .composite [stockField "name" (.text), stockField "setting" (.text)]⟩]
+  | "pg_control_init" =>
+    [⟨3444, [], .composite [stockField "max_data_alignment" (.int32), stockField "database_block_size" (.int32), stockField "blocks_per_segment" (.int32), stockField "wal_block_size" (.int32), stockField "bytes_per_wal_segment" (.int32), stockField "max_identifier_length" (.int32), stockField "max_index_columns" (.int32), stockField "max_toast_chunk_size" (.int32), stockField "large_object_chunk_size" (.int32), stockField "float8_pass_by_value" (.bool), stockField "data_page_checksum_version" (.int32)]⟩]
+  | "pg_control_system" =>
+    [⟨3441, [], .composite [stockField "pg_control_version" (.int32), stockField "catalog_version_no" (.int32), stockField "system_identifier" (.int64), stockField "pg_control_last_modified" (.timestampTZ [])]⟩]
+  | "pg_cursor" =>
+    [⟨2511, [], .composite [stockField "name" (.text), stockField "statement" (.text), stockField "is_holdable" (.bool), stockField "is_binary" (.bool), stockField "is_scrollable" (.bool), stockField "creation_time" (.timestampTZ [])]⟩]
+  | "pg_extension_update_paths" =>
+    [⟨3084, [.name], .composite [stockField "source" (.text), stockField "target" (.text), stockField "path" (.text)]⟩]
+  | "pg_get_backend_memory_contexts" =>
+    [⟨2282, [], .composite [stockField "name" (.text), stockField "ident" (.text), stockField "parent" (.text), stockField "level" (.int32), stockField "total_bytes" (.int64), stockField "total_nblocks" (.int64), stockField "free_bytes" (.int64), stockField "free_chunks" (.int64), stockField "used_bytes" (.int64)]⟩]
+  | "pg_get_shmem_allocations" =>
+    [⟨5052, [], .composite [stockField "name" (.text), stockField "off" (.int64), stockField "size" (.int64), stockField "allocated_size" (.int64)]⟩]
+  | "pg_get_wal_resource_managers" =>
+    [⟨6224, [], .composite [stockField "rm_id" (.int32), stockField "rm_name" (.text), stockField "rm_builtin" (.bool)]⟩]
+  | "pg_hba_file_rules" =>
+    [⟨3401, [], .composite [stockField "rule_number" (.int32), stockField "file_name" (.text), stockField "line_number" (.int32), stockField "type" (.text), stockField "database" (.array (.text)), stockField "user_name" (.array (.text)), stockField "address" (.text), stockField "netmask" (.text), stockField "auth_method" (.text), stockField "options" (.array (.text)), stockField "error" (.text)]⟩]
+  | "pg_ident_file_mappings" =>
+    [⟨6250, [], .composite [stockField "map_number" (.int32), stockField "file_name" (.text), stockField "line_number" (.int32), stockField "map_name" (.text), stockField "sys_name" (.text), stockField "pg_username" (.text), stockField "error" (.text)]⟩]
+  | "pg_input_error_info" =>
+    [⟨6211, [.text, .text], .composite [stockField "message" (.text), stockField "detail" (.text), stockField "hint" (.text), stockField "sql_error_code" (.text)]⟩]
+  | "pg_listening_channels" =>
+    [⟨3035, [], .scalar (ScalarType.dataType (.text)) none⟩]
+  | "pg_ls_archive_statusdir" =>
+    [⟨5031, [], .composite [stockField "name" (.text), stockField "size" (.int64), stockField "modification" (.timestampTZ [])]⟩]
+  | "pg_ls_dir" =>
+    [⟨2625, [.text], .scalar (ScalarType.dataType (.text)) none⟩,
+     ⟨3297, [.text, .bool, .bool], .scalar (ScalarType.dataType (.text)) none⟩]
+  | "pg_ls_logdir" =>
+    [⟨3353, [], .composite [stockField "name" (.text), stockField "size" (.int64), stockField "modification" (.timestampTZ [])]⟩]
+  | "pg_ls_logicalmapdir" =>
+    [⟨6271, [], .composite [stockField "name" (.text), stockField "size" (.int64), stockField "modification" (.timestampTZ [])]⟩]
+  | "pg_ls_logicalsnapdir" =>
+    [⟨6270, [], .composite [stockField "name" (.text), stockField "size" (.int64), stockField "modification" (.timestampTZ [])]⟩]
+  | "pg_ls_replslotdir" =>
+    [⟨6272, [.text], .composite [stockField "name" (.text), stockField "size" (.int64), stockField "modification" (.timestampTZ [])]⟩]
+  | "pg_ls_tmpdir" =>
+    [⟨5029, [], .composite [stockField "name" (.text), stockField "size" (.int64), stockField "modification" (.timestampTZ [])]⟩]
+  | "pg_ls_waldir" =>
+    [⟨3354, [], .composite [stockField "name" (.text), stockField "size" (.int64), stockField "modification" (.timestampTZ [])]⟩]
+  | "pg_options_to_table" =>
+    [⟨2289, [.array (.text)], .composite [stockField "option_name" (.text), stockField "option_value" (.text)]⟩]
+  | "pg_show_all_file_settings" =>
+    [⟨3329, [], .composite [stockField "sourcefile" (.text), stockField "sourceline" (.int32), stockField "seqno" (.int32), stockField "name" (.text), stockField "setting" (.text), stockField "applied" (.bool), stockField "error" (.text)]⟩]
+  | "pg_show_all_settings" =>
+    [⟨2084, [], .composite [stockField "name" (.text), stockField "setting" (.text), stockField "unit" (.text), stockField "category" (.text), stockField "short_desc" (.text), stockField "extra_desc" (.text), stockField "context" (.text), stockField "vartype" (.text), stockField "source" (.text), stockField "min_val" (.text), stockField "max_val" (.text), stockField "enumvals" (.array (.text)), stockField "boot_val" (.text), stockField "reset_val" (.text), stockField "sourcefile" (.text), stockField "sourceline" (.int32), stockField "pending_restart" (.bool)]⟩]
+  | "pg_split_walfile_name" =>
+    [⟨6213, [.text], .composite [stockField "segment_number" (.numeric []), stockField "timeline_id" (.int64)]⟩]
+  | "pg_stat_file" =>
+    [⟨2623, [.text], .composite [stockField "size" (.int64), stockField "access" (.timestampTZ []), stockField "modification" (.timestampTZ []), stockField "change" (.timestampTZ []), stockField "creation" (.timestampTZ []), stockField "isdir" (.bool)]⟩,
+     ⟨3307, [.text, .bool], .composite [stockField "size" (.int64), stockField "access" (.timestampTZ []), stockField "modification" (.timestampTZ []), stockField "change" (.timestampTZ []), stockField "creation" (.timestampTZ []), stockField "isdir" (.bool)]⟩]
+  | "pg_stat_get_archiver" =>
+    [⟨3195, [], .composite [stockField "archived_count" (.int64), stockField "last_archived_wal" (.text), stockField "last_archived_time" (.timestampTZ []), stockField "failed_count" (.int64), stockField "last_failed_wal" (.text), stockField "last_failed_time" (.timestampTZ []), stockField "stats_reset" (.timestampTZ [])]⟩]
+  | "pg_stat_get_backend_idset" =>
+    [⟨1936, [], .scalar (ScalarType.dataType (.int32)) none⟩]
+  | "pg_stat_get_backend_subxact" =>
+    [⟨6107, [.int32], .composite [stockField "subxact_count" (.int32), stockField "subxact_overflowed" (.bool)]⟩]
+  | "pg_stat_get_io" =>
+    [⟨6214, [], .composite [stockField "backend_type" (.text), stockField "object" (.text), stockField "context" (.text), stockField "reads" (.int64), stockField "read_time" (.doublePrecision), stockField "writes" (.int64), stockField "write_time" (.doublePrecision), stockField "writebacks" (.int64), stockField "writeback_time" (.doublePrecision), stockField "extends" (.int64), stockField "extend_time" (.doublePrecision), stockField "op_bytes" (.int64), stockField "hits" (.int64), stockField "evictions" (.int64), stockField "reuses" (.int64), stockField "fsyncs" (.int64), stockField "fsync_time" (.doublePrecision), stockField "stats_reset" (.timestampTZ [])]⟩]
+  | "pg_stat_get_recovery_prefetch" =>
+    [⟨6248, [], .composite [stockField "stats_reset" (.timestampTZ []), stockField "prefetch" (.int64), stockField "hit" (.int64), stockField "skip_init" (.int64), stockField "skip_new" (.int64), stockField "skip_fpw" (.int64), stockField "skip_rep" (.int64), stockField "wal_distance" (.int32), stockField "block_distance" (.int32), stockField "io_depth" (.int32)]⟩]
+  | "pg_stat_get_replication_slot" =>
+    [⟨6169, [.text], .composite [stockField "slot_name" (.text), stockField "spill_txns" (.int64), stockField "spill_count" (.int64), stockField "spill_bytes" (.int64), stockField "stream_txns" (.int64), stockField "stream_count" (.int64), stockField "stream_bytes" (.int64), stockField "total_txns" (.int64), stockField "total_bytes" (.int64), stockField "stats_reset" (.timestampTZ [])]⟩]
+  | "pg_stat_get_slru" =>
+    [⟨2306, [], .composite [stockField "name" (.text), stockField "blks_zeroed" (.int64), stockField "blks_hit" (.int64), stockField "blks_read" (.int64), stockField "blks_written" (.int64), stockField "blks_exists" (.int64), stockField "flushes" (.int64), stockField "truncates" (.int64), stockField "stats_reset" (.timestampTZ [])]⟩]
+  | "pg_stat_get_wal" =>
+    [⟨1136, [], .composite [stockField "wal_records" (.int64), stockField "wal_fpi" (.int64), stockField "wal_bytes" (.numeric []), stockField "wal_buffers_full" (.int64), stockField "wal_write" (.int64), stockField "wal_sync" (.int64), stockField "wal_write_time" (.doublePrecision), stockField "wal_sync_time" (.doublePrecision), stockField "stats_reset" (.timestampTZ [])]⟩]
+  | "pg_timezone_abbrevs" =>
+    [⟨2599, [], .composite [stockField "abbrev" (.text), stockField "utc_offset" (.interval []), stockField "is_dst" (.bool)]⟩]
+  | "pg_timezone_names" =>
+    [⟨2856, [], .composite [stockField "name" (.text), stockField "abbrev" (.text), stockField "utc_offset" (.interval []), stockField "is_dst" (.bool)]⟩]
+  | "regexp_matches" =>
+    [⟨2763, [.text, .text], .scalar (ScalarType.dataType (.array (.text))) none⟩,
+     ⟨2764, [.text, .text, .text], .scalar (ScalarType.dataType (.array (.text))) none⟩]
+  | "regexp_split_to_table" =>
+    [⟨2765, [.text, .text], .scalar (ScalarType.dataType (.text)) none⟩,
+     ⟨2766, [.text, .text, .text], .scalar (ScalarType.dataType (.text)) none⟩]
+  | "string_to_table" =>
+    [⟨6160, [.text, .text], .scalar (ScalarType.dataType (.text)) none⟩,
+     ⟨6161, [.text, .text, .text], .scalar (ScalarType.dataType (.text)) none⟩]
+  | "ts_parse" =>
+    [⟨3716, [.text, .text], .composite [stockField "tokid" (.int32), stockField "token" (.text)]⟩]
+  | "ts_stat" =>
+    [⟨3689, [.text], .composite [stockField "word" (.text), stockField "ndoc" (.int32), stockField "nentry" (.int32)]⟩,
+     ⟨3690, [.text, .text], .composite [stockField "word" (.text), stockField "ndoc" (.int32), stockField "nentry" (.int32)]⟩]
+  | "ts_token_type" =>
+    [⟨3714, [.text], .composite [stockField "tokid" (.int32), stockField "alias" (.text), stockField "description" (.text)]⟩]
   | _ => []
 
 end SQLean.SelectContract

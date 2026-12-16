@@ -106,6 +106,57 @@ def check_views(binary, pg):
                 assert observed[1:] == [expected[n]], (n, observed)
 
 
+def check_initial_xml(binary, pg):
+    # These use the default XML input convention or the unqualified stock
+    # XML type. Replaying a supplied schema must not assume either fact.
+    profile = "sqlean-pg16-initial-xml-v0.1"
+    content = [
+        ("xmlconcat('abc', 'def')", "xmlconcat", "xml", "xml", None, "00000", "abcdef"),
+        ("xmlserialize(content 'x<a/>y' as text)", "xmlserialize", "text", "text", "default", "00000", "x<a/>y"),
+        ("xmlserialize(document 'plain' as text)", "xmlserialize", "text", "text", "default", "2200L", None),
+        ("xml '<a/><b/>' IS DOCUMENT", "?column?", "bool", "boolean", None, "00000", "false"),
+        ("xmlroot(xml '<foo/>',version no value)", "xmlroot", "xml", "xml", None, "00000", "<foo/>"),
+        ("xml '<!--p--><?a b?><!DOCTYPE x><x/>'", "xml", "xml", "xml", None,
+         "00000", "<!--p--><?a b?><!DOCTYPE x><x/>"),
+        ("xml '<!-- <!DOCTYPE x> -->'", "xml", "xml", "xml", None, "00000", "<!-- <!DOCTYPE x> -->"),
+        ("xpath_exists('//foo', '<foo/>'::xml)", "xpath_exists", "bool", "boolean", None, "00000", "true"),
+        ("cursor_to_xml('missing'::refcursor, 3, false, true, '')", "cursor_to_xml", "xml", "xml",
+         None, "34000", None),
+        ("cursor_to_xmlschema('missing'::refcursor, false, false, '')", "cursor_to_xmlschema", "xml", "xml",
+         None, "34000", None),
+    ]
+    invalid = ["xmlconcat('a','<a></b>')", "'<>' IS NOT DOCUMENT", "xml '<!DOCTYPE x><x/><x/>'",
+               "xml '<a/><!DOCTYPE x><x/>'"]
+    probes = []
+    with tempfile.TemporaryDirectory() as directory:
+        schema = Path(directory) / "catalog.json"
+        schema.write_text('{"tables":[]}')
+        for row in content + [(sql,) for sql in invalid]:
+            query = "SELECT " + row[0]
+            canonical = cli(binary, ["--render-assurance", "postgres"], query, 0)["sql"]
+            for sql in (query, canonical):
+                cli(binary, ["--assurance", "contract", "--schema", str(schema)], sql, 3)
+                for tier in ("contract", "checked"):
+                    result = cli(binary, ["--assurance", tier], sql, int(len(row) == 1))
+                    assert result["profile"] == profile, (sql, result)
+                    assert any("xmloption=CONTENT" in c for c in result["externalConditions"]), result
+                    if len(row) == 1:
+                        assert result["diagnostic"]["code"] == "postgresql.2200N", result
+                        expected = ["2200N"]
+                    else:
+                        _, label, typ, display, coll, state, value = row
+                        assert result["outputColumns"] == [dict(name=label, type=typ, nullable=False)], result
+                        assert result["outputCollations"] == [coll], result
+                        expected = ["00000", label, display, coll, state, value]
+                probes.append((sql, expected))
+    batch = "SET xmloption TO CONTENT; " + OBSERVE + "\n".join(
+        "SELECT pg_temp.observe(" + sql_literal(sql) + ");" for sql, _ in probes)
+    responses = run([*pg, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=batch).stdout.splitlines()
+    for (sql, expected), line in zip(probes, responses, strict=True):
+        assert json.loads(line) == expected, (sql, expected, line)
+    return len(probes)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--binary", type=Path, default=ROOT / ".lake/build/bin/sqlean")
@@ -129,6 +180,7 @@ def main():
                 probes.append((sql, expected))
     with connection(args) as pg:
         check_views(args.binary, pg)
+        initial = check_initial_xml(args.binary, pg)
         for opt in ("content", "document"):
             query = "SET xmloption TO " + opt + "; " + OBSERVE + "\n".join(
                 "SELECT pg_temp.observe(" + sql_literal(sql) + ");" for sql, _ in probes)
@@ -138,7 +190,7 @@ def main():
                 assert json.loads(line) == expected, (sql, opt, expected, line)
     print(f"PASS: {len(VALID)} valid and {len(INVALID)} invalid PostgreSQL XML queries, "
           f"{2*len(probes)} source/canonical comparisons across both XML settings, "
-          f"{len(VIEW_IDS)} unchanged upstream view definitions, attributes and data.")
+          f"{initial} initial XML observations, {len(VIEW_IDS)} unchanged upstream view definitions, attributes and data.")
 
 
 if __name__ == "__main__":

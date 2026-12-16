@@ -20,7 +20,7 @@ private theorem valuesOne_valid : QueryValid .basicV36 [] [] [] valuesOne
   · exact .nil
   · rfl
   · exact .cons (.cons (.int (by decide)) (.atom (.int (by decide)) .int) .nil) .nil
-  · exact .cons (cells := [valuesIntCell]) (base := .int32) (derivation := .none) rfl rfl rfl .nil
+  · exact .cons (cells := [valuesIntCell]) (base := .int32) (derivation := .none) rfl rfl rfl rfl .nil
   · simp
   · exact .nil
   · exact .absent
@@ -73,7 +73,7 @@ private theorem valuesParam_valid : QueryValid .basicV36 [] valuesParams [] valu
   · rfl
   · exact .cons (.cons typed collation .nil) .nil
   · exact .cons (cells := [valuesCell valuesParamExpr (some ⟨.int32, false⟩) .none])
-      (base := .int32) (derivation := .none) rfl rfl rfl .nil
+      (base := .int32) (derivation := .none) rfl rfl rfl rfl .nil
   · simp
   · exact .nil
   · exact .absent

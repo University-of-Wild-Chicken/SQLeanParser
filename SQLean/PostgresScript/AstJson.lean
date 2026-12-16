@@ -88,6 +88,7 @@ deriving instance ToJson for Advanced.PrivilegeObjectKind, Advanced.AccessPrivil
 deriving instance ToJson for Advanced.PrivilegeTargets, Advanced.PrivilegeEdit, Advanced.ObjectPrivileges
 deriving instance ToJson for Advanced.TablespaceOption, Advanced.TablespaceEdit, Advanced.TablespaceDDL
 deriving instance ToJson for Advanced.CommentKind, Advanced.ConversionFunction, Advanced.LabelNamedKind
+deriving instance ToJson for Advanced.RoutineTargetArg
 deriving instance ToJson for Advanced.LabelTarget, Advanced.SecurityLabel, Advanced.OwnerTarget
 deriving instance ToJson for Advanced.AlterOwner, Advanced.ExtensionOption, Advanced.ExtensionEdit
 deriving instance ToJson for Advanced.ExtensionDDL, Advanced.CommentOn, Advanced.DefaultPrivilegeKind
@@ -115,10 +116,11 @@ deriving instance ToJson for Advanced.CopySubject, Advanced.CopyValue, Advanced.
 deriving instance ToJson for Advanced.TextSearchEdit, Advanced.HandlerDDL, Advanced.TriggerTiming
 deriving instance ToJson for Advanced.TriggerEvent, Advanced.TriggerTransition, Advanced.TriggerWhen
 deriving instance ToJson for Advanced.TriggerDefinition, Advanced.RelationCommandKind, Advanced.RenameMember
-deriving instance ToJson for Advanced.RenameTarget, Advanced.RoutineTargetArg, Advanced.RoutineTarget
+deriving instance ToJson for Advanced.RenameTarget, Advanced.RoutineTarget
 deriving instance ToJson for Advanced.ExtendedPrivilegeTargets, Advanced.ExtendedPrivileges
 deriving instance ToJson for Advanced.OperatorFamilyMember, Advanced.OperatorFamilyChange
 deriving instance ToJson for Advanced.OperatorFamilyDefinition, Advanced.CastMethod, Advanced.CastContext
+deriving instance ToJson for Advanced.WrittenOperatorIdentity
 deriving instance ToJson for Advanced.ConversionDDL, Advanced.RoutineRemoval, Advanced.ObjectReference
 deriving instance ToJson for Advanced.SchemaMoveTarget, Advanced.SchemaMove, Advanced.CatalogObjectCommand
 deriving instance ToJson for Advanced.RenameCommand, Advanced.TriggerSelection, Advanced.ReplicaIdentity
@@ -133,6 +135,7 @@ deriving instance ToJson for Advanced.SearchDefinition, Advanced.WrittenDomainCl
 deriving instance ToJson for Advanced.WrittenDomain, Advanced.ColumnIdentityEdit, Advanced.RelationConstraint
 deriving instance ToJson for Advanced.RelationAlterStep, Advanced.RelationAlterTarget, Advanced.RelationAlteration
 deriving instance ToJson for Advanced.PLRoutineHeader, Advanced.PLTableCommand, Advanced.PLKeyConstraint
+deriving instance ToJson for Advanced.SQLRoutineBody
 deriving instance ToJson for Advanced.PLSQLStatement, Advanced.PLRoutineComment, Advanced.PLPositionedWrite
 deriving instance ToJson for Advanced.PLCommand, Advanced.PLRowSource, Advanced.PLQualifiedCursor
 deriving instance ToJson for Advanced.PLDeclaration, Advanced.PLDestination
@@ -451,6 +454,7 @@ instance : ToJson Advanced.PLCaseArms := ⟨encodePLCaseArms⟩
 instance : ToJson Advanced.PLHandlers := ⟨encodePLHandlers⟩
 
 deriving instance ToJson for Advanced.RoutineBody, Advanced.Routine, Advanced.RoutineDeclaration, Advanced.DoOption
-deriving instance ToJson for Advanced.Statement
+deriving instance ToJson for Advanced.AtomicStep
+deriving instance ToJson for Advanced.IntoPlacement, Advanced.Statement
 
 end SQLean.PostgresScript
