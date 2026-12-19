@@ -68,8 +68,10 @@ def files(conn):
     dictionaries = {"ispell_sample", "hunspell_sample_long", "hunspell_sample_num"}
     stops = {"danish", "dutch", "english", "finnish", "french", "german", "hungarian", "italian",
              "nepali", "norwegian", "portuguese", "russian", "spanish", "swedish", "turkish"}
-    require({p.stem for p in path.glob("*.dict")} == dictionaries and
-            {p.stem for p in path.glob("*.stop")} == stops, "changed dictionary file inventory")
+    for suffix, expected in ((".dict", dictionaries), (".stop", stops)):
+        actual = {p.stem for p in path.glob("*" + suffix)}
+        require(actual == expected, ("changed dictionary file inventory", suffix,
+                                     {"missing": sorted(expected - actual), "extra": sorted(actual - expected)}))
     require(not any(os.path.lexists(path / f) for f in ("unreviewed.dict", "unverified_file.stop", "custom.stop")),
             "expected missing dictionary input")
     for name, pin in (

@@ -144,6 +144,13 @@ jobs:
           apt-get "${ubuntu_sources[@]}" --snapshot "$pg_snapshot" download "postgresql-16=$pg_version" "postgresql-client-16=$pg_version" \
             "postgresql-plpython3-16=$pg_version" "postgresql-server-dev-16=$pg_version"
           sudo apt-get "${ubuntu_sources[@]}" install --yes --allow-downgrades --no-install-recommends ./*.deb bison locales
+          # pg_updatedicts adds links for the runner's Hunspell dictionaries.
+          # Set aside only its generated links, keeping the package files and cache intact.
+          for file in /usr/share/postgresql/16/tsearch_data/*.{dict,affix}; do
+            if [[ -L "$file" && "$(readlink -- "$file")" == "/var/cache/postgresql/dicts/${file##*/}" ]]; then
+              sudo mv -- "$file" "$pg_packages/"
+            fi
+          done
           python3 -m pip install 'psycopg[binary]==3.2.13'
 
       - name: Prepare and verify the PostgreSQL bootstrap catalog
@@ -157,9 +164,11 @@ jobs:
           PYTHONPATH=scripts python3 - <<'PY'
           from check_initial_database_transitions_cli import local_cluster
           from check_initial_objects_cli import check_initial
+          from check_initial_type_inputs_cli import files as check_dictionaries
 
           with local_cluster("/usr/lib/postgresql/16/bin") as conn:
               check_initial(conn)
+              check_dictionaries(conn)
           PY
 
       - name: Build Lean library, CLI, and tests
